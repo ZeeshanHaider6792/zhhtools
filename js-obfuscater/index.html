@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ZHH JavaScript Obfuscator — Premium client-side JavaScript obfuscation tool by ZHH Tools." />
+  <meta name="author" content="Zeeshan Haider" />
+  <title>ZHH JavaScript Obfuscator | ZHH Tools</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/js-obfuscater.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/js-obfuscater.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/js-obfuscater.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-mark">ZHH</span>
+          <div class="logo-text">
+            <span class="tool-name">JavaScript Obfuscator</span>
+            <span class="brand">ZHH Tools</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="themeToggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Options Panel -->
+      <aside class="options-panel">
+        <h2 class="panel-title">Obfuscation Options</h2>
+        <div class="options-list">
+          <label class="option">
+            <input type="checkbox" id="optRename" checked />
+            <span class="checkmark"></span>
+            <span class="option-text">
+              <strong>Identifier Renaming</strong>
+              <small>Rename variables &amp; functions</small>
+            </span>
+          </label>
+          <label class="option">
+            <input type="checkbox" id="optStrings" checked />
+            <span class="checkmark"></span>
+            <span class="option-text">
+              <strong>String Encoding</strong>
+              <small>Encode string literals</small>
+            </span>
+          </label>
+          <label class="option">
+            <input type="checkbox" id="optMinify" checked />
+            <span class="checkmark"></span>
+            <span class="option-text">
+              <strong>Minify / Compact</strong>
+              <small>Remove whitespace &amp; comments</small>
+            </span>
+          </label>
+          <label class="option">
+            <input type="checkbox" id="optConsole" />
+            <span class="checkmark"></span>
+            <span class="option-text">
+              <strong>Remove Console</strong>
+              <small>Strip console.* statements</small>
+            </span>
+          </label>
+          <label class="option">
+            <input type="checkbox" id="optControlFlow" />
+            <span class="checkmark"></span>
+            <span class="option-text">
+              <strong>Control-Flow Flattening</strong>
+              <small>Simple opaque predicates</small>
+            </span>
+          </label>
+          <label class="option">
+            <input type="checkbox" id="optSelfDefending" />
+            <span class="checkmark"></span>
+            <span class="option-text">
+              <strong>Self-Defending</strong>
+              <small>Basic anti-tamper wrapper</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="panel-actions">
+          <button id="obfuscateBtn" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+            Obfuscate JavaScript
+          </button>
+          <button id="clearBtn" class="btn btn-ghost">Clear All</button>
+        </div>
+
+        <div class="privacy-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Your code is processed locally in your browser.
+        </div>
+      </aside>
+
+      <!-- Editors -->
+      <section class="editors">
+        <!-- Input -->
+        <div class="editor-card">
+          <div class="editor-header">
+            <div class="editor-title">
+              <span class="dot input-dot"></span>
+              Input JavaScript
+            </div>
+            <div class="editor-actions">
+              <label class="btn btn-sm btn-ghost" for="fileInput" title="Import .js file">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                Import
+              </label>
+              <input type="file" id="fileInput" accept=".js,text/javascript,application/javascript" hidden />
+              <span id="inputCount" class="char-count">0 chars</span>
+            </div>
+          </div>
+          <div class="editor-body" id="inputDropZone">
+            <textarea id="inputCode" class="code-editor" spellcheck="false" placeholder="// Paste your JavaScript here or drop a .js file&#10;&#10;function greet(name) {&#10;  console.log('Hello, ' + name);&#10;  return 'Welcome ' + name;&#10;}"></textarea>
+            <div class="drop-overlay" id="dropOverlay">
+              <div class="drop-content">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <span>Drop .js file here</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Output -->
+        <div class="editor-card">
+          <div class="editor-header">
+            <div class="editor-title">
+              <span class="dot output-dot"></span>
+              Obfuscated Output
+            </div>
+            <div class="editor-actions">
+              <button id="copyBtn" class="btn btn-sm btn-ghost" title="Copy to clipboard" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                Copy
+              </button>
+              <button id="downloadBtn" class="btn btn-sm btn-ghost" title="Download .js" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Download
+              </button>
+              <span id="outputCount" class="char-count">0 chars</span>
+            </div>
+          </div>
+          <div class="editor-body">
+            <textarea id="outputCode" class="code-editor" spellcheck="false" readonly placeholder="// Obfuscated code will appear here"></textarea>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Status Bar -->
+    <footer class="status-bar">
+      <div class="status-left">
+        <span id="statusText" class="status-text">Ready</span>
+      </div>
+      <div class="status-right">
+        <span class="developer">Developer: Zeeshan Haider · ZHH Tools</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

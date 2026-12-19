@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ZHH JavaScript Deobfuscator — premium client-side tool to beautify, decode and partially deobfuscate JavaScript. Processed locally in your browser.">
+  <meta name="author" content="Zeeshan Haider">
+  <title>ZHH JavaScript Deobfuscator | ZHH Tools</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>Z</text></svg>">
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/js-deobfuscater.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/js-deobfuscater.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/js-deobfuscater.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">Z</div>
+        <div class="brand-text">
+          <h1>ZHH JavaScript Deobfuscator</h1>
+          <p class="tagline">ZHH Tools · by Zeeshan Haider</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="btn-icon" title="Toggle theme" aria-label="Toggle dark/light theme">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Privacy notice -->
+    <div class="privacy-banner" role="status">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Your code is processed locally in your browser. Nothing is uploaded or stored on any server.</span>
+    </div>
+
+    <!-- Main workspace -->
+    <main class="workspace">
+      <!-- Input panel -->
+      <section class="panel input-panel" aria-labelledby="input-label">
+        <div class="panel-header">
+          <h2 id="input-label">Input</h2>
+          <div class="panel-meta">
+            <span id="inputCount" class="count">0 chars</span>
+          </div>
+        </div>
+        <div class="editor-wrap" id="dropZone">
+          <textarea
+            id="inputCode"
+            class="code-editor"
+            placeholder="Paste obfuscated JavaScript here…&#10;&#10;or drag &amp; drop a .js file"
+            spellcheck="false"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            aria-label="Input JavaScript code"
+          ></textarea>
+          <div class="drop-overlay" id="dropOverlay" hidden>
+            <span>Drop .js file here</span>
+          </div>
+        </div>
+        <div class="panel-toolbar">
+          <label class="btn btn-secondary file-btn">
+            <input type="file" id="fileInput" accept=".js,text/javascript,application/javascript" hidden>
+            Import .js
+          </label>
+          <button type="button" id="clearBtn" class="btn btn-ghost">Clear</button>
+        </div>
+      </section>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button type="button" id="deobfuscateBtn" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          Deobfuscate JavaScript
+        </button>
+        <div class="status-area">
+          <span id="statusText" class="status" role="status">Ready</span>
+        </div>
+      </div>
+
+      <!-- Output panel -->
+      <section class="panel output-panel" aria-labelledby="output-label">
+        <div class="panel-header">
+          <h2 id="output-label">Output</h2>
+          <div class="panel-meta">
+            <span id="outputCount" class="count">0 chars</span>
+          </div>
+        </div>
+        <div class="editor-wrap">
+          <textarea
+            id="outputCode"
+            class="code-editor"
+            placeholder="Processed code will appear here…"
+            spellcheck="false"
+            readonly
+            aria-label="Output JavaScript code"
+          ></textarea>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" id="copyBtn" class="btn btn-secondary" disabled>Copy</button>
+          <button type="button" id="downloadBtn" class="btn btn-secondary" disabled>Download .js</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer note -->
+    <footer class="footer">
+      <p>This tool attempts to beautify, decode common encodings and reduce simple obfuscation patterns. Not every script can be fully recovered. Code is treated strictly as text and is never executed.</p>
+      <p class="credit">ZHH Tools · Developed by Zeeshan Haider</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

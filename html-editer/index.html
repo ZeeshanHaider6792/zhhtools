@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+  <title>ZHH HTML Branding Editor · Light</title>
+  <!-- Font & icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ===== LIGHT THEME · CLEAN & FRAMELESS ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body {
+      background: #f5f7fc;
+      color: #1a1f2e;
+      min-height: 100vh;
+      padding: 1.2rem;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .app {
+      max-width: 1440px;
+      width: 100%;
+      background: transparent; /* no frame, no glass */
+      padding: 0.8rem 0.5rem 1.5rem;
+    }
+    /* ===== HEADER ===== */
+    .brand-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.8rem;
+      gap: 0.5rem 1rem;
+      padding: 0 0.2rem;
+    }
+    .brand-header h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #0b1a3a;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .brand-header h1 i { color: #2a5bbf; font-size: 2rem; }
+    .brand-header .sub {
+      color: #2f4b7a;
+      font-size: 1rem;
+      font-weight: 450;
+      background: rgba(42, 91, 191, 0.08);
+      padding: 0.3rem 1.4rem;
+      border-radius: 40px;
+      border: 1px solid rgba(42, 91, 191, 0.15);
+    }
+    .brand-header .sub i { margin-right: 0.4rem; color: #2a5bbf; }
+    /* ===== TOOLBAR ===== */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.8rem;
+      background: #ffffffcc;
+      backdrop-filter: blur(2px);
+      padding: 0.7rem 1rem;
+      border-radius: 60px;
+      margin-bottom: 1.2rem;
+      border: 1px solid #d7e0ee;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    }
+    .toolbar .btn {
+      background: #f0f4fe;
+      border: none;
+      padding: 0.4rem 1.1rem;
+      border-radius: 40px;
+      color: #1a2b4a;
+      font-weight: 500;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid transparent;
+      transition: 0.15s;
+      cursor: pointer;
+    }
+    .toolbar .btn i { color: #2a5bbf; font-size: 0.95rem; }
+    .toolbar .btn:hover { background: #e2eafc; border-color: #b6cef5; }
+    .toolbar .btn-primary {
+      background: #1d4b9e;
+      color: white;
+      border-color: #2a5bbf;
+    }
+    .toolbar .btn-primary i { color: white; }
+    .file-input-wrap { position: relative; display: inline-block; }
+    .file-input-wrap input[type="file"] {
+      position: absolute;
+      left: 0; top: 0; width: 100%; height: 100%;
+      opacity: 0; cursor: pointer;
+    }
+    .filename-input {
+      background: #f0f4fe;
+      border: 1px solid #d7e0ee;
+      color: #1a2b4a;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      width: 140px;
+      outline: none;
+    }
+    .filename-input:focus { border-color: #2a5bbf; }
+    /* ===== FIND & REPLACE ===== */
+    .find-replace {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.8rem;
+      background: #ffffffcc;
+      backdrop-filter: blur(2px);
+      padding: 0.6rem 1.2rem;
+      border-radius: 60px;
+      margin-bottom: 1.2rem;
+      border: 1px solid #d7e0ee;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .find-replace label { display: flex; align-items: center; gap: 0.3rem; font-size: 0.9rem; color: #1f3457; }
+    .find-replace input {
+      background: #f5f8ff;
+      border: 1px solid #d7e0ee;
+      color: #0b1a3a;
+      padding: 0.35rem 1rem;
+      border-radius: 40px;
+      min-width: 130px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: 0.15s;
+    }
+    .find-replace input:focus { border-color: #2a5bbf; box-shadow: 0 0 0 2px rgba(42,91,191,0.15); }
+    .find-replace .match-count {
+      background: #e6edfc;
+      padding: 0.15rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      color: #1f3457;
+      font-weight: 500;
+    }
+    .find-replace .case-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.85rem;
+      color: #1f3457;
+      cursor: pointer;
+      background: #f0f4fe;
+      padding: 0.1rem 1rem;
+      border-radius: 40px;
+      border: 1px solid #d7e0ee;
+    }
+    .find-replace .case-toggle input { width: auto; margin-right: 0.2rem; }
+    .replace-all-btn {
+      background: #1d4b9e;
+      border: none;
+      color: white;
+      padding: 0.35rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      border: 1px solid #2a5bbf;
+    }
+    .replace-all-btn:hover { background: #2a5bbf; }
+    /* ===== EDITOR & PREVIEW GRID (no borders) ===== */
+    .editor-preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 0.2rem;
+    }
+    @media (max-width: 768px) {
+      .editor-preview-grid { grid-template-columns: 1fr; }
+      .brand-header { flex-direction: column; align-items: flex-start; }
+    }
+    .panel {
+      background: transparent; /* no frame, no glass */
+      backdrop-filter: none;
+      border-radius: 0;
+      padding: 0;
+      border: none;
+      box-shadow: none;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 0.2rem 0.5rem 0.2rem;
+      color: #1f3457;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+    .panel-header i { margin-right: 0.4rem; color: #2a5bbf; }
+    .code-editor {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 0;
+      overflow: auto;
+      max-height: 520px;
+      min-height: 380px;
+      position: relative;
+      border: 1px solid #d7e0ee;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.02);
+    }
+    .code-editor pre {
+      margin: 0;
+      padding: 1rem 1.2rem 1rem 3rem;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: #1a263b;
+      white-space: pre-wrap;
+      word-break: break-word;
+      tab-size: 2;
+      background: #ffffff;
+    }
+    .code-editor textarea {
+      width: 100%;
+      height: 100%;
+      min-height: 380px;
+      background: transparent;
+      border: none;
+      color: #1a263b;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      line-height: 1.7;
+      padding: 1rem 1.2rem 1rem 3rem;
+      resize: vertical;
+      outline: none;
+      tab-size: 2;
+      position: absolute;
+      top: 0; left: 0;
+      opacity: 0.99;
+      caret-color: #2a5bbf;
+    }
+    .code-editor textarea::selection { background: #c1d6fc; }
+    .code-editor .line-numbers {
+      position: absolute;
+      left: 0;
+      top: 0;
+      padding: 1rem 0.2rem 1rem 0.6rem;
+      color: #a0b3d6;
+      font-size: 0.7rem;
+      font-family: monospace;
+      text-align: right;
+      pointer-events: none;
+      user-select: none;
+      width: 2.6rem;
+      background: transparent;
+      line-height: 1.7;
+    }
+    .preview-frame {
+      width: 100%;
+      min-height: 400px;
+      height: 100%;
+      border: none;
+      border-radius: 20px;
+      background: #ffffff;
+      flex: 1;
+      border: 1px solid #d7e0ee;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.02);
+    }
+    .preview-wrap {
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #d7e0ee;
+      min-height: 400px;
+      flex: 1;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.02);
+    }
+    /* ===== STATUS ===== */
+    .status-line {
+      margin-top: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      color: #375079;
+      font-size: 0.85rem;
+      border-top: 1px solid #d7e0ee;
+      padding-top: 1rem;
+    }
+    .status-line span i { margin-right: 0.4rem; color: #2a5bbf; }
+    /* scroll */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #eef2f9; }
+    ::-webkit-scrollbar-thumb { background: #b6cef5; border-radius: 10px; }
+  </style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/html-editer.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/html-editer.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/html-editer.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="app" id="app">
+  <!-- HEADER -->
+  <div class="brand-header">
+    <h1><i class="fas fa-code"></i> ZHH HTML Branding Editor</h1>
+    <div class="sub"><i class="fas fa-user-astronaut"></i> by Zeeshan Haider</div>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="file-input-wrap">
+      <button class="btn"><i class="fas fa-file-import"></i> Import .html</button>
+      <input type="file" id="fileInput" accept=".html,.htm" />
+    </div>
+    <button class="btn" id="copyBtn"><i class="fas fa-copy"></i> Copy</button>
+    <button class="btn" id="downloadBtn"><i class="fas fa-download"></i> Download</button>
+    <input type="text" class="filename-input" id="fileNameInput" placeholder="filename" value="EDITED-BY-ZHH" />
+    <span style="color:#3a5a8a; font-size:0.8rem;">.html</span>
+    <button class="btn" id="undoBtn"><i class="fas fa-undo-alt"></i> Undo</button>
+    <button class="btn" id="restoreBtn"><i class="fas fa-history"></i> Restore</button>
+    <button class="btn" id="clearBtn"><i class="fas fa-trash-alt"></i> Clear</button>
+  </div>
+
+  <!-- FIND & REPLACE -->
+  <div class="find-replace">
+    <label><i class="fas fa-search"></i> Find</label>
+    <input type="text" id="findInput" placeholder="text to find..." />
+    <label><i class="fas fa-exchange-alt"></i> Replace</label>
+    <input type="text" id="replaceInput" placeholder="replace with..." />
+    <span class="match-count" id="matchCounter">0 matches</span>
+    <label class="case-toggle"><input type="checkbox" id="caseCheck" /> Match case</label>
+    <button class="replace-all-btn" id="replaceAllBtn"><i class="fas fa-check"></i> Replace All</button>
+  </div>
+
+  <!-- EDITOR + PREVIEW -->
+  <div class="editor-preview-grid">
+    <div class="panel">
+      <div class="panel-header"><span><i class="fas fa-edit"></i> HTML source</span><span id="lineCount">lines: 1</span></div>
+      <div class="code-editor" style="position:relative;">
+        <div class="line-numbers" id="lineNumbers">1</div>
+        <pre id="codeDisplay"></pre>
+        <textarea id="codeEditor" spellcheck="false"></textarea>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><span><i class="fas fa-eye"></i> Live Preview</span><span><i class="fas fa-shield-alt"></i> sandbox</span></div>
+      <div class="preview-wrap">
+        <iframe class="preview-frame" id="previewIframe" sandbox="allow-scripts allow-modals allow-same-origin"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATUS -->
+  <div class="status-line">
+    <span><i class="fas fa-database"></i> <span id="statusMsg">Ready</span></span>
+    <span><i class="fas fa-sync-alt"></i> <span id="replaceStatus">0 replacements</span></span>
+  </div>
+</div>
+<script>
+  (function(){
+    "use strict";
+    // DOM refs
+    const editor = document.getElementById('codeEditor');
+    const display = document.getElementById('codeDisplay');
+    const previewIframe = document.getElementById('previewIframe');
+    const findInput = document.getElementById('findInput');
+    const replaceInput = document.getElementById('replaceInput');
+    const matchCounter = document.getElementById('matchCounter');
+    const replaceStatus = document.getElementById('replaceStatus');
+    const statusMsg = document.getElementById('statusMsg');
+    const lineNumbers = document.getElementById('lineNumbers');
+    const fileInput = document.getElementById('fileInput');
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const fileNameInput = document.getElementById('fileNameInput');
+    const undoBtn = document.getElementById('undoBtn');
+    const restoreBtn = document.getElementById('restoreBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const replaceAllBtn = document.getElementById('replaceAllBtn');
+    const caseCheck = document.getElementById('caseCheck');
+
+    // State
+    let currentHTML = '<h1>ZHH</h1><p>Edit this HTML. Replace "ZHH" with your brand.</p>';
+    let originalHTML = currentHTML;
+    let historyStack = [];
+    let lastReplaceCount = 0;
+
+    function updateEditorAndPreview() {
+      editor.value = currentHTML;
+      display.textContent = currentHTML;
+      const lines = currentHTML.split('\n').length;
+      let nums = '';
+      for (let i=1; i<=lines; i++) nums += i + '\n';
+      lineNumbers.textContent = nums;
+      document.getElementById('lineCount').textContent = `lines: ${lines}`;
+      try {
+        const doc = previewIframe.contentDocument || previewIframe.contentWindow?.document;
+        if (doc) {
+          doc.open();
+          doc.write(currentHTML);
+          doc.close();
+        } else {
+          previewIframe.srcdoc = currentHTML;
+        }
+      } catch(e) {
+        previewIframe.srcdoc = currentHTML;
+      }
+      updateMatchCount();
+      statusMsg.textContent = 'Ready';
+    }
+
+    function updateMatchCount() {
+      const findText = findInput.value;
+      if (!findText) { matchCounter.textContent = '0 matches'; return; }
+      const caseSensitive = caseCheck.checked;
+      let count = 0;
+      if (caseSensitive) {
+        let pos = 0;
+        while ((pos = currentHTML.indexOf(findText, pos)) !== -1) { count++; pos += findText.length; }
+      } else {
+        const lower = currentHTML.toLowerCase();
+        const lowerFind = findText.toLowerCase();
+        let pos = 0;
+        while ((pos = lower.indexOf(lowerFind, pos)) !== -1) { count++; pos += lowerFind.length; }
+      }
+      matchCounter.textContent = count + ' match' + (count!==1?'es':'');
+    }
+
+    function doReplaceAll() {
+      const findText = findInput.value;
+      if (!findText) { 
+        replaceStatus.textContent = '0 replacements'; 
+        statusMsg.textContent = 'No search term';
+        return; 
+      }
+      const replaceText = replaceInput.value;
+      const caseSensitive = caseCheck.checked;
+      let newHTML = currentHTML;
+      let count = 0;
+      if (caseSensitive) {
+        let pos = 0;
+        while ((pos = newHTML.indexOf(findText, pos)) !== -1) {
+          newHTML = newHTML.substring(0, pos) + replaceText + newHTML.substring(pos + findText.length);
+          pos += replaceText.length;
+          count++;
+        }
+      } else {
+        const lower = newHTML.toLowerCase();
+        const lowerFind = findText.toLowerCase();
+        let pos = 0;
+        let result = '';
+        let lastIdx = 0;
+        while ((pos = lower.indexOf(lowerFind, pos)) !== -1) {
+          result += newHTML.substring(lastIdx, pos) + replaceText;
+          lastIdx = pos + findText.length;
+          pos = lastIdx;
+          count++;
+        }
+        result += newHTML.substring(lastIdx);
+        newHTML = result;
+      }
+      if (count > 0) {
+        historyStack.push({ type: 'replace', before: currentHTML, after: newHTML, count: count });
+        if (historyStack.length > 20) historyStack.shift();
+        currentHTML = newHTML;
+        lastReplaceCount = count;
+        replaceStatus.textContent = count + ' occurrence' + (count!==1?'s':'') + ' replaced';
+        statusMsg.textContent = `Replaced ${count} occurrences`;
+        updateEditorAndPreview();
+      } else {
+        replaceStatus.textContent = '0 matches found';
+        statusMsg.textContent = 'No matches';
+      }
+    }
+
+    // ----- events -----
+    editor.addEventListener('input', function() {
+      currentHTML = editor.value;
+      updateEditorAndPreview();
+    });
+
+    findInput.addEventListener('input', updateMatchCount);
+    caseCheck.addEventListener('change', updateMatchCount);
+
+    replaceAllBtn.addEventListener('click', doReplaceAll);
+
+    undoBtn.addEventListener('click', function() {
+      if (historyStack.length === 0) { statusMsg.textContent = 'No undo available'; return; }
+      const last = historyStack.pop();
+      if (last.type === 'replace') {
+        currentHTML = last.before;
+        replaceStatus.textContent = `Undo: ${last.count} replacements reverted`;
+        statusMsg.textContent = 'Undo successful';
+        updateEditorAndPreview();
+      }
+    });
+
+    restoreBtn.addEventListener('click', function() {
+      if (confirm('Restore to original imported/pasted HTML?')) {
+        currentHTML = originalHTML;
+        historyStack = [];
+        replaceStatus.textContent = 'Restored original';
+        statusMsg.textContent = 'Restored';
+        updateEditorAndPreview();
+      }
+    });
+
+    clearBtn.addEventListener('click', function() {
+      if (confirm('Clear all HTML code?')) {
+        currentHTML = '';
+        originalHTML = ''; 
+        historyStack = [];
+        replaceStatus.textContent = 'Cleared';
+        statusMsg.textContent = 'Cleared';
+        updateEditorAndPreview();
+      }
+    });
+
+    fileInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        currentHTML = ev.target.result;
+        originalHTML = currentHTML;
+        historyStack = [];
+        replaceStatus.textContent = 'Imported: ' + file.name;
+        statusMsg.textContent = 'File loaded';
+        updateEditorAndPreview();
+        fileInput.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    copyBtn.addEventListener('click', function() {
+      navigator.clipboard.writeText(currentHTML).then(() => {
+        statusMsg.textContent = 'Copied to clipboard';
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = currentHTML;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        statusMsg.textContent = 'Copied (fallback)';
+      });
+    });
+
+    downloadBtn.addEventListener('click', function() {
+      let name = fileNameInput.value.trim();
+      if (!name) name = 'EDITED-BY-ZHH';
+      if (!name.endsWith('.html') && !name.endsWith('.htm')) name += '.html';
+      const blob = new Blob([currentHTML], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      statusMsg.textContent = 'Downloaded: ' + name;
+    });
+
+    // drag and drop
+    document.addEventListener('dragover', function(e) { e.preventDefault(); });
+    document.addEventListener('drop', function(e) {
+      e.preventDefault();
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        const file = files[0];
+        if (file.name.endsWith('.html') || file.name.endsWith('.htm')) {
+          const reader = new FileReader();
+          reader.onload = function(ev) {
+            currentHTML = ev.target.result;
+            originalHTML = currentHTML;
+            historyStack = [];
+            replaceStatus.textContent = 'Dropped: ' + file.name;
+            statusMsg.textContent = 'File dropped';
+            updateEditorAndPreview();
+          };
+          reader.readAsText(file);
+        } else {
+          statusMsg.textContent = 'Please drop .html or .htm file';
+        }
+      }
+    });
+
+    // init
+    updateEditorAndPreview();
+    fileNameInput.value = 'EDITED-BY-ZHH';
+    statusMsg.textContent = 'Ready — paste HTML or import';
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ZHH · Image to PDF</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <style>
+        /* ---------- PREMIUM WHITE / CLEAN RESET ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            background: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #0a0a0a;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* ---------- GOJO ANIMATED BACKGROUND (INFINITY / BLUE / PURPLE AURA) ---------- */
+        .gojo-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background-color: #ffffff;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        /* Floating infinity orbs — Gojo's Six Eyes / Limitless aura */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            will-change: transform;
+        }
+
+        .orb-1 {
+            width: 70vmax;
+            height: 70vmax;
+            top: -25vmax;
+            left: -15vmax;
+            background: radial-gradient(circle, rgba(100, 150, 255, 0.45) 0%, rgba(180, 200, 255, 0.15) 50%, rgba(255, 255, 255, 0) 70%);
+            animation: float1 26s infinite alternate ease-in-out;
+        }
+
+        .orb-2 {
+            width: 80vmax;
+            height: 80vmax;
+            bottom: -35vmax;
+            right: -25vmax;
+            background: radial-gradient(circle, rgba(140, 170, 255, 0.35) 0%, rgba(200, 215, 255, 0.1) 50%, rgba(255, 255, 255, 0) 70%);
+            animation: float2 32s infinite alternate ease-in-out;
+        }
+
+        .orb-3 {
+            width: 50vmax;
+            height: 50vmax;
+            top: 35%;
+            left: 25%;
+            background: radial-gradient(circle, rgba(180, 200, 255, 0.25) 0%, rgba(220, 230, 255, 0.05) 50%, rgba(255, 255, 255, 0) 70%);
+            animation: float3 24s infinite alternate ease-in-out;
+        }
+
+        .orb-4 {
+            width: 45vmax;
+            height: 45vmax;
+            top: 60%;
+            left: 55%;
+            background: radial-gradient(circle, rgba(120, 160, 255, 0.2) 0%, rgba(200, 215, 255, 0.05) 50%, rgba(255, 255, 255, 0) 70%);
+            animation: float4 28s infinite alternate ease-in-out;
+        }
+
+        @keyframes float1 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(8%, 10%) scale(1.08); }
+        }
+        @keyframes float2 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-9%, -7%) scale(0.94); }
+        }
+        @keyframes float3 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(6%, -8%) scale(1.05); }
+        }
+        @keyframes float4 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-5%, 6%) scale(0.97); }
+        }
+
+        /* subtle infinite pulse — Gojo's cursed energy */
+        .gojo-pulse {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background: radial-gradient(circle at 50% 50%, rgba(100, 150, 255, 0.04) 0%, rgba(255, 255, 255, 0) 60%);
+            animation: pulse 8s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.9; transform: scale(1.05); }
+            100% { opacity: 0.4; transform: scale(1); }
+        }
+
+        /* ---------- MAIN LAYOUT ---------- */
+        .app {
+            position: relative;
+            z-index: 10;
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* top navigation */
+        .top-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3.5rem;
+            padding: 0.8rem 1.6rem;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 12px 40px -8px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-weight: 600;
+            font-size: 1.35rem;
+            letter-spacing: -0.02em;
+            color: #0a0a0a;
+        }
+
+        .logo i {
+            font-size: 1.9rem;
+            background: linear-gradient(135deg, #1e1e1e 0%, #4a7aff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #0a0a0a 20%, #3b6eff 90%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #3b6eff;
+            background: rgba(59, 110, 255, 0.08);
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            letter-spacing: 0.02em;
+            border: 1px solid rgba(59, 110, 255, 0.12);
+        }
+
+        /* hero */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 10vw, 5rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.05;
+            background: linear-gradient(145deg, #0a0a0a 25%, #3b6eff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            font-weight: 400;
+            color: #5a5a5a;
+            letter-spacing: -0.01em;
+        }
+
+        /* converter card — premium, clean, one UI style */
+        .converter-card {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border-radius: 48px;
+            padding: 2.5rem 2.2rem 2.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease;
+        }
+
+        .converter-card:hover {
+            box-shadow: 0 50px 100px -25px rgba(0, 0, 0, 0.09), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+        }
+
+        /* upload area */
+        .upload-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .upload-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 3rem 1.5rem;
+            background: #ffffff;
+            border-radius: 36px;
+            border: 2px dashed rgba(59, 110, 255, 0.25);
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+            text-align: center;
+        }
+
+        .upload-label:hover {
+            border-color: #3b6eff;
+            background: rgba(59, 110, 255, 0.02);
+            transform: scale(1.005);
+        }
+
+        .upload-label:active {
+            transform: scale(0.995);
+        }
+
+        .upload-label i {
+            font-size: 3rem;
+            color: #3b6eff;
+            opacity: 0.8;
+        }
+
+        .upload-label .title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0a0a0a;
+            letter-spacing: -0.01em;
+        }
+
+        .upload-label .subtitle {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #8a8a8a;
+        }
+
+        .upload-label input {
+            display: none;
+        }
+
+        /* file list */
+        .file-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            max-height: 220px;
+            overflow-y: auto;
+            padding: 0.3rem 0.2rem;
+        }
+
+        .file-list::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .file-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .file-list::-webkit-scrollbar-thumb {
+            background: rgba(59, 110, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1.2rem;
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s ease;
+            animation: fadeSlide 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .file-item:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+            border-color: rgba(59, 110, 255, 0.1);
+        }
+
+        .file-item img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 14px;
+            background: #f5f7ff;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            flex-shrink: 0;
+        }
+
+        .file-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+            min-width: 0;
+        }
+
+        .file-name {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #0a0a0a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-size {
+            font-size: 0.78rem;
+            font-weight: 400;
+            color: #9a9a9a;
+        }
+
+        .file-remove {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 70, 70, 0.05);
+            color: #ff4646;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .file-remove:hover {
+            background: rgba(255, 70, 70, 0.12);
+            transform: scale(1.05);
+        }
+
+        .file-remove:active {
+            transform: scale(0.95);
+        }
+
+        .empty-list {
+            text-align: center;
+            padding: 1.5rem;
+            color: #b0b0b0;
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+
+        /* action buttons */
+        .actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 1.1rem 2rem;
+            border: none;
+            border-radius: 100px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1.05rem;
+            letter-spacing: -0.01em;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            flex: 1 1 auto;
+            min-width: 160px;
+        }
+
+        .btn-primary {
+            background: #3b6eff;
+            color: #ffffff;
+            box-shadow: 0 12px 30px -8px rgba(59, 110, 255, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #2a5af0;
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 20px 40px -10px rgba(59, 110, 255, 0.6);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+            box-shadow: 0 6px 16px -6px rgba(59, 110, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.9);
+            color: #0a0a0a;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+        }
+
+        .btn-secondary:hover {
+            background: #ffffff;
+            border-color: rgba(59, 110, 255, 0.2);
+            box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.06);
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            pointer-events: none;
+            filter: grayscale(0.3);
+        }
+
+        /* status message */
+        .status {
+            text-align: center;
+            padding: 0.8rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #3b6eff;
+            min-height: 2.5rem;
+            transition: all 0.3s ease;
+        }
+
+        /* footer */
+        .footer {
+            margin-top: 3.5rem;
+            font-size: 0.85rem;
+            color: #a0a0a0;
+            text-align: center;
+            font-weight: 400;
+        }
+
+        .footer i {
+            color: #3b6eff;
+            margin: 0 0.2rem;
+            opacity: 0.6;
+        }
+
+        /* processing state */
+        .processing .btn-primary {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        /* responsive */
+        @media (max-width: 600px) {
+            .app {
+                padding: 1.5rem 1rem 3rem;
+            }
+            .top-bar {
+                padding: 0.6rem 1.2rem;
+                margin-bottom: 2.5rem;
+            }
+            .logo {
+                font-size: 1.1rem;
+            }
+            .logo i {
+                font-size: 1.5rem;
+            }
+            .tag {
+                font-size: 0.7rem;
+                padding: 0.3rem 0.8rem;
+            }
+            .converter-card {
+                padding: 1.8rem 1.2rem 2rem;
+                border-radius: 36px;
+            }
+            .upload-label {
+                padding: 2rem 1rem;
+            }
+            .upload-label i {
+                font-size: 2.2rem;
+            }
+            .btn {
+                padding: 1rem 1.5rem;
+                font-size: 0.95rem;
+                min-width: 120px;
+            }
+            .file-item {
+                padding: 0.6rem 0.9rem;
+            }
+            .file-item img {
+                width: 40px;
+                height: 40px;
+                border-radius: 12px;
+            }
+        }
+
+        /* accessibility / focus */
+        .btn:focus-visible,
+        .upload-label:focus-visible,
+        .file-remove:focus-visible {
+            outline: 2px solid #3b6eff;
+            outline-offset: 3px;
+        }
+    </style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/img2pdf.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/img2pdf.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/img2pdf.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+    <!-- GOJO ANIMATED BACKGROUND -->
+    <div class="gojo-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+    </div>
+    <div class="gojo-pulse"></div>
+
+    <div class="app">
+        <!-- top bar -->
+        <div class="top-bar">
+            <div class="logo">
+                <i class="fas fa-infinity"></i>
+                <span>ZHH</span>
+            </div>
+            <div class="tag">image → pdf</div>
+        </div>
+
+        <!-- hero -->
+        <div class="hero">
+            <h1>Image to PDF</h1>
+            <p>Merge multiple images into one high‑quality PDF.</p>
+        </div>
+
+        <!-- converter card -->
+        <div class="converter-card" id="converterCard">
+            <div class="upload-area">
+                <label class="upload-label" for="imageInput">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span class="title">Select images</span>
+                    <span class="subtitle">PNG, JPG, JPEG, WEBP — multiple allowed</span>
+                    <input type="file" id="imageInput" accept="image/*" multiple>
+                </label>
+            </div>
+
+            <!-- file list -->
+            <div class="file-list" id="fileList">
+                <div class="empty-list">no images selected</div>
+            </div>
+
+            <!-- actions -->
+            <div class="actions">
+                <button class="btn btn-primary" id="convertBtn" disabled>
+                    <i class="fas fa-file-pdf"></i> Convert to PDF
+                </button>
+                <button class="btn btn-secondary" id="clearBtn" disabled>
+                    <i class="fas fa-undo-alt"></i> Clear all
+                </button>
+            </div>
+
+            <!-- status -->
+            <div class="status" id="statusMsg"></div>
+        </div>
+
+        <!-- footer -->
+        <div class="footer">
+            <i class="fas fa-bolt"></i> ZHH · HD output · smooth <i class="fas fa-bolt"></i>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- DOM refs ----------
+            const imageInput = document.getElementById('imageInput');
+            const fileList = document.getElementById('fileList');
+            const convertBtn = document.getElementById('convertBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const statusMsg = document.getElementById('statusMsg');
+            const converterCard = document.getElementById('converterCard');
+
+            // ---------- state ----------
+            let selectedImages = []; // array of File objects
+
+            // ---------- helpers ----------
+            function formatBytes(bytes) {
+                if (bytes === 0) return '0 B';
+                const k = 1024;
+                const sizes = ['B', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+            }
+
+            // update file list UI
+            function renderFileList() {
+                if (!selectedImages.length) {
+                    fileList.innerHTML = '<div class="empty-list">no images selected</div>';
+                    convertBtn.disabled = true;
+                    clearBtn.disabled = true;
+                    return;
+                }
+
+                convertBtn.disabled = false;
+                clearBtn.disabled = false;
+
+                const fragment = document.createDocumentFragment();
+                selectedImages.forEach((file, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'file-item';
+
+                    // thumbnail
+                    const img = document.createElement('img');
+                    const objectUrl = URL.createObjectURL(file);
+                    img.src = objectUrl;
+                    img.alt = file.name;
+                    img.loading = 'lazy';
+                    // store object url for revoke later
+                    img.dataset.objectUrl = objectUrl;
+
+                    const info = document.createElement('div');
+                    info.className = 'file-info';
+
+                    const name = document.createElement('span');
+                    name.className = 'file-name';
+                    name.textContent = file.name;
+
+                    const size = document.createElement('span');
+                    size.className = 'file-size';
+                    size.textContent = formatBytes(file.size);
+
+                    info.appendChild(name);
+                    info.appendChild(size);
+
+                    const removeBtn = document.createElement('button');
+                    removeBtn.className = 'file-remove';
+                    removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                    removeBtn.setAttribute('aria-label', 'Remove image');
+                    removeBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        removeImage(index);
+                    });
+
+                    item.appendChild(img);
+                    item.appendChild(info);
+                    item.appendChild(removeBtn);
+                    fragment.appendChild(item);
+                });
+
+                fileList.innerHTML = '';
+                fileList.appendChild(fragment);
+            }
+
+            // remove a single image by index
+            function removeImage(index) {
+                // revoke object URL of the removed thumbnail
+                const items = fileList.querySelectorAll('.file-item img');
+                if (items[index] && items[index].dataset.objectUrl) {
+                    URL.revokeObjectURL(items[index].dataset.objectUrl);
+                }
+                selectedImages.splice(index, 1);
+                renderFileList();
+                statusMsg.textContent = '';
+            }
+
+            // clear all images
+            function clearAllImages() {
+                // revoke all object urls
+                fileList.querySelectorAll('img').forEach(img => {
+                    if (img.dataset.objectUrl) URL.revokeObjectURL(img.dataset.objectUrl);
+                });
+                selectedImages = [];
+                imageInput.value = '';
+                renderFileList();
+                statusMsg.textContent = '';
+            }
+
+            // ---------- event: file selection ----------
+            imageInput.addEventListener('change', (e) => {
+                const files = Array.from(e.target.files);
+                if (!files.length) return;
+
+                // filter only images (just in case)
+                const validImages = files.filter(f => f.type.startsWith('image/'));
+                if (!validImages.length) {
+                    statusMsg.textContent = 'Please select valid image files.';
+                    return;
+                }
+
+                // append to selected
+                selectedImages = selectedImages.concat(validImages);
+                renderFileList();
+                statusMsg.textContent = `${validImages.length} image${validImages.length > 1 ? 's' : ''} added.`;
+                // reset input so same file can be selected again if needed
+                imageInput.value = '';
+            });
+
+            // ---------- clear button ----------
+            clearBtn.addEventListener('click', clearAllImages);
+
+            // ---------- convert to PDF ----------
+            convertBtn.addEventListener('click', async () => {
+                if (!selectedImages.length) return;
+
+                converterCard.classList.add('processing');
+                convertBtn.disabled = true;
+                clearBtn.disabled = true;
+                statusMsg.textContent = 'Creating PDF…';
+
+                try {
+                    const { PDFDocument } = PDFLib;
+                    const pdfDoc = await PDFDocument.create();
+
+                    for (const file of selectedImages) {
+                        const arrayBuffer = await file.arrayBuffer();
+                        let image;
+                        const ext = file.name.split('.').pop().toLowerCase();
+
+                        if (ext === 'png') {
+                            image = await pdfDoc.embedPng(arrayBuffer);
+                        } else if (ext === 'jpg' || ext === 'jpeg') {
+                            image = await pdfDoc.embedJpg(arrayBuffer);
+                        } else {
+                            // fallback: try both
+                            try {
+                                image = await pdfDoc.embedPng(arrayBuffer);
+                            } catch (e1) {
+                                try {
+                                    image = await pdfDoc.embedJpg(arrayBuffer);
+                                } catch (e2) {
+                                    console.warn('Skipping unsupported image:', file.name);
+                                    continue;
+                                }
+                            }
+                        }
+
+                        // create page with image dimensions (preserves quality)
+                        const page = pdfDoc.addPage([image.width, image.height]);
+                        page.drawImage(image, {
+                            x: 0,
+                            y: 0,
+                            width: image.width,
+                            height: image.height,
+                        });
+                    }
+
+                    const pdfBytes = await pdfDoc.save();
+                    const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `ZHH_${Date.now()}.pdf`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+
+                    statusMsg.textContent = 'PDF downloaded successfully.';
+                } catch (err) {
+                    console.error(err);
+                    statusMsg.textContent = 'Error: ' + err.message;
+                } finally {
+                    converterCard.classList.remove('processing');
+                    convertBtn.disabled = selectedImages.length === 0;
+                    clearBtn.disabled = selectedImages.length === 0;
+                }
+            });
+
+            // ---------- initial render ----------
+            renderFileList();
+
+            // ---------- cleanup on page unload ----------
+            window.addEventListener('beforeunload', () => {
+                fileList.querySelectorAll('img').forEach(img => {
+                    if (img.dataset.objectUrl) URL.revokeObjectURL(img.dataset.objectUrl);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

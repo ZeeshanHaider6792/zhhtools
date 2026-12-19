@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZHH IP LookUp</title>
+  <meta name="description" content="ZHH IP LookUp by Z-H-H helps you check live IP address location, ISP, timezone, and network details." />
+  <link rel="preconnect" href="https://ipwho.is" />
+  <link rel="preconnect" href="https://api.ipify.org" />
+  <link rel="preconnect" href="https://ipapi.co" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/ip-lookup.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/ip-lookup.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/ip-lookup.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero" aria-labelledby="site-title">
+      <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="index.html" aria-label="ZHH IP LookUp home">
+          <span class="brand-mark">Z</span>
+          <span><strong>ZHH IP LookUp</strong><small>Z-H-H</small></span>
+        </a>
+        <a class="whatsapp-button" href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener noreferrer">Join WhatsApp</a>
+      </nav>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Built by Zeeshan Haider</p>
+          <h1 id="site-title">ZHH IP LookUp</h1>
+          <p class="lead">Search any public IPv4 or IPv6 address and view live location, ISP, timezone, and network intelligence in seconds.</p>
+          <form class="lookup-form" id="lookupForm">
+            <label for="ipInput">IP address</label>
+            <div class="input-row">
+              <input id="ipInput" name="ip" type="text" inputmode="text" autocomplete="off" placeholder="Example: 8.8.8.8 or 2001:4860:4860::8888" />
+              <button type="submit">Lookup</button>
+            </div>
+            <p class="hint">Leave empty and press Lookup, or use the button below, to check your own public IP.</p>
+          </form>
+          <button class="secondary-action" id="myIpButton" type="button">Check my IP address</button>
+        </div>
+
+        <aside class="status-panel" aria-label="Live lookup status">
+          <div class="signal-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="panel-label">Live IP intelligence</p>
+          <strong id="heroIp">Ready to scan</strong>
+          <span id="heroLocation">Enter an IP address to begin</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="results-section" aria-live="polite">
+      <div id="message" class="message hidden"></div>
+      <div id="loader" class="loader hidden"><span></span>Fetching real-time IP data...</div>
+
+      <article id="resultCard" class="result-card hidden">
+        <div class="result-header">
+          <div>
+            <p class="eyebrow">Lookup result</p>
+            <h2 id="resultIp">-</h2>
+          </div>
+          <div class="flag-badge" id="flagBadge">🌐</div>
+        </div>
+
+        <div class="details-grid">
+          <div class="detail"><span>Country</span><strong id="country">-</strong></div>
+          <div class="detail"><span>Region</span><strong id="region">-</strong></div>
+          <div class="detail"><span>City</span><strong id="city">-</strong></div>
+          <div class="detail"><span>Postal Code</span><strong id="postal">-</strong></div>
+          <div class="detail"><span>Latitude</span><strong id="latitude">-</strong></div>
+          <div class="detail"><span>Longitude</span><strong id="longitude">-</strong></div>
+          <div class="detail"><span>ISP / Organization</span><strong id="isp">-</strong></div>
+          <div class="detail"><span>ASN</span><strong id="asn">-</strong></div>
+          <div class="detail"><span>IP Type</span><strong id="type">-</strong></div>
+          <div class="detail"><span>Timezone</span><strong id="timezone">-</strong></div>
+          <div class="detail"><span>Calling Code</span><strong id="callingCode">-</strong></div>
+          <div class="detail"><span>Capital</span><strong id="capital">-</strong></div>
+        </div>
+
+        <a id="mapLink" class="map-link" target="_blank" rel="noopener noreferrer">Open location on map</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Z-H-H. Developed by Zeeshan Haider.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

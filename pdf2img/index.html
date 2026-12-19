@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ZHH · PDF to Image (4K)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <style>
+        /* ============================================================
+           ZHH · PDF TO IMAGE  —  DARK CINEMATIC GOJO EDITION
+           Unique design · 4K HD output · Animated Gojo background
+           ============================================================ */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            background: #05070f;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #eaeaf0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* ============================================================
+           GOJO SATORU ANIMATED BACKGROUND (pure CSS animation)
+           - Six Eyes glow
+           - Infinity rings (Limitless)
+           - Cursed energy particles
+           - Purple / blue hollow technique aura
+           ============================================================ */
+        .gojo-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(80, 60, 180, 0.35) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 70%, rgba(40, 90, 200, 0.30) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 50%, rgba(120, 80, 220, 0.18) 0%, transparent 70%),
+                #05070f;
+        }
+
+        /* ---------- SIX EYES (two glowing eyes that pulse) ---------- */
+        .gojo-eye {
+            position: absolute;
+            width: 22vmin;
+            height: 22vmin;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle,
+                rgba(180, 220, 255, 0.95) 0%,
+                rgba(90, 150, 255, 0.75) 15%,
+                rgba(60, 90, 220, 0.45) 30%,
+                rgba(20, 30, 80, 0.15) 55%,
+                transparent 75%);
+            filter: blur(4px);
+            animation: eyePulse 6s infinite ease-in-out;
+        }
+
+        .gojo-eye.left  { margin-left: -14vmin; }
+        .gojo-eye.right { margin-left:  14vmin; animation-delay: 1.2s; }
+
+        .gojo-eye::after {
+            content: '';
+            position: absolute;
+            inset: 32%;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 0%, rgba(200, 230, 255, 0.9) 40%, transparent 75%);
+            filter: blur(2px);
+            animation: eyeInner 4s infinite ease-in-out;
+        }
+
+        @keyframes eyePulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1);    opacity: 0.85; }
+            50%      { transform: translate(-50%, -50%) scale(1.15); opacity: 1;    }
+        }
+        @keyframes eyeInner {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50%      { opacity: 1;   transform: scale(1.25); }
+        }
+
+        /* ---------- INFINITY RINGS (Limitless) ---------- */
+        .infinity-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 50%;
+            border: 1px solid rgba(120, 170, 255, 0.18);
+            transform: translate(-50%, -50%);
+            animation: ringExpand 9s infinite ease-out;
+            pointer-events: none;
+        }
+
+        .infinity-ring:nth-child(3) { animation-delay: 0s;   }
+        .infinity-ring:nth-child(4) { animation-delay: 1.5s; }
+        .infinity-ring:nth-child(5) { animation-delay: 3s;   }
+        .infinity-ring:nth-child(6) { animation-delay: 4.5s; }
+        .infinity-ring:nth-child(7) { animation-delay: 6s;   }
+        .infinity-ring:nth-child(8) { animation-delay: 7.5s; }
+
+        @keyframes ringExpand {
+            0%   { width: 8vmin;  height: 8vmin;  opacity: 0.7; border-color: rgba(150, 190, 255, 0.45); }
+            80%  { opacity: 0.08; }
+            100% { width: 140vmin; height: 140vmin; opacity: 0; border-color: rgba(200, 130, 255, 0.05); }
+        }
+
+        /* ---------- PURPLE HOLLOW AURA (Hollow Purple hint) ---------- */
+        .hollow-purple {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 60vmin;
+            height: 60vmin;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                rgba(160, 90, 255, 0.22) 0%,
+                rgba(90, 60, 200, 0.10) 40%,
+                transparent 70%);
+            filter: blur(30px);
+            animation: hollowPulse 12s infinite ease-in-out;
+        }
+
+        @keyframes hollowPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1);    opacity: 0.6; }
+            50%      { transform: translate(-50%, -50%) scale(1.25); opacity: 1;   }
+        }
+
+        /* ---------- CURSED ENERGY PARTICLES (floating upward) ---------- */
+        .particle {
+            position: absolute;
+            bottom: -10vmin;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(150, 200, 255, 0.9) 0%, rgba(80, 120, 255, 0.2) 60%, transparent 100%);
+            filter: blur(1px);
+            animation: rise linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes rise {
+            0%   { transform: translateY(0)      translateX(0)      scale(0.6); opacity: 0; }
+            10%  { opacity: 0.9; }
+            90%  { opacity: 0.5; }
+            100% { transform: translateY(-115vh) translateX(40px)   scale(1.1); opacity: 0; }
+        }
+
+        /* ---------- BLUE TECHNIQUE SWIRLS ---------- */
+        .swirl {
+            position: absolute;
+            border-radius: 50%;
+            border-top: 2px solid rgba(90, 150, 255, 0.25);
+            border-right: 2px solid transparent;
+            border-bottom: 2px solid rgba(160, 100, 255, 0.2);
+            border-left: 2px solid transparent;
+            animation: spin linear infinite;
+        }
+
+        .swirl-1 { width: 70vmin; height: 70vmin; top: 10%;  left: -10%; animation-duration: 40s; }
+        .swirl-2 { width: 90vmin; height: 90vmin; bottom: -20%; right: -15%; animation-duration: 55s; animation-direction: reverse; }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        /* ============================================================
+           MAIN APP LAYER
+           ============================================================ */
+        .app {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            padding: 2rem 1.5rem 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ---------- TOP BAR ---------- */
+        .topbar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding: 0.9rem 1.6rem;
+            border-radius: 60px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand .mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4a6bff, #a56bff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+            box-shadow: 0 0 25px rgba(120, 130, 255, 0.5);
+            animation: markGlow 4s infinite ease-in-out;
+        }
+
+        @keyframes markGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(120, 130, 255, 0.4); }
+            50%      { box-shadow: 0 0 40px rgba(160, 120, 255, 0.8); }
+        }
+
+        .brand .text {
+            background: linear-gradient(135deg, #ffffff 30%, #9db4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pill {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.45rem 1.1rem;
+            border-radius: 100px;
+            background: linear-gradient(135deg, rgba(90, 120, 255, 0.18), rgba(160, 90, 255, 0.18));
+            border: 1px solid rgba(150, 160, 255, 0.3);
+            color: #c8d4ff;
+            box-shadow: 0 0 20px rgba(100, 120, 255, 0.15);
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 9vw, 5rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.02;
+            background: linear-gradient(135deg, #ffffff 0%, #8fa8ff 45%, #b87bff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.9rem;
+            text-shadow: 0 0 60px rgba(120, 130, 255, 0.25);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #a8b0cc;
+            letter-spacing: -0.01em;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .hero .hd-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.2rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 100px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(150, 170, 255, 0.2);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #c0ccff;
+            letter-spacing: 0.04em;
+        }
+
+        .hero .hd-badge i {
+            color: #7b9cff;
+            animation: sparkle 2s infinite ease-in-out;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50%      { opacity: 1;   transform: scale(1.15); }
+        }
+
+        /* ---------- MAIN CONVERTER SHELL (unique dark glass) ---------- */
+        .shell {
+            width: 100%;
+            background: rgba(12, 16, 32, 0.62);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 36px;
+            border: 1px solid rgba(140, 160, 255, 0.14);
+            padding: 2.5rem;
+            box-shadow:
+                0 40px 100px -30px rgba(0, 0, 0, 0.8),
+                0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+                0 0 80px -20px rgba(100, 120, 255, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* subtle top glow line */
+        .shell::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10%;
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(150, 180, 255, 0.6), transparent);
+        }
+
+        /* ---------- UPLOAD ZONE ---------- */
+        .drop-zone {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 3.2rem 1.5rem;
+            border-radius: 24px;
+            border: 2px dashed rgba(130, 150, 255, 0.25);
+            background: rgba(255, 255, 255, 0.015);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .drop-zone:hover {
+            border-color: rgba(150, 170, 255, 0.6);
+            background: rgba(120, 140, 255, 0.05);
+            box-shadow: 0 0 40px -10px rgba(120, 130, 255, 0.3);
+        }
+
+        .drop-zone.dragover {
+            border-color: #7b9cff;
+            background: rgba(120, 140, 255, 0.09);
+            transform: scale(1.005);
+        }
+
+        .drop-zone input { display: none; }
+
+        .drop-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(90, 120, 255, 0.18), rgba(160, 90, 255, 0.18));
+            border: 1px solid rgba(150, 170, 255, 0.25);
+            font-size: 1.7rem;
+            color: #a8bcff;
+            transition: transform 0.3s ease;
+        }
+
+        .drop-zone:hover .drop-icon {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .drop-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #e6e9f5;
+            letter-spacing: -0.01em;
+        }
+
+        .drop-sub {
+            font-size: 0.85rem;
+            color: #7c86a8;
+            font-weight: 400;
+        }
+
+        /* ---------- FILE INFO STRIP ---------- */
+        .file-strip {
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding: 1rem 1.3rem;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(140, 160, 255, 0.12);
+        }
+
+        .file-strip.show { display: flex; }
+
+        .file-strip .pdf-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(255, 90, 90, 0.2), rgba(200, 60, 120, 0.2));
+            border: 1px solid rgba(255, 120, 120, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff8080;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .file-strip .meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .file-strip .meta .name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #eaeaf0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-strip .meta .size {
+            font-size: 0.78rem;
+            color: #7c86a8;
+            margin-top: 0.15rem;
+        }
+
+        .file-strip .remove {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 80, 80, 0.1);
+            border: none;
+            color: #ff6b6b;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .file-strip .remove:hover {
+            background: rgba(255, 80, 80, 0.22);
+            transform: scale(1.08);
+        }
+
+        /* ---------- ACTION ROW ---------- */
+        .action-row {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 1.05rem 2rem;
+            border: none;
+            border-radius: 100px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            flex: 1 1 auto;
+            min-width: 160px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4a6bff, #8b5cf6);
+            color: #fff;
+            box-shadow: 0 12px 35px -10px rgba(90, 110, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 20px 50px -12px rgba(120, 100, 255, 0.85);
+            filter: brightness(1.08);
+        }
+
+        .btn-primary:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            filter: grayscale(0.4);
+            box-shadow: none;
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.04);
+            color: #c8cfe8;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-ghost:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(150, 170, 255, 0.3);
+            color: #fff;
+        }
+
+        .btn-ghost:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* ---------- STATUS ---------- */
+        .status {
+            margin-top: 1.3rem;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: #9fb0e0;
+            text-align: center;
+            min-height: 1.4rem;
+            letter-spacing: -0.01em;
+        }
+
+        .status.error { color: #ff8a8a; }
+        .status.success { color: #7bffb0; }
+
+        /* ---------- RESULT GRID (4K previews) ---------- */
+        .results {
+            margin-top: 2.5rem;
+            display: none;
+        }
+
+        .results.show { display: block; }
+
+        .results-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .results-header h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #e6e9f5;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .results-header h3 i { color: #7b9cff; }
+
+        .results-header .hint {
+            font-size: 0.78rem;
+            color: #7c86a8;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 1rem;
+        }
+
+        .page-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #0a0e1f;
+            border: 1px solid rgba(140, 160, 255, 0.12);
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            animation: cardIn 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .page-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(150, 170, 255, 0.5);
+            box-shadow: 0 20px 45px -15px rgba(100, 120, 255, 0.5);
+        }
+
+        .page-card img {
+            width: 100%;
+            display: block;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            background: #0a0e1f;
+        }
+
+        .page-card .label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 0.7rem 0.8rem;
+            background: linear-gradient(to top, rgba(5, 7, 15, 0.95), transparent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #d8e0ff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-card .label .dl {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(120, 140, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: #c8d4ff;
+            transition: background 0.2s ease;
+        }
+
+        .page-card:hover .label .dl {
+            background: rgba(120, 140, 255, 0.6);
+            color: #fff;
+        }
+
+        /* ---------- LOADING OVERLAY ---------- */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(5, 7, 15, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .loading-overlay.show { display: flex; }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid rgba(120, 140, 255, 0.15);
+            border-top-color: #7b9cff;
+            border-right-color: #b87bff;
+            animation: spin 0.9s linear infinite;
+        }
+
+        .loading-overlay .msg {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #c8d4ff;
+            letter-spacing: -0.01em;
+        }
+
+        /* ---------- FOOTER ---------- */
+        .footer {
+            margin-top: 3rem;
+            font-size: 0.8rem;
+            color: #5a6485;
+            text-align: center;
+            letter-spacing: 0.02em;
+        }
+
+        .footer i { color: #7b9cff; opacity: 0.6; margin: 0 0.25rem; }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 640px) {
+            .app { padding: 1.4rem 1rem 3rem; }
+            .topbar { padding: 0.7rem 1.1rem; margin-bottom: 2rem; }
+            .brand { font-size: 1.05rem; }
+            .brand .mark { width: 34px; height: 34px; font-size: 1rem; border-radius: 10px; }
+            .pill { font-size: 0.65rem; padding: 0.35rem 0.8rem; }
+            .shell { padding: 1.5rem 1.2rem; border-radius: 28px; }
+            .drop-zone { padding: 2.2rem 1rem; }
+            .drop-icon { width: 56px; height: 56px; font-size: 1.4rem; border-radius: 18px; }
+            .btn { padding: 0.95rem 1.4rem; font-size: 0.92rem; min-width: 130px; }
+            .grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.7rem; }
+        }
+
+        /* reduce motion */
+        @media (prefers-reduced-motion: reduce) {
+            .orb, .particle, .swirl, .gojo-eye, .gojo-eye::after,
+            .infinity-ring, .hollow-purple, .mark, .spinner, .hero .hd-badge i {
+                animation: none !important;
+            }
+        }
+    </style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/pdf2img.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/pdf2img.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/pdf2img.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+    <!-- ============================================================
+         GOJO SATORU ANIMATED BACKGROUND
+         ============================================================ -->
+    <div class="gojo-stage">
+        <!-- Swirling blue/purple technique -->
+        <div class="swirl swirl-1"></div>
+        <div class="swirl swirl-2"></div>
+
+        <!-- Hollow purple aura -->
+        <div class="hollow-purple"></div>
+
+        <!-- Infinity rings (Limitless) -->
+        <div class="infinity-ring"></div>
+        <div class="infinity-ring"></div>
+        <div class="infinity-ring"></div>
+        <div class="infinity-ring"></div>
+        <div class="infinity-ring"></div>
+        <div class="infinity-ring"></div>
+
+        <!-- Six Eyes (two glowing orbs) -->
+        <div class="gojo-eye left"></div>
+        <div class="gojo-eye right"></div>
+
+        <!-- Cursed energy particles (generated by JS) -->
+        <div id="particleField"></div>
+    </div>
+
+    <!-- ============================================================
+         MAIN APP
+         ============================================================ -->
+    <div class="app">
+
+        <!-- TOP BAR -->
+        <div class="topbar">
+            <div class="brand">
+                <div class="mark"><i class="fas fa-infinity"></i></div>
+                <span class="text">ZHH</span>
+            </div>
+            <div class="pill">PDF → Image · 4K</div>
+        </div>
+
+        <!-- HERO -->
+        <div class="hero">
+            <h1>PDF to Image</h1>
+            <p>Extract every page in crystal‑clear 4K quality. Download as PNG.</p>
+            <div class="hd-badge">
+                <i class="fas fa-bolt"></i> 4K ULTRA HD OUTPUT
+            </div>
+        </div>
+
+        <!-- CONVERTER SHELL -->
+        <div class="shell">
+
+            <!-- DROP ZONE -->
+            <label class="drop-zone" id="dropZone" for="pdfInput">
+                <div class="drop-icon"><i class="fas fa-file-upload"></i></div>
+                <div class="drop-title">Drop your PDF here</div>
+                <div class="drop-sub">or click to browse · max quality extraction</div>
+                <input type="file" id="pdfInput" accept="application/pdf">
+            </label>
+
+            <!-- FILE INFO -->
+            <div class="file-strip" id="fileStrip">
+                <div class="pdf-icon"><i class="fas fa-file-pdf"></i></div>
+                <div class="meta">
+                    <div class="name" id="fileName">document.pdf</div>
+                    <div class="size" id="fileSize">0 KB</div>
+                </div>
+                <button class="remove" id="removeFileBtn" aria-label="Remove PDF">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="action-row">
+                <button class="btn btn-primary" id="convertBtn" disabled>
+                    <i class="fas fa-images"></i> Extract 4K Images
+                </button>
+                <button class="btn btn-ghost" id="clearBtn" disabled>
+                    <i class="fas fa-undo-alt"></i> Reset
+                </button>
+            </div>
+
+            <!-- STATUS -->
+            <div class="status" id="statusMsg"></div>
+
+            <!-- RESULTS -->
+            <div class="results" id="results">
+                <div class="results-header">
+                    <h3><i class="fas fa-layer-group"></i> Extracted pages</h3>
+                    <span class="hint">click any page to download</span>
+                </div>
+                <div class="grid" id="grid"></div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <i class="fas fa-bolt"></i> ZHH · Gojo Edition · 4K HD <i class="fas fa-bolt"></i>
+        </div>
+    </div>
+
+    <!-- LOADING OVERLAY -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <div class="msg" id="loadingMsg">Rendering 4K pages…</div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            /* ============================================================
+               GOJO BACKGROUND — CURSED ENERGY PARTICLES
+               ============================================================ */
+            const particleField = document.getElementById('particleField');
+
+            function createParticles() {
+                const count = window.innerWidth < 640 ? 18 : 34;
+                for (let i = 0; i < count; i++) {
+                    const p = document.createElement('div');
+                    p.className = 'particle';
+                    const size = Math.random() * 6 + 2;      // 2–8px
+                    p.style.width = size + 'px';
+                    p.style.height = size + 'px';
+                    p.style.left = Math.random() * 100 + '%';
+                    p.style.animationDuration = (Math.random() * 14 + 12) + 's';
+                    p.style.animationDelay = (Math.random() * -20) + 's';
+                    // subtle blue/purple tint variation
+                    const hue = Math.random() > 0.5 ? '200' : '270';
+                    p.style.background = `radial-gradient(circle, hsla(${hue}, 100%, 80%, 0.9) 0%, hsla(${hue}, 100%, 60%, 0.2) 60%, transparent 100%)`;
+                    particleField.appendChild(p);
+                }
+            }
+            createParticles();
+
+            /* ============================================================
+               PDF.JS WORKER
+               ============================================================ */
+            pdfjsLib.GlobalWorkerOptions.workerSrc =
+                'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+
+            /* ============================================================
+               DOM REFERENCES
+               ============================================================ */
+            const pdfInput     = document.getElementById('pdfInput');
+            const dropZone     = document.getElementById('dropZone');
+            const fileStrip    = document.getElementById('fileStrip');
+            const fileNameEl   = document.getElementById('fileName');
+            const fileSizeEl   = document.getElementById('fileSize');
+            const removeFileBtn= document.getElementById('removeFileBtn');
+            const convertBtn   = document.getElementById('convertBtn');
+            const clearBtn     = document.getElementById('clearBtn');
+            const statusMsg    = document.getElementById('statusMsg');
+            const results      = document.getElementById('results');
+            const grid         = document.getElementById('grid');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            const loadingMsg   = document.getElementById('loadingMsg');
+
+            /* ============================================================
+               STATE
+               ============================================================ */
+            let pdfFile = null;
+            let objectUrls = [];   // track all blob URLs for cleanup
+
+            /* ============================================================
+               HELPERS
+               ============================================================ */
+            function formatBytes(bytes) {
+                if (!bytes || bytes === 0) return '0 B';
+                const k = 1024;
+                const sizes = ['B', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+            }
+
+            function setStatus(msg, type) {
+                statusMsg.textContent = msg || '';
+                statusMsg.className = 'status' + (type ? ' ' + type : '');
+            }
+
+            function cleanupObjectUrls() {
+                objectUrls.forEach(url => {
+                    try { URL.revokeObjectURL(url); } catch (e) {}
+                });
+                objectUrls = [];
+            }
+
+            /* ============================================================
+               FILE HANDLING
+               ============================================================ */
+            function handlePdfFile(file) {
+                if (!file) return;
+                if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+                    setStatus('Please select a valid PDF file.', 'error');
+                    return;
+                }
+
+                // cleanup previous
+                cleanupObjectUrls();
+                grid.innerHTML = '';
+                results.classList.remove('show');
+
+                pdfFile = file;
+                fileNameEl.textContent = file.name;
+                fileSizeEl.textContent = formatBytes(file.size);
+                fileStrip.classList.add('show');
+
+                convertBtn.disabled = false;
+                clearBtn.disabled = false;
+                setStatus('PDF ready. Click "Extract 4K Images".');
+            }
+
+            function resetAll() {
+                cleanupObjectUrls();
+                pdfFile = null;
+                pdfInput.value = '';
+                fileStrip.classList.remove('show');
+                convertBtn.disabled = true;
+                clearBtn.disabled = true;
+                results.classList.remove('show');
+                grid.innerHTML = '';
+                setStatus('');
+            }
+
+            /* ============================================================
+               INPUT EVENTS
+               ============================================================ */
+            pdfInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                handlePdfFile(file);
+                // reset input so same file can be chosen again
+                pdfInput.value = '';
+            });
+
+            // Drag & drop
+            ['dragenter', 'dragover'].forEach(evt => {
+                dropZone.addEventListener(evt, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropZone.classList.add('dragover');
+                });
+            });
+
+            ['dragleave', 'drop'].forEach(evt => {
+                dropZone.addEventListener(evt, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropZone.classList.remove('dragover');
+                });
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                const file = e.dataTransfer.files[0];
+                if (file) handlePdfFile(file);
+            });
+
+            // Remove file
+            removeFileBtn.addEventListener('click', resetAll);
+            clearBtn.addEventListener('click', resetAll);
+
+            /* ============================================================
+               PDF → 4K IMAGE CONVERSION
+               ============================================================ */
+            convertBtn.addEventListener('click', async () => {
+                if (!pdfFile) return;
+
+                // UI: loading
+                loadingOverlay.classList.add('show');
+                loadingMsg.textContent = 'Loading PDF…';
+                convertBtn.disabled = true;
+                clearBtn.disabled = true;
+                setStatus('');
+
+                // cleanup previous results
+                cleanupObjectUrls();
+                grid.innerHTML = '';
+                results.classList.remove('show');
+
+                try {
+                    const arrayBuffer = await pdfFile.arrayBuffer();
+                    const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+                    const pdf = await loadingTask.promise;
+                    const totalPages = pdf.numPages;
+
+                    if (totalPages === 0) {
+                        throw new Error('This PDF has no pages.');
+                    }
+
+                    // ----- 4K SCALE CALCULATION -----
+                    // Standard PDF page is 72 DPI. To target ~3840px on the
+                    // longer side (4K UHD), we compute scale dynamically.
+                    // We use a base scale of 4.0 for crisp HD, then boost
+                    // further if the page is small, capping at ~5000px to
+                    // avoid memory issues on huge pages.
+                    const TARGET_LONG_SIDE = 3840; // 4K UHD width
+
+                    loadingMsg.textContent = `Rendering ${totalPages} page${totalPages > 1 ? 's' : ''} in 4K…`;
+
+                    for (let i = 1; i <= totalPages; i++) {
+                        const page = await pdf.getPage(i);
+                        const baseViewport = page.getViewport({ scale: 1 });
+
+                        // determine scale to hit ~4K on the longer side
+                        const longSide = Math.max(baseViewport.width, baseViewport.height);
+                        let scale = TARGET_LONG_SIDE / longSide;
+
+                        // enforce a minimum scale of 3 for smaller pages,
+                        // and a maximum of 8 to prevent absurd canvas sizes.
+                        scale = Math.min(Math.max(scale, 3), 8);
+
+                        const viewport = page.getViewport({ scale });
+
+                        // create canvas
+                        const canvas = document.createElement('canvas');
+                        const ctx = canvas.getContext('2d', { alpha: false });
+                        canvas.width  = Math.floor(viewport.width);
+                        canvas.height = Math.floor(viewport.height);
+
+                        // white background (PDFs assume white paper)
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                        // render
+                        await page.render({
+                            canvasContext: ctx,
+                            viewport: viewport,
+                            background: 'white'
+                        }).promise;
+
+                        // ---- export as high-quality PNG (lossless) ----
+                        const blob = await new Promise(resolve =>
+                            canvas.toBlob(resolve, 'image/png')
+                        );
+                        const url = URL.createObjectURL(blob);
+                        objectUrls.push(url);
+
+                        // ---- build preview card ----
+                        const card = document.createElement('div');
+                        card.className = 'page-card';
+
+                        const img = document.createElement('img');
+                        img.src = url;
+                        img.alt = `Page ${i}`;
+                        img.loading = 'lazy';
+
+                        const label = document.createElement('div');
+                        label.className = 'label';
+                        label.innerHTML = `
+                            <span>Page ${i}</span>
+                            <span class="dl"><i class="fas fa-download"></i></span>
+                        `;
+
+                        card.appendChild(img);
+                        card.appendChild(label);
+
+                        // click card → download PNG
+                        card.addEventListener('click', () => {
+                            const a = document.createElement('a');
+                            a.href = url;
+                            a.download = `ZHH_page_${String(i).padStart(3, '0')}_4K.png`;
+                            document.body.appendChild(a);
+                            a.click();
+                            document.body.removeChild(a);
+                        });
+
+                        grid.appendChild(card);
+
+                        // free canvas memory
+                        canvas.width = 0;
+                        canvas.height = 0;
+
+                        // progress message
+                        loadingMsg.textContent = `Rendering page ${i} / ${totalPages}…`;
+
+                        // give the browser a breath between pages
+                        await new Promise(r => setTimeout(r, 12));
+                    }
+
+                    results.classList.add('show');
+                    setStatus(`✅ ${totalPages} page${totalPages > 1 ? 's' : ''} extracted in 4K HD. Click any page to download.`, 'success');
+
+                } catch (err) {
+                    console.error(err);
+                    setStatus('Error: ' + (err.message || 'Failed to convert PDF.'), 'error');
+                } finally {
+                    loadingOverlay.classList.remove('show');
+                    convertBtn.disabled = !pdfFile;
+                    clearBtn.disabled = !pdfFile;
+                }
+            });
+
+            /* ============================================================
+               CLEANUP ON UNLOAD
+               ============================================================ */
+            window.addEventListener('beforeunload', () => {
+                cleanupObjectUrls();
+            });
+
+            /* ============================================================
+               REGENERATE PARTICLES ON RESIZE (light touch)
+               ============================================================ */
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    particleField.innerHTML = '';
+                    createParticles();
+                }, 400);
+            });
+
+        })();
+    </script>
+</body>
+</html>

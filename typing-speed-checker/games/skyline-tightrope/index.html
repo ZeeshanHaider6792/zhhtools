@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Skyline Tightrope Walker — ZHH Typing Studio</title>
+  <link rel="stylesheet" href="../../shared/theme.css" />
+</head>
+<body>
+  <script src="../../shared/sound.js"></script>
+  <script src="../../shared/words.js"></script>
+  <script src="../../shared/game-engine.js"></script>
+  <script>
+    ZHH_GAME_ENGINE.mountSurvivalGame({
+      slug: "skyline-tightrope",
+      title: "Skyline Tightrope Walker",
+      unit: "m",
+      unitLabel: "SPAN",
+      soundType: "wire",
+      intactLabel: "BALANCED",
+      damagedLabel: "ONE FOOT!",
+      damageCallout: "CROSSWIND HIT — BALANCING ON ONE FOOT!",
+      defeatCallout: "SLIPPED OFF THE WIRE!",
+      defeatTitle: "Lost Balance High Above",
+      defeatSub: "The skyline crosswind broke your stance.",
+      createScene(ctx, state) {
+        let scrollX = 0;
+        let targetScroll = 0;
+        let stepCount = 0;
+        let wireWave = 0;
+
+        // Balance pole angular physics
+        let tilt = 0;
+        let tiltVel = 0;
+        let windGusts = [];
+        let buildingsFar = [];
+        let buildingsNear = [];
+
+        // Defeat fall physics
+        let fallY = 0;
+        let fallVy = 0;
+        let fallRot = 0;
+        let poleFlyX = 0;
+        let poleFlyY = 0;
+        let poleFlyRot = 0;
+
+        function initCity() {
+          buildingsFar = [];
+          buildingsNear = [];
+          for (let i = 0; i < 18; i++) {
+            buildingsFar.push({
+              x: i * 110,
+              w: 64 + ((i * 29) % 44),
+              h: 110 + ((i * 53) % 160),
+              spire: i % 3 === 0
+            });
+            buildingsNear.push({
+              x: i * 150,
+              w: 84 + ((i * 37) % 52),
+              h: 90 + ((i * 67) % 140),
+              cols: 3 + (i % 3)
+            });
+          }
+        }
+
+        function spawnWind(count = 14) {
+          for (let i = 0; i < count; i++) {
+            windGusts.push({
+              x: state.width + Math.random() * 200,
+              y: Math.random() * state.height * 0.85,
+              len: 70 + Math.random() * 140,
+              spd: 520 + Math.random() * 420,
+              a: 0.35 + Math.random() * 0.45
+            });
+          }
+        }
+
+        initCity();
+
+        return {
+          reset() {
+            scrollX = 0;
+            targetScroll = 0;
+            stepCount = 0;
+            wireWave = 0;
+            tilt = 0;
+            tiltVel = 0;
+            windGusts = [];
+            fallY = 0;
+            fallVy = 0;
+            fallRot = 0;
+            poleFlyX = 0;
+            poleFlyY = 0;
+            poleFlyRot = 0;
+          },
+
+          onCorrect({ damaged }) {
+            stepCount++;
+            targetScroll += damaged ? 28 : 42;
+            wireWave = 1;
+            if (damaged) {
+              // Counter-balance nudge each correct letter
+              tiltVel += -Math.sign(tilt || 1) * 1.6;
+            } else {
+              tiltVel += (stepCount % 2 === 0 ? 1 : -1) * 0.55;
+            }
+          },
+
+          onDamage() {
+            tilt = 0.32;
+            tiltVel = 2.6;
+            spawnWind(24);
+          },
+
+          onDefeat() {
+            fallVy = -110;
+            spawnWind(20);
+          },
+
+          update(dt) {
+            scrollX += (targetScroll - scrollX) * Math.min(1, dt * 8);
+            wireWave = Math.max(0, wireWave - dt * 3.5);
+
+            if (state.status === "damaged") {
+              // Precarious one-foot balance oscillation
+              const gust = Math.sin(state.time * 3.6) * 3.4 + Math.cos(state.time * 6.8) * 1.8;
+              const spring = -9.5 * tilt - 1.1 * tiltVel + gust;
+              tiltVel += spring * dt;
+              tilt = Math.max(-0.68, Math.min(0.68, tilt + tiltVel * dt));
+              if (Math.random() < dt * 4) spawnWind(2);
+            } else if (state.status !== "defeated") {
+              const spring = -18 * tilt - 3.8 * tiltVel;
+              tiltVel += spring * dt;
+              tilt += tiltVel * dt;
+            } else {
+              fallVy += 920 * dt;
+              fallY += fallVy * dt;
+              fallRot += 3.5 * dt;
+              poleFlyX += 180 * dt;
+              poleFlyY += (fallVy * 0.7 - 90) * dt;
+              poleFlyRot -= 5.2 * dt;
+            }
+
+            for (let i = windGusts.length - 1; i >= 0; i--) {
+              const w = windGusts[i];
+              w.x -= w.spd * dt;
+              if (w.x + w.len < -20) windGusts.splice(i, 1);
+            }
+          },
+
+          render(ctx, W, H) {
+            // 1. Sunset-to-Twilight Metropolis Sky
+            const sky = ctx.createLinearGradient(0, 0, 0, H);
+            sky.addColorStop(0, "#121530");
+            sky.addColorStop(0.42, "#352659");
+            sky.addColorStop(0.76, "#a84466");
+            sky.addColorStop(1, "#f29152");
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, W, H);
+
+            // Glowing setting sun orb
+            const sunY = H * 0.72;
+            const sun = ctx.createRadialGradient(W * 0.5, sunY, 10, W * 0.5, sunY, W * 0.38);
+            sun.addColorStop(0, "rgba(255, 226, 156, 0.72)");
+            sun.addColorStop(0.4, "rgba(251, 146, 60, 0.25)");
+            sun.addColorStop(1, "rgba(251, 146, 60, 0)");
+            ctx.fillStyle = sun;
+            ctx.fillRect(0, 0, W, H);
+
+            // 2. Parallax Distant Skyscrapers
+            const spanFar = 18 * 110;
+            ctx.fillStyle = "rgba(28, 22, 54, 0.72)";
+            for (const b of buildingsFar) {
+              const bx = ((b.x - scrollX * 0.22) % spanFar + spanFar) % spanFar - 120;
+              if (bx > W + 80) continue;
+              const by = H - b.h * 0.85;
+              ctx.fillRect(bx, by, b.w, b.h);
+              if (b.spire) {
+                ctx.fillRect(bx + b.w * 0.48, by - 28, 2, 28);
+                // Blinking red aviation beacon
+                if (Math.sin(state.time * 4 + b.x) > 0.2) {
+                  ctx.fillStyle = "#ff4d6d";
+                  ctx.beginPath(); ctx.arc(bx + b.w * 0.48 + 1, by - 28, 3, 0, Math.PI * 2); ctx.fill();
+                  ctx.fillStyle = "rgba(28, 22, 54, 0.72)";
+                }
+              }
+            }
+
+            // 3. Mid-ground Illuminated Skyscrapers
+            const spanNear = 18 * 150;
+            for (const b of buildingsNear) {
+              const bx = ((b.x - scrollX * 0.55) % spanNear + spanNear) % spanNear - 150;
+              if (bx > W + 100) continue;
+              const by = H - b.h * 0.62;
+              ctx.fillStyle = "#16182e";
+              ctx.fillRect(bx, by, b.w, b.h);
+              // Lit golden windows
+              ctx.fillStyle = "rgba(253, 224, 130, 0.48)";
+              const pad = 10;
+              const colW = (b.w - pad * 2) / b.cols;
+              for (let r = 0; r < 6; r++) {
+                for (let c = 0; c < b.cols; c++) {
+                  if ((r * 7 + c * 3 + Math.floor(b.x)) % 5 !== 0) {
+                    ctx.fillRect(bx + pad + c * colW + 2, by + 12 + r * 16, colW - 5, 7);
+                  }
+                }
+              }
+            }
+
+            // 4. Taut Suspension Tightrope Wire with dynamic catenary sag
+            const wireY = H * 0.62;
+            const sag = 16 + wireWave * Math.sin(state.time * 32) * 5;
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
+            ctx.lineWidth = 3;
+            ctx.shadowColor = state.comboFire ? "#fb923c" : "#38bdf8";
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            ctx.moveTo(-10, wireY - 12);
+            ctx.quadraticCurveTo(W * 0.5, wireY + sag, W + 10, wireY - 12);
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+
+            // 5. Articulated Tightrope Walker
+            const cx = W * 0.5;
+            const cy = wireY + sag * 0.5;
+            const isDamaged = state.status === "damaged";
+            const isDefeated = state.status === "defeated";
+
+            ctx.save();
+            ctx.translate(cx, cy + fallY);
+            ctx.rotate(isDefeated ? fallRot : tilt * 0.62);
+
+            const walkStride = Math.sin(stepCount * 1.25) * 10;
+            ctx.lineCap = "round";
+
+            // Legs
+            if (isDamaged) {
+              // Standing on ONE FOOT while other leg kicks out frantically for balance!
+              ctx.strokeStyle = "#f8fafc";
+              ctx.lineWidth = 7;
+              ctx.beginPath();
+              ctx.moveTo(0, -34); ctx.lineTo(0, -2);
+              ctx.stroke();
+              // Flailing raised leg
+              const flail = Math.sin(state.time * 9) * 14;
+              ctx.strokeStyle = "#fca5a5";
+              ctx.lineWidth = 6.5;
+              ctx.beginPath();
+              ctx.moveTo(0, -34);
+              ctx.lineTo(18 + flail * 0.4, -22);
+              ctx.lineTo(28 + flail, -30);
+              ctx.stroke();
+            } else {
+              // Smooth alternating wire steps
+              ctx.strokeStyle = "#cbd5e1";
+              ctx.lineWidth = 7;
+              ctx.beginPath();
+              ctx.moveTo(0, -34); ctx.lineTo(-walkStride * 0.6, -18); ctx.lineTo(-walkStride, -2);
+              ctx.stroke();
+              ctx.strokeStyle = "#f8fafc";
+              ctx.beginPath();
+              ctx.moveTo(0, -34); ctx.lineTo(walkStride * 0.6, -18); ctx.lineTo(walkStride, -2);
+              ctx.stroke();
+            }
+
+            // Flowing scarf
+            ctx.strokeStyle = state.comboFire ? "#fbbf24" : "#f43f5e";
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(-2, -62);
+            ctx.quadraticCurveTo(-24, -64 + Math.sin(state.time * 10) * 8, -42, -56 + Math.cos(state.time * 8) * 10);
+            ctx.stroke();
+
+            // Torso (sleek acrobat jacket)
+            ctx.fillStyle = "#3b82f6";
+            ctx.beginPath();
+            ctx.roundRect(-10, -64, 20, 32, 8);
+            ctx.fill();
+
+            // Head
+            ctx.fillStyle = "#fde68a";
+            ctx.beginPath(); ctx.arc(0, -75, 10, 0, Math.PI * 2); ctx.fill();
+            // Hair
+            ctx.fillStyle = "#0f172a";
+            ctx.beginPath(); ctx.arc(-1, -78, 10, Math.PI * 0.95, Math.PI * 2.05); ctx.fill();
+
+            // Arms + Balance Pole (if not defeated)
+            if (!isDefeated) {
+              ctx.save();
+              ctx.translate(0, -54);
+              ctx.rotate(tilt * 1.15);
+              // Arms holding pole
+              ctx.strokeStyle = "#60a5fa";
+              ctx.lineWidth = 6;
+              ctx.beginPath();
+              ctx.moveTo(-10, -4); ctx.lineTo(-26, 4);
+              ctx.moveTo(10, -4); ctx.lineTo(26, 4);
+              ctx.stroke();
+
+              // Long flexible balance pole with glowing cyan counterweights
+              ctx.strokeStyle = "#e2e8f0";
+              ctx.lineWidth = 4;
+              ctx.beginPath();
+              ctx.moveTo(-108, 12);
+              ctx.quadraticCurveTo(0, 0, 108, 12);
+              ctx.stroke();
+              ctx.fillStyle = isDamaged ? "#fb7185" : "#38bdf8";
+              ctx.beginPath(); ctx.arc(-108, 12, 5.5, 0, Math.PI * 2); ctx.fill();
+              ctx.beginPath(); ctx.arc(108, 12, 5.5, 0, Math.PI * 2); ctx.fill();
+              ctx.restore();
+            } else {
+              // Arms flailing upward during fall
+              ctx.strokeStyle = "#60a5fa";
+              ctx.lineWidth = 6;
+              ctx.beginPath();
+              ctx.moveTo(-8, -56); ctx.lineTo(-24, -80);
+              ctx.moveTo(8, -56); ctx.lineTo(24, -80);
+              ctx.stroke();
+            }
+            ctx.restore();
+
+            // Flying detached balance pole on defeat
+            if (isDefeated) {
+              ctx.save();
+              ctx.translate(cx + poleFlyX, cy - 40 + poleFlyY);
+              ctx.rotate(poleFlyRot);
+              ctx.strokeStyle = "#e2e8f0";
+              ctx.lineWidth = 4;
+              ctx.beginPath(); ctx.moveTo(-90, 0); ctx.lineTo(90, 0); ctx.stroke();
+              ctx.restore();
+            }
+
+            // 6. Crosswind Streaks
+            for (const w of windGusts) {
+              const g = ctx.createLinearGradient(w.x, w.y, w.x + w.len, w.y);
+              g.addColorStop(0, "rgba(255,255,255,0)");
+              g.addColorStop(0.5, `rgba(224, 242, 254, ${w.a})`);
+              g.addColorStop(1, "rgba(255,255,255,0)");
+              ctx.strokeStyle = g;
+              ctx.lineWidth = 2.4;
+              ctx.beginPath();
+              ctx.moveTo(w.x, w.y);
+              ctx.lineTo(w.x + w.len, w.y + 4);
+              ctx.stroke();
+            }
+          }
+        };
+      }
+    });
+  </script>
+</body>
+</html>

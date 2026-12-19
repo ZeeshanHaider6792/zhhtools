@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZHH API Discoverer | ZHH Tools</title>
+  <meta name="description" content="Discover hardcoded API endpoints from any public website. Client-side only." />
+  <meta name="author" content="Zeeshan Haider" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111113;
+      --surface-2: #18181b;
+      --border: #27272a;
+      --border-hover: #3f3f46;
+      --text: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #22d3ee;
+      --accent-dim: rgba(34, 211, 238, 0.12);
+      --accent-border: rgba(34, 211, 238, 0.25);
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #22d3ee, #818cf8);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: -0.5px;
+      color: #09090b;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+    }
+
+    .brand p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Hero text */
+    .hero {
+      margin-bottom: 36px;
+    }
+
+    .hero h2 {
+      font-size: 1.75rem;
+      font-weight: 650;
+      letter-spacing: -0.04em;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 520px;
+    }
+
+    /* Search box */
+    .search-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px;
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+    }
+
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      padding: 14px 16px;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      padding: 12px 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #09090b;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      filter: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    /* Notice */
+    .notice {
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .notice strong { color: var(--accent); }
+
+    /* Status bar */
+    .status {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .status.visible { display: flex; }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Results */
+    .section-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .count-badge {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      color: var(--accent);
+      font-family: var(--mono);
+    }
+
+    .endpoint-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .endpoint-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      transition: border-color 0.15s;
+      animation: fadeUp 0.3s ease both;
+    }
+
+    .endpoint-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .endpoint-url {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      word-break: break-all;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .endpoint-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .tag.source { color: #a78bfa; }
+    .tag.param { color: var(--warning); }
+
+    .endpoint-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-sm:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .btn-sm.copy:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Empty / Error states */
+    .empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .empty svg {
+      margin-bottom: 16px;
+      opacity: 0.4;
+    }
+
+    .error-box {
+      background: rgba(248, 113, 113, 0.08);
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      border-radius: var(--radius);
+      padding: 20px;
+      color: var(--error);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    .error-box h3 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: #fca5a5;
+    }
+
+    /* Inspect panel */
+    .inspect-panel {
+      display: none;
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .inspect-panel.visible { display: block; }
+
+    .inspect-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .inspect-header h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .inspect-body {
+      padding: 18px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      max-height: 380px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text-secondary);
+    }
+
+    .inspect-meta {
+      display: flex;
+      gap: 16px;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      z-index: 100;
+      animation: slideIn 0.25s ease;
+      max-width: 300px;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .container { padding: 24px 16px 60px; }
+      .hero h2 { font-size: 1.4rem; }
+      .search-box { flex-direction: column; }
+      .endpoint-meta { flex-direction: column; align-items: flex-start; }
+      .endpoint-actions { margin-left: 0; }
+    }
+  </style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/api-discoverer.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/api-discoverer.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/api-discoverer.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">ZHH</div>
+        <div>
+          <h1>API Discoverer</h1>
+          <p>ZHH Tools · Zeeshan Haider</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero">
+      <h2>Find APIs behind any website</h2>
+      <p>Paste a public website URL. We scan the page source and JavaScript files for hardcoded API endpoints.</p>
+    </div>
+
+    <div class="search-box">
+      <input type="url" id="urlInput" placeholder="https://example.com" spellcheck="false" autocomplete="off" />
+      <button class="btn btn-primary" id="scanBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        Discover APIs
+      </button>
+    </div>
+
+    <div class="notice">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px">
+        <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+      </svg>
+      <div>
+        <strong>How it works:</strong> Scans static HTML + linked JS files for URLs that look like APIs.
+        Dynamic requests made only after user interaction may not appear. Use only on sites you own or are authorized to inspect.
+      </div>
+    </div>
+
+    <div class="status" id="status">
+      <div class="spinner"></div>
+      <span id="statusText">Scanning…</span>
+    </div>
+
+    <div id="resultsArea">
+      <div class="empty" id="emptyState">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>
+        <p>Enter a website URL and click Discover APIs</p>
+      </div>
+    </div>
+
+    <div class="inspect-panel" id="inspectPanel">
+      <div class="inspect-header">
+        <h3>Response Preview</h3>
+        <button class="btn-sm" id="closeInspect">Close</button>
+      </div>
+      <div class="inspect-meta" id="inspectMeta"></div>
+      <div class="inspect-body" id="inspectBody"></div>
+    </div>
+
+    <footer>
+      ZHH API Discoverer · ZHH Tools · by Zeeshan Haider<br />
+      Client-side only · No data is sent to any server of ours
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (s) => document.querySelector(s);
+      const urlInput = $('#urlInput');
+      const scanBtn = $('#scanBtn');
+      const statusEl = $('#status');
+      const statusText = $('#statusText');
+      const resultsArea = $('#resultsArea');
+      const emptyState = $('#emptyState');
+      const inspectPanel = $('#inspectPanel');
+      const inspectBody = $('#inspectBody');
+      const inspectMeta = $('#inspectMeta');
+
+      // Patterns that look like API endpoints
+      const API_PATTERNS = [
+        /https?:\/\/[^\s"'`<> ste]+(?:api|vercel\.app|herokuapp\.com|workers\.dev|pages\.dev|supabase\.co|firebaseio\.com|cloudfunctions\.net|azurewebsites\.net|amazonaws\.com)[^\s"'`<>]*/gi,
+        /https?:\/\/[^\s"'`<>]+\/api\/[^\s"'`<>]*/gi,
+        /https?:\/\/[^\s"'`<>]+\?(?:num|id|q|query|search|key|token|uid|user)=[^\s"'`<>]*/gi,
+        /['"`](https?:\/\/[^'"`\s]+(?:\/v\d+\/|\/rest\/|\/graphql|\/data\/)[^'"`\s]*)['"`]/gi,
+      ];
+
+      // Also capture relative /api/ paths
+      const RELATIVE_API = /['"`](\/api\/[^'"`\s]+)['"`]/gi;
+
+      function toast(msg) {
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        document.body.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.3s';
+          setTimeout(() => el.remove(), 300);
+        }, 2200);
+      }
+
+      function isValidUrl(str) {
+        try {
+          const u = new URL(str);
+          return u.protocol === 'http:' || u.protocol === 'https:';
+        } catch { return false; }
+      }
+
+      function normalizeUrl(base, path) {
+        try {
+          return new URL(path, base).href;
+        } catch {
+          return path;
+        }
+      }
+
+      function extractUrls(text, baseUrl) {
+        const found = new Set();
+
+        // Full absolute URLs matching patterns
+        API_PATTERNS.forEach(re => {
+          const copy = new RegExp(re.source, re.flags);
+          let m;
+          while ((m = copy.exec(text)) !== null) {
+            let url = (m[1] || m[0]).replace(/['"`]$/, '').replace(/[),;]+$/, '');
+            // Clean trailing punctuation
+            url = url.replace(/[)}\],;]+$/, '');
+            if (url.startsWith('http') && url.length > 12) {
+              found.add(url);
+            }
+          }
+        });
+
+        // Relative /api/ paths
+        const rel = new RegExp(RELATIVE_API.source, RELATIVE_API.flags);
+        let m;
+        while ((m = rel.exec(text)) !== null) {
+          found.add(normalizeUrl(baseUrl, m[1]));
+        }
+
+        // Generic fetch/axios strings
+        const fetchRe = /(?:fetch|axios|http)\s*\(\s*[`'"](https?:\/\/[^`'"]+)[`'"]/gi;
+        while ((m = fetchRe.exec(text)) !== null) {
+          found.add(m[1].replace(/[)}\],;]+$/, ''));
+        }
+
+        // Template literals with ${}
+        const tplRe = /[`'"](https?:\/\/[^`'"]*?\$\{[^}]+\}[^`'"]*)[`'"]/gi;
+        while ((m = tplRe.exec(text)) !== null) {
+          // Convert ${var} → {param}
+          const cleaned = m[1].replace(/\$\{[^}]+\}/g, '{param}');
+          found.add(cleaned);
+        }
+
+        return [...found];
+      }
+
+      function scoreEndpoint(url) {
+        let score = 0;
+        if (/api|vercel\.app|herokuapp|workers\.dev|supabase|firebase/i.test(url)) score += 5;
+        if (/\?/.test(url)) score += 3;
+        if (/\/v\d+\//.test(url)) score += 2;
+        if (/num=|id=|q=|search=|uid=|key=/.test(url)) score += 4;
+        if (/cdn\.|fonts\.|googleapis|cloudflare|tailwind|fontawesome|jquery|bootstrap/i.test(url)) score -= 10;
+        if (/\.(css|png|jpg|jpeg|gif|svg|woff|woff2|ico|js\.map)(\?|$)/i.test(url)) score -= 10;
+        return score;
+      }
+
+      async function fetchText(url) {
+        const controller = new AbortController();
+        const t = setTimeout(() => controller.abort(), 12000);
+        try {
+          const res = await fetch(url, {
+            signal: controller.signal,
+            mode: 'cors',
+            credentials: 'omit'
+          });
+          clearTimeout(t);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.text();
+        } catch (e) {
+          clearTimeout(t);
+          throw e;
+        }
+      }
+
+      async function discover(siteUrl) {
+        const results = {
+          endpoints: [],
+          errors: [],
+          scannedFiles: []
+        };
+
+        // 1. Fetch main HTML
+        statusText.textContent = 'Fetching page HTML…';
+        let html = '';
+        try {
+          html = await fetchText(siteUrl);
+          results.scannedFiles.push(siteUrl);
+        } catch (e) {
+          results.errors.push({
+            title: 'Could not fetch page',
+            message: e.name === 'AbortError'
+              ? 'Request timed out.'
+              : `Browser blocked the request (CORS or network). Many sites do not allow cross-origin reads.\n\nError: ${e.message}`
+          });
+          return results;
+        }
+
+        // Extract from HTML
+        let urls = extractUrls(html, siteUrl);
+
+        // 2. Find script sources
+        const scriptSrcs = [];
+        const scriptRe = /<script[^>]+src=["']([^"']+)["']/gi;
+        let m;
+        while ((m = scriptRe.exec(html)) !== null) {
+          const src = normalizeUrl(siteUrl, m[1]);
+          // Skip known CDNs that won't contain the site's API
+          if (!/cdn\.|cdnjs|unpkg|jsdelivr|googleapis|cloudflare|bootstrap|jquery|tailwind/i.test(src)) {
+            scriptSrcs.push(src);
+          }
+        }
+
+        // Also inline scripts are already in html
+
+        // 3. Fetch each JS file (limit to 8)
+        const uniqueScripts = [...new Set(scriptSrcs)].slice(0, 8);
+        for (let i = 0; i < uniqueScripts.length; i++) {
+          const src = uniqueScripts[i];
+          statusText.textContent = `Scanning JS (${i + 1}/${uniqueScripts.length}): ${src.split('/').pop()}`;
+          try {
+            const js = await fetchText(src);
+            results.scannedFiles.push(src);
+            const found = extractUrls(js, siteUrl);
+            urls = urls.concat(found);
+          } catch {
+            // skip blocked scripts
+          }
+        }
+
+        // Score, dedupe, filter
+        const seen = new Map();
+        urls.forEach(u => {
+          const score = scoreEndpoint(u);
+          if (score <= 0) return;
+          // Normalize for dedupe (strip trailing slash, lowercase host)
+          let key = u;
+          try {
+            const parsed = new URL(u.replace(/\{param\}/g, 'x'));
+            key = parsed.origin + parsed.pathname + parsed.search;
+          } catch {}
+          if (!seen.has(key) || seen.get(key).score < score) {
+            seen.set(key, { url: u, score, source: 'source scan' });
+          }
+        });
+
+        results.endpoints = [...seen.values()]
+          .sort((a, b) => b.score - a.score)
+          .map(e => e.url);
+
+        return results;
+      }
+
+      function renderResults(data, originalUrl) {
+        emptyState.style.display = 'none';
+
+        if (data.errors.length && !data.endpoints.length) {
+          resultsArea.innerHTML = `
+            <div class="error-box">
+              <h3>${data.errors[0].title}</h3>
+              <p style="white-space:pre-wrap">${data.errors[0].message}</p>
+              <p style="margin-top:12px;color:var(--text-muted);font-size:0.8rem">
+                Tip: Open the website in your browser → press F12 → Network tab → reload → look for XHR/Fetch requests. That is the most reliable way.
+              </p>
+            </div>`;
+          return;
+        }
+
+        if (!data.endpoints.length) {
+          resultsArea.innerHTML = `
+            <div class="empty">
+              <p>No obvious API endpoints found in static source.</p>
+              <p style="margin-top:8px;font-size:0.8rem">Try opening the site in DevTools → Network tab for live requests.</p>
+            </div>`;
+          return;
+        }
+
+        let html = `
+          <div class="section-title">
+            Discovered Endpoints
+            <span class="count-badge">${data.endpoints.length}</span>
+          </div>
+          <div class="endpoint-list">`;
+
+        data.endpoints.forEach((url, i) => {
+          const hasParam = /\{param\}|\?/.test(url);
+          const isVercel = /vercel\.app/i.test(url);
+          const isApiPath = /\/api\//i.test(url);
+
+          html += `
+            <div class="endpoint-card" style="animation-delay:${i * 0.04}s">
+              <div class="endpoint-url">${escapeHtml(url)}</div>
+              <div class="endpoint-meta">
+                ${isVercel ? '<span class="tag">vercel</span>' : ''}
+                ${isApiPath ? '<span class="tag">/api/</span>' : ''}
+                ${hasParam ? '<span class="tag param">has params</span>' : ''}
+                <span class="tag source">from source</span>
+                <div class="endpoint-actions">
+                  <button class="btn-sm copy" data-url="${escapeAttr(url)}">Copy</button>
+                  <button class="btn-sm test" data-url="${escapeAttr(url)}">Test GET</button>
+                </div>
+              </div>
+            </div>`;
+        });
+
+        html += '</div>';
+
+        if (data.scannedFiles.length) {
+          html += `
+            <div style="margin-top:28px">
+              <div class="section-title">Scanned files</div>
+              <div style="font-family:var(--mono);font-size:0.75rem;color:var(--text-muted);line-height:1.8">
+                ${data.scannedFiles.map(f => escapeHtml(f)).join('<br>')}
+              </div>
+            </div>`;
+        }
+
+        resultsArea.innerHTML = html;
+
+        // Bind buttons
+        resultsArea.querySelectorAll('.copy').forEach(btn => {
+          btn.addEventListener('click', () => {
+            navigator.clipboard.writeText(btn.dataset.url).then(() => toast('Copied'));
+          });
+        });
+
+        resultsArea.querySelectorAll('.test').forEach(btn => {
+          btn.addEventListener('click', () => testEndpoint(btn.dataset.url));
+        });
+      }
+
+      async function testEndpoint(url) {
+        // Replace {param} with a placeholder for testing
+        let testUrl = url.replace(/\{param\}/g, 'test');
+        inspectPanel.classList.add('visible');
+        inspectMeta.innerHTML = `<span>GET</span><span style="color:var(--accent);font-family:var(--mono);word-break:break-all">${escapeHtml(testUrl)}</span>`;
+        inspectBody.textContent = 'Loading…';
+
+        try {
+          const start = performance.now();
+          const res = await fetch(testUrl, { mode: 'cors' });
+          const elapsed = Math.round(performance.now() - start);
+          const text = await res.text();
+          let display = text;
+          try {
+            display = JSON.stringify(JSON.parse(text), null, 2);
+          } catch {}
+
+          inspectMeta.innerHTML = `
+            <span style="color:${res.ok ? 'var(--success)' : 'var(--error)'}">${res.status} ${res.statusText}</span>
+            <span>${elapsed} ms</span>
+            <span>${(text.length / 1024).toFixed(1)} KB</span>`;
+          inspectBody.textContent = display.slice(0, 15000) + (display.length > 15000 ? '\n\n…truncated' : '');
+        } catch (e) {
+          inspectMeta.innerHTML = `<span style="color:var(--error)">Failed</span>`;
+          inspectBody.textContent = `Request blocked or failed.\n\n${e.message}\n\nThis usually means the API does not allow browser requests from other origins (CORS).`;
+        }
+
+        inspectPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function escapeAttr(s) {
+        return escapeHtml(s).replace(/'/g, '&#39;');
+      }
+
+      async function runScan() {
+        const raw = urlInput.value.trim();
+        if (!raw) {
+          toast('Enter a website URL');
+          return;
+        }
+        if (!isValidUrl(raw)) {
+          toast('Invalid URL — use https://…');
+          return;
+        }
+
+        scanBtn.disabled = true;
+        statusEl.classList.add('visible');
+        statusText.textContent = 'Starting scan…';
+        resultsArea.innerHTML = '';
+        inspectPanel.classList.remove('visible');
+
+        try {
+          const data = await discover(raw);
+          renderResults(data, raw);
+        } catch (e) {
+          resultsArea.innerHTML = `
+            <div class="error-box">
+              <h3>Unexpected error</h3>
+              <p>${escapeHtml(e.message)}</p>
+            </div>`;
+        } finally {
+          statusEl.classList.remove('visible');
+          scanBtn.disabled = false;
+        }
+      }
+
+      scanBtn.addEventListener('click', runScan);
+      urlInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') runScan();
+      });
+
+      $('#closeInspect').addEventListener('click', () => {
+        inspectPanel.classList.remove('visible');
+      });
+    })();
+  </script>
+</body>
+</html>

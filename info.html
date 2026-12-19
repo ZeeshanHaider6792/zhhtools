@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" id="themeColorMeta" content="#060811">
+  <title>About &amp; Support — ZHH Tools</title>
+  <meta name="description" content="About Zeeshan Haider, Contact ZHH Tools, Report a Bug, or Request a New Tool.">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .info-wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px;position:relative;z-index:1}
+    .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);margin-bottom:20px}
+    .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:18px;backdrop-filter:var(--blur);box-shadow:var(--card-shadow)}
+    .owner-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+    .owner-img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--border-glow)}
+    .panel h2{font-size:19px;font-weight:800;margin-bottom:8px}
+    .panel p{color:var(--muted);font-size:14px;line-height:1.6}
+    .field{width:100%;background:rgba(4,8,20,.75);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;margin:8px 0 12px;outline:none;font-family:inherit}
+    .field:focus{border-color:var(--accent)}
+    .btn-row{display:flex;gap:10px;flex-wrap:wrap}
+    .btn-p{background:linear-gradient(135deg,var(--accent-2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+    .btn-s{background:rgba(255,255,255,.08);color:#e2e8f0;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:11px 18px;font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+    .status{font-size:13px;color:#6ee7b7;margin-top:10px;min-height:18px;font-weight:600}
+  </style>
+</head>
+<body class="static-bg">
+  <div class="info-wrap">
+    <a class="back-link" href="/">← Back to ZHH Tools</a>
+
+    <section class="panel" id="about">
+      <div class="owner-row">
+        <img src="/owner.png" alt="Zeeshan Haider" class="owner-img">
+        <div style="flex:1;min-width:220px;">
+          <h2 id="ownerName">Zeeshan Haider</h2>
+          <p style="color:var(--accent);font-weight:700;margin-bottom:6px;" id="ownerRole">Creator of ZHH Tools</p>
+          <p id="ownerBio">F.Sc Pre-Engineering student, website builder and UI/UX designer. ZHH Tools is a practical collection of 120+ free, fast digital tools built for everyone.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="contact">
+      <h2>Contact Us</h2>
+      <p style="margin-bottom:12px;">Have a question, collaboration idea, or business inquiry? Reach out directly via email:</p>
+      <a class="btn-p" id="contactEmailLink" href="mailto:zeeshan.hackers.hub@gmail.com">zeeshan.hackers.hub@gmail.com</a>
+    </section>
+
+    <section class="panel" id="report">
+      <h2>Report a Bug or Broken Tool</h2>
+      <p>Found a broken tool or error? Send it directly to the Admin Inbox or email us.</p>
+      <input class="field" id="repTool" placeholder="Tool Name or URL (optional)">
+      <textarea class="field" id="repMsg" rows="4" placeholder="Describe the issue..."></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn-p" id="repSendInbox">Send to Admin Inbox</button>
+        <a class="btn-s" id="repSendMail" href="mailto:zeeshan.hackers.hub@gmail.com?subject=Bug%20Report%20-%20ZHH%20Tools">Send via Email</a>
+      </div>
+      <div class="status" id="repStatus"></div>
+    </section>
+
+    <section class="panel" id="request">
+      <h2>Request / Suggest a New Tool</h2>
+      <p>Want a new tool added to ZHH Tools? Tell us what you need!</p>
+      <input class="field" id="reqName" placeholder="Suggested Tool Name">
+      <textarea class="field" id="reqMsg" rows="3" placeholder="What should this tool do?"></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn-p" id="reqSendInbox">Send to Admin Inbox</button>
+        <a class="btn-s" id="reqSendMail" href="mailto:zeeshan.hackers.hub@gmail.com?subject=New%20Tool%20Request%20-%20ZHH%20Tools">Send via Email</a>
+      </div>
+      <div class="status" id="reqStatus"></div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getFirestore, doc, getDoc, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBuXTYm0DmtD8JfWZcqHzbD-V4Mxv5wgWA",
+      authDomain: "zhhtools.firebaseapp.com",
+      projectId: "zhhtools",
+      storageBucket: "zhhtools.firebasestorage.app",
+      messagingSenderId: "701616651215",
+      appId: "1:701616651215:web:75e5d7571bd1c699cc70ba"
+    };
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    let adminEmail = "zeeshan.hackers.hub@gmail.com";
+
+    const THEME_COLORS = { obsidian: "#060811", liquid: "#070d24", soft3d: "#141821", cyber: "#030b0e", hard3d: "#111217" };
+
+    (async () => {
+      try {
+        const snap = await getDoc(doc(db, "site", "config"));
+        if (snap.exists()) {
+          const cfg = snap.data();
+          if (cfg.theme) {
+            document.documentElement.setAttribute("data-theme", cfg.theme);
+            document.getElementById("themeColorMeta").setAttribute("content", THEME_COLORS[cfg.theme] || "#060811");
+          }
+          if (cfg.mashTheme && cfg.mashTheme !== "none") document.documentElement.setAttribute("data-mash", cfg.mashTheme);
+          if (cfg.contactEmail) {
+            adminEmail = cfg.contactEmail;
+            const link = document.getElementById("contactEmailLink");
+            link.textContent = adminEmail;
+            link.href = "mailto:" + adminEmail;
+          }
+          if (cfg.ownerBio) document.getElementById("ownerBio").textContent = cfg.ownerBio;
+        }
+      } catch (e) {}
+    })();
+
+    function updateMailLinks() {
+      const rt = encodeURIComponent(document.getElementById("repTool").value || "General");
+      const rm = encodeURIComponent(document.getElementById("repMsg").value || "");
+      document.getElementById("repSendMail").href = `mailto:${adminEmail}?subject=Bug%20Report:%20${rt}&body=${rm}`;
+      const qt = encodeURIComponent(document.getElementById("reqName").value || "New Tool");
+      const qm = encodeURIComponent(document.getElementById("reqMsg").value || "");
+      document.getElementById("reqSendMail").href = `mailto:${adminEmail}?subject=Tool%20Request:%20${qt}&body=${qm}`;
+    }
+    ["repTool","repMsg","reqName","reqMsg"].forEach(id => document.getElementById(id).addEventListener("input", updateMailLinks));
+
+    async function sendInbox(type, tool, message, statusEl) {
+      if (!message.trim()) { statusEl.textContent = "Please write a short message first."; return; }
+      statusEl.textContent = "Sending...";
+      try {
+        await addDoc(collection(db, "inbox"), {
+          type,
+          tool: tool.trim() || "General",
+          message: message.trim().slice(0, 1900),
+          read: false,
+          createdAt: serverTimestamp(),
+          page: location.pathname
+        });
+        statusEl.textContent = "Sent to Admin Inbox! Thank you.";
+      } catch (err) {
+        statusEl.textContent = "Could not send right now. Please try Email.";
+      }
+    }
+
+    document.getElementById("repSendInbox").onclick = async () => {
+      await sendInbox("bug_report", document.getElementById("repTool").value, document.getElementById("repMsg").value, document.getElementById("repStatus"));
+      document.getElementById("repMsg").value = "";
+    };
+    document.getElementById("reqSendInbox").onclick = async () => {
+      await sendInbox("tool_request", document.getElementById("reqName").value, document.getElementById("reqMsg").value, document.getElementById("reqStatus"));
+      document.getElementById("reqMsg").value = "";
+    };
+  </script>
+</body>
+</html>

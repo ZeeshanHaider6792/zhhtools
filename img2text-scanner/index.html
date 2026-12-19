@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>ZHH Tools · Image to Text Scanner</title>
+  <!-- Tesseract.js (single external dependency, loads language data dynamically) -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <style>
+    /* ========== RESET & GLOBAL ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-deep: #0a0e1a;
+      --bg-navy: #0d1425;
+      --glass-bg: rgba(20, 30, 55, 0.65);
+      --glass-border: rgba(70, 130, 255, 0.25);
+      --glass-highlight: rgba(255, 255, 255, 0.06);
+      --accent: #3b82f6;
+      --accent-glow: #60a5fa;
+      --accent-neon: #2563eb;
+      --text-primary: #f0f4ff;
+      --text-secondary: #b0c4e8;
+      --text-muted: #7a8fb0;
+      --shadow-card: 0 20px 40px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      --transition-smooth: 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse at 30% 10%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+        linear-gradient(180deg, #0a0e1a 0%, #0d1425 100%);
+      min-height: 100vh;
+      font-family: var(--font-ui);
+      color: var(--text-primary);
+      padding: 16px 12px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(10, 15, 30, 0.6); border-radius: 20px; }
+    ::-webkit-scrollbar-thumb { background: rgba(70, 130, 255, 0.4); border-radius: 20px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(70, 130, 255, 0.7); }
+
+    /* ========== APP CONTAINER ========== */
+    .app {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ========== HEADER ========== */
+    .brand-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 4px 0 6px;
+    }
+    .brand-name {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent-glow);
+      text-shadow: 0 0 18px rgba(59, 130, 246, 0.5);
+      margin-bottom: 2px;
+    }
+    .brand-name span { color: #fff; font-weight: 300; }
+    .tool-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff 0%, #a0c0ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.15;
+      margin-bottom: 2px;
+    }
+    .tool-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    /* ========== GLASS CARD ========== */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 18px 16px;
+      transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, var(--glass-highlight) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* ========== UPLOAD AREA ========== */
+    .upload-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 26px 16px 22px;
+      border: 2px dashed rgba(70, 130, 255, 0.4);
+      border-radius: var(--radius-md);
+      background: rgba(15, 25, 45, 0.5);
+      cursor: pointer;
+      transition: all var(--transition-smooth);
+      text-align: center;
+      position: relative;
+      min-height: 180px;
+    }
+    .upload-zone.drag-over {
+      border-color: var(--accent-glow);
+      background: rgba(37, 99, 235, 0.15);
+      box-shadow: 0 0 30px rgba(59, 130, 246, 0.25) inset;
+    }
+    .upload-zone .icon-upload {
+      font-size: 2.6rem;
+      filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.6));
+      opacity: 0.9;
+      line-height: 1;
+    }
+    .upload-zone .upload-text {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .upload-zone .upload-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .upload-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 4px;
+    }
+    .btn-upload {
+      background: rgba(37, 99, 235, 0.25);
+      border: 1px solid rgba(70, 130, 255, 0.5);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all var(--transition-smooth);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-upload:hover {
+      background: rgba(37, 99, 235, 0.5);
+      border-color: var(--accent-glow);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    }
+    .btn-upload.camera {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+    .btn-upload.camera:hover {
+      background: rgba(16, 185, 129, 0.4);
+      border-color: #34d399;
+    }
+
+    #fileInput, #cameraInput {
+      display: none;
+    }
+
+    /* ========== PREVIEW + INTERACTIVE IMAGE ========== */
+    .preview-container {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .preview-container.active { display: flex; }
+
+    .interactive-image-wrapper {
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #080c16;
+      border: 1px solid rgba(70, 130, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      max-height: 420px;
+      touch-action: pan-y;
+    }
+
+    .image-stage {
+      position: relative;
+      display: inline-block;
+      line-height: 0;
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    .image-stage img {
+      display: block;
+      max-width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      transform-origin: center center;
+      transition: transform 0.2s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+
+    /* Word highlight overlay */
+    .word-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .word-highlight {
+      position: absolute;
+      background: rgba(59, 130, 246, 0.35);
+      border: 1px solid rgba(96, 165, 250, 0.9);
+      border-radius: 3px;
+      box-shadow: 0 0 8px rgba(59, 130, 246, 0.6);
+      pointer-events: auto;
+      cursor: pointer;
+      transition: background 0.12s ease, box-shadow 0.12s ease;
+      box-sizing: border-box;
+    }
+    .word-highlight:hover {
+      background: rgba(59, 130, 246, 0.55);
+      box-shadow: 0 0 14px rgba(96, 165, 250, 0.9);
+    }
+    .word-highlight.selected {
+      background: rgba(16, 185, 129, 0.5);
+      border-color: #34d399;
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.8);
+    }
+
+    /* Touch-friendly selection handles */
+    .selection-handle {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: #60a5fa;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.9);
+      z-index: 20;
+      cursor: grab;
+      pointer-events: auto;
+      touch-action: none;
+    }
+    .selection-handle:active { cursor: grabbing; }
+
+    .preview-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding: 4px 4px 0;
+    }
+    .preview-meta span { display: flex; align-items: center; gap: 4px; }
+
+    .preview-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* ========== BUTTONS ========== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 40px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      font-family: var(--font-ui);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(20, 30, 55, 0.7);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all var(--transition-smooth);
+      backdrop-filter: blur(8px);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: rgba(37, 99, 235, 0.3);
+      border-color: rgba(70, 130, 255, 0.6);
+      box-shadow: 0 0 16px rgba(59, 130, 246, 0.2);
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.35; pointer-events: none; filter: grayscale(0.6); }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      border: 1px solid rgba(96, 165, 250, 0.5);
+      box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+      color: #fff;
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #3b82f6, #60a5fa);
+      box-shadow: 0 6px 28px rgba(59, 130, 246, 0.6);
+      border-color: #60a5fa;
+    }
+    .btn-danger {
+      background: rgba(220, 38, 38, 0.2);
+      border-color: rgba(220, 38, 38, 0.4);
+      color: #fca5a5;
+    }
+    .btn-danger:hover { background: rgba(220, 38, 38, 0.4); border-color: #ef4444; }
+    .btn-sm { padding: 6px 12px; font-size: 0.75rem; }
+    .btn-success {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+    .btn-success:hover { background: rgba(16, 185, 129, 0.45); border-color: #34d399; }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      background: rgba(20, 30, 55, 0.7);
+      border: 1px solid rgba(70, 130, 255, 0.25);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all var(--transition-smooth);
+      backdrop-filter: blur(8px);
+      flex-shrink: 0;
+    }
+    .icon-btn:hover {
+      background: rgba(37, 99, 235, 0.4);
+      border-color: var(--accent-glow);
+      box-shadow: 0 0 14px rgba(59, 130, 246, 0.4);
+    }
+    .icon-btn.active {
+      background: rgba(16, 185, 129, 0.4);
+      border-color: #34d399;
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.6);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ========== STATUS BAR ========== */
+    .status-bar {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 4px 4px;
+    }
+    .status-bar.active { display: flex; }
+    .progress-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: rgba(70, 130, 255, 0.15);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #60a5fa);
+      border-radius: 10px;
+      transition: width 0.2s ease;
+      box-shadow: 0 0 14px rgba(59, 130, 246, 0.7);
+    }
+    .progress-bar-fill.indeterminate {
+      width: 40% !important;
+      animation: indeterminate 1.2s infinite ease-in-out;
+    }
+    @keyframes indeterminate {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(300%); }
+    }
+    .progress-status {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .progress-status .pct { font-weight: 600; color: var(--accent-glow); }
+
+    /* ========== DETECTED LANG INFO ========== */
+    .lang-info {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      color: #6ee7b7;
+    }
+    .lang-info.active { display: flex; }
+
+    /* ========== SETTINGS PANEL ========== */
+    .settings-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(70, 130, 255, 0.12);
+      margin-top: 12px;
+    }
+    .settings-panel.open { display: flex; }
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .settings-grid { grid-template-columns: 1fr; }
+    }
+    .setting-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .setting-item label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .setting-item select,
+    .setting-item input[type="range"] {
+      background: rgba(10, 18, 35, 0.8);
+      border: 1px solid rgba(70, 130, 255, 0.3);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-family: var(--font-ui);
+      outline: none;
+      transition: border var(--transition-smooth);
+      width: 100%;
+      cursor: pointer;
+    }
+    .setting-item select:focus {
+      border-color: var(--accent-glow);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+    .setting-item input[type="range"] {
+      padding: 0;
+      height: 6px;
+      -webkit-appearance: none;
+      background: rgba(70, 130, 255, 0.2);
+      border-radius: 4px;
+      border: none;
+    }
+    .setting-item input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent-glow);
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
+      cursor: pointer;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      gap: 10px;
+    }
+    .toggle-switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      background: rgba(70, 130, 255, 0.2);
+      border-radius: 40px;
+      border: 1px solid rgba(70, 130, 255, 0.3);
+      cursor: pointer;
+      transition: all var(--transition-smooth);
+      flex-shrink: 0;
+    }
+    .toggle-switch.active {
+      background: rgba(37, 99, 235, 0.7);
+      border-color: var(--accent-glow);
+      box-shadow: 0 0 14px rgba(59, 130, 246, 0.5);
+    }
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      transition: all var(--transition-smooth);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+    .toggle-switch.active::after { transform: translateX(18px); }
+    .label-toggle { font-size: 0.78rem; color: var(--text-primary); font-weight: 400; }
+
+    /* ========== SELECTION INFO PANEL ========== */
+    .selection-info {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: var(--radius-md);
+      margin-top: 8px;
+    }
+    .selection-info.active { display: flex; }
+    .selection-info .selected-preview {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #a7f3d0;
+      background: rgba(0,0,0,0.3);
+      padding: 8px 10px;
+      border-radius: 8px;
+      min-height: 32px;
+      max-height: 80px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .selection-info .sel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ========== OUTPUT EDITOR ========== */
+    .output-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .output-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .output-header h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .output-header .stats {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+    #outputText {
+      width: 100%;
+      min-height: 220px;
+      max-height: 460px;
+      background: rgba(8, 14, 28, 0.85);
+      border: 1px solid rgba(70, 130, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 16px 16px;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+      transition: border var(--transition-smooth), box-shadow var(--transition-smooth);
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-y: auto;
+      tab-size: 4;
+      unicode-bidi: plaintext;
+    }
+    #outputText:focus {
+      border-color: var(--accent-glow);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), 0 0 30px rgba(59, 130, 246, 0.08);
+    }
+    #outputText::placeholder { color: var(--text-muted); opacity: 0.6; }
+
+    .output-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .output-toolbar .spacer { flex: 1; }
+
+    /* ========== TOAST ========== */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      width: 90%;
+      max-width: 420px;
+    }
+    .toast {
+      background: rgba(15, 25, 50, 0.95);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(70, 130, 255, 0.4);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(59, 130, 246, 0.15);
+      animation: toastIn 0.35s cubic-bezier(0.2, 0.9, 0.4, 1);
+      pointer-events: auto;
+      text-align: center;
+      width: fit-content;
+      max-width: 100%;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast.fade-out { animation: toastOut 0.3s forwards; }
+    @keyframes toastOut {
+      to { opacity: 0; transform: translateY(12px) scale(0.95); }
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      padding: 20px 0 8px;
+      opacity: 0.7;
+      letter-spacing: 0.3px;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 500px) {
+      body { padding: 10px 8px 24px; }
+      .glass-card { padding: 14px 12px; border-radius: var(--radius-md); }
+      .tool-title { font-size: 1.5rem; }
+      .upload-zone { padding: 20px 12px; min-height: 160px; }
+      .image-stage img { max-height: 300px; }
+      #outputText { min-height: 180px; font-size: 0.82rem; padding: 12px; }
+      .btn { padding: 7px 12px; font-size: 0.75rem; }
+      .icon-btn { width: 30px; height: 30px; font-size: 0.85rem; }
+      .upload-buttons { gap: 6px; }
+      .btn-upload { padding: 7px 12px; font-size: 0.78rem; }
+    }
+
+    /* ========== UTILITY ========== */
+    .hidden { display: none !important; }
+    .text-muted { color: var(--text-muted); font-size: 0.75rem; }
+    .mt-2 { margin-top: 8px; }
+  </style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/img2text-scanner.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/img2text-scanner.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/img2text-scanner.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="brand-header">
+    <div class="brand-name">ZHH <span>TOOLS</span></div>
+    <h1 class="tool-title">Image to Text Scanner</h1>
+    <p class="tool-subtitle">Extract Text From Any Image Instantly · Auto Language Detection</p>
+  </header>
+
+  <!-- MAIN CARD -->
+  <div class="glass-card">
+
+    <!-- UPLOAD ZONE -->
+    <div class="upload-zone" id="uploadZone">
+      <div class="icon-upload">📄</div>
+      <div class="upload-text">Drop image here or choose an option below</div>
+      <div class="upload-hint">JPG · PNG · WEBP · BMP · GIF — Auto language detection</div>
+      <div class="upload-buttons">
+        <button class="btn-upload" id="btnGallery">🖼️ Gallery</button>
+        <button class="btn-upload" id="btnBrowse">📂 Browse Files</button>
+        <button class="btn-upload camera" id="btnCamera">📷 Camera</button>
+        <button class="btn-upload" id="btnPaste">📋 Paste</button>
+      </div>
+      <input type="file" id="fileInput" accept="image/*">
+      <input type="file" id="cameraInput" accept="image/*" capture="environment">
+    </div>
+
+    <!-- PREVIEW + INTERACTIVE IMAGE -->
+    <div class="preview-container" id="previewContainer">
+      <div class="interactive-image-wrapper" id="imageWrapper">
+        <div class="image-stage" id="imageStage">
+          <img id="previewImg" alt="Preview" src="">
+          <div class="word-overlay" id="wordOverlay"></div>
+        </div>
+      </div>
+      <div class="preview-meta" id="previewMeta">
+        <span>📐 <span id="imgDimensions">—</span></span>
+        <span>📦 <span id="imgFileSize">—</span></span>
+        <span>🔍 <span id="ocrStatus">Not scanned</span></span>
+      </div>
+      <div class="preview-actions">
+        <button class="icon-btn" id="btnRotateLeft" title="Rotate left">↺</button>
+        <button class="icon-btn" id="btnRotateRight" title="Rotate right">↻</button>
+        <button class="icon-btn" id="btnZoomIn" title="Zoom in">+</button>
+        <button class="icon-btn" id="btnZoomOut" title="Zoom out">−</button>
+        <button class="icon-btn" id="btnSelectMode" title="Toggle text selection mode">✍️</button>
+        <button class="btn btn-sm" id="btnReplace">Replace</button>
+        <button class="btn btn-sm btn-danger" id="btnRemove">Remove</button>
+      </div>
+    </div>
+
+    <!-- DETECTED LANGUAGE INFO -->
+    <div class="lang-info" id="langInfo">
+      <span>🌐</span>
+      <span id="langInfoText">Detected: —</span>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar-row" style="margin-top: 12px;">
+      <button class="btn btn-primary" id="btnScan" disabled>🔍 Scan & Detect Language</button>
+      <button class="btn" id="btnSettings">⚙️ Settings</button>
+      <button class="btn" id="btnEnhance">✨ Enhance</button>
+      <button class="btn" id="btnCancel" disabled>✕ Cancel</button>
+    </div>
+
+    <!-- STATUS BAR -->
+    <div class="status-bar" id="statusBar">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-status">
+        <span id="progressLabel">Initializing…</span>
+        <span class="pct" id="progressPct">0%</span>
+      </div>
+    </div>
+
+    <!-- SELECTION INFO -->
+    <div class="selection-info" id="selectionInfo">
+      <div style="font-size:0.75rem;color:var(--text-secondary);font-weight:600;">Selected text:</div>
+      <div class="selected-preview" id="selectedPreview">Tap a word or drag over text on the image…</div>
+      <div class="sel-actions">
+        <button class="btn btn-sm btn-success" id="btnCopySelection">📋 Copy Selection</button>
+        <button class="btn btn-sm" id="btnCopyLine">📄 Copy Line</button>
+        <button class="btn btn-sm" id="btnClearSelection">✕ Clear Selection</button>
+      </div>
+    </div>
+
+    <!-- SETTINGS PANEL -->
+    <div class="settings-panel" id="settingsPanel">
+      <div class="settings-grid">
+        <div class="setting-item">
+          <label>Output Mode</label>
+          <select id="modeSelect">
+            <option value="layout" selected>Original Layout</option>
+            <option value="clean">Clean Plain Text</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label>Reading Order</label>
+          <select id="orderSelect">
+            <option value="auto" selected>Auto Detect</option>
+            <option value="ltr">Left to Right</option>
+            <option value="rtl">Right to Left</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label>Confidence Threshold</label>
+          <input type="range" id="confidenceRange" min="0" max="100" value="30" step="5">
+          <span class="text-muted" id="confidenceValue">30%</span>
+        </div>
+        <div class="setting-item">
+          <label>Manual Language (Advanced)</label>
+          <select id="langOverride">
+            <option value="auto" selected>🌐 Auto Detect</option>
+            <option value="eng">English</option>
+            <option value="urd">Urdu</option>
+            <option value="ara">Arabic</option>
+            <option value="hin">Hindi</option>
+            <option value="pan">Punjabi</option>
+            <option value="fas">Persian</option>
+            <option value="chi_sim">Chinese (Simplified)</option>
+            <option value="jpn">Japanese</option>
+            <option value="kor">Korean</option>
+            <option value="fra">French</option>
+            <option value="deu">German</option>
+            <option value="spa">Spanish</option>
+            <option value="rus">Russian</option>
+            <option value="ben">Bengali</option>
+          </select>
+        </div>
+      </div>
+      <div class="setting-item">
+        <div class="toggle-row">
+          <span class="label-toggle">Preserve paragraph spacing</span>
+          <div class="toggle-switch active" id="toggleParagraph"></div>
+        </div>
+        <div class="toggle-row">
+          <span class="label-toggle">Preserve indentation</span>
+          <div class="toggle-switch active" id="toggleIndent"></div>
+        </div>
+        <div class="toggle-row">
+          <span class="label-toggle">RTL support (Urdu / Arabic)</span>
+          <div class="toggle-switch active" id="toggleRTL"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- OUTPUT CARD -->
+  <div class="glass-card output-section">
+    <div class="output-header">
+      <h3>📝 Extracted Text</h3>
+      <div class="stats">
+        <span id="statChars">0 chars</span>
+        <span id="statWords">0 words</span>
+        <span id="statLines">0 lines</span>
+        <span id="statParagraphs">0 paragraphs</span>
+      </div>
+    </div>
+    <textarea id="outputText" placeholder="Extracted text will appear here — fully editable, line breaks preserved, Unicode supported…" spellcheck="false"></textarea>
+    <div class="output-toolbar">
+      <button class="btn btn-sm" id="btnCopyAll">📋 Copy All</button>
+      <button class="btn btn-sm" id="btnCopySelected">✂️ Copy Selected</button>
+      <button class="btn btn-sm" id="btnCopyLine2">📄 Copy Line</button>
+      <button class="btn btn-sm" id="btnCopyParagraph">¶ Copy Paragraph</button>
+      <button class="btn btn-sm" id="btnDownloadTxt">⬇️ .txt</button>
+      <button class="btn btn-sm" id="btnSelectAll">Select All</button>
+      <button class="btn btn-sm" id="btnUndo">↶ Undo</button>
+      <button class="btn btn-sm" id="btnRedo">↷ Redo</button>
+      <button class="btn btn-sm btn-danger" id="btnClear">Clear</button>
+      <div class="spacer"></div>
+      <button class="btn btn-sm" id="btnScanAnother">🔄 Scan Another</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">Made with care by ZHH Tools</div>
+
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ============================================================
+     DOM REFERENCES
+  ============================================================ */
+  const uploadZone = document.getElementById('uploadZone');
+  const fileInput = document.getElementById('fileInput');
+  const cameraInput = document.getElementById('cameraInput');
+  const btnGallery = document.getElementById('btnGallery');
+  const btnBrowse = document.getElementById('btnBrowse');
+  const btnCamera = document.getElementById('btnCamera');
+  const btnPaste = document.getElementById('btnPaste');
+
+  const previewContainer = document.getElementById('previewContainer');
+  const previewImg = document.getElementById('previewImg');
+  const imageStage = document.getElementById('imageStage');
+  const imageWrapper = document.getElementById('imageWrapper');
+  const wordOverlay = document.getElementById('wordOverlay');
+  const imgDimensions = document.getElementById('imgDimensions');
+  const imgFileSize = document.getElementById('imgFileSize');
+  const ocrStatus = document.getElementById('ocrStatus');
+
+  const btnScan = document.getElementById('btnScan');
+  const btnSettings = document.getElementById('btnSettings');
+  const btnEnhance = document.getElementById('btnEnhance');
+  const btnCancel = document.getElementById('btnCancel');
+  const btnRotateLeft = document.getElementById('btnRotateLeft');
+  const btnRotateRight = document.getElementById('btnRotateRight');
+  const btnZoomIn = document.getElementById('btnZoomIn');
+  const btnZoomOut = document.getElementById('btnZoomOut');
+  const btnSelectMode = document.getElementById('btnSelectMode');
+  const btnReplace = document.getElementById('btnReplace');
+  const btnRemove = document.getElementById('btnRemove');
+
+  const statusBar = document.getElementById('statusBar');
+  const progressFill = document.getElementById('progressFill');
+  const progressLabel = document.getElementById('progressLabel');
+  const progressPct = document.getElementById('progressPct');
+
+  const langInfo = document.getElementById('langInfo');
+  const langInfoText = document.getElementById('langInfoText');
+
+  const selectionInfo = document.getElementById('selectionInfo');
+  const selectedPreview = document.getElementById('selectedPreview');
+  const btnCopySelection = document.getElementById('btnCopySelection');
+  const btnCopyLine = document.getElementById('btnCopyLine');
+  const btnClearSelection = document.getElementById('btnClearSelection');
+
+  const settingsPanel = document.getElementById('settingsPanel');
+  const modeSelect = document.getElementById('modeSelect');
+  const orderSelect = document.getElementById('orderSelect');
+  const confidenceRange = document.getElementById('confidenceRange');
+  const confidenceValue = document.getElementById('confidenceValue');
+  const langOverride = document.getElementById('langOverride');
+  const toggleParagraph = document.getElementById('toggleParagraph');
+  const toggleIndent = document.getElementById('toggleIndent');
+  const toggleRTL = document.getElementById('toggleRTL');
+
+  const outputText = document.getElementById('outputText');
+  const statChars = document.getElementById('statChars');
+  const statWords = document.getElementById('statWords');
+  const statLines = document.getElementById('statLines');
+  const statParagraphs = document.getElementById('statParagraphs');
+
+  const btnCopyAll = document.getElementById('btnCopyAll');
+  const btnCopySelected = document.getElementById('btnCopySelected');
+  const btnCopyLine2 = document.getElementById('btnCopyLine2');
+  const btnCopyParagraph = document.getElementById('btnCopyParagraph');
+  const btnDownloadTxt = document.getElementById('btnDownloadTxt');
+  const btnSelectAll = document.getElementById('btnSelectAll');
+  const btnUndo = document.getElementById('btnUndo');
+  const btnRedo = document.getElementById('btnRedo');
+  const btnClear = document.getElementById('btnClear');
+  const btnScanAnother = document.getElementById('btnScanAnother');
+
+  const toastContainer = document.getElementById('toastContainer');
+
+  /* ============================================================
+     STATE
+  ============================================================ */
+  let currentImage = null;          // HTMLImageElement
+  let currentImageFile = null;      // File object
+  let currentRotation = 0;
+  let currentZoom = 1;
+  let isScanning = false;
+  let ocrWorker = null;
+  let ocrResult = null;             // { text, layoutText, cleanText, lines, words, confidence, detectedLang }
+  let selectionMode = false;        // toggle for interactive text selection
+  let selectedWords = [];           // array of {text, bbox}
+  let selectionStart = null;        // for drag selection
+  let selectionEnd = null;
+  let undoStack = [];
+  let redoStack = [];
+  let isUndoRedo = false;
+
+  /* Settings */
+  let settings = {
+    mode: 'layout',
+    preserveParagraph: true,
+    preserveIndent: true,
+    rtlSupport: true,
+    readingOrder: 'auto',
+    confidenceThreshold: 30,
+    langOverride: 'auto'   // 'auto' or specific lang code
+  };
+
+  /* Language auto-detection candidates — order matters (most common first) */
+  const LANG_CANDIDATES = [
+    { code: 'eng', name: 'English', script: 'Latin' },
+    { code: 'urd', name: 'Urdu', script: 'Arabic' },
+    { code: 'ara', name: 'Arabic', script: 'Arabic' },
+    { code: 'hin', name: 'Hindi', script: 'Devanagari' },
+    { code: 'pan', name: 'Punjabi', script: 'Gurmukhi' },
+    { code: 'fas', name: 'Persian', script: 'Arabic' },
+    { code: 'chi_sim', name: 'Chinese (Simplified)', script: 'Han' },
+    { code: 'jpn', name: 'Japanese', script: 'Han/Kana' },
+    { code: 'kor', name: 'Korean', script: 'Hangul' },
+    { code: 'fra', name: 'French', script: 'Latin' },
+    { code: 'deu', name: 'German', script: 'Latin' },
+    { code: 'spa', name: 'Spanish', script: 'Latin' },
+    { code: 'rus', name: 'Russian', script: 'Cyrillic' },
+    { code: 'ben', name: 'Bengali', script: 'Bengali' }
+  ];
+
+  /* RTL language codes */
+  const RTL_LANGS = ['urd', 'ara', 'fas', 'heb'];
+
+  /* ============================================================
+     TOAST
+  ============================================================ */
+  function showToast(msg, duration = 2600) {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = msg;
+    toastContainer.appendChild(toast);
+    setTimeout(() => {
+      toast.classList.add('fade-out');
+      setTimeout(() => toast.remove(), 350);
+    }, duration);
+  }
+
+  /* ============================================================
+     UTILITIES
+  ============================================================ */
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / 1048576).toFixed(2) + ' MB';
+  }
+
+  function updateStats() {
+    const text = outputText.value;
+    const chars = text.length;
+    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    const lines = text ? text.split('\n').length : 0;
+    const paragraphs = text.trim() ? text.split(/\n\s*\n/).filter(p => p.trim()).length : 0;
+    statChars.textContent = chars + ' chars';
+    statWords.textContent = words + ' words';
+    statLines.textContent = lines + ' lines';
+    statParagraphs.textContent = paragraphs + ' paragraphs';
+  }
+
+  function updatePreviewTransform() {
+    if (!previewImg) return;
+    previewImg.style.transform = `rotate(${currentRotation}deg) scale(${currentZoom})`;
+    // Re-align word overlays after transform
+    setTimeout(alignWordOverlays, 50);
+  }
+
+  /* ============================================================
+     UNDO / REDO
+  ============================================================ */
+  function pushUndo() {
+    if (isUndoRedo) return;
+    const val = outputText.value;
+    if (undoStack.length === 0 || undoStack[undoStack.length - 1] !== val) {
+      undoStack.push(val);
+      if (undoStack.length > 100) undoStack.shift();
+      redoStack = [];
+    }
+  }
+
+  function undo() {
+    if (undoStack.length < 2) { showToast('⚠️ Nothing to undo'); return; }
+    isUndoRedo = true;
+    const current = undoStack.pop();
+    redoStack.push(current);
+    outputText.value = undoStack[undoStack.length - 1] || '';
+    isUndoRedo = false;
+    updateStats();
+    showToast('↶ Undo');
+  }
+
+  function redo() {
+    if (redoStack.length === 0) { showToast('⚠️ Nothing to redo'); return; }
+    isUndoRedo = true;
+    const val = redoStack.pop();
+    undoStack.push(val);
+    outputText.value = val;
+    isUndoRedo = false;
+    updateStats();
+    showToast('↷ Redo');
+  }
+
+  /* ============================================================
+     IMAGE LOADING
+  ============================================================ */
+  function loadImageFromFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!file) return reject(new Error('No file provided'));
+      if (!file.type.startsWith('image/')) {
+        return reject(new Error('Unsupported file type. Please upload an image.'));
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => resolve({ img, dataUrl: e.target.result, file });
+        img.onerror = () => reject(new Error('Failed to decode image.'));
+        img.src = e.target.result;
+      };
+      reader.onerror = () => reject(new Error('Failed to read file.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleFile(file) {
+    try {
+      const { img, dataUrl, file: f } = await loadImageFromFile(file);
+      currentImage = img;
+      currentImageFile = f;
+      currentRotation = 0;
+      currentZoom = 1;
+
+      previewImg.src = dataUrl;
+      previewContainer.classList.add('active');
+      uploadZone.style.display = 'none';
+
+      // Wait for image to render to get dimensions
+      previewImg.onload = () => {
+        updatePreviewTransform();
+      };
+
+      imgDimensions.textContent = img.naturalWidth + ' × ' + img.naturalHeight + ' px';
+      imgFileSize.textContent = formatBytes(f.size);
+
+      // Reset OCR state
+      ocrResult = null;
+      selectedWords = [];
+      clearWordOverlays();
+      selectionInfo.classList.remove('active');
+      selectedPreview.textContent = 'Tap a word or drag over text on the image…';
+      langInfo.classList.remove('active');
+      ocrStatus.textContent = 'Not scanned';
+
+      btnScan.disabled = false;
+      outputText.value = '';
+      updateStats();
+      undoStack = [];
+      redoStack = [];
+
+      showToast('✅ Image loaded — ready to scan');
+    } catch (err) {
+      showToast('❌ ' + err.message);
+    }
+  }
+
+  function removeImage() {
+    currentImage = null;
+    currentImageFile = null;
+    previewContainer.classList.remove('active');
+    uploadZone.style.display = 'flex';
+    previewImg.src = '';
+    imgDimensions.textContent = '—';
+    imgFileSize.textContent = '—';
+    ocrStatus.textContent = 'Not scanned';
+    btnScan.disabled = true;
+    currentRotation = 0;
+    currentZoom = 1;
+    updatePreviewTransform();
+    clearWordOverlays();
+    selectionInfo.classList.remove('active');
+    langInfo.classList.remove('active');
+    outputText.value = '';
+    updateStats();
+    ocrResult = null;
+    selectedWords = [];
+    if (abortController) { abortController.abort(); abortController = null; }
+    isScanning = false;
+    btnCancel.disabled = true;
+    statusBar.classList.remove('active');
+    undoStack = [];
+    redoStack = [];
+    showToast('🗑️ Image removed');
+  }
+
+  /* ============================================================
+     IMAGE PROCESSING (rotation, zoom handled in CSS, OCR uses canvas)
+  ============================================================ */
+  let abortController = null;
+
+  function getProcessedImageDataURL() {
+    if (!currentImage) return null;
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    const rot = ((currentRotation % 360) + 360) % 360;
+    const rad = rot * Math.PI / 180;
+
+    const w = currentImage.naturalWidth;
+    const h = currentImage.naturalHeight;
+    const cos = Math.abs(Math.cos(rad));
+    const sin = Math.abs(Math.sin(rad));
+    const newW = Math.round(w * cos + h * sin);
+    const newH = Math.round(w * sin + h * cos);
+
+    canvas.width = newW;
+    canvas.height = newH;
+
+    ctx.translate(newW / 2, newH / 2);
+    ctx.rotate(rad);
+    ctx.drawImage(currentImage, -w / 2, -h / 2);
+
+    return canvas.toDataURL('image/png');
+  }
+
+  /* ============================================================
+     LANGUAGE DETECTION STRATEGY
+     Since Tesseract.js needs explicit language data, we:
+     1. Run an initial "osd" (orientation/script detection) pass OR
+     2. Try English first (most common) and inspect Unicode ranges in result
+     3. If non-Latin scripts are detected, re-run with the appropriate language
+     4. For mixed scripts, use the combined language approach with limited pairs
+  ============================================================ */
+
+  function detectScriptFromText(text) {
+    if (!text || text.trim().length === 0) return null;
+
+    let arabicCount = 0, devanagariCount = 0, hanCount = 0, hangulCount = 0,
+        cyrillicCount = 0, latinCount = 0, bengaliCount = 0, gurmukhiCount = 0;
+
+    for (const ch of text) {
+      const code = ch.codePointAt(0);
+      if (code >= 0x0600 && code <= 0x06FF) arabicCount++;
+      else if (code >= 0x0750 && code <= 0x077F) arabicCount++;
+      else if (code >= 0x0900 && code <= 0x097F) devanagariCount++;
+      else if (code >= 0x4E00 && code <= 0x9FFF) hanCount++;
+      else if (code >= 0x3040 && code <= 0x30FF) hanCount++; // kana counts as CJK
+      else if (code >= 0xAC00 && code <= 0xD7AF) hangulCount++;
+      else if (code >= 0x0400 && code <= 0x04FF) cyrillicCount++;
+      else if (code >= 0x0980 && code <= 0x09FF) bengaliCount++;
+      else if (code >= 0x0A00 && code <= 0x0A7F) gurmukhiCount++;
+      else if ((code >= 0x0041 && code <= 0x005A) || (code >= 0x0061 && code <= 0x007A)) latinCount++;
+    }
+
+    const scores = [
+      { lang: 'ara', count: arabicCount },
+      { lang: 'urd', count: arabicCount }, // Urdu also uses Arabic script
+      { lang: 'hin', count: devanagariCount },
+      { lang: 'chi_sim', count: hanCount },
+      { lang: 'jpn', count: hanCount },
+      { lang: 'kor', count: hangulCount },
+      { lang: 'rus', count: cyrillicCount },
+      { lang: 'ben', count: bengaliCount },
+      { lang: 'pan', count: gurmukhiCount },
+      { lang: 'eng', count: latinCount }
+    ];
+
+    scores.sort((a, b) => b.count - a.count);
+    if (scores[0].count === 0) return null;
+
+    // If Arabic script dominates, we need to distinguish Urdu vs Arabic vs Persian
+    if (scores[0].lang === 'ara' || scores[0].lang === 'urd') {
+      // Check for Urdu-specific characters
+      const urduSpecific = /[\u0679\u067E\u0686\u0688\u0691\u0698\u06BA\u06BE\u06C1\u06CC\u06D2]/;
+      const persianSpecific = /[\u067E\u0686\u0698\u06AF\u06CC]/;
+      if (urduSpecific.test(text)) return 'urd';
+      if (persianSpecific.test(text)) return 'fas';
+      return 'ara'; // default to Arabic
+    }
+
+    // For Han characters, distinguish Chinese vs Japanese
+    if (scores[0].lang === 'chi_sim' || scores[0].lang === 'jpn') {
+      const hasKana = /[\u3040-\u309F\u30A0-\u30FF]/.test(text);
+      return hasKana ? 'jpn' : 'chi_sim';
+    }
+
+    return scores[0].lang;
+  }
+
+  function detectLangFromImage(imgElement) {
+    // Simple heuristic: check average color saturation and edge density
+    // For a more accurate approach, we rely on OCR output analysis.
+    return null;
+  }
+
+  /* ============================================================
+     OCR — MULTILINGUAL STRATEGY
+  ============================================================ */
+
+  async function runOCR() {
+    if (!currentImage) {
+      showToast('⚠️ Please upload an image first');
+      return;
+    }
+    if (isScanning) {
+      showToast('⏳ Scanning already in progress');
+      return;
+    }
+
+    isScanning = true;
+    btnScan.disabled = true;
+    btnCancel.disabled = false;
+    statusBar.classList.add('active');
+    progressFill.style.width = '0%';
+    progressFill.classList.remove('indeterminate');
+    progressLabel.textContent = 'Loading OCR engine…';
+    progressPct.textContent = '0%';
+    ocrStatus.textContent = 'Scanning…';
+    langInfo.classList.remove('active');
+
+    try {
+      if (abortController) abortController.abort();
+      abortController = new AbortController();
+
+      const imageData = getProcessedImageDataURL();
+      if (!imageData) throw new Error('Failed to process image');
+
+      // Determine language strategy
+      let langToUse = 'eng';
+      let usedAutoDetect = false;
+
+      if (settings.langOverride !== 'auto') {
+        langToUse = settings.langOverride;
+      } else {
+        usedAutoDetect = true;
+        // Strategy: try a broad multilingual approach using English + script detection
+        // First pass: use 'eng' for initial recognition
+        // Then analyze Unicode ranges and re-run if needed
+        langToUse = 'eng';
+      }
+
+      progressLabel.textContent = 'Initializing Tesseract…';
+
+      // Reuse or create worker
+      if (!ocrWorker) {
+        try {
+          ocrWorker = await Tesseract.createWorker(langToUse, 1, {
+            logger: (m) => {
+              if (m.status === 'recognizing text') {
+                const pct = Math.round((m.progress || 0) * 100);
+                progressFill.style.width = pct + '%';
+                progressPct.textContent = pct + '%';
+                progressLabel.textContent = 'Recognizing text…';
+              } else if (m.status) {
+                progressLabel.textContent = m.status;
+              }
+            }
+          });
+        } catch (err) {
+          throw new Error('Failed to initialize OCR engine. Check internet connection.');
+        }
+      } else {
+        try {
+          await ocrWorker.reinitialize(langToUse);
+        } catch (err) {
+          try { await ocrWorker.terminate(); } catch (e) {}
+          ocrWorker = null;
+          ocrWorker = await Tesseract.createWorker(langToUse, 1, {
+            logger: (m) => {
+              if (m.status === 'recognizing text') {
+                const pct = Math.round((m.progress || 0) * 100);
+                progressFill.style.width = pct + '%';
+                progressPct.textContent = pct + '%';
+                progressLabel.textContent = 'Recognizing text…';
+              } else if (m.status) {
+                progressLabel.textContent = m.status;
+              }
+            }
+          });
+        }
+      }
+
+      progressLabel.textContent = 'Analyzing image…';
+      progressFill.classList.add('indeterminate');
+
+      let result = await ocrWorker.recognize(imageData);
+      progressFill.classList.remove('indeterminate');
+
+      if (!result || !result.data) throw new Error('OCR returned no data');
+
+      let data = result.data;
+      let detectedLang = null;
+
+      // AUTO-DETECT: analyze Unicode ranges
+      if (usedAutoDetect && data.text && data.text.trim().length > 0) {
+        detectedLang = detectScriptFromText(data.text);
+
+        // If non-Latin script detected and we didn't already use that language, re-run
+        if (detectedLang && detectedLang !== 'eng') {
+          // Map detected script to best language
+          let rerunLang = detectedLang;
+          if (detectedLang === 'ara') {
+            // Could be Urdu, Arabic, or Persian — try to distinguish
+            const urduCheck = detectScriptFromText(data.text);
+            rerunLang = urduCheck || 'ara';
+          }
+
+          progressLabel.textContent = `Detected ${rerunLang} — re-scanning…`;
+          progressFill.classList.add('indeterminate');
+
+          try {
+            await ocrWorker.reinitialize(rerunLang);
+            const rerunResult = await ocrWorker.recognize(imageData);
+            if (rerunResult && rerunResult.data && rerunResult.data.text &&
+                rerunResult.data.text.trim().length > 0) {
+              data = rerunResult.data;
+            }
+          } catch (e) {
+            console.warn('Re-scan failed, using first pass:', e);
+          }
+          progressFill.classList.remove('indeterminate');
+        }
+
+        // Show detected language info
+        const langName = LANG_CANDIDATES.find(l => l.code === detectedLang)?.name || detectedLang;
+        langInfoText.textContent = `Detected: ${langName} (${detectedLang})`;
+        langInfo.classList.add('active');
+      } else if (settings.langOverride !== 'auto') {
+        const langName = LANG_CANDIDATES.find(l => l.code === settings.langOverride)?.name || settings.langOverride;
+        langInfoText.textContent = `Language: ${langName} (${settings.langOverride})`;
+        langInfo.classList.add('active');
+      }
+
+      // Parse lines and words
+      const lines = parseTesseractLines(data);
+      const words = parseTesseractWords(data);
+
+      if (!lines || lines.length === 0 || (data.text || '').trim() === '') {
+        const rawText = (data.text || '').trim();
+        if (rawText) {
+          outputText.value = rawText;
+          updateStats();
+          ocrResult = {
+            text: rawText, layoutText: rawText, cleanText: rawText,
+            lines: [], words: [], confidence: data.confidence || 0,
+            detectedLang: detectedLang
+          };
+          showToast('✅ Text extracted (limited layout data)');
+        } else {
+          outputText.value = '';
+          updateStats();
+          showToast('📭 No recognizable text found');
+          ocrStatus.textContent = 'No text found';
+        }
+        return;
+      }
+
+      // Reconstruct layout
+      const layoutText = reconstructLayout(lines, {
+        confidenceThreshold: settings.confidenceThreshold,
+        preserveParagraph: settings.preserveParagraph,
+        preserveIndent: settings.preserveIndent,
+        rtl: settings.rtlSupport && detectedLang && RTL_LANGS.includes(detectedLang)
+      });
+
+      const cleanText = reconstructClean(lines, {
+        confidenceThreshold: settings.confidenceThreshold,
+        preserveParagraph: settings.preserveParagraph
+      });
+
+      ocrResult = {
+        text: data.text || '',
+        layoutText: layoutText || data.text || '',
+        cleanText: cleanText || data.text || '',
+        lines: lines,
+        words: words,
+        confidence: data.confidence || 0,
+        detectedLang: detectedLang
+      };
+
+      applyOutputMode();
+
+      // Render word overlays for interactive selection
+      renderWordOverlays();
+
+      const avgConf = data.confidence ? Math.round(data.confidence) : null;
+      progressLabel.textContent = avgConf !== null ? `Done — confidence ${avgConf}%` : 'Done';
+      progressPct.textContent = '100%';
+      progressFill.style.width = '100%';
+      ocrStatus.textContent = 'Scanned ✓';
+
+      showToast('✅ Text extracted successfully');
+    } catch (err) {
+      console.error(err);
+      if (err.name === 'AbortError' || (err.message && err.message.includes('cancelled'))) {
+        showToast('⏹️ Scan cancelled');
+        progressLabel.textContent = 'Cancelled';
+      } else {
+        showToast('❌ ' + (err.message || 'OCR failed'));
+        progressLabel.textContent = 'Error: ' + (err.message || 'Unknown');
+      }
+      progressFill.classList.remove('indeterminate');
+      ocrStatus.textContent = 'Scan failed';
+    } finally {
+      isScanning = false;
+      btnScan.disabled = !currentImage;
+      btnCancel.disabled = true;
+      setTimeout(() => {
+        if (!isScanning) statusBar.classList.remove('active');
+      }, 2500);
+    }
+  }
+
+  /* ============================================================
+     TESSERACT RESULT PARSING
+  ============================================================ */
+  function parseTesseractLines(data) {
+    if (!data || !data.lines || !Array.isArray(data.lines)) return [];
+    return data.lines.map(line => ({
+      text: line.text || '',
+      bbox: line.bbox || { x0: 0, y0: 0, x1: 0, y1: 0 },
+      confidence: line.confidence || 0,
+      words: (line.words || []).map(w => ({
+        text: w.text || '',
+        bbox: w.bbox || { x0: 0, y0: 0, x1: 0, y1: 0 },
+        confidence: w.confidence || 0
+      }))
+    }));
+  }
+
+  function parseTesseractWords(data) {
+    const words = [];
+    if (data && data.words && Array.isArray(data.words)) {
+      for (const w of data.words) {
+        if (w.text && w.text.trim().length > 0) {
+          words.push({
+            text: w.text,
+            bbox: w.bbox || { x0: 0, y0: 0, x1: 0, y1: 0 },
+            confidence: w.confidence || 0,
+            line: null
+          });
+        }
+      }
+    }
+    // Fallback: extract from lines
+    if (words.length === 0 && data && data.lines) {
+      for (const line of data.lines) {
+        if (line.words) {
+          for (const w of line.words) {
+            if (w.text && w.text.trim().length > 0) {
+              words.push({
+                text: w.text,
+                bbox: w.bbox || { x0: 0, y0: 0, x1: 0, y1: 0 },
+                confidence: w.confidence || 0,
+                line: line
+              });
+            }
+          }
+        }
+      }
+    }
+    return words;
+  }
+
+  /* ============================================================
+     LAYOUT RECONSTRUCTION
+  ============================================================ */
+  function reconstructLayout(lines, options = {}) {
+    if (!lines || lines.length === 0) return '';
+    const threshold = options.confidenceThreshold ?? 30;
+    const preserveParagraph = options.preserveParagraph !== false;
+    const preserveIndent = options.preserveIndent !== false;
+    const rtl = options.rtl === true;
+
+    let filtered = lines.filter(l => l.confidence >= threshold && l.text.trim().length > 0);
+    if (filtered.length === 0) filtered = lines.filter(l => l.text.trim().length > 0);
+
+    // Sort by Y, then X (or reverse X for RTL)
+    filtered.sort((a, b) => {
+      const yDiff = a.bbox.y0 - b.bbox.y0;
+      if (Math.abs(yDiff) > 8) return yDiff;
+      return rtl ? (b.bbox.x0 - a.bbox.x0) : (a.bbox.x0 - b.bbox.x0);
+    });
+
+    // Group into logical lines by Y overlap
+    const grouped = [];
+    let currentGroup = null;
+    for (const line of filtered) {
+      if (!currentGroup) {
+        currentGroup = { lines: [line], y0: line.bbox.y0, y1: line.bbox.y1 };
+      } else {
+        const overlap = Math.min(currentGroup.y1, line.bbox.y1) - Math.max(currentGroup.y0, line.bbox.y0);
+        const height = Math.max(currentGroup.y1 - currentGroup.y0, line.bbox.y1 - line.bbox.y0);
+        if (overlap > height * 0.3) {
+          currentGroup.lines.push(line);
+          currentGroup.y0 = Math.min(currentGroup.y0, line.bbox.y0);
+          currentGroup.y1 = Math.max(currentGroup.y1, line.bbox.y1);
+        } else {
+          grouped.push(currentGroup);
+          currentGroup = { lines: [line], y0: line.bbox.y0, y1: line.bbox.y1 };
+        }
+      }
+    }
+    if (currentGroup) grouped.push(currentGroup);
+
+    // Compute global min X for indent detection
+    let globalMinX = Infinity;
+    for (const g of grouped) {
+      for (const l of g.lines) {
+        if (l.bbox.x0 < globalMinX) globalMinX = l.bbox.x0;
+      }
+    }
+
+    const outputLines = [];
+    let previousBottom = null;
+
+    for (const group of grouped) {
+      group.lines.sort((a, b) => rtl ? (b.bbox.x0 - a.bbox.x0) : (a.bbox.x0 - b.bbox.x0));
+      const groupText = group.lines.map(l => l.text).join(' ').trim();
+      if (!groupText) continue;
+
+      const indentPx = group.lines[0].bbox.x0 - globalMinX;
+      const indentSpaces = preserveIndent ? Math.max(0, Math.round(indentPx / 8)) : 0;
+
+      let gapLines = 0;
+      if (previousBottom !== null && preserveParagraph) {
+        const gap = group.y0 - previousBottom;
+        if (gap > 20) gapLines = Math.min(Math.round(gap / 15), 2);
+      }
+
+      for (let i = 0; i < gapLines; i++) outputLines.push('');
+
+      // RTL: prepend RLM mark to preserve direction in plain text
+      const prefix = ' '.repeat(indentSpaces);
+      outputLines.push(prefix + groupText);
+      previousBottom = group.y1;
+    }
+
+    return outputLines.join('\n');
+  }
+
+  function reconstructClean(lines, options = {}) {
+    if (!lines || lines.length === 0) return '';
+    const threshold = options.confidenceThreshold ?? 30;
+    const preserveParagraph = options.preserveParagraph !== false;
+
+    let filtered = lines.filter(l => l.confidence >= threshold && l.text.trim().length > 0);
+    if (filtered.length === 0) filtered = lines.filter(l => l.text.trim().length > 0);
+
+    filtered.sort((a, b) => {
+      const yDiff = a.bbox.y0 - b.bbox.y0;
+      if (Math.abs(yDiff) > 8) return yDiff;
+      return a.bbox.x0 - b.bbox.x0;
+    });
+
+    const grouped = [];
+    let currentGroup = null;
+    for (const line of filtered) {
+      if (!currentGroup) {
+        currentGroup = { lines: [line], y0: line.bbox.y0, y1: line.bbox.y1 };
+      } else {
+        const overlap = Math.min(currentGroup.y1, line.bbox.y1) - Math.max(currentGroup.y0, line.bbox.y0);
+        const height = Math.max(currentGroup.y1 - currentGroup.y0, line.bbox.y1 - line.bbox.y0);
+        if (overlap > height * 0.3) {
+          currentGroup.lines.push(line);
+          currentGroup.y0 = Math.min(currentGroup.y0, line.bbox.y0);
+          currentGroup.y1 = Math.max(currentGroup.y1, line.bbox.y1);
+        } else {
+          grouped.push(currentGroup);
+          currentGroup = { lines: [line], y0: line.bbox.y0, y1: line.bbox.y1 };
+        }
+      }
+    }
+    if (currentGroup) grouped.push(currentGroup);
+
+    const outputLines = [];
+    let previousBottom = null;
+    for (const group of grouped) {
+      group.lines.sort((a, b) => a.bbox.x0 - b.bbox.x0);
+      const groupText = group.lines.map(l => l.text).join(' ').trim();
+      if (!groupText) continue;
+
+      let gapLines = 0;
+      if (previousBottom !== null && preserveParagraph) {
+        const gap = group.y0 - previousBottom;
+        if (gap > 20) gapLines = 1;
+      }
+      for (let i = 0; i < gapLines; i++) outputLines.push('');
+      outputLines.push(groupText);
+      previousBottom = group.y1;
+    }
+    return outputLines.join('\n').replace(/\n{3,}/g, '\n\n');
+  }
+
+  /* ============================================================
+     WORD OVERLAY RENDERING (interactive text selection)
+  ============================================================ */
+  function clearWordOverlays() {
+    wordOverlay.innerHTML = '';
+    selectedWords = [];
+  }
+
+  function renderWordOverlays() {
+    clearWordOverlays();
+    if (!ocrResult || !ocrResult.words || ocrResult.words.length === 0) return;
+    if (!currentImage) return;
+
+    // The overlay is sized to the *displayed* image, not the natural image.
+    // We map OCR coordinates (in natural pixels) to displayed pixels.
+    const imgRect = previewImg.getBoundingClientRect();
+    const stageRect = imageStage.getBoundingClientRect();
+
+    // The image is inside image-stage. Get its displayed size.
+    const displayedW = previewImg.clientWidth;
+    const displayedH = previewImg.clientHeight;
+    const naturalW = currentImage.naturalWidth;
+    const naturalH = currentImage.naturalHeight;
+
+    if (displayedW === 0 || displayedH === 0) return;
+
+    const scaleX = displayedW / naturalW;
+    const scaleY = displayedH / naturalH;
+
+    // Offset of image within stage (should be 0 if stage wraps image tightly)
+    const offsetX = previewImg.offsetLeft;
+    const offsetY = previewImg.offsetTop;
+
+    for (let i = 0; i < ocrResult.words.length; i++) {
+      const w = ocrResult.words[i];
+      if (!w.bbox || !w.text.trim()) continue;
+
+      const div = document.createElement('div');
+      div.className = 'word-highlight';
+      div.dataset.index = i;
+      div.dataset.word = w.text;
+
+      // Position relative to image-stage
+      const left = offsetX + w.bbox.x0 * scaleX;
+      const top = offsetY + w.bbox.y0 * scaleY;
+      const width = (w.bbox.x1 - w.bbox.x0) * scaleX;
+      const height = (w.bbox.y1 - w.bbox.y0) * scaleY;
+
+      div.style.left = left + 'px';
+      div.style.top = top + 'px';
+      div.style.width = Math.max(width, 4) + 'px';
+      div.style.height = Math.max(height, 4) + 'px';
+
+      // Click to select/deselect word
+      div.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleWordSelection(i, div, w);
+      });
+
+      wordOverlay.appendChild(div);
+    }
+  }
+
+  function alignWordOverlays() {
+    // Called after zoom/rotate — re-render
+    if (ocrResult && ocrResult.words && ocrResult.words.length > 0) {
+      renderWordOverlays();
+      // Re-apply selection highlights
+      for (const idx of selectedWords) {
+        const el = wordOverlay.querySelector(`[data-index="${idx}"]`);
+        if (el) el.classList.add('selected');
+      }
+    }
+  }
+
+  function toggleWordSelection(index, el, wordData) {
+    const pos = selectedWords.indexOf(index);
+    if (pos >= 0) {
+      selectedWords.splice(pos, 1);
+      el.classList.remove('selected');
+    } else {
+      selectedWords.push(index);
+      el.classList.add('selected');
+    }
+    updateSelectionPreview();
+  }
+
+  function updateSelectionPreview() {
+    if (selectedWords.length === 0) {
+      selectionInfo.classList.remove('active');
+      selectedPreview.textContent = 'Tap a word or drag over text on the image…';
+      return;
+    }
+    selectionInfo.classList.add('active');
+    // Get selected words in order
+    const words = selectedWords
+      .map(i => ocrResult.words[i])
+      .filter(Boolean)
+      .sort((a, b) => {
+        const yDiff = a.bbox.y0 - b.bbox.y0;
+        if (Math.abs(yDiff) > 8) return yDiff;
+        return a.bbox.x0 - b.bbox.x0;
+      });
+    const text = words.map(w => w.text).join(' ');
+    selectedPreview.textContent = text;
+  }
+
+  /* ============================================================
+     COPY HELPERS
+  ============================================================ */
+  async function copyToClipboard(text, successMsg) {
+    if (!text || text.trim() === '') {
+      showToast('⚠️ No text to copy');
+      return false;
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(successMsg || '📋 Copied to clipboard');
+      return true;
+    } catch (err) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.setAttribute('readonly', '');
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        document.execCommand('copy');
+        ta.remove();
+        showToast(successMsg || '📋 Copied to clipboard');
+        return true;
+      } catch (e) {
+        showToast('❌ Copy failed. Please select and copy manually.');
+        return false;
+      }
+    }
+  }
+
+  function downloadTxt() {
+    const text = outputText.value;
+    if (!text || text.trim() === '') {
+      showToast('⚠️ No text to download');
+      return;
+    }
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'zhh-ocr-' + new Date().toISOString().slice(0, 10) + '.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('⬇️ Downloaded as .txt');
+  }
+
+  /* ============================================================
+     APPLY OUTPUT MODE
+  ============================================================ */
+  function applyOutputMode() {
+    if (!ocrResult) return;
+    if (settings.mode === 'layout') {
+      outputText.value = ocrResult.layoutText || ocrResult.text || '';
+    } else {
+      outputText.value = ocrResult.cleanText || ocrResult.text || '';
+    }
+    updateStats();
+    // Reset undo history for new content
+    undoStack = [outputText.value];
+    redoStack = [];
+  }
+
+  /* ============================================================
+     EVENT LISTENERS
+  ============================================================ */
+
+  // ---- Upload: Gallery (same as browse but triggers gallery on Android) ----
+  btnGallery.addEventListener('click', (e) => {
+    e.stopPropagation();
+    // Use fileInput without capture attribute — opens gallery/files
+    fileInput.click();
+  });
+
+  btnBrowse.addEventListener('click', (e) => {
+    e.stopPropagation();
+    fileInput.click();
+  });
+
+  btnCamera.addEventListener('click', (e) => {
+    e.stopPropagation();
+    cameraInput.click();
+  });
+
+  btnPaste.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    try {
+      const items = await navigator.clipboard.read();
+      for (const item of items) {
+        for (const type of item.types) {
+          if (type.startsWith('image/')) {
+            const blob = await item.getType(type);
+            const file = new File([blob], 'pasted-image.png', { type });
+            await handleFile(file);
+            return;
+          }
+        }
+      }
+      showToast('⚠️ No image found in clipboard');
+    } catch (err) {
+      showToast('⚠️ Clipboard paste not supported. Try Ctrl+V.');
+    }
+  });
+
+  uploadZone.addEventListener('click', (e) => {
+    if (e.target.closest('.btn-upload')) return;
+    fileInput.click();
+  });
+
+  uploadZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadZone.classList.add('drag-over');
+  });
+  uploadZone.addEventListener('dragleave', () => {
+    uploadZone.classList.remove('drag-over');
+  });
+  uploadZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadZone.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file) handleFile(file);
+  });
+
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) handleFile(file);
+    fileInput.value = '';
+  });
+
+  cameraInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) handleFile(file);
+    cameraInput.value = '';
+  });
+
+  // Global paste
+  document.addEventListener('paste', (e) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type.startsWith('image/')) {
+        e.preventDefault();
+        const file = item.getAsFile();
+        if (file) handleFile(file);
+        return;
+      }
+    }
+  });
+
+  // Rotation & zoom
+  btnRotateLeft.addEventListener('click', () => {
+    currentRotation = ((currentRotation - 90) % 360 + 360) % 360;
+    updatePreviewTransform();
+  });
+  btnRotateRight.addEventListener('click', () => {
+    currentRotation = ((currentRotation + 90) % 360 + 360) % 360;
+    updatePreviewTransform();
+  });
+  btnZoomIn.addEventListener('click', () => {
+    currentZoom = Math.min(currentZoom + 0.15, 3);
+    updatePreviewTransform();
+  });
+  btnZoomOut.addEventListener('click', () => {
+    currentZoom = Math.max(currentZoom - 0.15, 0.5);
+    updatePreviewTransform();
+  });
+
+  // Select mode toggle
+  btnSelectMode.addEventListener('click', () => {
+    selectionMode = !selectionMode;
+    btnSelectMode.classList.toggle('active', selectionMode);
+    if (selectionMode) {
+      showToast('✍️ Selection mode ON — tap words on the image');
+      if (ocrResult && ocrResult.words) renderWordOverlays();
+      selectionInfo.classList.add('active');
+    } else {
+      showToast('✍️ Selection mode OFF');
+      selectedWords = [];
+      clearWordOverlays();
+      selectionInfo.classList.remove('active');
+      selectedPreview.textContent = 'Tap a word or drag over text on the image…';
+    }
+  });
+
+  btnReplace.addEventListener('click', () => fileInput.click());
+  btnRemove.addEventListener('click', removeImage);
+
+  btnScan.addEventListener('click', runOCR);
+
+  btnCancel.addEventListener('click', () => {
+    if (ocrWorker) { try { ocrWorker.terminate(); } catch (e) {} ocrWorker = null; }
+    if (abortController) abortController.abort();
+    isScanning = false;
+    btnScan.disabled = !currentImage;
+    btnCancel.disabled = true;
+    statusBar.classList.remove('active');
+    progressFill.classList.remove('indeterminate');
+    ocrStatus.textContent = 'Cancelled';
+    showToast('⏹️ Scan cancelled');
+  });
+
+  btnSettings.addEventListener('click', () => settingsPanel.classList.toggle('open'));
+
+  btnEnhance.addEventListener('click', () => {
+    showToast('✨ Enhancement is optional. OCR uses the original image quality.');
+  });
+
+  // Settings changes
+  modeSelect.addEventListener('change', () => {
+    settings.mode = modeSelect.value;
+    applyOutputMode();
+  });
+  orderSelect.addEventListener('change', () => { settings.readingOrder = orderSelect.value; });
+  confidenceRange.addEventListener('input', () => {
+    settings.confidenceThreshold = parseInt(confidenceRange.value);
+    confidenceValue.textContent = settings.confidenceThreshold + '%';
+  });
+  langOverride.addEventListener('change', () => {
+    settings.langOverride = langOverride.value;
+    if (settings.langOverride !== 'auto') {
+      showToast('🌐 Manual language: ' + langOverride.options[langOverride.selectedIndex].text);
+    } else {
+      showToast('🌐 Auto language detection enabled');
+    }
+  });
+  toggleParagraph.addEventListener('click', () => {
+    toggleParagraph.classList.toggle('active');
+    settings.preserveParagraph = toggleParagraph.classList.contains('active');
+    if (ocrResult) rebuildFromLines();
+  });
+  toggleIndent.addEventListener('click', () => {
+    toggleIndent.classList.toggle('active');
+    settings.preserveIndent = toggleIndent.classList.contains('active');
+    if (ocrResult) rebuildFromLines();
+  });
+  toggleRTL.addEventListener('click', () => {
+    toggleRTL.classList.toggle('active');
+    settings.rtlSupport = toggleRTL.classList.contains('active');
+    if (ocrResult) rebuildFromLines();
+  });
+
+  function rebuildFromLines() {
+    if (!ocrResult || !ocrResult.lines) return;
+    const rtl = settings.rtlSupport && ocrResult.detectedLang && RTL_LANGS.includes(ocrResult.detectedLang);
+    ocrResult.layoutText = reconstructLayout(ocrResult.lines, {
+      confidenceThreshold: settings.confidenceThreshold,
+      preserveParagraph: settings.preserveParagraph,
+      preserveIndent: settings.preserveIndent,
+      rtl: rtl
+    });
+    ocrResult.cleanText = reconstructClean(ocrResult.lines, {
+      confidenceThreshold: settings.confidenceThreshold,
+      preserveParagraph: settings.preserveParagraph
+    });
+    applyOutputMode();
+  }
+
+  // Output stats & undo tracking
+  outputText.addEventListener('input', () => {
+    if (!isUndoRedo) pushUndo();
+    updateStats();
+  });
+
+  // Copy controls
+  btnCopyAll.addEventListener('click', () => copyToClipboard(outputText.value, '📋 All text copied'));
+
+  btnCopySelected.addEventListener('click', () => {
+    const start = outputText.selectionStart;
+    const end = outputText.selectionEnd;
+    if (start === end) { showToast('⚠️ Please select text in the output area first'); return; }
+    const selected = outputText.value.substring(start, end);
+    copyToClipboard(selected, '✂️ Selected text copied');
+  });
+
+  btnCopyLine2.addEventListener('click', () => {
+    const start = outputText.selectionStart;
+    const val = outputText.value;
+    const lineStart = val.lastIndexOf('\n', start - 1) + 1;
+    let lineEnd = val.indexOf('\n', start);
+    if (lineEnd === -1) lineEnd = val.length;
+    const line = val.substring(lineStart, lineEnd);
+    copyToClipboard(line, '📄 Line copied');
+  });
+
+  btnCopyParagraph.addEventListener('click', () => {
+    const start = outputText.selectionStart;
+    const val = outputText.value;
+    // Find paragraph boundaries (double newline)
+    let paraStart = val.lastIndexOf('\n\n', start);
+    paraStart = paraStart === -1 ? 0 : paraStart + 2;
+    let paraEnd = val.indexOf('\n\n', start);
+    if (paraEnd === -1) paraEnd = val.length;
+    const para = val.substring(paraStart, paraEnd).trim();
+    copyToClipboard(para, '¶ Paragraph copied');
+  });
+
+  btnDownloadTxt.addEventListener('click', downloadTxt);
+
+  btnSelectAll.addEventListener('click', () => {
+    outputText.focus();
+    outputText.select();
+    showToast('🔍 All text selected');
+  });
+
+  btnUndo.addEventListener('click', undo);
+  btnRedo.addEventListener('click', redo);
+
+  btnClear.addEventListener('click', () => {
+    if (outputText.value.trim() === '') { showToast('⚠️ Output is already empty'); return; }
+    if (confirm('Clear all extracted text? This cannot be undone.')) {
+      pushUndo();
+      outputText.value = '';
+      updateStats();
+      showToast('🗑️ Output cleared');
+    }
+  });
+
+  btnScanAnother.addEventListener('click', () => {
+    removeImage();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Selection info actions
+  btnCopySelection.addEventListener('click', () => {
+    if (selectedWords.length === 0) { showToast('⚠️ No words selected'); return; }
+    const words = selectedWords
+      .map(i => ocrResult.words[i])
+      .filter(Boolean)
+      .sort((a, b) => {
+        const yDiff = a.bbox.y0 - b.bbox.y0;
+        if (Math.abs(yDiff) > 8) return yDiff;
+        return a.bbox.x0 - b.bbox.x0;
+      });
+    const text = words.map(w => w.text).join(' ');
+    copyToClipboard(text, '📋 Selection copied');
+  });
+
+  btnCopyLine.addEventListener('click', () => {
+    if (selectedWords.length === 0) { showToast('⚠️ No words selected'); return; }
+    // Find the line of the first selected word
+    const firstWord = ocrResult.words[selectedWords[0]];
+    if (!firstWord) return;
+    // Find all words on the same line (Y overlap)
+    const lineWords = ocrResult.words.filter(w => {
+      const overlap = Math.min(firstWord.bbox.y1, w.bbox.y1) - Math.max(firstWord.bbox.y0, w.bbox.y0);
+      const h = Math.max(firstWord.bbox.y1 - firstWord.bbox.y0, w.bbox.y1 - w.bbox.y0);
+      return overlap > h * 0.4;
+    }).sort((a, b) => a.bbox.x0 - b.bbox.x0);
+    const text = lineWords.map(w => w.text).join(' ');
+    copyToClipboard(text, '📄 Line copied');
+  });
+
+  btnClearSelection.addEventListener('click', () => {
+    selectedWords = [];
+    document.querySelectorAll('.word-highlight.selected').forEach(el => el.classList.remove('selected'));
+    selectionInfo.classList.remove('active');
+    selectedPreview.textContent = 'Tap a word or drag over text on the image…';
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      if (!btnScan.disabled) runOCR();
+    }
+    if (e.key === 'Escape' && isScanning) btnCancel.click();
+    if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !e.shiftKey) {
+      if (document.activeElement === outputText) { e.preventDefault(); undo(); }
+    }
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'y' || (e.key === 'z' && e.shiftKey))) {
+      if (document.activeElement === outputText) { e.preventDefault(); redo(); }
+    }
+  });
+
+  // Re-align overlays on window resize
+  window.addEventListener('resize', () => {
+    if (ocrResult && ocrResult.words && ocrResult.words.length > 0) {
+      setTimeout(alignWordOverlays, 100);
+    }
+  });
+
+  // Initialize
+  updateStats();
+  console.log('ZHH Tools — Advanced Image to Text Scanner ready');
+  console.log('Features: Auto language detection, interactive word selection, multilingual OCR');
+
+})();
+</script>
+</body>
+</html>

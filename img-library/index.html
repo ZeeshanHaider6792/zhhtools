@@ -1,0 +1,1685 @@
+<!DOCTYPE html><html lang="en"><head>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ZHH Pro Image Search</title>
+    
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --bg-color: #0f1014;
+            --card-bg: #1e1f26;
+            --primary: #25D366; /* WhatsApp Green */
+            --text-main: #ffffff;
+            --text-secondary: #b3b3b3;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --radius: 16px;
+            --sidebar-width: 280px;
+            --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: rgba(15, 16, 20, 0.95);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-title {
+            font-weight: 700;
+            font-size: 1.4rem;
+            background: linear-gradient(to right, #fff, #25D366);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* History Button */
+        .history-btn {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .history-btn:hover { background: rgba(255,255,255,0.1); }
+
+        .search-bar-wrapper {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        #searchInput {
+            flex: 1;
+            padding: 12px 25px;
+            background: #25262e;
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        #searchButton {
+            padding: 0 25px;
+            background: var(--primary);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* --- HISTORY SIDEBAR --- */
+        .sidebar {
+            position: fixed;
+            top: 0; left: -300px;
+            width: var(--sidebar-width);
+            height: 100%;
+            background: #16171d;
+            z-index: 200;
+            transition: var(--transition);
+            border-right: 1px solid var(--glass-border);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 10px 0 40px rgba(0,0,0,0.5);
+        }
+        .sidebar.active { left: 0; }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .clear-history { color: #ff5555; font-size: 0.85rem; cursor: pointer; }
+        
+        .history-list { overflow-y: auto; flex: 1; }
+        
+        .history-item {
+            padding: 12px 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+            color: #ccc;
+            display: flex;
+            justify-content: space-between;
+        }
+        .history-item:hover { background: rgba(255,255,255,0.05); color: #fff; }
+
+        .overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 150;
+            display: none;
+            backdrop-filter: blur(2px);
+        }
+        .overlay.active { display: block; }
+
+        /* --- MASONRY GRID --- */
+        main {
+            flex: 1;
+            padding: 20px;
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .masonry-grid {
+            column-count: 2;
+            column-gap: 15px;
+        }
+        @media (min-width: 768px) { .masonry-grid { column-count: 3; } }
+        @media (min-width: 1024px) { .masonry-grid { column-count: 4; } }
+
+        .photo-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            margin-bottom: 15px;
+            overflow: hidden;
+            break-inside: avoid;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s ease;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .photo-card:hover { transform: translateY(-5px); }
+
+        .photo-img { width: 100%; display: block; cursor: zoom-in; }
+
+        .card-overlay {
+            padding: 10px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .photographer {
+            font-size: 0.8rem;
+            color: #ddd;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 60%;
+        }
+
+        .card-actions { display: flex; gap: 8px; }
+
+        .icon-btn {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            color: white;
+            border: none;
+            transition: 0.2s;
+        }
+        .icon-btn:hover { background: var(--primary); color: #000; }
+        .icon-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+        /* --- MODAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .modal.show { opacity: 1; }
+
+        .modal-image-container {
+            max-width: 90%;
+            max-height: 80vh;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
+        }
+
+        .modal-img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px; right: 20px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .modal-actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .big-btn {
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+        .btn-download { background: var(--primary); color: #000; }
+        .btn-share { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+
+        /* --- LOAD MORE --- */
+        .load-more-container {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        .load-more-btn {
+            background: #25262e;
+            color: #fff;
+            border: 1px solid var(--glass-border);
+            padding: 12px 40px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        .load-more-btn:hover { background: var(--primary); color: #000; }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px; left: 50%;
+            transform: translateX(-50%);
+            background: #333; color: #fff;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: none; z-index: 2000;
+            border: 1px solid var(--primary);
+        }
+
+        /* Loader */
+        .loader {
+            display: none;
+            border: 4px solid rgba(255,255,255,0.1);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px; height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 50px auto;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--glass-border);
+            margin-top: auto;
+        }
+    </style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/img-library.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/img-library.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/img-library.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+    
+    <div class="overlay" id="overlay"></div>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>History</h3>
+            <span class="clear-history" id="clearHistory">Clear All</span>
+        </div>
+        <div class="history-list" id="historyList"><div class="history-item"><span>Abstract 4k</span> <span>➜</span></div></div>
+    </div>
+
+    <header>
+        <div class="header-top">
+            <div class="brand-title">ZHH Tools</div>
+            <button class="history-btn" id="toggleSidebar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"></path></svg>
+                History
+            </button>
+        </div>
+        <div class="search-bar-wrapper">
+            <input type="text" id="searchInput" placeholder="Search (e.g. Wallpapers, Cars, Space)..." autocomplete="off">
+            <button id="searchButton">Search</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="loader" id="loader" style="display: none;"></div>
+        <div class="masonry-grid" id="imageGrid"><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29355993/pexels-photo-29355993.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vivid abstract digital art featuring vibrant colors and neon accents, perfect for backgrounds." onclick="openModal('https://images.pexels.com/photos/29355993/pexels-photo-29355993.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29355993/pexels-photo-29355993.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29355993/pexels-photo-29355993.jpeg', 'FAK-Img-29355993.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/30018097/pexels-photo-30018097.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Abstract design featuring flowing purple shapes on a dark background, perfect for modern digital art." onclick="openModal('https://images.pexels.com/photos/30018097/pexels-photo-30018097.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/30018097/pexels-photo-30018097.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/30018097/pexels-photo-30018097.jpeg', 'FAK-Img-30018097.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/30111471/pexels-photo-30111471.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="A mesmerizing digital abstract artwork featuring dynamic lines in vibrant neon colors creating a sense of motion." onclick="openModal('https://images.pexels.com/photos/30111471/pexels-photo-30111471.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/30111471/pexels-photo-30111471.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/30111471/pexels-photo-30111471.jpeg', 'FAK-Img-30111471.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/30004058/pexels-photo-30004058.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="A dynamic and colorful abstract 3D digital artwork with flowing red and purple shapes." onclick="openModal('https://images.pexels.com/photos/30004058/pexels-photo-30004058.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/30004058/pexels-photo-30004058.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/30004058/pexels-photo-30004058.jpeg', 'FAK-Img-30004058.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/34939150/pexels-photo-34939150.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Dynamic abstract design featuring flowing waves in vibrant purple and blue hues." onclick="openModal('https://images.pexels.com/photos/34939150/pexels-photo-34939150.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/34939150/pexels-photo-34939150.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/34939150/pexels-photo-34939150.jpeg', 'FAK-Img-34939150.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29579758/pexels-photo-29579758.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Dynamic abstract geometric shapes with a gradient of dark blue and warm pink tones." onclick="openModal('https://images.pexels.com/photos/29579758/pexels-photo-29579758.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29579758/pexels-photo-29579758.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29579758/pexels-photo-29579758.jpeg', 'FAK-Img-29579758.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/30925664/pexels-photo-30925664.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vibrant abstract expressionist art with bold colors and dynamic brush strokes." onclick="openModal('https://images.pexels.com/photos/30925664/pexels-photo-30925664.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/30925664/pexels-photo-30925664.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/30925664/pexels-photo-30925664.jpeg', 'FAK-Img-30925664.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29738253/pexels-photo-29738253.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Minimalist 3D render of abstract geometric cubes in grayscale tones." onclick="openModal('https://images.pexels.com/photos/29738253/pexels-photo-29738253.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29738253/pexels-photo-29738253.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29738253/pexels-photo-29738253.jpeg', 'FAK-Img-29738253.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29067690/pexels-photo-29067690.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="A stunning abstract design featuring vibrant purple waves with a smooth texture." onclick="openModal('https://images.pexels.com/photos/29067690/pexels-photo-29067690.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29067690/pexels-photo-29067690.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29067690/pexels-photo-29067690.jpeg', 'FAK-Img-29067690.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29708308/pexels-photo-29708308.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Mesmerizing 3D digital abstract art with smooth purple and blue waves, perfect for modern backgrounds." onclick="openModal('https://images.pexels.com/photos/29708308/pexels-photo-29708308.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29708308/pexels-photo-29708308.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29708308/pexels-photo-29708308.jpeg', 'FAK-Img-29708308.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/3612932/pexels-photo-3612932.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Futuristic abstract design with a dark geometric hexagonal pattern and creative color gradients." onclick="openModal('https://images.pexels.com/photos/3612932/pexels-photo-3612932.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Tim Mossholder</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/3612932/pexels-photo-3612932.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/3612932/pexels-photo-3612932.jpeg', 'FAK-Img-3612932.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29067693/pexels-photo-29067693.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="A vibrant abstract composition of swirling purple and pink colors, perfect for backgrounds and artistic designs." onclick="openModal('https://images.pexels.com/photos/29067693/pexels-photo-29067693.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29067693/pexels-photo-29067693.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29067693/pexels-photo-29067693.jpeg', 'FAK-Img-29067693.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/30066062/pexels-photo-30066062.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Dynamic abstract art with vibrant light waves in pink and orange hues." onclick="openModal('https://images.pexels.com/photos/30066062/pexels-photo-30066062.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/30066062/pexels-photo-30066062.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/30066062/pexels-photo-30066062.jpeg', 'FAK-Img-30066062.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/34062650/pexels-photo-34062650.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vibrant abstract 3D render with geometric cubes and bold colors, perfect for digital backgrounds." onclick="openModal('https://images.pexels.com/photos/34062650/pexels-photo-34062650.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/34062650/pexels-photo-34062650.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/34062650/pexels-photo-34062650.jpeg', 'FAK-Img-34062650.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29237418/pexels-photo-29237418.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Dynamic abstract art piece featuring vibrant neon colors and fluid textures." onclick="openModal('https://images.pexels.com/photos/29237418/pexels-photo-29237418.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29237418/pexels-photo-29237418.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29237418/pexels-photo-29237418.jpeg', 'FAK-Img-29237418.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29708307/pexels-photo-29708307.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Dynamic abstract digital art featuring fluid shapes in vibrant purple and pink hues for a captivating visual impact." onclick="openModal('https://images.pexels.com/photos/29708307/pexels-photo-29708307.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29708307/pexels-photo-29708307.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29708307/pexels-photo-29708307.jpeg', 'FAK-Img-29708307.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29101877/pexels-photo-29101877.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="A vibrant abstract design with flowing color gradients in pink and purple hues." onclick="openModal('https://images.pexels.com/photos/29101877/pexels-photo-29101877.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29101877/pexels-photo-29101877.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29101877/pexels-photo-29101877.jpeg', 'FAK-Img-29101877.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/6353321/pexels-photo-6353321.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Colorful abstract texture with dynamic strokes. Ideal for modern art themes and vibrant backdrops." onclick="openModal('https://images.pexels.com/photos/6353321/pexels-photo-6353321.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/6353321/pexels-photo-6353321.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/6353321/pexels-photo-6353321.jpeg', 'FAK-Img-6353321.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/30004057/pexels-photo-30004057.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vivid abstract 3D render featuring smooth, flowing forms and rich purple-red gradients." onclick="openModal('https://images.pexels.com/photos/30004057/pexels-photo-30004057.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/30004057/pexels-photo-30004057.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/30004057/pexels-photo-30004057.jpeg', 'FAK-Img-30004057.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29139964/pexels-photo-29139964.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Colorful abstract light streaks with neon glow in vibrant hues of orange and blue." onclick="openModal('https://images.pexels.com/photos/29139964/pexels-photo-29139964.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29139964/pexels-photo-29139964.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29139964/pexels-photo-29139964.jpeg', 'FAK-Img-29139964.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/28494633/pexels-photo-28494633.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vibrant abstract geometric pattern with pink and blue gradients creating a modern artistic background." onclick="openModal('https://images.pexels.com/photos/28494633/pexels-photo-28494633.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/28494633/pexels-photo-28494633.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/28494633/pexels-photo-28494633.jpeg', 'FAK-Img-28494633.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29506611/pexels-photo-29506611.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vibrant abstract digital art featuring smooth gradients and geometric lines." onclick="openModal('https://images.pexels.com/photos/29506611/pexels-photo-29506611.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29506611/pexels-photo-29506611.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29506611/pexels-photo-29506611.jpeg', 'FAK-Img-29506611.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29708311/pexels-photo-29708311.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vibrant orange abstract digital artwork with smooth flowing shapes and glossy finish." onclick="openModal('https://images.pexels.com/photos/29708311/pexels-photo-29708311.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29708311/pexels-photo-29708311.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29708311/pexels-photo-29708311.jpeg', 'FAK-Img-29708311.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29139966/pexels-photo-29139966.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Dynamic abstract image featuring vivid orange and blue neon light trails flowing across a dark background." onclick="openModal('https://images.pexels.com/photos/29139966/pexels-photo-29139966.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29139966/pexels-photo-29139966.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29139966/pexels-photo-29139966.jpeg', 'FAK-Img-29139966.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29101882/pexels-photo-29101882.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="A vivid, flowing abstract gradient with blue and pink hues creating a dynamic background pattern." onclick="openModal('https://images.pexels.com/photos/29101882/pexels-photo-29101882.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29101882/pexels-photo-29101882.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29101882/pexels-photo-29101882.jpeg', 'FAK-Img-29101882.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/21243683/pexels-photo-21243683.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Dynamic abstract image of vibrant waves of light in blue and orange hues." onclick="openModal('https://images.pexels.com/photos/21243683/pexels-photo-21243683.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Robert Clark</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/21243683/pexels-photo-21243683.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/21243683/pexels-photo-21243683.jpeg', 'FAK-Img-21243683.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/15578416/pexels-photo-15578416.png?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Dynamic abstract waves in vivid colors with a glossy texture, creating a futuristic vibe." onclick="openModal('https://images.pexels.com/photos/15578416/pexels-photo-15578416.png')">
+                        <div class="card-overlay">
+                            <div class="photographer">Anni Roenkae</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/15578416/pexels-photo-15578416.png'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/15578416/pexels-photo-15578416.png', 'FAK-Img-15578416.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29284112/pexels-photo-29284112.png?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="A captivating blend of swirling neon colors creating a dynamic abstract background." onclick="openModal('https://images.pexels.com/photos/29284112/pexels-photo-29284112.png')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29284112/pexels-photo-29284112.png'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29284112/pexels-photo-29284112.png', 'FAK-Img-29284112.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29986988/pexels-photo-29986988.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Colorful abstract geometric shapes with overlapping layers in vivid tones." onclick="openModal('https://images.pexels.com/photos/29986988/pexels-photo-29986988.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29986988/pexels-photo-29986988.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29986988/pexels-photo-29986988.jpeg', 'FAK-Img-29986988.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/28494634/pexels-photo-28494634.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vibrant abstract geometric design featuring teal and pink hues with depth and dimension." onclick="openModal('https://images.pexels.com/photos/28494634/pexels-photo-28494634.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/28494634/pexels-photo-28494634.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/28494634/pexels-photo-28494634.jpeg', 'FAK-Img-28494634.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/28616279/pexels-photo-28616279.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vibrant abstract fluid art featuring orange and blue hues with water droplets." onclick="openModal('https://images.pexels.com/photos/28616279/pexels-photo-28616279.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">宇峰 杨</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/28616279/pexels-photo-28616279.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/28616279/pexels-photo-28616279.jpeg', 'FAK-Img-28616279.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/11032525/pexels-photo-11032525.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vibrant abstract light streak with flowing pink and purple hues on a dark background." onclick="openModal('https://images.pexels.com/photos/11032525/pexels-photo-11032525.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Marek Piwnicki</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/11032525/pexels-photo-11032525.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/11032525/pexels-photo-11032525.jpeg', 'FAK-Img-11032525.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/27594597/pexels-photo-27594597.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vibrant abstract digital artwork featuring dynamic gradient curves in blue and orange hues." onclick="openModal('https://images.pexels.com/photos/27594597/pexels-photo-27594597.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/27594597/pexels-photo-27594597.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/27594597/pexels-photo-27594597.jpeg', 'FAK-Img-27594597.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/30018096/pexels-photo-30018096.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="A mesmerizing abstract digital art with fluid waves and vibrant colors, evoking depth and movement." onclick="openModal('https://images.pexels.com/photos/30018096/pexels-photo-30018096.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/30018096/pexels-photo-30018096.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/30018096/pexels-photo-30018096.jpeg', 'FAK-Img-30018096.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29081557/pexels-photo-29081557.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vibrant abstract image featuring intertwined curves and circles in blue and orange hues." onclick="openModal('https://images.pexels.com/photos/29081557/pexels-photo-29081557.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29081557/pexels-photo-29081557.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29081557/pexels-photo-29081557.jpeg', 'FAK-Img-29081557.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/28628485/pexels-photo-28628485.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vibrant 3D rendering of an abstract wave-like gradient in purple and orange hues." onclick="openModal('https://images.pexels.com/photos/28628485/pexels-photo-28628485.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/28628485/pexels-photo-28628485.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/28628485/pexels-photo-28628485.jpeg', 'FAK-Img-28628485.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29579755/pexels-photo-29579755.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Colorful geometric abstract art with a dynamic composition and vibrant tones." onclick="openModal('https://images.pexels.com/photos/29579755/pexels-photo-29579755.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29579755/pexels-photo-29579755.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29579755/pexels-photo-29579755.jpeg', 'FAK-Img-29579755.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29128147/pexels-photo-29128147.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Dynamic abstract background with vibrant blue and orange neon lightwaves flowing diagonally." onclick="openModal('https://images.pexels.com/photos/29128147/pexels-photo-29128147.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29128147/pexels-photo-29128147.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29128147/pexels-photo-29128147.jpeg', 'FAK-Img-29128147.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/30032766/pexels-photo-30032766.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Dynamic abstract background with vibrant colorful lines creating a digital art effect." onclick="openModal('https://images.pexels.com/photos/30032766/pexels-photo-30032766.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/30032766/pexels-photo-30032766.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/30032766/pexels-photo-30032766.jpeg', 'FAK-Img-30032766.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/15578099/pexels-photo-15578099.png?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="A modern, minimalist abstract design with smooth curves and striking red accents." onclick="openModal('https://images.pexels.com/photos/15578099/pexels-photo-15578099.png')">
+                        <div class="card-overlay">
+                            <div class="photographer">Anni Roenkae</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/15578099/pexels-photo-15578099.png'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/15578099/pexels-photo-15578099.png', 'FAK-Img-15578099.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29586678/pexels-photo-29586678.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Soothing abstract blue landscape with smooth curves in digital art format." onclick="openModal('https://images.pexels.com/photos/29586678/pexels-photo-29586678.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29586678/pexels-photo-29586678.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29586678/pexels-photo-29586678.jpeg', 'FAK-Img-29586678.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29355995/pexels-photo-29355995.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Bright geometric abstract art with neon colors in a digital style." onclick="openModal('https://images.pexels.com/photos/29355995/pexels-photo-29355995.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29355995/pexels-photo-29355995.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29355995/pexels-photo-29355995.jpeg', 'FAK-Img-29355995.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/5278699/pexels-photo-5278699.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Dynamic abstract design with aqua and gray swirls, perfect for modern art lovers." onclick="openModal('https://images.pexels.com/photos/5278699/pexels-photo-5278699.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Anni Roenkae</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/5278699/pexels-photo-5278699.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/5278699/pexels-photo-5278699.jpeg', 'FAK-Img-5278699.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29450013/pexels-photo-29450013.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Colorful abstract digital art with smooth gradients and modern design." onclick="openModal('https://images.pexels.com/photos/29450013/pexels-photo-29450013.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29450013/pexels-photo-29450013.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29450013/pexels-photo-29450013.jpeg', 'FAK-Img-29450013.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29586670/pexels-photo-29586670.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="A smooth and flowing abstract digital artwork with blue and black tones." onclick="openModal('https://images.pexels.com/photos/29586670/pexels-photo-29586670.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29586670/pexels-photo-29586670.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29586670/pexels-photo-29586670.jpeg', 'FAK-Img-29586670.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29101883/pexels-photo-29101883.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vibrant abstract digital art with flowing shapes in blue and pink gradient hues." onclick="openModal('https://images.pexels.com/photos/29101883/pexels-photo-29101883.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29101883/pexels-photo-29101883.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29101883/pexels-photo-29101883.jpeg', 'FAK-Img-29101883.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29708294/pexels-photo-29708294.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vibrant abstract 3D geometric shapes in blue, orange hues." onclick="openModal('https://images.pexels.com/photos/29708294/pexels-photo-29708294.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29708294/pexels-photo-29708294.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29708294/pexels-photo-29708294.jpeg', 'FAK-Img-29708294.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/5278747/pexels-photo-5278747.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Colorful abstract background featuring fluid wave patterns in vibrant gradients of teal and purple." onclick="openModal('https://images.pexels.com/photos/5278747/pexels-photo-5278747.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Anni Roenkae</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/5278747/pexels-photo-5278747.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/5278747/pexels-photo-5278747.jpeg', 'FAK-Img-5278747.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29525883/pexels-photo-29525883.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="A creative digital render of blue geometric patterns with dynamic lines in an abstract style." onclick="openModal('https://images.pexels.com/photos/29525883/pexels-photo-29525883.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29525883/pexels-photo-29525883.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29525883/pexels-photo-29525883.jpeg', 'FAK-Img-29525883.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29101885/pexels-photo-29101885.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vivid abstract digital art with a dynamic blend of blue and pink hues creating a fluid visual effect." onclick="openModal('https://images.pexels.com/photos/29101885/pexels-photo-29101885.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29101885/pexels-photo-29101885.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29101885/pexels-photo-29101885.jpeg', 'FAK-Img-29101885.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/33978450/pexels-photo-33978450.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="A vibrant abstract 3D wave with a deep red tone, perfect for backgrounds." onclick="openModal('https://images.pexels.com/photos/33978450/pexels-photo-33978450.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/33978450/pexels-photo-33978450.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/33978450/pexels-photo-33978450.jpeg', 'FAK-Img-33978450.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/30486228/pexels-photo-30486228.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="A vivid abstract design with colorful paint textures and splatters." onclick="openModal('https://images.pexels.com/photos/30486228/pexels-photo-30486228.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/30486228/pexels-photo-30486228.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/30486228/pexels-photo-30486228.jpeg', 'FAK-Img-30486228.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/13884938/pexels-photo-13884938.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Abstract design with flowing red and beige curves and smooth texture." onclick="openModal('https://images.pexels.com/photos/13884938/pexels-photo-13884938.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Marcin Jozwiak</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/13884938/pexels-photo-13884938.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/13884938/pexels-photo-13884938.jpeg', 'FAK-Img-13884938.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/33866370/pexels-photo-33866370.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Dynamic abstract art piece with fluid purple shapes and glossy textures, perfect for creative design projects." onclick="openModal('https://images.pexels.com/photos/33866370/pexels-photo-33866370.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/33866370/pexels-photo-33866370.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/33866370/pexels-photo-33866370.jpeg', 'FAK-Img-33866370.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/30111472/pexels-photo-30111472.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vivid abstract artwork featuring neon hues in a mesmerizing digital display." onclick="openModal('https://images.pexels.com/photos/30111472/pexels-photo-30111472.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/30111472/pexels-photo-30111472.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/30111472/pexels-photo-30111472.jpeg', 'FAK-Img-30111472.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29708306/pexels-photo-29708306.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Abstract digital artwork featuring a vibrant fluid-like shape in pink and blue tones." onclick="openModal('https://images.pexels.com/photos/29708306/pexels-photo-29708306.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29708306/pexels-photo-29708306.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29708306/pexels-photo-29708306.jpeg', 'FAK-Img-29708306.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29703886/pexels-photo-29703886.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vibrant pink metallic abstract design with fluid lines and geometric patterns." onclick="openModal('https://images.pexels.com/photos/29703886/pexels-photo-29703886.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29703886/pexels-photo-29703886.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29703886/pexels-photo-29703886.jpeg', 'FAK-Img-29703886.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/34270452/pexels-photo-34270452.png?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="A striking abstract image with dark teal shapes forming a circular pattern on a black background." onclick="openModal('https://images.pexels.com/photos/34270452/pexels-photo-34270452.png')">
+                        <div class="card-overlay">
+                            <div class="photographer">Kechno Studio</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/34270452/pexels-photo-34270452.png'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/34270452/pexels-photo-34270452.png', 'FAK-Img-34270452.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/12489187/pexels-photo-12489187.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Dynamic image of luminous blue lines with a futuristic, cyberpunk feel." onclick="openModal('https://images.pexels.com/photos/12489187/pexels-photo-12489187.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Marek Piwnicki</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/12489187/pexels-photo-12489187.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/12489187/pexels-photo-12489187.jpeg', 'FAK-Img-12489187.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29506605/pexels-photo-29506605.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Abstract digital art featuring a translucent sphere and geometric shapes in pastel tones, creating a serene aesthetic." onclick="openModal('https://images.pexels.com/photos/29506605/pexels-photo-29506605.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29506605/pexels-photo-29506605.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29506605/pexels-photo-29506605.jpeg', 'FAK-Img-29506605.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29708305/pexels-photo-29708305.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="A captivating abstract image featuring fluid motion with deep red and black tones, adding a modern artistic touch." onclick="openModal('https://images.pexels.com/photos/29708305/pexels-photo-29708305.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29708305/pexels-photo-29708305.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29708305/pexels-photo-29708305.jpeg', 'FAK-Img-29708305.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29808918/pexels-photo-29808918.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Dynamic red and orange geometric shapes create a modern abstract art piece." onclick="openModal('https://images.pexels.com/photos/29808918/pexels-photo-29808918.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29808918/pexels-photo-29808918.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29808918/pexels-photo-29808918.jpeg', 'FAK-Img-29808918.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/7135037/pexels-photo-7135037.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Dynamic abstract background with flowing blue and red colors creating a vibrant gradient effect." onclick="openModal('https://images.pexels.com/photos/7135037/pexels-photo-7135037.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Codioful (formerly Gradienta)</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/7135037/pexels-photo-7135037.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/7135037/pexels-photo-7135037.jpeg', 'FAK-Img-7135037.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29101886/pexels-photo-29101886.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Dynamic abstract composition featuring fluid blue shapes and gradients for artistic backgrounds." onclick="openModal('https://images.pexels.com/photos/29101886/pexels-photo-29101886.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29101886/pexels-photo-29101886.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29101886/pexels-photo-29101886.jpeg', 'FAK-Img-29101886.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/32962749/pexels-photo-32962749.png?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="A close-up abstract image of colorful coral with red and dark tones, creating a vivid visual effect." onclick="openModal('https://images.pexels.com/photos/32962749/pexels-photo-32962749.png')">
+                        <div class="card-overlay">
+                            <div class="photographer">Jonathan B</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/32962749/pexels-photo-32962749.png'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/32962749/pexels-photo-32962749.png', 'FAK-Img-32962749.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/2387532/pexels-photo-2387532.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Stylish abstract black wave pattern conveying depth and texture, perfect for backgrounds and design projects." onclick="openModal('https://images.pexels.com/photos/2387532/pexels-photo-2387532.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Adrien Olichon</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/2387532/pexels-photo-2387532.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/2387532/pexels-photo-2387532.jpeg', 'FAK-Img-2387532.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29355999/pexels-photo-29355999.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vibrant abstract neon gradient with 3D shapes and curves." onclick="openModal('https://images.pexels.com/photos/29355999/pexels-photo-29355999.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29355999/pexels-photo-29355999.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29355999/pexels-photo-29355999.jpeg', 'FAK-Img-29355999.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29579756/pexels-photo-29579756.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Digital art of geometric shapes in soft motion creating a modern abstract design." onclick="openModal('https://images.pexels.com/photos/29579756/pexels-photo-29579756.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29579756/pexels-photo-29579756.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29579756/pexels-photo-29579756.jpeg', 'FAK-Img-29579756.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29586676/pexels-photo-29586676.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Smooth fluid-like surfaces in abstract art with soft colors, creating a serene visual." onclick="openModal('https://images.pexels.com/photos/29586676/pexels-photo-29586676.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29586676/pexels-photo-29586676.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29586676/pexels-photo-29586676.jpeg', 'FAK-Img-29586676.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/30004063/pexels-photo-30004063.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Smooth blue and purple abstract geometric shapes create a modern digital artwork." onclick="openModal('https://images.pexels.com/photos/30004063/pexels-photo-30004063.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/30004063/pexels-photo-30004063.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/30004063/pexels-photo-30004063.jpeg', 'FAK-Img-30004063.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29419772/pexels-photo-29419772.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Colorful abstract 3D design featuring vivid neon hues and geometric shapes." onclick="openModal('https://images.pexels.com/photos/29419772/pexels-photo-29419772.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29419772/pexels-photo-29419772.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29419772/pexels-photo-29419772.jpeg', 'FAK-Img-29419772.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/13835514/pexels-photo-13835514.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="An artistic view of abstract fabric waves in red and black, conveying movement and fluidity." onclick="openModal('https://images.pexels.com/photos/13835514/pexels-photo-13835514.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Marcin Jozwiak</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/13835514/pexels-photo-13835514.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/13835514/pexels-photo-13835514.jpeg', 'FAK-Img-13835514.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/28648054/pexels-photo-28648054.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Colorful abstract art featuring swirling green smoke on a dark background, perfect for wallpapers." onclick="openModal('https://images.pexels.com/photos/28648054/pexels-photo-28648054.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/28648054/pexels-photo-28648054.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/28648054/pexels-photo-28648054.jpeg', 'FAK-Img-28648054.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/30018094/pexels-photo-30018094.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Abstract 3D rendering of red fluid waves creating a dynamic texture." onclick="openModal('https://images.pexels.com/photos/30018094/pexels-photo-30018094.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/30018094/pexels-photo-30018094.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/30018094/pexels-photo-30018094.jpeg', 'FAK-Img-30018094.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29708303/pexels-photo-29708303.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Abstract dynamic gradient background in shades of pink and purple with smooth curves." onclick="openModal('https://images.pexels.com/photos/29708303/pexels-photo-29708303.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29708303/pexels-photo-29708303.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29708303/pexels-photo-29708303.jpeg', 'FAK-Img-29708303.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29612111/pexels-photo-29612111.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Colorful abstract 3D wave design in purple and red hues, perfect for modern digital art projects." onclick="openModal('https://images.pexels.com/photos/29612111/pexels-photo-29612111.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29612111/pexels-photo-29612111.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29612111/pexels-photo-29612111.jpeg', 'FAK-Img-29612111.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/31023733/pexels-photo-31023733.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Dynamic abstract artwork featuring vibrant colors and textures, creating a bold and modern expression." onclick="openModal('https://images.pexels.com/photos/31023733/pexels-photo-31023733.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/31023733/pexels-photo-31023733.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/31023733/pexels-photo-31023733.jpeg', 'FAK-Img-31023733.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/7135053/pexels-photo-7135053.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Colorful abstract gradient background perfect for creative design projects." onclick="openModal('https://images.pexels.com/photos/7135053/pexels-photo-7135053.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Codioful (formerly Gradienta)</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/7135053/pexels-photo-7135053.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/7135053/pexels-photo-7135053.jpeg', 'FAK-Img-7135053.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/29833484/pexels-photo-29833484.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Vibrant 3D abstract art with geometric shapes in gradient colors." onclick="openModal('https://images.pexels.com/photos/29833484/pexels-photo-29833484.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Steve A Johnson</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/29833484/pexels-photo-29833484.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/29833484/pexels-photo-29833484.jpeg', 'FAK-Img-29833484.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div><div class="photo-card">
+                        <img src="https://images.pexels.com/photos/31032753/pexels-photo-31032753.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" class="photo-img" loading="lazy" alt="Sleek abstract art with curved dark blue and black patterns, perfect for modern decor." onclick="openModal('https://images.pexels.com/photos/31032753/pexels-photo-31032753.jpeg')">
+                        <div class="card-overlay">
+                            <div class="photographer">Up Modern</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('https://images.pexels.com/photos/31032753/pexels-photo-31032753.jpeg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('https://images.pexels.com/photos/31032753/pexels-photo-31032753.jpeg', 'FAK-Img-31032753.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div></div>
+        
+        <div class="load-more-container" id="loadMoreContainer" style="display: block;">
+            <button class="load-more-btn" id="loadMoreBtn">Load More</button>
+        </div>
+    </main>
+
+    
+    <div class="modal" id="imageModal">
+        <span class="modal-close" id="closeModal">×</span>
+        <div class="modal-image-container">
+            <img src="" alt="" class="modal-img" id="modalImg">
+        </div>
+        <div class="modal-actions">
+            <button class="big-btn btn-share" id="modalShareBtn">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg>
+                Share
+            </button>
+            <button class="big-btn btn-download" id="modalDownloadBtn">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg>
+                Download
+            </button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Downloading...</div>
+
+    <footer>
+        <div style="margin-bottom: 5px;">Zeeshan Haider</div>
+        <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" style="color:var(--primary); text-decoration:none; font-weight:bold;">Join WhatsApp Channel</a>
+    </footer>
+
+    
+
+
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- CONFIG ---
+            const API_BASE_URL = 'https://img-search.fak-official.workers.dev/';
+            const PER_PAGE = 80; // Max Allowed by API
+
+            // --- STATE ---
+            let currentPage = 1;
+            let currentQuery = '';
+            let isFetching = false;
+            let currentDownloadUrl = '';
+            let currentShareUrl = '';
+
+            // --- DOM ---
+            const searchInput = document.getElementById('searchInput');
+            const searchButton = document.getElementById('searchButton');
+            const imageGrid = document.getElementById('imageGrid');
+            const loader = document.getElementById('loader');
+            const toast = document.getElementById('toast');
+            const loadMoreContainer = document.getElementById('loadMoreContainer');
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            
+            // Modal
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImg');
+            const closeModal = document.getElementById('closeModal');
+            const modalDownloadBtn = document.getElementById('modalDownloadBtn');
+            const modalShareBtn = document.getElementById('modalShareBtn');
+
+            // Sidebar
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            const toggleSidebar = document.getElementById('toggleSidebar');
+            const clearHistoryBtn = document.getElementById('clearHistory');
+            const historyList = document.getElementById('historyList');
+
+            // --- INIT ---
+            init();
+
+            function init() {
+                updateHistoryUI();
+                // Check Session Storage
+                const savedQuery = sessionStorage.getItem('imgLastQuery');
+                if(savedQuery) {
+                    searchInput.value = savedQuery;
+                    triggerSearch(savedQuery);
+                } else {
+                    triggerSearch('Abstract 4k');
+                }
+            }
+
+            // --- CORE SEARCH LOGIC ---
+
+            async function triggerSearch(query) {
+                if(!query) return;
+                
+                currentQuery = query;
+                currentPage = 1; // Reset page
+                imageGrid.innerHTML = ''; // Clear old results
+                loadMoreContainer.style.display = 'none';
+                
+                sessionStorage.setItem('imgLastQuery', query);
+                addToHistory(query);
+                
+                await fetchImages(query, currentPage);
+            }
+
+            async function fetchImages(query, page) {
+                if(isFetching) return;
+                isFetching = true;
+                loader.style.display = 'block';
+
+                const url = `${API_BASE_URL}?query=${encodeURIComponent(query)}&per_page=${PER_PAGE}&page=${page}`;
+
+                try {
+                    const response = await fetch(url);
+                    const data = await response.json();
+                    
+                    loader.style.display = 'none';
+                    isFetching = false;
+
+                    if (data.photos && data.photos.length > 0) {
+                        renderImages(data.photos);
+                        // Show Load More if we likely have more results
+                        if(data.photos.length >= PER_PAGE) {
+                            loadMoreContainer.style.display = 'block';
+                        } else {
+                            loadMoreContainer.style.display = 'none';
+                        }
+                    } else if (page === 1) {
+                        imageGrid.innerHTML = '<div style="color:#aaa; text-align:center; padding:50px; grid-column:1/-1;">No images found.</div>';
+                    }
+                } catch (error) {
+                    console.error(error);
+                    loader.style.display = 'none';
+                    isFetching = false;
+                    if(page === 1) imageGrid.innerHTML = '<div style="color:#f55; text-align:center; padding:50px; grid-column:1/-1;">Connection Error.</div>';
+                }
+            }
+
+            function renderImages(photos) {
+                photos.forEach(photo => {
+                    const previewUrl = photo.src.large2x;
+                    const originalUrl = photo.src.original;
+
+                    const card = document.createElement('div');
+                    card.className = 'photo-card';
+                    card.innerHTML = `
+                        <img src="${previewUrl}" class="photo-img" loading="lazy" alt="${photo.alt}" onclick="openModal('${originalUrl}')">
+                        <div class="card-overlay">
+                            <div class="photographer">${photo.photographer}</div>
+                            <div class="card-actions">
+                                <button class="icon-btn" onclick="triggerShare('${originalUrl}'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+                                </button>
+                                <button class="icon-btn" onclick="forceDownload('${originalUrl}', 'FAK-Img-${photo.id}.jpg'); event.stopPropagation();">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    imageGrid.appendChild(card);
+                });
+            }
+
+            // --- LOAD MORE ---
+            loadMoreBtn.addEventListener('click', () => {
+                currentPage++;
+                fetchImages(currentQuery, currentPage);
+            });
+
+            // --- HISTORY LOGIC ---
+            function getHistory() {
+                return JSON.parse(localStorage.getItem('fakImgHistory') || '[]');
+            }
+            function addToHistory(term) {
+                let history = getHistory();
+                history = history.filter(h => h.toLowerCase() !== term.toLowerCase());
+                history.unshift(term);
+                if(history.length > 20) history.pop();
+                localStorage.setItem('fakImgHistory', JSON.stringify(history));
+                updateHistoryUI();
+            }
+            function updateHistoryUI() {
+                const history = getHistory();
+                historyList.innerHTML = '';
+                history.forEach(term => {
+                    const item = document.createElement('div');
+                    item.className = 'history-item';
+                    item.innerHTML = `<span>${term}</span> <span>➜</span>`;
+                    item.onclick = () => {
+                        closeSidebarUI();
+                        searchInput.value = term;
+                        triggerSearch(term);
+                    };
+                    historyList.appendChild(item);
+                });
+            }
+            clearHistoryBtn.onclick = () => {
+                localStorage.removeItem('fakImgHistory');
+                updateHistoryUI();
+            };
+
+            // --- SIDEBAR UI ---
+            function openSidebarUI() { sidebar.classList.add('active'); overlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+            function closeSidebarUI() { sidebar.classList.remove('active'); overlay.classList.remove('active'); document.body.style.overflow = 'auto'; }
+            
+            toggleSidebar.onclick = openSidebarUI;
+            overlay.onclick = closeSidebarUI;
+
+            // --- MODAL & DOWNLOAD ---
+            window.openModal = (url) => {
+                modalImg.src = url;
+                currentDownloadUrl = url;
+                currentShareUrl = url;
+                modal.style.display = 'flex';
+                setTimeout(() => modal.classList.add('show'), 10);
+                document.body.style.overflow = 'hidden';
+            };
+            const hideModal = () => {
+                modal.classList.remove('show');
+                setTimeout(() => modal.style.display = 'none', 300);
+                document.body.style.overflow = 'auto';
+            };
+            closeModal.onclick = hideModal;
+            modal.onclick = (e) => { if (e.target === modal) hideModal(); };
+
+            window.forceDownload = async (url, filename) => {
+                showToast("Downloading...");
+                try {
+                    const response = await fetch(url);
+                    const blob = await response.blob();
+                    const blobUrl = window.URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = blobUrl;
+                    link.download = filename || 'image.jpg';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    window.URL.revokeObjectURL(blobUrl);
+                    showToast("Download Complete!");
+                } catch (err) {
+                    showToast("Download Failed.");
+                }
+            };
+
+            window.triggerShare = async (url) => {
+                if (navigator.share) {
+                    try { await navigator.share({ title: 'Image', url: url }); } catch (e) {}
+                } else {
+                    navigator.clipboard.writeText(url);
+                    showToast("Link Copied!");
+                }
+            };
+            
+            modalDownloadBtn.onclick = () => window.forceDownload(currentDownloadUrl, `FAK-Img-${Date.now()}.jpg`);
+            modalShareBtn.onclick = () => window.triggerShare(currentShareUrl);
+
+            // --- EVENT LISTENERS ---
+            searchButton.addEventListener('click', () => triggerSearch(searchInput.value.trim()));
+            searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') triggerSearch(searchInput.value.trim()); });
+            
+            function showToast(msg) {
+                toast.innerText = msg;
+                toast.style.display = 'block';
+                setTimeout(() => toast.style.display = 'none', 3000);
+            }
+
+        });
+    </script>
+<script defer="" src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;8d94ea1d617e4e40a584867065bfd8dd&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+</body></html>

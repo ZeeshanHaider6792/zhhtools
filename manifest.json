@@ -1,0 +1,23 @@
+{
+  "name": "ZHH Tools",
+  "short_name": "ZHH Tools",
+  "description": "A MultiTools Website For Everyone By Zeeshan Haider",
+  "start_url": "/",
+  "display": "standalone",
+  "id": "/",
+  "scope": "/",
+  "background_color": "#060811",
+  "theme_color": "#060811",
+  "icons": [
+    {
+      "src": "/icons/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

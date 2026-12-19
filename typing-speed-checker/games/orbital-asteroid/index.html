@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Orbital Asteroid Run — ZHH Typing Studio</title>
+  <link rel="stylesheet" href="../../shared/theme.css" />
+</head>
+<body>
+  <script src="../../shared/sound.js"></script>
+  <script src="../../shared/words.js"></script>
+  <script src="../../shared/game-engine.js"></script>
+  <script>
+    ZHH_GAME_ENGINE.mountSurvivalGame({
+      slug: "orbital-asteroid",
+      title: "Orbital Asteroid Run",
+      unit: "km",
+      unitLabel: "ORBIT",
+      soundType: "thruster",
+      intactLabel: "THRUSTERS 100%",
+      damagedLabel: "ENGINE OUT!",
+      damageCallout: "RIGHT THRUSTER ON FIRE — ASYMMETRIC DRIFT!",
+      defeatCallout: "HULL BREACHED!",
+      defeatTitle: "Lost In The Asteroid Belt",
+      defeatSub: "An orbital rock tore through your weakened hull.",
+      createScene(ctx, state) {
+        let shipY = 0; // -1 to 1
+        let shipVy = 0;
+        let shipPitch = 0;
+        let thrustPulse = 0;
+
+        let stars = [];
+        let asteroids = [];
+        let particles = [];
+        let debris = [];
+
+        for (let i = 0; i < 110; i++) {
+          stars.push({
+            x: Math.random(),
+            y: Math.random(),
+            r: 0.7 + Math.random() * 1.9,
+            layer: 0.3 + Math.random() * 1.2,
+            twinkle: Math.random() * Math.PI * 2
+          });
+        }
+
+        function makeAsteroid(xPos) {
+          const verts = [];
+          const count = 8 + Math.floor(Math.random() * 4);
+          const rad = 18 + Math.random() * 28;
+          for (let i = 0; i < count; i++) {
+            const a = (i / count) * Math.PI * 2;
+            const r = rad * (0.72 + Math.random() * 0.36);
+            verts.push({ x: Math.cos(a) * r, y: Math.sin(a) * r });
+          }
+          return {
+            x: xPos,
+            y: 0.12 + Math.random() * 0.76,
+            vx: -(140 + Math.random() * 190),
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 2.4,
+            rad,
+            verts
+          };
+        }
+
+        function seedAsteroids() {
+          asteroids = [];
+          for (let i = 0; i < 7; i++) {
+            asteroids.push(makeAsteroid(300 + i * 210));
+          }
+        }
+
+        function emitFireSmoke(x, y, count, isExplosion = false) {
+          for (let i = 0; i < count; i++) {
+            const a = isExplosion ? Math.random() * Math.PI * 2 : Math.PI + (Math.random() - 0.5) * 0.9;
+            const sp = isExplosion ? (70 + Math.random() * 240) : (90 + Math.random() * 120);
+            particles.push({
+              x, y,
+              vx: Math.cos(a) * sp,
+              vy: Math.sin(a) * sp,
+              r: isExplosion ? (3 + Math.random() * 6) : (4 + Math.random() * 6),
+              life: 0.4 + Math.random() * 0.5,
+              maxLife: 0.9,
+              color: Math.random() > 0.45 ? "#f97316" : (Math.random() > 0.5 ? "#fde047" : "#94a3b8")
+            });
+          }
+        }
+
+        seedAsteroids();
+
+        return {
+          reset() {
+            shipY = 0;
+            shipVy = 0;
+            shipPitch = 0;
+            thrustPulse = 0;
+            particles = [];
+            debris = [];
+            seedAsteroids();
+          },
+
+          onCorrect({ damaged }) {
+            thrustPulse = 1;
+            const sx = state.width * 0.3;
+            const sy = state.height * 0.5 + shipY * state.height * 0.22;
+            // Dodge maneuver + plasma exhaust sparks
+            shipVy += (shipY > 0 ? -1 : 1) * (damaged ? 0.9 : 1.15);
+            for (let i = 0; i < 6; i++) {
+              particles.push({
+                x: sx - 32, y: sy + (Math.random() - 0.5) * 14,
+                vx: -180 - Math.random() * 140,
+                vy: (Math.random() - 0.5) * 40,
+                r: 2.5 + Math.random() * 3,
+                life: 0.3,
+                maxLife: 0.3,
+                color: state.comboFire ? "#fb923c" : "#38bdf8"
+              });
+            }
+          },
+
+          onDamage() {
+            shipVy = 1.9;
+            const sx = state.width * 0.3;
+            const sy = state.height * 0.5 + shipY * state.height * 0.22;
+            emitFireSmoke(sx - 20, sy + 14, 28, true);
+          },
+
+          onDefeat() {
+            const sx = state.width * 0.3;
+            const sy = state.height * 0.5 + shipY * state.height * 0.22;
+            emitFireSmoke(sx, sy, 52, true);
+            debris = [];
+            for (let i = 0; i < 12; i++) {
+              const a = (i / 12) * Math.PI * 2 + Math.random() * 0.3;
+              const sp = 60 + Math.random() * 160;
+              debris.push({
+                x: sx, y: sy,
+                vx: Math.cos(a) * sp,
+                vy: Math.sin(a) * sp,
+                rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 8,
+                w: 8 + Math.random() * 14,
+                h: 5 + Math.random() * 8
+              });
+            }
+          },
+
+          update(dt) {
+            thrustPulse = Math.max(0, thrustPulse - dt * 4);
+            const speedBoost = 1 + thrustPulse * 1.4 + (state.comboFire ? 0.5 : 0);
+
+            for (const s of stars) {
+              s.x -= dt * 0.08 * s.layer * speedBoost;
+              if (s.x < -0.02) { s.x = 1.02; s.y = Math.random(); }
+            }
+
+            const sx = state.width * 0.3;
+            const sy = state.height * 0.5 + shipY * state.height * 0.22;
+
+            for (let i = 0; i < asteroids.length; i++) {
+              const a = asteroids[i];
+              a.x += a.vx * speedBoost * dt;
+              a.rot += a.vrot * dt;
+              // Keep asteroids gliding dramatically around the ship's lane
+              const ay = a.y * state.height;
+              if (state.status !== "defeated" && Math.abs(a.x - sx) < 95 && Math.abs(ay - sy) < a.rad + 42) {
+                a.y += (ay >= sy ? 0.45 : -0.45) * dt;
+              }
+              if (a.x < -80) {
+                asteroids[i] = makeAsteroid(state.width + 60 + Math.random() * 180);
+              }
+            }
+
+            if (state.status === "damaged") {
+              // Asymmetric single-engine thrust torque makes craft wobble & spin-drift!
+              const torque = Math.sin(state.time * 4.4) * 3.8 + Math.cos(state.time * 7.2) * 1.9;
+              shipVy += (-7.5 * shipY - 1.2 * shipVy + torque) * dt;
+              shipY = Math.max(-0.95, Math.min(0.95, shipY + shipVy * dt));
+              shipPitch = shipVy * 0.24 + Math.sin(state.time * 9) * 0.22;
+
+              if (Math.random() < dt * 26) {
+                emitFireSmoke(sx - 24, sy + 14, 2, false);
+              }
+            } else if (state.status !== "defeated") {
+              shipVy += (-11 * shipY - 3.6 * shipVy) * dt;
+              shipY = Math.max(-0.85, Math.min(0.85, shipY + shipVy * dt));
+              shipPitch = shipVy * 0.18;
+            } else {
+              for (const d of debris) {
+                d.x += d.vx * dt;
+                d.y += d.vy * dt;
+                d.rot += d.vrot * dt;
+              }
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+              const p = particles[i];
+              p.x += p.vx * dt;
+              p.y += p.vy * dt;
+              p.life -= dt;
+              if (p.life <= 0) particles.splice(i, 1);
+            }
+          },
+
+          render(ctx, W, H) {
+            // 1. Deep Cosmic Nebula Space
+            const bg = ctx.createLinearGradient(0, 0, W, H);
+            bg.addColorStop(0, "#050714");
+            bg.addColorStop(0.5, "#111032");
+            bg.addColorStop(1, "#071326");
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, W, H);
+
+            // Soft Nebula Clouds
+            const neb1 = ctx.createRadialGradient(W * 0.72, H * 0.28, 12, W * 0.72, H * 0.28, W * 0.45);
+            neb1.addColorStop(0, "rgba(129, 140, 248, 0.26)");
+            neb1.addColorStop(1, "rgba(129, 140, 248, 0)");
+            ctx.fillStyle = neb1;
+            ctx.fillRect(0, 0, W, H);
+
+            // Curved Planetary Atmosphere Horizon at Bottom
+            const planetR = W * 1.15;
+            const planetGrad = ctx.createRadialGradient(W * 0.5, H + planetR * 0.88, planetR * 0.85, W * 0.5, H + planetR * 0.88, planetR * 1.04);
+            planetGrad.addColorStop(0, "#0b1a3d");
+            planetGrad.addColorStop(0.82, "#1d4ed8");
+            planetGrad.addColorStop(0.95, "rgba(56, 189, 248, 0.65)");
+            planetGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
+            ctx.fillStyle = planetGrad;
+            ctx.fillRect(0, H * 0.58, W, H * 0.42);
+
+            // Parallax Twinkling Starfield
+            for (const s of stars) {
+              const a = 0.4 + 0.5 * Math.sin(state.time * 3 + s.twinkle);
+              ctx.fillStyle = `rgba(224, 242, 254, ${a})`;
+              ctx.beginPath();
+              ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            // 2. Sculpted Tumbling Asteroids
+            for (const a of asteroids) {
+              ctx.save();
+              ctx.translate(a.x, a.y * H);
+              ctx.rotate(a.rot);
+              const rockG = ctx.createLinearGradient(-a.rad, -a.rad, a.rad, a.rad);
+              rockG.addColorStop(0, "#64748b");
+              rockG.addColorStop(0.55, "#334155");
+              rockG.addColorStop(1, "#0f172a");
+              ctx.fillStyle = rockG;
+              ctx.beginPath();
+              a.verts.forEach((v, idx) => idx === 0 ? ctx.moveTo(v.x, v.y) : ctx.lineTo(v.x, v.y));
+              ctx.closePath();
+              ctx.fill();
+              ctx.strokeStyle = "rgba(148, 163, 184, 0.4)";
+              ctx.lineWidth = 1.6;
+              ctx.stroke();
+              // Crater detail
+              ctx.fillStyle = "rgba(15, 23, 42, 0.45)";
+              ctx.beginPath(); ctx.arc(a.rad * 0.22, -a.rad * 0.15, a.rad * 0.22, 0, Math.PI * 2); ctx.fill();
+              ctx.restore();
+            }
+
+            // 3. Sleek Orbital Interceptor Craft (or floating debris on defeat)
+            const sx = W * 0.3;
+            const sy = H * 0.5 + shipY * H * 0.22;
+            const isDamaged = state.status === "damaged";
+            const isDefeated = state.status === "defeated";
+
+            if (!isDefeated) {
+              ctx.save();
+              ctx.translate(sx, sy);
+              ctx.rotate(shipPitch);
+
+              // Top Plasma Thruster Flame (Always working)
+              const fLen = 22 + thrustPulse * 34 + Math.sin(state.time * 40) * 6;
+              ctx.fillStyle = state.comboFire ? "#fb923c" : "#38bdf8";
+              ctx.beginPath();
+              ctx.moveTo(-28, -14); ctx.lineTo(-28 - fLen, -10); ctx.lineTo(-28, -6);
+              ctx.closePath();
+              ctx.fill();
+
+              // Bottom Plasma Thruster (HEALTHY vs SPARKING/OUT!)
+              if (!isDamaged) {
+                ctx.beginPath();
+                ctx.moveTo(-28, 6); ctx.lineTo(-28 - fLen, 10); ctx.lineTo(-28, 14);
+                ctx.closePath();
+                ctx.fill();
+              } else {
+                // Flickering damaged fire sputter
+                ctx.fillStyle = "#f97316";
+                ctx.beginPath();
+                ctx.arc(-28, 10, 5 + Math.random() * 4, 0, Math.PI * 2);
+                ctx.fill();
+              }
+
+              // Swept Wings
+              ctx.fillStyle = "#475569";
+              ctx.beginPath();
+              ctx.moveTo(-24, -4); ctx.lineTo(-34, -30); ctx.lineTo(8, -10);
+              ctx.moveTo(-24, 4);  ctx.lineTo(-34, 30);  ctx.lineTo(8, 10);
+              ctx.fill();
+
+              // Main Sleek Aerodynamic Fuselage
+              const hullG = ctx.createLinearGradient(0, -16, 0, 16);
+              hullG.addColorStop(0, "#f8fafc");
+              hullG.addColorStop(0.55, "#cbd5e1");
+              hullG.addColorStop(1, "#64748b");
+              ctx.fillStyle = hullG;
+              ctx.beginPath();
+              ctx.moveTo(42, 0);
+              ctx.quadraticCurveTo(18, -17, -28, -14);
+              ctx.lineTo(-28, 14);
+              ctx.quadraticCurveTo(18, 17, 42, 0);
+              ctx.closePath();
+              ctx.fill();
+
+              // Glowing Cyan Canopy
+              ctx.fillStyle = isDamaged ? "#fb7185" : "#38bdf8";
+              ctx.shadowColor = isDamaged ? "#fb7185" : "#38bdf8";
+              ctx.shadowBlur = 12;
+              ctx.beginPath();
+              ctx.ellipse(10, 0, 15, 6.5, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.shadowBlur = 0;
+
+              ctx.restore();
+            } else {
+              // Zero-G Shattered Hull Debris
+              for (const d of debris) {
+                ctx.save();
+                ctx.translate(d.x, d.y);
+                ctx.rotate(d.rot);
+                ctx.fillStyle = "#cbd5e1";
+                ctx.fillRect(-d.w * 0.5, -d.h * 0.5, d.w, d.h);
+                ctx.restore();
+              }
+            }
+
+            // 4. Exhaust / Explosion / Fire Particles
+            for (const p of particles) {
+              ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+              ctx.fillStyle = p.color;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+          }
+        };
+      }
+    });
+  </script>
+</body>
+</html>

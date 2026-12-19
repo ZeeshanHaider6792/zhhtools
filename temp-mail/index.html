@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07070b">
+<title>ZHH T-Mail | Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070b;--tx:#f5f5f7;--mu:rgba(245,245,247,.56);--ln:rgba(255,255,255,.09);--gl:rgba(255,255,255,.045);--ac:#7c8cff;--ac2:#c084fc;--ok:#34d399;--er:#fb7185;--sp:cubic-bezier(.2,1.25,.3,1);--ease:cubic-bezier(.22,1,.36,1);--ui:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);font:400 15px/1.5 var(--ui);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.5;will-change:transform}
+.bg i:nth-child(1){width:640px;height:640px;left:-12%;top:-18%;background:#4f46e5;animation:d1 22s ease-in-out infinite alternate}
+.bg i:nth-child(2){width:560px;height:560px;right:-10%;top:8%;background:#0ea5e9;opacity:.32;animation:d2 26s ease-in-out infinite alternate}
+.bg i:nth-child(3){width:620px;height:620px;left:30%;bottom:-30%;background:#a855f7;opacity:.34;animation:d3 30s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(180px,120px) scale(1.15)}}@keyframes d2{to{transform:translate(-160px,160px) scale(.9)}}@keyframes d3{to{transform:translate(-200px,-90px) scale(1.2)}}
+.bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:56px 56px;-webkit-mask:radial-gradient(ellipse 70% 60% at 50% 30%,#000,transparent 75%);mask:radial-gradient(ellipse 70% 60% at 50% 30%,#000,transparent 75%);animation:gm 14s linear infinite}
+@keyframes gm{to{background-position:56px 56px}}
+#ld{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;place-items:center;transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+#ld.out{opacity:0;transform:scale(1.06);filter:blur(16px);pointer-events:none}
+.lw{text-align:center;width:min(300px,80vw)}
+.mark{width:84px;height:84px;margin:0 auto 26px;position:relative;display:grid;place-items:center}
+.mark svg.r{position:absolute;inset:0;transform:rotate(-90deg)}
+.mark circle{fill:none;stroke-width:2.5}
+.mark .t{stroke:var(--ln)}.mark .f{stroke:url(#gr);stroke-linecap:round;stroke-dasharray:239;stroke-dashoffset:239;transition:stroke-dashoffset .8s var(--ease)}
+.lg{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,var(--ac),var(--ac2));display:grid;place-items:center;box-shadow:0 10px 40px -6px rgba(124,140,255,.7);animation:br 2.4s ease-in-out infinite}
+.lg svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes br{50%{transform:scale(1.08)}}
+#lp{font-size:13px;color:var(--mu);margin-top:6px;min-height:20px;transition:opacity .25s}
+.lw h2{font-size:20px;font-weight:600;letter-spacing:-.02em}
+#lr{display:none;margin-top:18px}
+main{position:relative;z-index:2;max-width:1060px;margin:0 auto;padding:18px 20px 40px}
+nav{display:flex;align-items:center;justify-content:space-between;height:52px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em}
+.logo .lg{width:30px;height:30px;border-radius:10px;animation:none;box-shadow:0 6px 20px -4px rgba(124,140,255,.6)}.logo .lg svg{width:16px;height:16px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:var(--gl);border:1px solid var(--ln);font-size:12.5px;color:var(--mu);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:rp 2s infinite}
+.pill.off i{background:var(--er);animation:none}
+@keyframes rp{70%{box-shadow:0 0 0 8px transparent}}
+.hero{text-align:center;padding:clamp(38px,8vw,78px) 0 34px}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:99px;border:1px solid var(--ln);background:var(--gl);font-size:13px;color:var(--mu);margin-bottom:22px}
+.badge b{font-weight:500;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(40px,7.4vw,78px);font-weight:600;letter-spacing:-.045em;line-height:1.02}
+h1 .w{display:inline-block;margin:0 .13em;opacity:0;transform:translateY(24px);filter:blur(12px)}
+h1 .g{background:linear-gradient(100deg,#fff 10%,var(--ac) 55%,var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:520px;margin:20px auto 0;color:var(--mu);font-size:clamp(15px,2vw,18px)}
+.rv{opacity:0;transform:translateY(26px) scale(.985);filter:blur(8px)}
+body.go .w{animation:rv 1s var(--ease) forwards}
+body.go .rv{animation:rv 1.1s var(--ease) forwards}
+@keyframes rv{to{opacity:1;transform:none;filter:none}}
+.card{position:relative;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--ln);backdrop-filter:blur(30px) saturate(150%);-webkit-backdrop-filter:blur(30px) saturate(150%);box-shadow:0 40px 90px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12);overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.075),transparent 45%);transition:opacity .4s}
+.addr{display:flex;align-items:center;gap:16px;padding:18px 20px;flex-wrap:wrap}
+.ad{flex:1;min-width:240px}
+.ad small{display:block;font-size:12px;color:var(--mu);margin-bottom:4px}
+#ad{font:500 clamp(17px,3.2vw,26px)/1.2 var(--mono);letter-spacing:-.02em;word-break:break-all;transition:opacity .3s,transform .5s var(--ease),filter .3s}
+#ad.sw{opacity:0;transform:translateY(10px);filter:blur(8px)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--ln);background:var(--gl);cursor:pointer;font-weight:500;font-size:14px;transition:transform .35s var(--sp),background .25s,border-color .25s,box-shadow .3s}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18);transform:translateY(-1px)}
+.btn:active{transform:scale(.94)}
+.btn.p{background:#fff;color:#0a0a0f;border-color:#fff;box-shadow:0 8px 30px -8px rgba(255,255,255,.4)}
+.btn.p:hover{background:#fff;box-shadow:0 12px 36px -6px rgba(255,255,255,.55)}
+.btn.sp svg{animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.pg{height:2px;background:var(--ln);position:relative}.pg i{position:absolute;inset:0;transform-origin:left;background:linear-gradient(90deg,var(--ac),var(--ac2));transform:scaleX(0)}
+.app{margin-top:16px;display:grid;grid-template-columns:minmax(300px,380px) 1fr;height:min(600px,72vh)}
+.lst{border-right:1px solid var(--ln);display:flex;flex-direction:column;min-height:0}
+.lh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--ln);font-weight:600}
+#cn{min-width:26px;height:24px;padding:0 8px;border-radius:99px;background:rgba(124,140,255,.16);color:#aab4ff;font-size:12.5px;display:grid;place-items:center;transition:transform .45s var(--sp)}
+#cn.pop{transform:scale(1.35)}
+#ls{overflow:auto;flex:1;overscroll-behavior:contain}
+.m{display:flex;gap:12px;padding:14px 18px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.05);position:relative;opacity:0;transform:translateY(14px);animation:rv .6s var(--ease) forwards;transition:background .2s}
+.m:hover{background:rgba(255,255,255,.04)}.m.on{background:rgba(124,140,255,.1)}
+.m.on::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:linear-gradient(var(--ac),var(--ac2))}
+.m.nw .av::after{content:"";position:absolute;right:-2px;top:-2px;width:11px;height:11px;border-radius:50%;background:var(--ac);border:2px solid #0d0d14}
+.av{position:relative;flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:600;font-size:15px}
+.mb{min-width:0;flex:1}.mt{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mu)}
+.mt b{font-size:14px;font-weight:600;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ms{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mp{font-size:12.5px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.em{height:100%;display:grid;place-items:center;text-align:center;color:var(--mu);padding:30px}
+.em .ico{width:60px;height:60px;border-radius:18px;margin:0 auto 16px;display:grid;place-items:center;background:var(--gl);border:1px solid var(--ln);animation:fy 4s ease-in-out infinite}
+.em svg{width:26px;height:26px;stroke:var(--ac);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@keyframes fy{50%{transform:translateY(-8px)}}
+.em h3{color:var(--tx);font-weight:600;font-size:16px;margin-bottom:4px}
+.sk{display:flex;gap:12px;padding:16px 18px}.sk i{border-radius:10px;background:linear-gradient(90deg,var(--gl) 20%,rgba(255,255,255,.1) 50%,var(--gl) 80%);background-size:300% 100%;animation:shm 1.3s linear infinite}
+.sk i:first-child{width:40px;height:40px}.sk div{flex:1;display:grid;gap:8px}.sk div i{height:11px}.sk div i:last-child{width:60%}
+@keyframes shm{to{background-position:-300% 0}}
+.rd{display:flex;flex-direction:column;min-height:0;position:relative}
+.rh{padding:20px 24px;border-bottom:1px solid var(--ln);display:none;gap:12px;align-items:flex-start}
+.rd.has .rh{display:flex}.rd.has .em{display:none}
+#rs{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.25}#ri{font-size:13px;color:var(--mu);margin-top:4px;word-break:break-all}
+.x{display:none;margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--ln);background:var(--gl);cursor:pointer}
+#rb{flex:1;margin:0;display:none;background:#fff;min-height:0}.rd.has #rb{display:block;animation:rv .5s var(--ease)}
+#rb iframe{width:100%;height:100%;border:0;display:block}
+footer{text-align:center;margin-top:40px;font-size:13.5px;color:var(--mu);line-height:1.9}
+footer a{color:var(--tx);text-decoration:none;border-bottom:1px solid var(--ln);transition:border-color .2s}footer a:hover{border-color:var(--ac)}
+@media(max-width:860px){.app{grid-template-columns:1fr;height:min(600px,74vh)}.lst{border:0}
+.rd{position:fixed;inset:0;z-index:150;background:#0b0b12;transform:translateY(100%);transition:transform .6s var(--ease)}.rd.open{transform:none}
+.rd .rh{display:flex;padding-top:calc(env(safe-area-inset-top) + 16px)}.rd.has .em,.rd .em{display:none}#rb{display:block}.x{display:block}.acts{width:100%}.btn{flex:1;justify-content:center}}
+.nt{position:fixed;z-index:400;display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border-radius:22px;background:rgba(22,22,30,.74);backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px -14px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.1);overflow:hidden;max-width:calc(100vw - 24px)}
+.nt .ic{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,var(--ac),var(--ac2))}
+.nt.ok .ic{background:linear-gradient(145deg,#34d399,#22d3ee)}.nt.er .ic{background:linear-gradient(145deg,#fb7185,#f43f5e)}
+.nt .ic svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.nt b{display:block;font-weight:600;font-size:14px;line-height:1.3;white-space:nowrap}.nt span{display:block;font-size:12.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.nt .tx{min-width:0}
+.nt::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));transform-origin:left;animation:bar var(--d,3s) linear forwards}
+@keyframes bar{to{transform:scaleX(0)}}
+.k-island{top:calc(env(safe-area-inset-top) + 10px);left:50%;background:#000;border-radius:99px;padding:8px;animation:isl 3.4s cubic-bezier(.3,1.2,.4,1) forwards}.k-island::after{display:none}
+.k-island .tx{opacity:0;animation:fi .4s .7s forwards}.k-island .ic svg path{stroke-dasharray:26;stroke-dashoffset:26;animation:dr .5s .5s forwards}
+@keyframes isl{0%{transform:translate(-50%,-40px) scale(.4);width:52px;opacity:0}12%{transform:translate(-50%,0) scale(1);width:52px;opacity:1}30%,84%{transform:translate(-50%,0);width:min(300px,92vw);opacity:1}100%{transform:translate(-50%,-20px) scale(.6);width:52px;opacity:0}}
+@keyframes fi{to{opacity:1}}@keyframes dr{to{stroke-dashoffset:0}}
+.k-ban{top:calc(env(safe-area-inset-top) + 12px);left:50%;width:min(400px,calc(100vw - 24px));animation:ban .95s cubic-bezier(.2,1.5,.3,1) forwards}
+.k-ban .ic svg{animation:wob 1s .55s ease}.k-ban.out{animation:banx .5s cubic-bezier(.6,0,.9,.4) forwards}
+@keyframes ban{from{transform:translate(-50%,-170%) scale(.88)}to{transform:translate(-50%,0)}}@keyframes banx{to{transform:translate(-50%,-180%) scale(.9);opacity:0}}
+@keyframes wob{0%,100%{transform:rotate(0)}20%{transform:rotate(-18deg)}40%{transform:rotate(15deg)}60%{transform:rotate(-9deg)}80%{transform:rotate(5deg)}}
+.k-pop{bottom:calc(env(safe-area-inset-bottom) + 26px);left:50%;animation:pop .7s var(--sp) forwards}.k-pop.out{animation:popx .4s ease-in forwards}
+@keyframes pop{from{opacity:0;transform:translate(-50%,46px) scale(.6);filter:blur(14px)}to{opacity:1;transform:translate(-50%,0);filter:none}}@keyframes popx{to{opacity:0;transform:translate(-50%,24px) scale(.92);filter:blur(10px)}}
+.k-sl{top:72px;right:14px;width:min(340px,calc(100vw - 28px));animation:sl .9s cubic-bezier(.2,1.6,.35,1) forwards}.k-sl.out{animation:slx .45s ease-in forwards}
+@keyframes sl{from{transform:translateX(130%) rotate(5deg)}to{transform:none}}@keyframes slx{to{transform:translateX(130%) rotate(4deg);opacity:0}}
+.k-fl{top:calc(env(safe-area-inset-top) + 12px);left:50%;transform-origin:top center;animation:fl .8s var(--sp) forwards}.k-fl.out{animation:flx .4s ease-in forwards}
+@keyframes fl{from{opacity:0;transform:translateX(-50%) perspective(700px) rotateX(-95deg)}to{opacity:1;transform:translateX(-50%) perspective(700px) rotateX(0)}}@keyframes flx{to{opacity:0;transform:translateX(-50%) perspective(700px) rotateX(95deg)}}
+.k-er{top:calc(env(safe-area-inset-top) + 12px);left:50%;width:min(380px,calc(100vw - 24px));border-color:rgba(251,113,133,.45);box-shadow:0 0 50px -8px rgba(244,63,94,.5),0 24px 60px -14px #000;animation:erin .5s var(--ease) forwards,shk .55s .5s}.k-er.out{animation:banx .4s ease-in forwards}
+.k-er::after{background:var(--er)}
+@keyframes erin{from{opacity:0;transform:translate(-50%,-100%)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes shk{0%,100%{transform:translate(-50%,0)}15%{transform:translate(calc(-50% - 12px),0)}30%{transform:translate(calc(-50% + 10px),0)}45%{transform:translate(calc(-50% - 8px),0)}60%{transform:translate(calc(-50% + 6px),0)}75%{transform:translate(calc(-50% - 3px),0)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/temp-mail.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/temp-mail.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/temp-mail.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+
+<div id="ld"><div class="lw">
+  <div class="mark"><svg class="r" viewBox="0 0 84 84"><defs><linearGradient id="gr"><stop offset="0" stop-color="#7c8cff"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs><circle class="t" cx="42" cy="42" r="38"/><circle class="f" id="lf" cx="42" cy="42" r="38"/></svg><div class="lg"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 9 6 9-6"/></svg></div></div>
+  <h2>ZHH T-Mail</h2><div id="lp">Starting…</div>
+  <div id="lr"><button class="btn p" id="lb">Try again</button></div>
+</div></div>
+
+<main>
+  <nav><div class="logo"><div class="lg"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 9 6 9-6"/></svg></div>ZHH T-Mail</div><div class="pill" id="lv"><i></i><span id="lt">Connecting</span></div></nav>
+
+  <section class="hero">
+    <div class="badge rv" style="animation-delay:.05s"><b>New</b> Private inbox, ready in a second</div>
+    <h1 id="h1"></h1>
+    <p class="sub rv" style="animation-delay:.5s">A disposable address with a live inbox. No sign-up, no tracking — just open and receive.</p>
+  </section>
+
+  <section class="card rv" id="c1" style="animation-delay:.7s">
+    <div class="addr">
+      <div class="ad"><small>Your temporary address</small><div id="ad">—</div></div>
+      <div class="acts">
+        <button class="btn p" id="bc"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h9"/></svg>Copy</button>
+        <button class="btn" id="br"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Refresh</button>
+        <button class="btn" id="bn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New</button>
+      </div>
+    </div>
+    <div class="pg"><i id="pb"></i></div>
+  </section>
+
+  <section class="card app rv" id="c2" style="animation-delay:.9s">
+    <div class="lst"><div class="lh"><span>Inbox</span><span id="cn">0</span></div><div id="ls"></div></div>
+    <div class="rd" id="rd">
+      <div class="em"><div><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM4 16l4 4h8l4-4"/></svg></div><h3>Select a message</h3><p>Pick an email to read it here.</p></div></div>
+      <div class="rh"><div><div id="rs"></div><div id="ri"></div></div><button class="x" id="rx" aria-label="Close">✕</button></div>
+      <div id="rb"></div>
+    </div>
+  </section>
+
+  <footer>Developed by <b style="color:var(--tx);font-weight:600">Zeeshan Haider</b> · Part of the <a href="https://zhhtools.pages.dev" target="_blank" rel="noopener">ZHHTools</a> toolkit</footer>
+</main>
+
+<script>
+(()=>{
+'use strict';
+// 🚀 100% DIRECT TEMP-MAIL.IO API (NO WORKERS NEEDED)
+const BASE = 'https://api.internal.temp-mail.io/api/v3';
+const HDRS = {
+  'Content-Type': 'application/json',
+  'application-name': 'web',
+  'application-version': '4.0.0',
+  'x-cors-header': 'iaWg3pchvFx48fY'
+};
+const EVERY = 5;
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const S = { addr: '', token: '', seen: new Set(), msgs: [], t: EVERY, busy: false, first: true, gen: 0, sel: null };
+const IC={mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 9 6 9-6"/>',ok:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',bell:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/>',plus:'<path d="M12 5v14M5 12h14"/>',warn:'<path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/>',sync:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>'};
+
+$('h1').innerHTML='<span class="w">Temporary</span><span class="w">email,</span><br><span class="w g">instantly.</span>'.replace(/class="w/g,(m,i)=>m);
+[...document.querySelectorAll('#h1 .w')].forEach((e,i)=>e.style.animationDelay=(.15+i*.14)+'s');
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+
+const K={island:'k-island',ban:'k-ban',pop:'k-pop',sl:'k-sl',fl:'k-fl',er:'k-er'};
+function note(kind,title,msg,ico,type='',ms=3600){
+  document.querySelectorAll('.'+K[kind]).forEach(e=>e.remove());
+  const e=document.createElement('div');e.className='nt '+K[kind]+' '+type;e.style.setProperty('--d',ms+'ms');
+  e.innerHTML=`<div class="ic"><svg viewBox="0 0 24 24">${IC[ico]}</svg></div><div class="tx"><b>${esc(title)}</b><span>${esc(msg)}</span></div>`;
+  document.body.appendChild(e);
+  if(kind==='island'){setTimeout(()=>e.remove(),3500);return}
+  const kill=()=>{if(e._k)return;e._k=1;e.classList.add('out');setTimeout(()=>e.remove(),520)};
+  e.onclick=kill;setTimeout(kill,ms);
+}
+
+function when(d){if(!d)return'';const x=/^\d+$/.test(String(d))?new Date(+d<1e12?+d*1000:+d):new Date(d);if(isNaN(x))return String(d).slice(0,20);const s=(Date.now()-x)/1e3;if(s<60)return'now';if(s<3600)return Math.floor(s/60)+'m';if(s<86400)return Math.floor(s/3600)+'h';return x.toLocaleDateString(undefined,{month:'short',day:'numeric'})}
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+const strip=h=>String(h).replace(/<(style|script|head)[\s\S]*?<\/\1>/gi,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+
+const EMPTY=`<div class="em"><div><div class="ico"><svg viewBox="0 0 24 24">${IC.mail}</svg></div><h3>Waiting for emails</h3><p>New messages show up here automatically.</p></div></div>`;
+const SK=Array(5).fill('<div class="sk"><i></i><div><i></i><i></i></div></div>').join('');
+
+function render(nw=new Set()){
+  $('cn').textContent!=S.msgs.length&&($('cn').classList.add('pop'),setTimeout(()=>$('cn').classList.remove('pop'),350));$('cn').textContent=S.msgs.length;
+  if(!S.msgs.length){$('ls').innerHTML=EMPTY;return}$('ls').innerHTML=S.msgs.map((m,i)=>{const h=hue(m.sender||'A');return`<div class="m ${nw.has(m.id)?'nw':''} ${S.sel===m.id?'on':''}" data-i="${i}" style="animation-delay:${Math.min(i,8)*.05}s"><div class="av" style="background:hsl(${h} 70% 55%/.18);color:hsl(${h} 90% 75%)">${esc((m.sender[0]||'?').toUpperCase())}</div><div class="mb"><div class="mt"><b>${esc(m.sender)}</b><span>${esc(when(m.date))}</span></div><div class="ms">${esc(m.subject)}</div><div class="mp">${esc(strip(m.raw).slice(0,120)||'Open to read')}</div></div></div>`}).join('');
+}
+
+$('ls').addEventListener('click',e=>{const el=e.target.closest('.m');if(el)open(S.msgs[+el.dataset.i])});
+
+async function open(m){
+  if(!m)return; S.sel=m.id; render();
+  $('rs').textContent=m.subject; $('ri').textContent=`From ${m.sender}${m.date?' · '+when(m.date):''}`;
+  const rd=$('rd'); rd.classList.add('has','open');$('rb').innerHTML='';
+  
+  let raw = m.raw || "";
+  if (!m.has) {
+    try {
+      const res = await fetch(`${BASE}/message/${m.id}`, { headers: HDRS });
+      if(res.ok){
+        const data = await res.json();
+        raw = data.body_html || data.body_text || "(No Content)";
+        m.has = true; 
+        m.raw = raw;
+      }
+    } catch (e) {
+      raw = "Could not load message body.";
+    }
+  }
+  if(S.sel!==m.id)return;
+  
+  const html=/<(html|body|div|p|table|br|a|span|img|h\d)\b/i.test(raw)?raw:`<pre style="white-space:pre-wrap;font:15px/1.6 system-ui;margin:0">${esc(raw)}</pre>`;
+  const f=document.createElement('iframe');f.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox');
+  f.srcdoc=`<!doctype html><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;padding:20px;font:15px/1.6 system-ui,sans-serif;color:#111;word-break:break-word}img{max-width:100%;height:auto}</style>${html}`;
+  $('rb').appendChild(f);
+}
+
+$('rx').onclick=()=>$('rd').classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')$('rd').classList.remove('open')});
+
+const live=(ok,t)=>{$('lv').classList.toggle('off',!ok);$('lt').textContent=t};
+
+async function poll(manual){
+  if(S.busy||!S.addr)return; S.busy=true; const g=S.gen, b=$('br'); manual&&b.classList.add('sp');
+  try{
+    const res = await fetch(`${BASE}/email/${S.addr}/messages`, { headers: HDRS });
+    if(g!==S.gen) return;
+    
+    let list = [];
+    if(res.ok){
+      const data = await res.json();
+      list = Array.isArray(data) ? data : [];
+    } else if(res.status === 404){
+      list = [];
+    } else {
+      throw new Error("Inbox fetch issue");
+    }
+    
+    const fresh = new Set();
+    const formatted = list.map(m => ({
+      id: m.id,
+      sender: m.from || "Unknown",
+      subject: m.subject || "(No Subject)",
+      date: m.created_at,
+      has: false,
+      raw: ""
+    }));
+
+    formatted.forEach(m => { 
+      if(!S.seen.has(m.id)){
+        S.seen.add(m.id);
+        if(!S.first) fresh.add(m.id);
+      } 
+    });
+    
+    S.msgs = formatted.map(m => {
+      const existing = S.msgs.find(old => old.id === m.id);
+      return existing ? existing : m;
+    });
+    
+    render(fresh);
+    
+    if (fresh.size) {
+      const n = S.msgs.find(m => fresh.has(m.id));
+      note('ban', fresh.size > 1 ? fresh.size + ' new messages' : n.sender, n.subject, 'bell', '', 5200);
+    } else if (manual) { 
+      note('fl', 'Inbox is up to date', 'No new messages yet', 'sync', '', 2600); 
+    }
+    
+    S.first = false; 
+    live(true, 'Live');
+  } catch(e) {
+    live(false, 'Offline');
+    manual && note('er', 'Connection problem', 'Could not reach server', 'warn', 'er', 4200);
+  } finally {
+    S.busy = false; b.classList.remove('sp');
+  }
+}
+
+setInterval(()=>{if(document.hidden||!S.addr)return;if(--S.t<=0){S.t=EVERY;poll()}$('pb').style.transition='none';$('pb').style.transform=`scaleX(${1-S.t/EVERY})`;requestAnimationFrame(()=>{$('pb').style.transition='transform 1s linear'})},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)S.t=1});
+
+async function gen(){
+  const res = await fetch(`${BASE}/email/new`, {
+    method: 'POST',
+    headers: HDRS,
+    body: JSON.stringify({ min_name_length: 8, max_name_length: 12 })
+  });
+  if(!res.ok) throw new Error("Could not generate email");
+  const data = await res.json();
+  if(!data.email) throw new Error("Invalid API response");
+  
+  S.gen++;
+  S.addr = data.email;
+  S.token = data.token || '';
+  S.seen = new Set();
+  S.msgs = [];
+  S.first = true;
+  S.t = EVERY;
+  S.sel = null;
+  $('rd').classList.remove('has','open');
+  return data.email;
+}
+
+const showAd=(a,an)=>{const e=$('ad');if(an){e.classList.add('sw');setTimeout(()=>{e.textContent=a;e.classList.remove('sw')},300)}else e.textContent=a};$('bc').onclick=async()=>{try{await navigator.clipboard.writeText(S.addr)}catch(_){const t=document.createElement('textarea');t.value=S.addr;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(__){}t.remove()}note('pop','Copied to clipboard',S.addr,'ok','ok',2400)};
+$('br').onclick=()=>{S.t=EVERY;poll(true)};$('bn').onclick=async()=>{const b=$('bn');b.classList.add('sp');$('ls').innerHTML=SK;
+  try{const a=await gen();showAd(a,true);note('sl','New address ready',a,'plus','',3800);await sleep(350);render();poll()}
+  catch(e){render();note('er','Could not create address',e.message,'warn','er',4200)}b.classList.remove('sp')};
+
+const P=p=>$('lf').style.strokeDashoffset=239*(1-p/100),L=t=>$('lp').textContent=t;
+async function boot(){
+  $('lr').style.display='none';P(10);L('Connecting to servers…');await sleep(600);
+  P(40);L('Generating your address…');
+  try{
+    const[a]=await Promise.all([gen(),sleep(1100)]);P(72);L('Opening your inbox…');showAd(a,false);
+    await Promise.all([poll(),sleep(700)]);P(100);L('Ready');await sleep(550);
+    $('ld').classList.add('out');document.body.classList.add('go');setTimeout(()=>$('ld').remove(),950);
+    setTimeout(()=>note('island','Inbox ready',a,'ok'),1300);
+  }catch(e){P(100);L('Could not connect — '+e.message);$('lr').style.display='block'}
+}
+$('lb').onclick=()=>{P(0);boot()};
+boot();
+})();
+</script>
+</body>
+</html>

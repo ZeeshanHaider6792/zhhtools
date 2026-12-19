@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ZHH HTML Encrypter — Encrypt HTML Code by Zeeshan Haider</title>
+<meta name="description" content="ZHH HTML Encrypter by Zeeshan Haider — strictly encrypt your HTML code with optional password protection. Code keeps working after encryption." />
+<meta name="author" content="Zeeshan Haider (Z-H-H)" />
+<meta property="og:title" content="ZHH HTML Encrypter" />
+<meta property="og:description" content="Strictly encrypt your HTML code — works perfectly after encryption. By Z-H-H." />
+<meta property="og:type" content="website" />
+<link rel="stylesheet" href="style.css" />
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/html-obfuscater.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/html-obfuscater.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/html-obfuscater.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <div class="brand-mark">Z·H·H</div>
+    <div class="brand-text">
+      <h1>ZHH HTML Encrypter</h1>
+      <p>by <strong>Zeeshan Haider</strong></p>
+    </div>
+  </div>
+  <a class="wa-btn" href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0012.04 0C5.5 0 .2 5.3.2 11.84c0 2.09.55 4.13 1.6 5.93L0 24l6.4-1.68a11.83 11.83 0 005.64 1.44h.01c6.54 0 11.84-5.3 11.84-11.84 0-3.16-1.23-6.13-3.37-8.44zM12.05 21.5h-.01a9.66 9.66 0 01-4.92-1.35l-.35-.21-3.8 1 .99-3.7-.23-.38a9.65 9.65 0 01-1.48-5.12c0-5.34 4.35-9.68 9.7-9.68a9.65 9.65 0 016.86 2.84 9.62 9.62 0 012.83 6.85c0 5.34-4.35 9.69-9.69 9.69zm5.31-7.25c-.29-.15-1.72-.85-1.99-.94-.27-.1-.46-.15-.66.15-.2.29-.76.94-.93 1.13-.17.2-.34.22-.63.07-.29-.15-1.23-.45-2.34-1.45-.86-.77-1.45-1.71-1.62-2-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.51-.07-.15-.66-1.6-.91-2.18-.24-.57-.48-.49-.66-.5l-.56-.01c-.2 0-.51.07-.78.37-.27.29-1.02 1-1.02 2.45 0 1.45 1.05 2.85 1.2 3.05.15.2 2.07 3.16 5.02 4.43.7.3 1.25.48 1.68.62.7.22 1.34.19 1.84.12.56-.08 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.27-.2-.56-.34z"/></svg>
+    Join WhatsApp Channel
+  </a>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <h2>Strict HTML Encryption — <span class="grad">Without Breaking Your Code</span></h2>
+    <p class="lede">Paste your HTML or upload a file. ZHH will strictly encrypt it, optionally with a password, and your page will still run perfectly in the browser.</p>
+  </section>
+
+  <section class="card">
+    <div class="tabs">
+      <button class="tab active" data-tab="paste">Paste HTML</button>
+      <button class="tab" data-tab="upload">Upload File</button>
+    </div>
+
+    <div class="tab-panel" id="panel-paste">
+      <label for="htmlInput" class="lbl">Your HTML code</label>
+      <textarea id="htmlInput" spellcheck="false" placeholder="<!DOCTYPE html>&#10;<html>...your code here...</html>"></textarea>
+    </div>
+
+    <div class="tab-panel hidden" id="panel-upload">
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept=".html,.htm,text/html" hidden />
+        <div class="dz-inner">
+          <div class="dz-icon">⬆</div>
+          <div class="dz-title">Click or drop your <strong>.html</strong> file here</div>
+          <div class="dz-sub" id="fileName">No file selected</div>
+        </div>
+      </label>
+    </div>
+
+    <div class="options">
+      <div class="opt">
+        <label class="lbl">Encryption mode</label>
+        <div class="seg">
+          <label><input type="radio" name="mode" value="strict" checked /> <span>Strict (no password)</span></label>
+          <label><input type="radio" name="mode" value="password" /> <span>Password protected</span></label>
+        </div>
+      </div>
+      <div class="opt" id="passwordWrap" style="display:none">
+        <label class="lbl" for="password">Password (optional)</label>
+        <input type="text" id="password" placeholder="Enter a password viewers must type to load the page" />
+        <small class="hint">When set, the page will prompt for this password before rendering.</small>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="encryptBtn" class="btn primary">🔒 Encrypt HTML</button>
+      <button id="clearBtn" class="btn ghost">Clear</button>
+    </div>
+  </section>
+
+  <section class="card output-card hidden" id="outputCard">
+    <div class="out-head">
+      <h3>Encrypted Output</h3>
+      <div class="out-actions">
+        <button id="copyBtn" class="btn">📋 Copy</button>
+        <button id="downloadBtn" class="btn primary">⬇ Download .html</button>
+      </div>
+    </div>
+    <textarea id="output" spellcheck="false" readonly></textarea>
+    <p class="hint" id="statusLine"></p>
+  </section>
+
+  <section class="features">
+    <div class="feat">
+      <div class="f-icon">🔐</div>
+      <h4>Strict Encryption</h4>
+      <p>Multi-layer obfuscation: hex + Base64 + character shifting wrapped in a self-decoding loader.</p>
+    </div>
+    <div class="feat">
+      <div class="f-icon">⚙️</div>
+      <h4>Still Works</h4>
+      <p>Your encrypted file is a complete, valid HTML document that decodes and renders in any browser.</p>
+    </div>
+    <div class="feat">
+      <div class="f-icon">🔑</div>
+      <h4>Optional Password</h4>
+      <p>Add a password gate so only people with the key can see your page.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div>Built by <strong>Zeeshan Haider</strong> — <span class="brand-inline">Z·H·H</span></div>
+  <a class="wa-link" href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener">Join my WhatsApp Channel →</a>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

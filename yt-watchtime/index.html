@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZHH Multi YouTube Player — ZHH Tools</title>
+<meta name="description" content="Load one YouTube video into 4 to 20 independent players and control them all at once. Free tool by Zeeshan Haider on ZHH Tools.">
+<meta name="theme-color" content="#060b1f">
+<link rel="canonical" href="https://zhhtools.pages.dev/multi-youtube-player/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZHH Tools">
+<meta property="og:title" content="ZHH Multi YouTube Player — ZHH Tools">
+<meta property="og:description" content="Load one YouTube video into 4 to 20 players and play, pause or stop them together.">
+<meta property="og:url" content="https://zhhtools.pages.dev/multi-youtube-player/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%232f6bff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M25 19l22 13-22 13z' fill='%23060b1f'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#060b1f;--bg2:#0b1433;--blue:#2f6bff;--cyan:#22d3ee;--violet:#8b5cf6;--text:#e8eeff;--mut:#93a1c8;--glass:rgba(18,28,64,.55);--line:rgba(120,160,255,.18);--ok:#34d399;--bad:#fb7185;--r:18px;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{font:16px/1.5 var(--font);color:var(--text);background:var(--bg);min-height:100vh;overflow-x:hidden;display:flex;flex-direction:column}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 45vmax at 10% -10%,rgba(47,107,255,.35),transparent 60%),radial-gradient(50vmax 40vmax at 100% 10%,rgba(139,92,246,.22),transparent 60%),radial-gradient(50vmax 40vmax at 50% 110%,rgba(34,211,238,.16),transparent 60%),linear-gradient(var(--bg),var(--bg2))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;max-width:1280px;width:100%;margin:auto}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;letter-spacing:.2px}
+.logo{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#04102e;font-weight:800;box-shadow:0 0 22px rgba(34,211,238,.35)}
+.by{color:var(--mut);font-size:.85rem}
+main{flex:1;width:100%;max-width:1280px;margin:auto;padding:0 18px 40px}
+.hero{text-align:center;padding:22px 0 30px;animation:rise .7s both}
+h1{font-size:clamp(1.9rem,6.5vw,3.4rem);line-height:1.1;letter-spacing:-.02em;background:linear-gradient(100deg,#fff 20%,#9fd8ff 55%,#b9a6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);margin:12px auto 24px;max-width:46ch}
+.panel{max-width:720px;margin:auto;text-align:left;padding:20px;border-radius:24px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 60px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.06)}
+label,legend{font-weight:600;font-size:.92rem;margin-bottom:8px;display:block;padding:0}
+fieldset{border:0;padding:0;margin:18px 0 0;min-width:0}
+.field{display:flex;gap:8px}
+input[type=url]{flex:1;min-width:0;padding:15px 16px;font:inherit;color:var(--text);background:rgba(4,10,32,.7);border:1px solid var(--line);border-radius:14px}
+input::placeholder{color:#62709a}
+.err{color:var(--bad);font-size:.88rem;margin-top:8px}
+.counts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.counts input{position:absolute;opacity:0;pointer-events:none}
+.counts label{margin:0;display:grid;place-items:center;min-height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(4,10,32,.55);cursor:pointer;font-weight:700;transition:.18s}
+.counts label:hover{border-color:var(--cyan)}
+.counts input:checked+label{background:linear-gradient(135deg,var(--blue),var(--violet));border-color:transparent;box-shadow:0 0 20px rgba(47,107,255,.5)}
+.counts input:focus-visible+label,button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+button{font:inherit;font-weight:600;color:var(--text);cursor:pointer;padding:11px 15px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(30,45,95,.6);transition:transform .12s,background .18s,opacity .18s}
+button:hover:not(:disabled){background:rgba(47,107,255,.35)}
+button:active:not(:disabled){transform:scale(.96)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:transparent}
+.danger:hover:not(:disabled){background:rgba(251,113,133,.3)}
+.primary{width:100%;margin-top:20px;min-height:52px;font-size:1.05rem;border:0;background:linear-gradient(120deg,var(--blue),var(--cyan));color:#031029;box-shadow:0 8px 28px rgba(34,211,238,.28);display:flex;justify-content:center;align-items:center;gap:10px}
+.primary:hover:not(:disabled){background:linear-gradient(120deg,#4a7fff,#4ee0f7)}
+.spin{display:none;width:16px;height:16px;border:2px solid rgba(3,16,41,.3);border-top-color:#031029;border-radius:50%;animation:rot .8s linear infinite}
+.loading .spin{display:block}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:16px}
+.bar h2{font-size:1.2rem}
+.status{color:var(--mut);font-size:.9rem;flex:1 1 200px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.ctrls button{flex:1 1 auto}
+.empty{text-align:center;padding:48px 20px;border:1px dashed var(--line);border-radius:var(--r);color:var(--mut)}
+.empty h3{color:var(--text);margin:14px 0 4px}
+.ring{width:54px;height:54px;margin:auto;border-radius:50%;border:2px solid var(--line);border-top-color:var(--cyan);animation:rot 6s linear infinite}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+.card{position:relative;border-radius:14px;overflow:hidden;background:var(--glass);border:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 220px}
+.card.ok{border-color:rgba(52,211,153,.35)}
+.card.fail{border-color:rgba(251,113,133,.5)}
+.tag{display:flex;justify-content:space-between;gap:8px;padding:7px 11px;font-size:.78rem;color:var(--mut)}
+.tag b{color:var(--text)}
+.vid{position:relative;aspect-ratio:16/9;background:#02061a}
+.vid iframe,.vid>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.skel{background:linear-gradient(100deg,#0a1230 30%,#17235a 50%,#0a1230 70%);background-size:200% 100%;animation:sh 1.3s infinite}
+.msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;text-align:center;font-size:.85rem;background:rgba(6,11,31,.92);color:#ffd5dc}
+.msg button{min-height:36px;padding:6px 12px}
+footer{text-align:center;padding:26px 18px calc(26px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px;color:var(--mut);font-size:.9rem;background:rgba(4,8,24,.5)}
+footer strong{color:var(--text)}
+footer a{color:var(--cyan)}
+.toasts{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;z-index:9;pointer-events:none}
+.toast{max-width:440px;padding:12px 16px;border-radius:14px;background:rgba(14,22,52,.95);border:1px solid var(--line);border-left:4px solid var(--cyan);box-shadow:0 10px 30px rgba(0,0,0,.5);animation:rise .3s both;font-size:.92rem}
+.toast.success{border-left-color:var(--ok)}.toast.error{border-left-color:var(--bad)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes sh{to{background-position:-200% 0}}
+@media(min-width:420px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:560px){.counts{grid-template-columns:repeat(9,1fr)}.ctrls{width:auto}}
+@media(min-width:768px){.grid{grid-template-columns:repeat(3,1fr)}.panel{padding:26px}}
+@media(min-width:1200px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/yt-watchtime.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/yt-watchtime.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/yt-watchtime.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" id="brandLink" href="https://zhhtools.pages.dev/"><span class="logo">Z</span><span>ZHH Tools</span></a>
+  <span class="by">By Zeeshan Haider</span>
+</header>
+<main>
+  <section class="hero">
+    <h1>ZHH Multi YouTube Player</h1>
+    <p class="lead">One video, up to 20 players. Paste a link, pick a count, and control them all together.</p>
+    <form id="form" class="panel" novalidate>
+      <label for="url">YouTube video link</label>
+      <div class="field">
+        <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…" aria-describedby="urlErr">
+        <button type="button" id="paste" class="ghost" aria-label="Paste from clipboard">Paste</button>
+      </div>
+      <p id="urlErr" class="err" role="alert" hidden></p>
+      <fieldset>
+        <legend>Number of players</legend>
+        <div id="counts" class="counts"></div>
+      </fieldset>
+      <button type="submit" id="init" class="primary"><span class="spin" aria-hidden="true"></span><span id="initTxt">Initialize players</span></button>
+    </form>
+  </section>
+  <section class="stage" aria-labelledby="stageH">
+    <div class="bar">
+      <h2 id="stageH">Players</h2>
+      <p id="status" class="status" role="status" aria-live="polite">No players yet.</p>
+      <div class="ctrls" role="group" aria-label="Playback controls">
+        <button type="button" data-act="play" disabled>Play all</button>
+        <button type="button" data-act="pause" disabled>Pause all</button>
+        <button type="button" data-act="stop" disabled>Stop / reset</button>
+        <button type="button" data-act="mute" disabled aria-pressed="true">Unmute all</button>
+        <button type="button" data-act="clear" class="danger" disabled>Clear grid</button>
+        <button type="button" data-act="reset" class="ghost">Reset page</button>
+      </div>
+    </div>
+    <div id="empty" class="empty"><div class="ring"></div><h3>Your grid is empty</h3><p>Paste a YouTube link above and choose how many players you want.</p></div>
+    <div id="grid" class="grid" hidden></div>
+  </section>
+</main>
+<footer>
+  <strong>ZHH Tools — By Zeeshan Haider</strong>
+  <span>“A MultiTools Website For Everyone By Zeeshan Haider”</span>
+  <a id="homeLink" href="https://zhhtools.pages.dev/" rel="noopener">Back to ZHH Tools</a>
+</footer>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script>
+(() => {
+'use strict';
+const CONFIG = { homeUrl: 'https://zhhtools.pages.dev/', counts: [4,6,8,10,12,14,16,18,20], batch: 4, batchDelay: 160, loadTimeout: 15000 };
+const $ = s => document.querySelector(s);
+const form = $('#form'), urlIn = $('#url'), urlErr = $('#urlErr'), grid = $('#grid'), empty = $('#empty'), statusEl = $('#status'), initBtn = $('#init'), initTxt = $('#initTxt'), muteBtn = $('[data-act=mute]');
+const ctrlBtns = [...document.querySelectorAll('[data-act]')].filter(b => b.dataset.act !== 'reset');
+let players = [], runId = 0, videoId = '', muted = true, busy = false;
+
+$('#homeLink').href = $('#brandLink').href = CONFIG.homeUrl;
+$('#counts').innerHTML = CONFIG.counts.map((n, i) =>
+  `<input type="radio" name="count" id="c${n}" value="${n}"${i ? '' : ' checked'}><label for="c${n}">${n}</label>`).join('');
+const getCount = () => +document.querySelector('input[name=count]:checked').value;
+
+function toast(msg, type = 'info') {
+  const t = document.createElement('div');
+  t.className = 'toast ' + type; t.textContent = msg;
+  $('#toasts').appendChild(t);
+  while ($('#toasts').children.length > 3) $('#toasts').firstChild.remove();
+  setTimeout(() => t.remove(), 4200);
+}
+const setStatus = s => { statusEl.textContent = s; };
+function setBusy(b) { busy = b; initBtn.disabled = b; form.classList.toggle('loading', b); initTxt.textContent = b ? 'Initializing…' : 'Initialize players'; updateCtrls(); }
+function updateCtrls() { const has = players.length > 0; ctrlBtns.forEach(b => b.disabled = !has || (busy && b.dataset.act !== 'clear')); }
+function showError(msg) { urlErr.textContent = msg; urlErr.hidden = !msg; urlIn.setAttribute('aria-invalid', !!msg); }
+function syncMute() { muteBtn.textContent = muted ? 'Unmute all' : 'Mute all'; muteBtn.setAttribute('aria-pressed', muted); }
+
+const ID_RE = /^[A-Za-z0-9_-]{11}$/;
+function parseVideoId(raw) {
+  raw = raw.trim();
+  if (!raw) return { error: 'Paste a YouTube link to begin.' };
+  let u;
+  try { u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw); }
+  catch { return { error: 'That doesn’t look like a link. Try https://www.youtube.com/watch?v=…' }; }
+  const host = u.hostname.replace(/^(www\.|m\.|music\.)/, '').toLowerCase();
+  const parts = u.pathname.split('/').filter(Boolean);
+  let id = '';
+  if (host === 'youtu.be') id = parts[0] || '';
+  else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+    if (parts[0] === 'watch') id = u.searchParams.get('v') || '';
+    else if (['embed', 'shorts', 'live', 'v'].includes(parts[0])) id = parts[1] || '';
+    else if (['playlist', 'channel'].includes(parts[0])) return { error: 'Playlists and channels aren’t supported. Use a single video link.' };
+  } else return { error: 'Only YouTube links are supported (youtube.com or youtu.be).' };
+  return ID_RE.test(id) ? { id } : { error: 'Couldn’t find a valid video ID in that link.' };
+}
+
+const ERR = { 2: 'Invalid video ID.', 5: 'This video can’t play in an HTML5 player.', 100: 'Video not found or private.', 101: 'The owner disabled embedding for this video.', 150: 'The owner disabled embedding for this video.', 153: 'YouTube refused this embed (error 153).' };
+const LABEL = { '-1': 'Ready', 0: 'Ended', 1: 'Playing', 2: 'Paused', 3: 'Buffering', 5: 'Ready' };
+
+// Plain YouTube iframes, controlled through the player's postMessage interface (no extra script needed)
+function post(p, func, args = []) {
+  try { p.frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*'); return true; } catch { return false; }
+}
+function buildCard(i) {
+  const el = document.createElement('article');
+  el.className = 'card';
+  el.innerHTML = `<div class="tag"><b>Player ${i + 1}</b><span class="st">Waiting…</span></div><div class="vid"><div class="skel"></div></div>`;
+  return { el, i, frame: null, ready: false, failed: false, state: undefined, timer: 0, st: el.querySelector('.st'), vid: el.querySelector('.vid') };
+}
+function failCard(p, msg) {
+  clearTimeout(p.timer);
+  p.failed = true; p.ready = false; p.el.classList.remove('ok'); p.el.classList.add('fail'); p.st.textContent = 'Error';
+  p.vid.querySelector('.msg')?.remove();
+  const m = document.createElement('div'); m.className = 'msg';
+  m.innerHTML = '<span></span><button type="button">Retry this player</button><a target="_blank" rel="noopener" style="color:#22d3ee">Open on YouTube</a>';
+  m.firstChild.textContent = msg;
+  m.querySelector('a').href = 'https://www.youtube.com/watch?v=' + videoId;
+  m.querySelector('button').onclick = () => createPlayer(p, runId);
+  p.vid.appendChild(m);
+}
+function createPlayer(p, run) {
+  if (run !== runId) return;
+  clearTimeout(p.timer);
+  p.failed = false; p.ready = false; p.state = undefined; p.el.classList.remove('fail', 'ok');
+  p.st.textContent = 'Loading…';
+  p.vid.innerHTML = '<div class="skel"></div>';
+  const f = document.createElement('iframe');
+  f.title = 'YouTube player ' + (p.i + 1);
+  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+  f.allowFullscreen = true;
+  f.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&mute=1&loop=1&playlist=' + videoId + '&controls=1&modestbranding=1&playsinline=1&rel=0&enablejsapi=1';
+  f.addEventListener('load', () => {
+    if (run !== runId || p.failed) return;
+    clearTimeout(p.timer);
+    p.ready = true; p.vid.querySelector('.skel')?.remove();
+    p.el.classList.add('ok'); p.st.textContent = 'Ready';
+    try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: p.i, channel: 'widget' }), '*'); } catch {}
+    checkAllReady();
+  });
+  p.frame = f; p.vid.appendChild(f);
+  p.timer = setTimeout(() => { if (!p.ready && !p.failed && run === runId) { failCard(p, 'Timed out loading this player.'); checkAllReady(); } }, CONFIG.loadTimeout);
+}
+function checkAllReady() {
+  if (!players.length || players.some(p => !p.ready && !p.failed)) return;
+  const ok = players.filter(p => p.ready).length, bad = players.length - ok;
+  setBusy(false);
+  setStatus(`${ok} of ${players.length} players loaded${bad ? `, ${bad} failed` : ''}.`);
+  if (!ok) toast('No players could load. Check the video allows embedding.', 'error');
+  else toast(bad ? `${ok} players loaded, ${bad} failed.` : `${ok} players loaded.`, bad ? 'info' : 'success');
+}
+
+// Status messages sent back by each YouTube iframe
+window.addEventListener('message', e => {
+  if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
+  const p = players.find(x => x.frame && x.frame.contentWindow === e.source);
+  if (!p) return;
+  let d = e.data;
+  if (typeof d === 'string') { try { d = JSON.parse(d); } catch { return; } }
+  if (!d || typeof d !== 'object') return;
+  let s;
+  if (d.event === 'onStateChange') s = d.info;
+  else if (d.event === 'infoDelivery' && d.info && typeof d.info.playerState === 'number') s = d.info.playerState;
+  else if (d.event === 'onError') { failCard(p, ERR[d.info] || 'Player error.'); checkAllReady(); return; }
+  if (typeof s === 'number') { p.state = s; if (p.ready) p.st.textContent = LABEL[s] || p.st.textContent; }
+});
+
+function destroyAll() {
+  runId++;
+  players.forEach(p => { clearTimeout(p.timer); if (p.frame) p.frame.src = 'about:blank'; });
+  players = []; grid.replaceChildren(); grid.hidden = true; empty.hidden = false;
+}
+
+async function initialize() {
+  if (busy) return;
+  const r = parseVideoId(urlIn.value);
+  if (r.error) { showError(r.error); urlIn.focus(); toast(r.error, 'error'); return; }
+  showError('');
+  destroyAll(); videoId = r.id; muted = true; syncMute();
+  const run = runId, n = getCount();
+  setBusy(true);
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < n; i++) { const p = buildCard(i); players.push(p); frag.appendChild(p.el); }
+  grid.appendChild(frag); grid.hidden = false; empty.hidden = true;
+  updateCtrls(); setStatus(`Creating ${n} players…`);
+  for (let i = 0; i < n; i += CONFIG.batch) {
+    if (run !== runId) return;
+    players.slice(i, i + CONFIG.batch).forEach(p => createPlayer(p, run));
+    setStatus(`Creating players… ${Math.min(i + CONFIG.batch, n)} of ${n}`);
+    await new Promise(res => setTimeout(res, CONFIG.batchDelay));
+  }
+}
+
+const live = () => players.filter(p => p.ready);
+function act(a) {
+  if (a === 'clear') { destroyAll(); setBusy(false); setStatus('Grid cleared.'); toast('Grid cleared.'); return; }
+  const L = live();
+  if (!L.length) { toast('No players are loaded yet.', 'error'); return; }
+  if (a === 'play') {
+    L.forEach(p => post(p, 'playVideo'));
+    setTimeout(() => {
+      const known = L.filter(p => p.state !== undefined), n = known.filter(p => p.state === 1 || p.state === 3).length;
+      if (!known.length) { setStatus('Play command sent.'); toast('Play command sent. If a video stays still, tap it once.', 'info'); }
+      else if (n === L.length) { setStatus(`${n} players playing.`); toast(`${n} players playing.`, 'success'); }
+      else { setStatus(`${n} of ${L.length} playing.`); toast(n ? `${n} of ${L.length} started. Tap the others to start them.` : 'Your browser blocked playback. Tap a player to start it.', 'error'); }
+    }, 1500);
+  } else if (a === 'pause') { L.forEach(p => post(p, 'pauseVideo')); setStatus('Pause command sent to all players.'); toast('Paused all players.'); }
+  else if (a === 'stop') { L.forEach(p => { post(p, 'stopVideo'); post(p, 'seekTo', [0, true]); }); setStatus('Players stopped and reset to the start.'); toast('Players reset.'); }
+  else if (a === 'mute') { muted = !muted; L.forEach(p => post(p, muted ? 'mute' : 'unMute')); syncMute(); toast(muted ? 'All players muted.' : 'All players unmuted.'); }
+}
+
+function resetPage() {
+  destroyAll(); setBusy(false); urlIn.value = ''; showError('');
+  document.getElementById('c4').checked = true; muted = true; syncMute();
+  setStatus('No players yet.'); toast('Page reset.'); urlIn.focus();
+}
+
+form.addEventListener('submit', e => { e.preventDefault(); initialize(); });
+urlIn.addEventListener('input', () => showError(''));
+document.querySelector('.ctrls').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  b.dataset.act === 'reset' ? resetPage() : act(b.dataset.act);
+});
+$('#paste').addEventListener('click', async () => {
+  try { urlIn.value = (await navigator.clipboard.readText()).trim(); urlIn.focus(); showError(''); }
+  catch { toast('Clipboard access was blocked. Paste the link manually.', 'error'); urlIn.focus(); }
+});
+updateCtrls();
+if (location.protocol === 'file:') setTimeout(() => toast('Opened as a local file: YouTube may refuse embeds. Use your deployed https link.', 'error'), 600);
+})();
+</script>
+</body>
+</html>

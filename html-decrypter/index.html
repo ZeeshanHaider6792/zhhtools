@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZHH HTML Unsecure — ZHH Tools</title>
+  <meta name="description" content="Remove ZHH HTML Secure protection layers (including Base64 wrappers) and restore clean, readable HTML. 100% client-side." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1117;
+      --bg-elevated: #161b22;
+      --bg-input: #0d1117;
+      --border: #30363d;
+      --border-focus: #58a6ff;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --text-dim: #6e7681;
+      --accent: #58a6ff;
+      --accent-hover: #79b8ff;
+      --success: #3fb950;
+      --warning: #d29922;
+      --danger: #f85149;
+      --radius: 10px;
+      --shadow: 0 8px 24px rgba(0,0,0,0.4);
+      --font: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f8fa;
+      --bg-elevated: #ffffff;
+      --bg-input: #ffffff;
+      --border: #d0d7de;
+      --border-focus: #0969da;
+      --text: #1f2328;
+      --text-muted: #656d76;
+      --text-dim: #8c959f;
+      --accent: #0969da;
+      --accent-hover: #0550ae;
+      --success: #1a7f37;
+      --warning: #9a6700;
+      --danger: #cf222e;
+      --shadow: 0 8px 24px rgba(140,149,159,0.2);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+
+    .logo {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, #58a6ff, #1f6feb);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 15px; color: white;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-text h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; }
+    .brand-text p { font-size: 0.8rem; color: var(--text-muted); margin-top: 1px; }
+
+    .theme-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    .privacy {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .privacy svg { flex-shrink: 0; color: var(--success); }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .drop-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      transition: border-color 0.2s, background 0.2s;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+    .drop-zone.dragover {
+      border-color: var(--accent);
+      background: rgba(88, 166, 255, 0.06);
+    }
+    .drop-zone p { color: var(--text-muted); font-size: 0.9rem; }
+    .drop-zone strong { color: var(--accent); }
+    .file-input { display: none; }
+
+    .editor-wrap { position: relative; }
+
+    textarea {
+      width: 100%;
+      min-height: 280px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      padding: 14px 16px;
+      resize: vertical;
+      transition: border-color 0.2s;
+    }
+    textarea:focus { outline: none; border-color: var(--border-focus); }
+
+    .char-count {
+      position: absolute;
+      bottom: 10px; right: 14px;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      pointer-events: none;
+      background: var(--bg-input);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+    .status.detected {
+      background: rgba(210, 153, 34, 0.12);
+      color: var(--warning);
+      border: 1px solid rgba(210, 153, 34, 0.3);
+    }
+    .status.none {
+      background: rgba(139, 148, 158, 0.1);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      font-family: var(--font);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--text-dim); }
+
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .btn.loading .spinner { display: inline-block; }
+    .btn.loading .btn-text { display: none; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .stats {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+    .stats span strong { color: var(--text); font-weight: 600; }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      z-index: 1000;
+      pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.success { border-color: var(--success); }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 16px 14px 40px; }
+      textarea { min-height: 220px; font-size: 0.78rem; }
+      .btn { padding: 9px 14px; font-size: 0.82rem; }
+    }
+  </style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/html-decrypter.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/html-decrypter.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/html-decrypter.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">ZHH</div>
+        <div class="brand-text">
+          <h1>ZHH HTML Unsecure</h1>
+          <p>ZHH Tools · Companion to ZHH HTML Secure</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="theme-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+      </div>
+    </header>
+
+    <div class="privacy">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      Your HTML is processed locally in your browser. Nothing is uploaded.
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>📥</span> Protected HTML Input</div>
+
+      <div class="drop-zone" id="dropZone">
+        <p>Drag & drop a <strong>.html</strong> file here or <strong>click to upload</strong></p>
+        <input type="file" id="fileInput" class="file-input" accept=".html,.htm,text/html" />
+      </div>
+
+      <div class="editor-wrap">
+        <textarea id="inputCode" placeholder="Paste protected HTML code here..." spellcheck="false"></textarea>
+        <div class="char-count" id="inputCount">0 characters</div>
+      </div>
+
+      <div id="statusBox" class="status none" style="display:none;"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="unsecureBtn">
+          <span class="spinner"></span>
+          <span class="btn-text">🔓 Unsecure HTML</span>
+        </button>
+        <button class="btn btn-ghost" id="clearInputBtn">Clear Input</button>
+      </div>
+    </div>
+
+    <div class="card" id="outputCard" style="display:none;">
+      <div class="card-title"><span>✨</span> Clean HTML Output</div>
+
+      <div class="editor-wrap">
+        <textarea id="outputCode" readonly spellcheck="false"></textarea>
+        <div class="char-count" id="outputCount">0 characters</div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="copyBtn">📋 Copy Clean HTML</button>
+        <button class="btn btn-secondary" id="downloadBtn">📥 Download .html</button>
+        <button class="btn btn-secondary" id="previewBtn">👁️ Preview</button>
+        <button class="btn btn-ghost" id="clearOutputBtn">🧹 Clear</button>
+        <button class="btn btn-ghost" id="resetBtn">🔄 Reset</button>
+      </div>
+    </div>
+
+    <footer>
+      Brand: <strong>ZHH Tools</strong> · Developer: <strong>Zeeshan Haider</strong><br />
+      Designed as the official companion to ZHH HTML Secure · For files you own or have permission to modify
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      const themeToggle = document.getElementById('themeToggle');
+      const root = document.documentElement;
+      const savedTheme = localStorage.getItem('zhh-theme') || 'dark';
+      root.setAttribute('data-theme', savedTheme);
+      themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+      themeToggle.addEventListener('click', () => {
+        const current = root.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('zhh-theme', next);
+        themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
+      });
+
+      const inputCode = document.getElementById('inputCode');
+      const outputCode = document.getElementById('outputCode');
+      const inputCount = document.getElementById('inputCount');
+      const outputCount = document.getElementById('outputCount');
+      const statusBox = document.getElementById('statusBox');
+      const outputCard = document.getElementById('outputCard');
+      const stats = document.getElementById('stats');
+      const unsecureBtn = document.getElementById('unsecureBtn');
+      const dropZone = document.getElementById('dropZone');
+      const fileInput = document.getElementById('fileInput');
+      const toast = document.getElementById('toast');
+
+      function updateCount(el, countEl) {
+        countEl.textContent = el.value.length.toLocaleString() + ' characters';
+      }
+
+      function showToast(msg, type = '') {
+        toast.textContent = msg;
+        toast.className = 'toast show ' + type;
+        setTimeout(() => toast.classList.remove('show'), 2800);
+      }
+
+      function setStatus(type, text) {
+        statusBox.style.display = 'inline-flex';
+        statusBox.className = 'status ' + type;
+        statusBox.textContent = text;
+      }
+
+      dropZone.addEventListener('click', () => fileInput.click());
+      dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+      dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        if (e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]);
+      });
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files[0]) readFile(fileInput.files[0]);
+      });
+
+      function readFile(file) {
+        if (!file.name.match(/\.html?$/i) && file.type !== 'text/html') {
+          showToast('Please select an HTML file');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          inputCode.value = e.target.result;
+          updateCount(inputCode, inputCount);
+          detectProtection(inputCode.value);
+          showToast('File loaded successfully', 'success');
+        };
+        reader.readAsText(file);
+      }
+
+      inputCode.addEventListener('input', () => {
+        updateCount(inputCode, inputCount);
+        detectProtection(inputCode.value);
+      });
+
+      function detectProtection(html) {
+        if (!html.trim()) {
+          statusBox.style.display = 'none';
+          return { type: 'none' };
+        }
+
+        const hasBase64 = /atob\s*\(\s*['"][A-Za-z0-9+/=]{80,}['"]\s*\)/.test(html) ||
+                          /decodeURIComponent\s*\(\s*escape\s*\(\s*atob/.test(html);
+
+        const hasMarkers = /ZHH-SECURE-PROTECTION-START|ZHH-HTML-SECURE-V1|data-zhh-secure\s*=\s*["']true["']|window\.__ZHH_SECURE__/i.test(html);
+
+        const hasCommon = /document\.addEventListener\s*\(\s*['"]contextmenu['"]|document\.oncontextmenu\s*=|user-select\s*:\s*none|keydown.*(?:F12|ctrlKey)/i.test(html);
+
+        if (hasBase64) {
+          setStatus('detected', '⚠️ Base64-wrapped protection detected (ZHH-style)');
+          return { type: 'base64' };
+        }
+        if (hasMarkers) {
+          setStatus('detected', '⚠️ ZHH HTML Secure protection markers detected');
+          return { type: 'markers' };
+        }
+        if (hasCommon) {
+          setStatus('detected', '⚠️ Common protection patterns detected');
+          return { type: 'common' };
+        }
+        setStatus('none', 'No ZHH HTML Secure protection detected');
+        return { type: 'none' };
+      }
+
+      function unsecureHTML(html) {
+        let cleaned = html;
+        let method = 'none';
+
+        // 1) Base64 payload extraction
+        const b64Match = cleaned.match(/atob\s*\(\s*['"]([A-Za-z0-9+/=]{80,})['"]\s*\)/);
+        if (b64Match) {
+          try {
+            let decoded = atob(b64Match[1]);
+            try {
+              decoded = decodeURIComponent(escape(decoded));
+            } catch (_) {}
+
+            if (decoded.includes('<html') || decoded.includes('<!DOCTYPE') || decoded.includes('<head') || decoded.includes('<body')) {
+              cleaned = decoded;
+              method = 'base64';
+            }
+          } catch (e) {
+            console.warn('Base64 decode failed', e);
+          }
+        }
+
+        // 2) Remove ZHH marker blocks
+        cleaned = cleaned.replace(
+          /<!--\s*ZHH-SECURE-PROTECTION-START\s*-->[\s\S]*?<!--\s*ZHH-SECURE-PROTECTION-END\s*-->/gi,
+          ''
+        );
+        cleaned = cleaned.replace(
+          /<(script|style)[^>]*data-zhh-secure\s*=\s*["']true["'][^>]*>[\s\S]*?<\/\1>/gi,
+          ''
+        );
+        cleaned = cleaned.replace(/<!--\s*ZHH-HTML-SECURE-V1[\s\S]*?-->/gi, '');
+        cleaned = cleaned.replace(/\/\*\s*ZHH HTML Secure[\s\S]*?\*\//gi, '');
+
+        // 3) Remove pure protection scripts
+        cleaned = cleaned.replace(
+          /<script\b[^>]*>([\s\S]*?)<\/script>/gi,
+          (match, content) => {
+            const isProtection =
+              (
+                /contextmenu|oncontextmenu|selectstart|dragstart|user-select|F12|ctrlKey.*[uUs]|ctrlKey.*[sS]|window\.top\s*!==\s*window\.self|location\.hostname\s*!==|__ZHH_SECURE__|ZHH.?SECURE/i.test(content)
+              ) &&
+              !/function\s+\w+\s*\(|class\s+\w+|import\s+|export\s+|React|Vue|angular|fetch\s*\(|addEventListener\s*\(\s*['"]click['"]/i.test(content);
+
+            if (isProtection && content.length < 4000) {
+              return '';
+            }
+            return match;
+          }
+        );
+
+        // 4) Remove inline protection handlers
+        cleaned = cleaned.replace(/\s+oncontextmenu\s*=\s*["'][^"']*["']/gi, '');
+        cleaned = cleaned.replace(/\s+onselectstart\s*=\s*["'][^"']*["']/gi, '');
+        cleaned = cleaned.replace(/\s+ondragstart\s*=\s*["'][^"']*["']/gi, '');
+
+        // 5) Clean protection-only style blocks
+        cleaned = cleaned.replace(
+          /<style\b[^>]*>([\s\S]*?)<\/style>/gi,
+          (match, content) => {
+            if (/user-select\s*:\s*none|-webkit-user-select\s*:\s*none/i.test(content) && content.length < 800) {
+              let css = content
+                .replace(/[*{,\s]user-select\s*:\s*none\s*!important\s*;?/gi, '')
+                .replace(/-webkit-user-select\s*:\s*none\s*!important\s*;?/gi, '')
+                .replace(/-moz-user-select\s*:\s*none\s*!important\s*;?/gi, '')
+                .replace(/-ms-user-select\s*:\s*none\s*!important\s*;?/gi, '')
+                .replace(/user-select\s*:\s*none\s*;?/gi, '')
+                .replace(/-webkit-user-select\s*:\s*none\s*;?/gi, '');
+              if (css.trim().length < 40) return '';
+              return '<style>' + css + '</style>';
+            }
+            return match;
+          }
+        );
+
+        // 6) Tidy
+        cleaned = cleaned.replace(/^\s*[\r\n]/gm, '\n');
+        cleaned = cleaned.replace(/\n{3,}/g, '\n\n');
+        cleaned = cleaned.trim();
+
+        cleaned = beautifyHTML(cleaned);
+
+        return { html: cleaned, method };
+      }
+
+      function beautifyHTML(html) {
+        const voidTags = new Set(['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr']);
+        let result = '';
+        let indent = 0;
+        const tokens = html.replace(/>\s+</g, '><').split(/(<[^>]+>)/g).filter(Boolean);
+
+        for (let token of tokens) {
+          if (token.startsWith('</')) {
+            indent = Math.max(0, indent - 1);
+            result += '  '.repeat(indent) + token + '\n';
+          } else if (token.startsWith('<') && !token.startsWith('<!') && !token.endsWith('/>') && !voidTags.has((token.match(/^<\/?([a-zA-Z0-9-]+)/) || [])[1]?.toLowerCase())) {
+            result += '  '.repeat(indent) + token + '\n';
+            if (!token.startsWith('<?') && !token.startsWith('<!')) indent++;
+          } else if (token.startsWith('<')) {
+            result += '  '.repeat(indent) + token + '\n';
+          } else {
+            const text = token.trim();
+            if (text) result += '  '.repeat(indent) + text + '\n';
+          }
+        }
+        return result.trim();
+      }
+
+      unsecureBtn.addEventListener('click', () => {
+        const raw = inputCode.value;
+        if (!raw.trim()) {
+          showToast('Please paste or upload HTML first');
+          return;
+        }
+
+        unsecureBtn.classList.add('loading');
+        unsecureBtn.disabled = true;
+
+        setTimeout(() => {
+          try {
+            const beforeLen = raw.length;
+            const result = unsecureHTML(raw);
+            const cleaned = result.html;
+            const method = result.method;
+            const afterLen = cleaned.length;
+
+            outputCode.value = cleaned;
+            updateCount(outputCode, outputCount);
+
+            stats.innerHTML =
+              '<span>Before: <strong>' + beforeLen.toLocaleString() + '</strong> chars</span>' +
+              '<span>After: <strong>' + afterLen.toLocaleString() + '</strong> chars</span>' +
+              '<span>Removed: <strong>' + Math.max(0, beforeLen - afterLen).toLocaleString() + '</strong> chars</span>' +
+              '<span>Method: <strong>' + (method === 'base64' ? 'Base64 decode' : method === 'none' ? 'Cleanup only' : method) + '</strong></span>';
+
+            outputCard.style.display = 'block';
+            outputCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            if (method === 'base64') {
+              showToast('Base64 protection removed — clean HTML restored', 'success');
+            } else if (beforeLen !== afterLen) {
+              showToast('Protection layers removed successfully', 'success');
+            } else {
+              showToast('No removable protection found — output is a cleaned version', 'success');
+            }
+          } catch (err) {
+            showToast('An error occurred while processing');
+            console.error(err);
+          } finally {
+            unsecureBtn.classList.remove('loading');
+            unsecureBtn.disabled = false;
+          }
+        }, 280);
+      });
+
+      document.getElementById('copyBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(outputCode.value);
+          showToast('Clean HTML copied to clipboard', 'success');
+        } catch {
+          outputCode.select();
+          document.execCommand('copy');
+          showToast('Copied (fallback method)', 'success');
+        }
+      });
+
+      document.getElementById('downloadBtn').addEventListener('click', () => {
+        const blob = new Blob([outputCode.value], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'cleaned.html';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Download started', 'success');
+      });
+
+      document.getElementById('previewBtn').addEventListener('click', () => {
+        const w = window.open('', '_blank');
+        if (w) {
+          w.document.open();
+          w.document.write(outputCode.value);
+          w.document.close();
+        } else {
+          showToast('Popup blocked — allow popups to preview');
+        }
+      });
+
+      document.getElementById('clearInputBtn').addEventListener('click', () => {
+        inputCode.value = '';
+        updateCount(inputCode, inputCount);
+        statusBox.style.display = 'none';
+        fileInput.value = '';
+      });
+
+      document.getElementById('clearOutputBtn').addEventListener('click', () => {
+        outputCode.value = '';
+        updateCount(outputCode, outputCount);
+        stats.innerHTML = '';
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        inputCode.value = '';
+        outputCode.value = '';
+        updateCount(inputCode, inputCount);
+        updateCount(outputCode, outputCount);
+        statusBox.style.display = 'none';
+        outputCard.style.display = 'none';
+        stats.innerHTML = '';
+        fileInput.value = '';
+        showToast('Reset complete');
+      });
+
+      updateCount(inputCode, inputCount);
+    })();
+  </script>
+</body>
+</html>

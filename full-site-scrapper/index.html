@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZHH FULL SITE EXTRACTER — ZHH Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <!-- JSZip for Client-Side ZIP Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: rgba(15, 23, 42, 0.72);
+      --surface-elevated: #0f172a;
+      --surface-subtle: rgba(30, 41, 59, 0.6);
+      --border: rgba(56, 189, 248, 0.2);
+      --border-focus: rgba(56, 189, 248, 0.6);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --primary-rgb: 56, 189, 248;
+      --accent: #06b6d4;
+      --accent-gradient: linear-gradient(135deg, #38bdf8, #06b6d4, #6366f1);
+      --danger: #ef4444;
+      --success: #10b981;
+      --card-radius: 18px;
+      --btn-radius: 10px;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
+      --shadow-glow: 0 0 25px rgba(56, 189, 248, 0.18);
+      --font-sans: 'Inter', -apple-system, sans-serif;
+      --font-display: 'Space Grotesk', var(--font-sans);
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: rgba(255, 255, 255, 0.85);
+      --surface-elevated: #ffffff;
+      --surface-subtle: rgba(241, 245, 249, 0.8);
+      --border: rgba(226, 232, 240, 0.9);
+      --border-focus: rgba(2, 132, 199, 0.5);
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --text-subtle: #94a3b8;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --primary-rgb: 2, 132, 199;
+      --accent: #06b6d4;
+      --accent-gradient: linear-gradient(135deg, #0284c7, #06b6d4, #4f46e5);
+      --shadow-glow: 0 0 25px rgba(2, 132, 199, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease;
+    }
+
+    /* Interactive Background Canvas */
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .app-wrapper {
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 20px 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-gradient);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 15px;
+      box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.5);
+      animation: pulseBrand 3s infinite alternate ease-in-out;
+    }
+
+    @keyframes pulseBrand {
+      from { transform: scale(1); filter: drop-shadow(0 0 4px rgba(var(--primary-rgb), 0.4)); }
+      to { transform: scale(1.05); filter: drop-shadow(0 0 12px rgba(var(--primary-rgb), 0.8)); }
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--text);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+    .hero-area {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3.8vw, 30px);
+      font-weight: 700;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Extraction Control Card */
+    .extractor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--card-radius);
+      box-shadow: var(--shadow-glow);
+      backdrop-filter: blur(20px);
+      padding: 12px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .extractor-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 2px;
+      background: var(--accent-gradient);
+      transition: all 0.6s ease;
+    }
+
+    .extractor-card:focus-within::before {
+      left: 0;
+    }
+
+    .url-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .url-input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-subtle);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .url-input {
+      width: 100%;
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      border-radius: var(--btn-radius);
+      padding: 13px 38px 13px 44px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .url-input:focus {
+      background: var(--surface-elevated);
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.2);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--text-subtle);
+      cursor: pointer;
+      display: none;
+      padding: 4px;
+      border-radius: 4px;
+    }
+
+    .url-input:not(:placeholder-shown) + .clear-btn {
+      display: flex;
+    }
+
+    .btn-extract {
+      background: var(--accent-gradient);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 24px;
+      border: none;
+      border-radius: var(--btn-radius);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(var(--primary-rgb), 0.35);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-extract:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 20px rgba(var(--primary-rgb), 0.55);
+    }
+
+    .btn-extract:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Animated Multi-Stage Loader */
+    .status-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 4px 6px;
+      border-top: 1px dashed var(--border);
+      margin-top: 12px;
+    }
+
+    .loader-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .loader-indicators {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .spinner-ring {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(var(--primary-rgb), 0.25);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.65s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 4px;
+      background: var(--surface-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-gradient);
+      border-radius: 10px;
+      transition: width 0.3s ease;
+      position: relative;
+    }
+
+    .progress-bar-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+      animation: shimmer 1.5s infinite;
+    }
+
+    @keyframes shimmer {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(100%); }
+    }
+
+    /* Error Card */
+    .error-card {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--danger);
+      backdrop-filter: blur(8px);
+    }
+
+    .error-card button {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* Results */
+    .results-container {
+      display: none;
+      animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Summary Bar */
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      backdrop-filter: blur(16px);
+    }
+
+    .summary-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .summary-label {
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .summary-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .btn-zip-all {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 12px rgba(16, 185, 129, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .btn-zip-all:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 16px rgba(16, 185, 129, 0.5);
+    }
+
+    /* Metadata Drawer */
+    .metadata-drawer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+    }
+
+    .metadata-toggle {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .metadata-content {
+      display: none;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      font-size: 12.5px;
+    }
+
+    .meta-box span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 11px;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .meta-box p {
+      font-family: var(--font-mono);
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      user-select: none;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-pill:hover, .stat-pill.active {
+      border-color: var(--primary);
+      background: rgba(var(--primary-rgb), 0.12);
+      transform: translateY(-2px);
+    }
+
+    .stat-pill .count {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .stat-pill .name {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Explorer Container */
+    .explorer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--card-radius);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(16px);
+      overflow: hidden;
+    }
+
+    .explorer-toolbar {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .category-tabs::-webkit-scrollbar { display: none; }
+
+    .cat-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .cat-tab:hover {
+      color: var(--text);
+      background: var(--surface-subtle);
+    }
+
+    .cat-tab.active {
+      color: #fff;
+      background: var(--accent-gradient);
+    }
+
+    .filter-input-wrap {
+      position: relative;
+      min-width: 230px;
+    }
+
+    .filter-input {
+      width: 100%;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px 8px 32px;
+      font-size: 12.5px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .filter-input:focus { border-color: var(--border-focus); }
+
+    .filter-search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-subtle);
+      pointer-events: none;
+    }
+
+    /* Table */
+    .table-container { width: 100%; overflow-x: auto; }
+
+    .resource-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .resource-table th {
+      background: var(--surface-subtle);
+      padding: 10px 16px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .resource-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .resource-table tr:hover td {
+      background: rgba(var(--primary-rgb), 0.03);
+    }
+
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      text-transform: uppercase;
+    }
+
+    .type-badge.html { color: #f97316; border-color: rgba(249, 115, 22, 0.3); background: rgba(249, 115, 22, 0.1); }
+    .type-badge.css { color: #38bdf8; border-color: rgba(56, 189, 248, 0.3); background: rgba(56, 189, 248, 0.1); }
+    .type-badge.js { color: #eab308; border-color: rgba(234, 179, 8, 0.3); background: rgba(234, 179, 8, 0.1); }
+    .type-badge.images { color: #10b981; border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.1); }
+    .type-badge.fonts { color: #a855f7; border-color: rgba(168, 85, 247, 0.3); background: rgba(168, 85, 247, 0.1); }
+    .type-badge.media { color: #ec4899; border-color: rgba(236, 72, 153, 0.3); background: rgba(236, 72, 153, 0.1); }
+
+    .res-name-cell {
+      font-weight: 500;
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .res-url-cell {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      max-width: 360px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .res-url-cell a { color: inherit; text-decoration: none; }
+    .res-url-cell a:hover { text-decoration: underline; color: var(--primary); }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-act {
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-act:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Mobile Cards */
+    .mobile-res-list {
+      display: none;
+      padding: 12px;
+      gap: 10px;
+      flex-direction: column;
+    }
+
+    .mobile-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mobile-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-card-url {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    /* Pagination */
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      padding: 42px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 860px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      overflow: hidden;
+      animation: modalUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalUp {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-subtle);
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-code-viewer {
+      background: #090d16;
+      color: #cbd5e1;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 14px;
+      border-radius: 10px;
+      overflow: auto;
+      line-height: 1.6;
+      white-space: pre;
+      tab-size: 2;
+      flex: 1;
+      border: 1px solid var(--border);
+    }
+
+    .modal-img-preview {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .modal-img-preview img, .modal-img-preview audio, .modal-img-preview video {
+      max-width: 100%;
+      max-height: 55vh;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast-box.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      margin-top: auto;
+      padding-top: 30px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-subtle);
+    }
+
+    @media (max-width: 768px) {
+      .resource-table { display: none; }
+      .mobile-res-list { display: flex; }
+      .url-form { flex-direction: column; }
+      .btn-extract { width: 100%; justify-content: center; }
+      .filter-input-wrap { min-width: 100%; }
+      .summary-strip { flex-direction: column; align-items: flex-start; }
+      .btn-zip-all { width: 100%; justify-content: center; }
+    }
+  </style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/full-site-scrapper.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/full-site-scrapper.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/full-site-scrapper.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+  <!-- Background Particle Animation Canvas -->
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="app-wrapper">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">Z</div>
+        <span class="brand-title">ZHH Tools</span>
+      </div>
+
+      <button class="icon-btn" id="themeToggle" title="Toggle Theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+    </header>
+
+    <div class="hero-area">
+      <h1 class="hero-title">ZHH FULL SITE EXTRACTER</h1>
+      <p class="hero-desc">Extract website source, assets &amp; downloadable resources</p>
+    </div>
+
+    <!-- Search Extractor Card -->
+    <div class="extractor-card">
+      <form class="url-form" id="extractForm">
+        <div class="input-wrapper">
+          <span class="url-input-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input 
+            type="text" 
+            id="urlInput" 
+            class="url-input" 
+            placeholder="https://example.com" 
+            autocomplete="off" 
+            spellcheck="false" 
+            required 
+          />
+          <button type="button" class="clear-btn" id="clearBtn" title="Clear">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <button type="submit" class="btn-extract" id="extractBtn">
+          <span>Extract Site</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </form>
+
+      <!-- Infinite Dynamic Multi-Stage Loader -->
+      <div class="status-panel" id="statusPanel">
+        <div class="loader-row">
+          <div class="loader-indicators">
+            <div class="spinner-ring"></div>
+            <span id="statusMessage">Connecting to Cloudflare Worker...</span>
+          </div>
+          <span id="progressPercent" style="font-family: var(--font-mono); font-size:12px; font-weight:600;">15%</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error Card -->
+    <div class="error-card" id="errorCard">
+      <span id="errorMessage">Unable to extract this website.</span>
+      <button type="button" id="retryBtn">Try Again</button>
+    </div>
+
+    <!-- Results Container -->
+    <div class="results-container" id="resultsContainer">
+      
+      <!-- Summary Strip + Download All as ZIP -->
+      <div class="summary-strip">
+        <div class="summary-item">
+          <span class="summary-label">Target:</span>
+          <span class="summary-val" id="sumTarget">—</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Total Assets:</span>
+          <span class="summary-val" id="sumCount">0</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Duration:</span>
+          <span class="summary-val" id="sumTime">—</span>
+        </div>
+        <button class="btn-zip-all" id="btnZipAll">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download All as ZIP</span>
+        </button>
+      </div>
+
+      <!-- Collapsible Metadata -->
+      <div class="metadata-drawer" id="metadataDrawer" style="display:none;">
+        <button type="button" class="metadata-toggle" id="metaToggle">
+          <span>Website Metadata &amp; OpenGraph</span>
+          <svg id="metaChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="metadata-content" id="metaContent"></div>
+      </div>
+
+      <!-- Category Stats Grid -->
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <!-- Resource Explorer -->
+      <div class="explorer-card">
+        <div class="explorer-toolbar">
+          <div class="category-tabs" id="categoryTabs"></div>
+          <div class="filter-input-wrap">
+            <svg class="filter-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" class="filter-input" id="filterInput" placeholder="Search extracted files..." />
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="resource-table">
+            <thead>
+              <tr>
+                <th style="width: 80px;">Type</th>
+                <th style="width: 250px;">Resource</th>
+                <th>Source URL</th>
+                <th style="width: 170px; text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="resourceTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="mobile-res-list" id="mobileResList"></div>
+        <div class="empty-state" id="emptyState" style="display: none;">No matching resources found.</div>
+
+        <div class="pagination-bar" id="paginationBar">
+          <span id="pageInfo">Showing 0 of 0</span>
+          <div style="display: flex; gap: 6px;">
+            <button class="btn-act" id="prevPageBtn">Prev</button>
+            <button class="btn-act" id="nextPageBtn">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Code Viewer Modal -->
+    <div class="modal-backdrop" id="codeModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="type-badge" id="modalLangBadge">HTML</span>
+            <span style="font-size:13px; font-weight:600; font-family:var(--font-mono);" id="modalFileName">index.html</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-act" id="modalCopyCodeBtn">Copy</button>
+            <button class="btn-act" id="modalDownloadCodeBtn">Download</button>
+            <button class="icon-btn" id="closeCodeModalBtn">&times;</button>
+          </div>
+        </div>
+        <div class="modal-body">
+          <pre class="modal-code-viewer"><code id="modalCodeContent"></code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image & Media Preview Modal -->
+    <div class="modal-backdrop" id="mediaModal">
+      <div class="modal-card" style="max-width: 600px;">
+        <div class="modal-header">
+          <span style="font-size:13px; font-weight:600; font-family:var(--font-mono);" id="modalMediaName">Media Preview</span>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-act" id="modalCopyMediaBtn">Copy URL</button>
+            <button class="btn-act" id="modalDownloadMediaBtn">Download</button>
+            <button class="icon-btn" id="closeMediaModalBtn">&times;</button>
+          </div>
+        </div>
+        <div class="modal-body modal-img-preview" id="modalMediaContainer"></div>
+      </div>
+    </div>
+
+    <div class="toast-box" id="toastBox">Copied to clipboard</div>
+
+    <footer>
+      ZHH FULL SITE EXTRACTER &bull; Developed by Zeeshan Haider &bull; ZHH Tools
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. INTERACTIVE CANVAS BACKGROUND ANIMATION
+       ========================================================= */
+    const canvas = document.getElementById("bgCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 0.6;
+        this.vx = (Math.random() - 0.5) * 0.4;
+        this.vy = (Math.random() - 0.5) * 0.4;
+        this.alpha = Math.random() * 0.4 + 0.1;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+          this.reset();
+        }
+      }
+      draw() {
+        ctx.fillStyle = `rgba(56, 189, 248, ${this.alpha})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 45; i++) {
+      particles.push(new Particle());
+    }
+
+    function animateBg() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateBg);
+    }
+    animateBg();
+
+    /* =========================================================
+       2. CONFIGURATION & STATE
+       ========================================================= */
+    const API_ENDPOINT = "https://web-scrapper.zhhtools.workers.dev/?url=";
+    let currentData = null;
+    let activeCategory = "all";
+    let searchQuery = "";
+    let currentPage = 1;
+    const PAGE_SIZE = 40;
+    let activeModalItem = null;
+
+    // DOM Elements
+    const form = document.getElementById("extractForm");
+    const urlInput = document.getElementById("urlInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const extractBtn = document.getElementById("extractBtn");
+    const statusPanel = document.getElementById("statusPanel");
+    const statusMessage = document.getElementById("statusMessage");
+    const progressFill = document.getElementById("progressFill");
+    const progressPercent = document.getElementById("progressPercent");
+    const errorCard = document.getElementById("errorCard");
+    const errorMessage = document.getElementById("errorMessage");
+    const retryBtn = document.getElementById("retryBtn");
+    const resultsContainer = document.getElementById("resultsContainer");
+
+    const sumTarget = document.getElementById("sumTarget");
+    const sumCount = document.getElementById("sumCount");
+    const sumTime = document.getElementById("sumTime");
+    const btnZipAll = document.getElementById("btnZipAll");
+
+    const metadataDrawer = document.getElementById("metadataDrawer");
+    const metaToggle = document.getElementById("metaToggle");
+    const metaContent = document.getElementById("metaContent");
+    const statsGrid = document.getElementById("statsGrid");
+    const categoryTabs = document.getElementById("categoryTabs");
+    const filterInput = document.getElementById("filterInput");
+    const resourceTableBody = document.getElementById("resourceTableBody");
+    const mobileResList = document.getElementById("mobileResList");
+    const emptyState = document.getElementById("emptyState");
+    const pageInfo = document.getElementById("pageInfo");
+    const prevPageBtn = document.getElementById("prevPageBtn");
+    const nextPageBtn = document.getElementById("nextPageBtn");
+
+    const codeModal = document.getElementById("codeModal");
+    const modalLangBadge = document.getElementById("modalLangBadge");
+    const modalFileName = document.getElementById("modalFileName");
+    const modalCodeContent = document.getElementById("modalCodeContent");
+    const modalCopyCodeBtn = document.getElementById("modalCopyCodeBtn");
+    const modalDownloadCodeBtn = document.getElementById("modalDownloadCodeBtn");
+    const closeCodeModalBtn = document.getElementById("closeCodeModalBtn");
+
+    const mediaModal = document.getElementById("mediaModal");
+    const modalMediaName = document.getElementById("modalMediaName");
+    const modalMediaContainer = document.getElementById("modalMediaContainer");
+    const modalCopyMediaBtn = document.getElementById("modalCopyMediaBtn");
+    const modalDownloadMediaBtn = document.getElementById("modalDownloadMediaBtn");
+    const closeMediaModalBtn = document.getElementById("closeMediaModalBtn");
+
+    const toastBox = document.getElementById("toastBox");
+    const themeToggle = document.getElementById("themeToggle");
+
+    /* =========================================================
+       3. THEME TOGGLE
+       ========================================================= */
+    const savedTheme = localStorage.getItem("zhh_theme") || "dark";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("zhh_theme", next);
+    });
+
+    function showToast(text) {
+      toastBox.textContent = text;
+      toastBox.classList.add("show");
+      setTimeout(() => toastBox.classList.remove("show"), 2200);
+    }
+
+    async function copyToClipboard(text) {
+      await navigator.clipboard.writeText(text);
+      showToast("Copied to clipboard");
+    }
+
+    /* =========================================================
+       4. INFINITE MULTI-STAGE LOADER
+       ========================================================= */
+    let loaderInterval;
+    const loadingSteps = [
+      { text: "Contacting Cloudflare Worker API...", p: 20 },
+      { text: "Fetching full website DOM source...", p: 40 },
+      { text: "Extracting CSS, Scripts & Fonts...", p: 60 },
+      { text: "Scanning Images, Audio & Media assets...", p: 80 },
+      { text: "Bundling data and preparing viewer...", p: 95 }
+    ];
+
+    function startLoader() {
+      statusPanel.style.display = "flex";
+      extractBtn.disabled = true;
+      let stepIndex = 0;
+      let currentP = 10;
+      progressFill.style.width = "10%";
+      progressPercent.textContent = "10%";
+      statusMessage.textContent = loadingSteps[0].text;
+
+      loaderInterval = setInterval(() => {
+        if (stepIndex < loadingSteps.length) {
+          const target = loadingSteps[stepIndex];
+          if (currentP < target.p) {
+            currentP += 2;
+            progressFill.style.width = currentP + "%";
+            progressPercent.textContent = currentP + "%";
+          } else {
+            stepIndex++;
+            if (stepIndex < loadingSteps.length) {
+              statusMessage.textContent = loadingSteps[stepIndex].text;
+            }
+          }
+        } else {
+          // If still waiting for API, keep animating pulse at 96%
+          statusMessage.textContent = "Finalizing asset stream...";
+        }
+      }, 100);
+    }
+
+    function stopLoader() {
+      clearInterval(loaderInterval);
+      progressFill.style.width = "100%";
+      progressPercent.textContent = "100%";
+      setTimeout(() => {
+        statusPanel.style.display = "none";
+        extractBtn.disabled = false;
+      }, 300);
+    }
+
+    /* =========================================================
+       5. DATA NORMALIZATION (WORKER API BRIDGE)
+       ========================================================= */
+    function getFileName(url, fallback = "file") {
+      try {
+        const u = new URL(url);
+        const name = u.pathname.split("/").filter(Boolean).pop();
+        return name ? name.split("?")[0] : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function normalizeApiResponse(raw, targetUrl, durationMs) {
+      const normalized = {
+        target: targetUrl,
+        duration: (durationMs / 1000).toFixed(2) + "s",
+        metadata: raw.metadata || {},
+        htmlSource: raw.html || "",
+        resources: [],
+        categories: {}
+      };
+
+      // 1. Add HTML source as primary asset
+      if (raw.html) {
+        normalized.resources.push({
+          id: "html-main",
+          type: "html",
+          name: "index.html",
+          url: targetUrl,
+          content: raw.html
+        });
+      }
+
+      // 2. Helper to register resources
+      const register = (arr, type) => {
+        if (!Array.isArray(arr)) return;
+        arr.forEach((item, idx) => {
+          const url = typeof item === "string" ? item : item.url;
+          if (!url) return;
+          normalized.resources.push({
+            id: `${type}-${idx}`,
+            type: type,
+            name: getFileName(url, `${type}-${idx + 1}`),
+            url: url,
+            content: typeof item === "object" ? item.content : null
+          });
+        });
+      };
+
+      register(raw.css, "css");
+      register(raw.js, "js");
+      register(raw.images, "images");
+      register(raw.fonts, "fonts");
+      register(raw.media, "media");
+      register(raw.icons, "icons");
+      register(raw.links, "links");
+
+      // Compute statistics
+      normalized.resources.forEach(r => {
+        normalized.categories[r.type] = (normalized.categories[r.type] || 0) + 1;
+      });
+
+      return normalized;
+    }
+
+    /* =========================================================
+       6. ZIP COMPRESSION (DOWNLOAD ALL)
+       ========================================================= */
+    async function downloadAllZip() {
+      if (!currentData || !currentData.resources.length) return;
+      btnZipAll.disabled = true;
+      btnZipAll.innerHTML = `<span>Creating ZIP...</span>`;
+
+      const zip = new JSZip();
+      const folderRoot = zip.folder("extracted_site");
+
+      // Always add index.html
+      if (currentData.htmlSource) {
+        folderRoot.file("index.html", currentData.htmlSource);
+      }
+
+      const cssFolder = folderRoot.folder("css");
+      const jsFolder = folderRoot.folder("js");
+      const imgFolder = folderRoot.folder("images");
+      const mediaFolder = folderRoot.folder("media");
+      const urlsLog = [];
+
+      // Download text assets or log URLs
+      for (const res of currentData.resources) {
+        urlsLog.push(`[${res.type.toUpperCase()}] ${res.name} -> ${res.url}`);
+
+        if (res.content) {
+          if (res.type === "css") cssFolder.file(res.name, res.content);
+          else if (res.type === "js") jsFolder.file(res.name, res.content);
+        } else if (res.type === "css" || res.type === "js") {
+          // Attempt client fetch
+          try {
+            const resp = await fetch(res.url);
+            if (resp.ok) {
+              const text = await resp.text();
+              if (res.type === "css") cssFolder.file(res.name, text);
+              if (res.type === "js") jsFolder.file(res.name, text);
+            }
+          } catch (e) {}
+        }
+      }
+
+      folderRoot.file("extracted_urls_list.txt", urlsLog.join("\n"));
+
+      const content = await zip.generateAsync({ type: "blob" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(content);
+      a.download = `zhh_extracted_${getFileName(currentData.target, "site")}.zip`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+
+      btnZipAll.disabled = false;
+      btnZipAll.innerHTML = `
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Download All as ZIP</span>
+      `;
+      showToast("ZIP bundle created!");
+    }
+
+    btnZipAll.addEventListener("click", downloadAllZip);
+
+    /* =========================================================
+       7. UI RENDERING
+       ========================================================= */
+    function renderDashboard(data) {
+      currentData = data;
+      activeCategory = "all";
+      searchQuery = "";
+      currentPage = 1;
+      filterInput.value = "";
+
+      sumTarget.textContent = data.target;
+      sumCount.textContent = data.resources.length;
+      sumTime.textContent = data.duration;
+
+      // Metadata
+      renderMetadata(data.metadata);
+
+      // Stats and tabs
+      renderStatsAndTabs(data);
+
+      // Resources
+      renderResourceList();
+
+      resultsContainer.style.display = "block";
+    }
+
+    function renderMetadata(meta) {
+      metaContent.innerHTML = "";
+      const keys = Object.keys(meta || {});
+      if (keys.length === 0) {
+        metadataDrawer.style.display = "none";
+        return;
+      }
+
+      keys.forEach(k => {
+        const val = meta[k];
+        if (!val || typeof val === "object") return;
+        const box = document.createElement("div");
+        box.className = "meta-box";
+        box.innerHTML = `<span>${escapeHtml(k)}</span><p>${escapeHtml(String(val))}</p>`;
+        metaContent.appendChild(box);
+      });
+
+      metadataDrawer.style.display = metaContent.children.length > 0 ? "block" : "none";
+    }
+
+    metaToggle.addEventListener("click", () => {
+      const isVisible = metaContent.style.display === "grid";
+      metaContent.style.display = isVisible ? "none" : "grid";
+      document.getElementById("metaChevron").style.transform = isVisible ? "rotate(0deg)" : "rotate(180deg)";
+    });
+
+    function renderStatsAndTabs(data) {
+      statsGrid.innerHTML = "";
+      categoryTabs.innerHTML = "";
+
+      const totalCount = data.resources.length;
+      const cats = Object.keys(data.categories);
+
+      // "All" tab & pill
+      const allTab = document.createElement("button");
+      allTab.className = "cat-tab active";
+      allTab.textContent = `All (${totalCount})`;
+      allTab.onclick = () => switchCategory("all");
+      categoryTabs.appendChild(allTab);
+
+      const allPill = document.createElement("div");
+      allPill.className = "stat-pill active";
+      allPill.innerHTML = `<span class="count">${totalCount}</span><span class="name">TOTAL</span>`;
+      allPill.onclick = () => switchCategory("all");
+      statsGrid.appendChild(allPill);
+
+      cats.forEach(cat => {
+        const count = data.categories[cat];
+
+        const tab = document.createElement("button");
+        tab.className = "cat-tab";
+        tab.dataset.cat = cat;
+        tab.textContent = `${cat.toUpperCase()} (${count})`;
+        tab.onclick = () => switchCategory(cat);
+        categoryTabs.appendChild(tab);
+
+        const pill = document.createElement("div");
+        pill.className = "stat-pill";
+        pill.dataset.cat = cat;
+        pill.innerHTML = `<span class="count">${count}</span><span class="name">${cat.toUpperCase()}</span>`;
+        pill.onclick = () => switchCategory(cat);
+        statsGrid.appendChild(pill);
+      });
+    }
+
+    function switchCategory(cat) {
+      activeCategory = cat;
+      currentPage = 1;
+
+      document.querySelectorAll(".cat-tab").forEach(t => {
+        const match = (!t.dataset.cat && cat === "all") || (t.dataset.cat === cat);
+        t.classList.toggle("active", match);
+      });
+
+      document.querySelectorAll(".stat-pill").forEach(p => {
+        const match = (!p.dataset.cat && cat === "all") || (p.dataset.cat === cat);
+        p.classList.toggle("active", match);
+      });
+
+      renderResourceList();
+    }
+
+    function getFilteredList() {
+      if (!currentData) return [];
+      let list = currentData.resources;
+
+      if (activeCategory !== "all") {
+        list = list.filter(r => r.type === activeCategory);
+      }
+
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase().trim();
+        list = list.filter(r => 
+          r.name.toLowerCase().includes(q) ||
+          r.url.toLowerCase().includes(q) ||
+          r.type.toLowerCase().includes(q)
+        );
+      }
+      return list;
+    }
+
+    function renderResourceList() {
+      const filtered = getFilteredList();
+      const total = filtered.length;
+      const totalPages = Math.ceil(total / PAGE_SIZE) || 1;
+
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const items = filtered.slice(start, start + PAGE_SIZE);
+
+      resourceTableBody.innerHTML = "";
+      mobileResList.innerHTML = "";
+
+      if (total === 0) {
+        emptyState.style.display = "block";
+        pageInfo.textContent = "Showing 0 of 0";
+        prevPageBtn.disabled = true;
+        nextPageBtn.disabled = true;
+        return;
+      }
+
+      emptyState.style.display = "none";
+      pageInfo.textContent = `Showing ${start + 1}–${Math.min(start + PAGE_SIZE, total)} of ${total}`;
+      prevPageBtn.disabled = currentPage === 1;
+      nextPageBtn.disabled = currentPage >= totalPages;
+
+      items.forEach(item => {
+        // Desktop
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><span class="type-badge ${item.type}">${item.type}</span></td>
+          <td class="res-name-cell" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</td>
+          <td class="res-url-cell"><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.url)}</a></td>
+          <td style="text-align: right;"></td>
+        `;
+        tr.querySelector("td:last-child").appendChild(createActions(item));
+        resourceTableBody.appendChild(tr);
+
+        // Mobile
+        const m = document.createElement("div");
+        m.className = "mobile-card";
+        m.innerHTML = `
+          <div class="mobile-card-head">
+            <span class="type-badge ${item.type}">${item.type}</span>
+            <div style="font-weight:600; font-size:13px; max-width:65%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(item.name)}</div>
+          </div>
+          <div class="mobile-card-url">${escapeHtml(item.url)}</div>
+          <div style="display:flex; justify-content:flex-end; margin-top:4px;"></div>
+        `;
+        m.querySelector("div:last-child").appendChild(createActions(item));
+        mobileResList.appendChild(m);
+      });
+    }
+
+    function createActions(item) {
+      const g = document.createElement("div");
+      g.className = "action-group";
+
+      const isCode = ["html", "css", "js"].includes(item.type) || item.content;
+      const isMedia = ["images", "icons", "media"].includes(item.type);
+
+      if (isCode || isMedia) {
+        const vBtn = document.createElement("button");
+        vBtn.className = "btn-act";
+        vBtn.textContent = "View";
+        vBtn.onclick = () => openPreviewModal(item);
+        g.appendChild(vBtn);
+      }
+
+      const cBtn = document.createElement("button");
+      cBtn.className = "btn-act";
+      cBtn.textContent = "Copy";
+      cBtn.onclick = () => copyToClipboard(item.url);
+      g.appendChild(cBtn);
+
+      const dBtn = document.createElement("button");
+      dBtn.className = "btn-act";
+      dBtn.textContent = "Download";
+      dBtn.onclick = () => singleDownload(item);
+      g.appendChild(dBtn);
+
+      return g;
+    }
+
+    /* =========================================================
+       8. SINGLE DOWNLOAD & PREVIEWS
+       ========================================================= */
+    function singleDownload(item) {
+      if (item.content) {
+        const blob = new Blob([item.content], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = item.name;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast("Downloaded " + item.name);
+        return;
+      }
+
+      fetch(item.url)
+        .then(res => {
+          if (!res.ok) throw new Error("CORS restricted");
+          return res.blob();
+        })
+        .then(blob => {
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = item.name;
+          a.click();
+          URL.revokeObjectURL(a.href);
+          showToast("Downloaded " + item.name);
+        })
+        .catch(() => {
+          window.open(item.url, "_blank", "noopener,noreferrer");
+          showToast("Opened directly in new tab");
+        });
+    }
+
+    async function openPreviewModal(item) {
+      activeModalItem = item;
+
+      if (["images", "icons", "media"].includes(item.type)) {
+        modalMediaName.textContent = item.name;
+        modalMediaContainer.innerHTML = "";
+
+        if (item.type === "media" && item.url.match(/\.(mp3|wav|ogg|m4a)/i)) {
+          const audio = document.createElement("audio");
+          audio.controls = true;
+          audio.src = item.url;
+          modalMediaContainer.appendChild(audio);
+        } else if (item.type === "media" && item.url.match(/\.(mp4|webm)/i)) {
+          const video = document.createElement("video");
+          video.controls = true;
+          video.src = item.url;
+          modalMediaContainer.appendChild(video);
+        } else {
+          const img = document.createElement("img");
+          img.src = item.url;
+          modalMediaContainer.appendChild(img);
+        }
+
+        const urlText = document.createElement("div");
+        urlText.className = "res-url-cell";
+        urlText.textContent = item.url;
+        modalMediaContainer.appendChild(urlText);
+
+        mediaModal.style.display = "flex";
+      } else {
+        modalFileName.textContent = item.name;
+        modalLangBadge.textContent = item.type.toUpperCase();
+        modalCodeContent.textContent = "Loading source content...";
+        codeModal.style.display = "flex";
+
+        if (item.content) {
+          modalCodeContent.textContent = item.content;
+        } else {
+          try {
+            const resp = await fetch(item.url);
+            if (!resp.ok) throw new Error();
+            const text = await resp.text();
+            item.content = text;
+            modalCodeContent.textContent = text;
+          } catch {
+            modalCodeContent.textContent = `/* Direct preview blocked by CORS.\nAccess directly at:\n${item.url} */`;
+          }
+        }
+      }
+    }
+
+    closeCodeModalBtn.onclick = () => codeModal.style.display = "none";
+    closeMediaModalBtn.onclick = () => mediaModal.style.display = "none";
+    window.onclick = (e) => {
+      if (e.target === codeModal) codeModal.style.display = "none";
+      if (e.target === mediaModal) mediaModal.style.display = "none";
+    };
+
+    modalCopyCodeBtn.onclick = () => copyToClipboard(modalCodeContent.textContent);
+    modalDownloadCodeBtn.onclick = () => {
+      if (activeModalItem) singleDownload(activeModalItem);
+    };
+
+    modalCopyMediaBtn.onclick = () => {
+      if (activeModalItem) copyToClipboard(activeModalItem.url);
+    };
+    modalDownloadMediaBtn.onclick = () => {
+      if (activeModalItem) singleDownload(activeModalItem);
+    };
+
+    /* =========================================================
+       9. SEARCH & EXTRACTION SUBMIT
+       ========================================================= */
+    filterInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      currentPage = 1;
+      renderResourceList();
+    });
+
+    prevPageBtn.addEventListener("click", () => {
+      if (currentPage > 1) { currentPage--; renderResourceList(); }
+    });
+    nextPageBtn.addEventListener("click", () => {
+      const filtered = getFilteredList();
+      if (currentPage * PAGE_SIZE < filtered.length) { currentPage++; renderResourceList(); }
+    });
+
+    clearBtn.addEventListener("click", () => {
+      urlInput.value = "";
+      urlInput.focus();
+    });
+
+    retryBtn.addEventListener("click", () => {
+      form.dispatchEvent(new Event("submit"));
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      let inputVal = urlInput.value.trim();
+      if (!inputVal) return;
+
+      if (!/^https?:\/\//i.test(inputVal)) {
+        inputVal = "https://" + inputVal;
+        urlInput.value = inputVal;
+      }
+
+      errorCard.style.display = "none";
+      resultsContainer.style.display = "none";
+      startLoader();
+
+      const startTime = performance.now();
+
+      try {
+        const response = await fetch(`${API_ENDPOINT}${encodeURIComponent(inputVal)}`);
+        if (!response.ok) {
+          throw new Error(`Worker returned status ${response.status}`);
+        }
+        const data = await response.json();
+        if (data.success === false) {
+          throw new Error(data.error || "Extraction failed");
+        }
+
+        const duration = performance.now() - startTime;
+        const normalized = normalizeApiResponse(data, inputVal, duration);
+        stopLoader();
+        renderDashboard(normalized);
+      } catch (err) {
+        stopLoader();
+        errorMessage.textContent = `Extraction failed: ${err.message || "Failed to reach target website."}`;
+        errorCard.style.display = "flex";
+      }
+    });
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>

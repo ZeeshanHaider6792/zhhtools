@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /shani
+Disallow: /shani/
+Sitemap: https://zhhtools.pages.dev/sitemap.xml

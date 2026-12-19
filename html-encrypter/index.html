@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ZHH HTML Secure - Client-side HTML protection and obfuscation tool by ZHH Tools">
+  <meta name="author" content="Zeeshan Haider">
+  <title>ZHH HTML Secure | ZHH Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0d1117;
+      --bg-secondary: #161b22;
+      --bg-tertiary: #21262d;
+      --bg-elevated: #1c2128;
+      --border: #30363d;
+      --border-hover: #484f58;
+      --text-primary: #e6edf3;
+      --text-secondary: #8b949e;
+      --text-muted: #6e7681;
+      --accent: #58a6ff;
+      --accent-hover: #79b8ff;
+      --accent-muted: rgba(88, 166, 255, 0.15);
+      --success: #3fb950;
+      --warning: #d29922;
+      --danger: #f85149;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --shadow: 0 8px 24px rgba(0,0,0,0.4);
+      --transition: 0.2s ease;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f6f8fa;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #f0f3f6;
+      --bg-elevated: #ffffff;
+      --border: #d0d7de;
+      --border-hover: #afb8c1;
+      --text-primary: #1f2328;
+      --text-secondary: #656d76;
+      --text-muted: #8c959f;
+      --accent: #0969da;
+      --accent-hover: #0550ae;
+      --accent-muted: rgba(9, 105, 218, 0.1);
+      --success: #1a7f37;
+      --warning: #9a6700;
+      --danger: #cf222e;
+      --shadow: 0 8px 24px rgba(140, 149, 159, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 15px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    /* Header */
+    .header {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent), #a371f7);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .theme-toggle {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+      font-size: 1.1rem;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+
+    /* Main Layout */
+    .main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 1.5rem;
+      min-height: calc(100vh - 70px);
+    }
+
+    @media (max-width: 1024px) {
+      .main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color var(--transition);
+    }
+
+    .panel-header {
+      padding: 0.85rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-tertiary);
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .panel-title .icon {
+      font-size: 1rem;
+    }
+
+    .panel-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    /* Editors */
+    .editor-wrap {
+      flex: 1;
+      position: relative;
+      min-height: 280px;
+    }
+
+    .editor {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border: none;
+      padding: 1rem 1.15rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+      tab-size: 2;
+    }
+
+    .editor::placeholder {
+      color: var(--text-muted);
+    }
+
+    .editor:focus {
+      background: var(--bg-primary);
+    }
+
+    /* Drop zone overlay */
+    .drop-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--accent-muted);
+      border: 2px dashed var(--accent);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      border-radius: 0 0 var(--radius) var(--radius);
+      pointer-events: none;
+    }
+
+    .drop-overlay.active {
+      display: flex;
+    }
+
+    .drop-overlay span {
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      padding: 0.65rem 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: var(--bg-tertiary);
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      font-family: var(--font);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-elevated);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.75rem;
+    }
+
+    /* Options Panel */
+    .options-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .options-section {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .options-section-header {
+      padding: 0.75rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      background: var(--bg-tertiary);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .options-list {
+      padding: 0.5rem;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.65rem 0.75rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .option-item:hover {
+      background: var(--bg-tertiary);
+    }
+
+    .option-item input[type="checkbox"] {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 1px;
+      position: relative;
+      transition: all var(--transition);
+    }
+
+    .option-item input[type="checkbox"]:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .option-item input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 1px;
+      width: 5px;
+      height: 9px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .option-label {
+      flex: 1;
+    }
+
+    .option-label strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 550;
+      margin-bottom: 0.15rem;
+    }
+
+    .option-label span {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .domain-input-wrap {
+      padding: 0 0.75rem 0.75rem;
+      display: none;
+    }
+
+    .domain-input-wrap.visible {
+      display: block;
+    }
+
+    .domain-input {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-family: var(--mono);
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .domain-input:focus {
+      border-color: var(--accent);
+    }
+
+    .domain-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Secure Button Area */
+    .secure-area {
+      padding: 1rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .secure-btn {
+      width: 100%;
+      padding: 0.85rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--accent), #a371f7);
+      border: none;
+      border-radius: var(--radius-sm);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all var(--transition);
+      box-shadow: 0 2px 8px rgba(88, 166, 255, 0.25);
+    }
+
+    .secure-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(88, 166, 255, 0.35);
+    }
+
+    .secure-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .secure-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .secure-btn .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .secure-btn.loading .spinner {
+      display: block;
+    }
+
+    .secure-btn.loading .btn-text {
+      display: none;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+    }
+
+    .stat-card {
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.75rem;
+      text-align: center;
+    }
+
+    .stat-card .value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: var(--mono);
+      color: var(--text-primary);
+    }
+
+    .stat-card .label {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    .status-badge {
+      margin-top: 0.75rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-align: center;
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      display: none;
+    }
+
+    .status-badge.visible {
+      display: block;
+    }
+
+    .status-badge.success {
+      background: rgba(63, 185, 80, 0.12);
+      color: var(--success);
+    }
+
+    /* Output section (full width below on mobile, or in main) */
+    .output-section {
+      grid-column: 1 / -1;
+      display: none;
+    }
+
+    .output-section.visible {
+      display: block;
+    }
+
+    .output-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    /* Privacy note */
+    .privacy-note {
+      text-align: center;
+      padding: 1rem 1.5rem 1.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .privacy-note svg {
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 1rem 1.5rem 2rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: var(--accent);
+    }
+
+    /* Disclaimer */
+    .disclaimer {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 1.5rem 1rem;
+    }
+
+    .disclaimer-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.15rem;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .disclaimer-box strong {
+      color: var(--warning);
+    }
+
+    /* File input hidden */
+    #fileInput {
+      display: none;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.75rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.success {
+      border-color: var(--success);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 640px) {
+      .header {
+        padding: 0.75rem 1rem;
+      }
+
+      .main {
+        padding: 1rem;
+        gap: 1rem;
+      }
+
+      .brand-text h1 {
+        font-size: 1rem;
+      }
+
+      .editor {
+        min-height: 220px;
+        font-size: 0.78rem;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Preview modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 960px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      padding: 0.85rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-tertiary);
+    }
+
+    .modal-header h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1.3rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0.2rem;
+    }
+
+    .modal-close:hover {
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      flex: 1;
+      min-height: 400px;
+      position: relative;
+    }
+
+    .modal-body iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      border: none;
+      background: #fff;
+    }
+  </style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/html-encrypter.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/html-encrypter.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/html-encrypter.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-theme="dark">
+  <header class="header">
+    <div class="brand">
+      <div class="brand-icon">ZHH</div>
+      <div class="brand-text">
+        <h1>ZHH HTML Secure</h1>
+        <span>ZHH Tools · by Zeeshan Haider</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+        <span id="themeIcon">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Input Panel -->
+    <div class="panel" id="inputPanel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span class="icon">📄</span> Source HTML
+        </div>
+        <div style="display:flex;gap:0.4rem;">
+          <button class="btn btn-sm btn-ghost" id="clearInputBtn" title="Clear">Clear</button>
+          <button class="btn btn-sm" id="uploadBtn">Upload .html</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="editor-wrap" id="dropZone">
+          <textarea class="editor" id="inputEditor" placeholder="Paste your HTML code here, or drag & drop an .html file..." spellcheck="false"></textarea>
+          <div class="drop-overlay" id="dropOverlay">
+            <span>Drop .html file here</span>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button class="btn btn-sm" id="pasteBtn">Paste</button>
+          <button class="btn btn-sm btn-ghost" id="sampleBtn">Load sample</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Options + Secure -->
+    <div class="options-panel">
+      <div class="options-section">
+        <div class="options-section-header">Protection Layers</div>
+        <div class="options-list">
+          <label class="option-item">
+            <input type="checkbox" id="optObfuscate" checked>
+            <div class="option-label">
+              <strong>🔐 Source Obfuscation</strong>
+              <span>Encode content with Base64 + lightweight decode layer</span>
+            </div>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" id="optMinify" checked>
+            <div class="option-label">
+              <strong>🧹 Minify / Clean</strong>
+              <span>Remove comments & collapse unnecessary whitespace</span>
+            </div>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" id="optRightClick" checked>
+            <div class="option-label">
+              <strong>🚫 Disable Right-Click</strong>
+              <span>Block context menu on the protected page</span>
+            </div>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" id="optSelect" checked>
+            <div class="option-label">
+              <strong>🚫 Disable Selection</strong>
+              <span>Prevent casual text selection</span>
+            </div>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" id="optKeyboard" checked>
+            <div class="option-label">
+              <strong>⌨️ Keyboard Deterrence</strong>
+              <span>Discourage common view-source shortcuts</span>
+            </div>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" id="optIframe" checked>
+            <div class="option-label">
+              <strong>🖼️ Anti-Iframe</strong>
+              <span>Break out of or block embedding in frames</span>
+            </div>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" id="optDomain">
+            <div class="option-label">
+              <strong>🌐 Domain Restriction</strong>
+              <span>Only allow the page to run on a specific domain</span>
+            </div>
+          </label>
+        </div>
+        <div class="domain-input-wrap" id="domainWrap">
+          <input type="text" class="domain-input" id="domainInput" placeholder="example.com" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="secure-area">
+        <button class="secure-btn" id="secureBtn">
+          <span class="spinner"></span>
+          <span class="btn-text">🔒 Secure HTML</span>
+        </button>
+        <div class="stats">
+          <div class="stat-card">
+            <div class="value" id="origCount">0</div>
+            <div class="label">Original chars</div>
+          </div>
+          <div class="stat-card">
+            <div class="value" id="protCount">0</div>
+            <div class="label">Protected chars</div>
+          </div>
+        </div>
+        <div class="status-badge" id="statusBadge">Ready</div>
+      </div>
+    </div>
+
+    <!-- Output Panel -->
+    <div class="output-section" id="outputSection">
+      <div class="output-panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span class="icon">🛡️</span> Protected HTML
+          </div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <button class="btn btn-sm" id="copyBtn">Copy</button>
+            <button class="btn btn-sm" id="downloadBtn">Download .html</button>
+            <button class="btn btn-sm btn-primary" id="previewBtn">Preview</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="editor-wrap">
+            <textarea class="editor" id="outputEditor" readonly spellcheck="false" placeholder="Protected HTML will appear here..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="disclaimer">
+    <div class="disclaimer-box">
+      <strong>Note:</strong> This tool provides HTML protection and obfuscation to make casual copying or inspection harder. It is <em>not</em> encryption and does not make the source impossible to recover, bypass, or reverse-engineer. Determined users can still access the content.
+    </div>
+  </div>
+
+  <div class="privacy-note">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Your HTML is processed locally in your browser. Nothing is uploaded.
+  </div>
+
+  <footer class="footer">
+    ZHH HTML Secure · ZHH Tools · Developed by Zeeshan Haider
+  </footer>
+
+  <!-- Preview Modal -->
+  <div class="modal-overlay" id="previewModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Preview — Protected Page</h3>
+        <button class="modal-close" id="closePreview" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <iframe id="previewFrame" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <input type="file" id="fileInput" accept=".html,.htm,text/html">
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Elements
+      const inputEditor = document.getElementById('inputEditor');
+      const outputEditor = document.getElementById('outputEditor');
+      const secureBtn = document.getElementById('secureBtn');
+      const outputSection = document.getElementById('outputSection');
+      const statusBadge = document.getElementById('statusBadge');
+      const origCount = document.getElementById('origCount');
+      const protCount = document.getElementById('protCount');
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const domainWrap = document.getElementById('domainWrap');
+      const domainInput = document.getElementById('domainInput');
+      const optDomain = document.getElementById('optDomain');
+      const dropZone = document.getElementById('dropZone');
+      const dropOverlay = document.getElementById('dropOverlay');
+      const fileInput = document.getElementById('fileInput');
+      const toastEl = document.getElementById('toast');
+      const previewModal = document.getElementById('previewModal');
+      const previewFrame = document.getElementById('previewFrame');
+
+      // Theme
+      function setTheme(theme) {
+        document.body.setAttribute('data-theme', theme);
+        themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+        localStorage.setItem('zhh-theme', theme);
+      }
+
+      const savedTheme = localStorage.getItem('zhh-theme') || 'dark';
+      setTheme(savedTheme);
+
+      themeToggle.addEventListener('click', () => {
+        const next = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        setTheme(next);
+      });
+
+      // Domain toggle
+      optDomain.addEventListener('change', () => {
+        domainWrap.classList.toggle('visible', optDomain.checked);
+        if (optDomain.checked) domainInput.focus();
+      });
+
+      // Toast
+      let toastTimer;
+      function showToast(msg, success = false) {
+        toastEl.textContent = msg;
+        toastEl.className = 'toast show' + (success ? ' success' : '');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+      }
+
+      // Char counts live
+      function updateOrigCount() {
+        origCount.textContent = inputEditor.value.length.toLocaleString();
+      }
+      inputEditor.addEventListener('input', updateOrigCount);
+
+      // Upload
+      document.getElementById('uploadBtn').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) readFile(file);
+        fileInput.value = '';
+      });
+
+      function readFile(file) {
+        if (!file.name.match(/\.html?$/i) && file.type !== 'text/html') {
+          showToast('Please select an .html file');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          inputEditor.value = ev.target.result;
+          updateOrigCount();
+          showToast('File loaded', true);
+        };
+        reader.readAsText(file);
+      }
+
+      // Drag & drop
+      ['dragenter', 'dragover'].forEach(evt => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropOverlay.classList.add('active');
+        });
+      });
+      ['dragleave', 'drop'].forEach(evt => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropOverlay.classList.remove('active');
+        });
+      });
+      dropZone.addEventListener('drop', (e) => {
+        const file = e.dataTransfer.files[0];
+        if (file) readFile(file);
+      });
+
+      // Paste button
+      document.getElementById('pasteBtn').addEventListener('click', async () => {
+        try {
+          const text = await navigator.clipboard.readText();
+          inputEditor.value = text;
+          updateOrigCount();
+          showToast('Pasted', true);
+        } catch {
+          showToast('Clipboard access denied — paste manually (Ctrl+V)');
+        }
+      });
+
+      // Clear
+      document.getElementById('clearInputBtn').addEventListener('click', () => {
+        inputEditor.value = '';
+        updateOrigCount();
+        outputEditor.value = '';
+        outputSection.classList.remove('visible');
+        protCount.textContent = '0';
+        statusBadge.classList.remove('visible', 'success');
+      });
+
+      // Sample
+      document.getElementById('sampleBtn').addEventListener('click', () => {
+        inputEditor.value = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sample Page</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { color: #2563eb; }
+  </style>
+</head>
+<body>
+  <h1>Hello from ZHH HTML Secure</h1>
+  <p>This is a sample HTML page. Protect it to see the difference.</p>
+  <ul>
+    <li>Clean markup</li>
+    <li>Easy to read</li>
+    <li>Ready for protection</li>
+  </ul>
+</body>
+</html>`;
+        updateOrigCount();
+        showToast('Sample loaded', true);
+      });
+
+      // ========== Protection Engine ==========
+      function minifyHTML(html) {
+        // Remove HTML comments
+        html = html.replace(/<!--[\s\S]*?-->/g, '');
+        // Collapse whitespace between tags
+        html = html.replace(/>\s+</g, '><');
+        // Trim lines and collapse multiple spaces (careful with <pre>/<textarea>/<script>/<style>)
+        // Simple approach: collapse runs of whitespace outside of special tags
+        const parts = [];
+        const regex = /(<(pre|textarea|script|style)[^>]*>[\s\S]*?<\/\2>)|(<[^>]+>)|([^<]+)/gi;
+        let match;
+        while ((match = regex.exec(html)) !== null) {
+          if (match[1]) {
+            parts.push(match[1]);
+          } else if (match[3]) {
+            parts.push(match[3]);
+          } else if (match[4]) {
+            parts.push(match[4].replace(/\s+/g, ' '));
+          }
+        }
+        return parts.join('').trim();
+      }
+
+      function toBase64(str) {
+        return btoa(unescape(encodeURIComponent(str)));
+      }
+
+      function buildProtectedHTML(source, options) {
+        let content = source;
+
+        if (options.minify) {
+          content = minifyHTML(content);
+        }
+
+        const scripts = [];
+
+        // Domain restriction
+        if (options.domain && options.domainValue) {
+          const domain = options.domainValue.replace(/['"\\]/g, '');
+          scripts.push(`
+(function(){
+  var h=location.hostname||'';
+  if(h!=='${domain}'&&!h.endsWith('.${domain}')){
+    document.documentElement.innerHTML='<body style="font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#111;color:#eee"><div style="text-align:center"><h2>Access Restricted</h2><p>This page is only available on the authorized domain.</p></div></body>';
+  }
+})();`);
+        }
+
+        // Anti-iframe
+        if (options.iframe) {
+          scripts.push(`
+(function(){
+  if(window.top!==window.self){
+    try{window.top.location=window.self.location;}catch(e){document.body.innerHTML='';}
+  }
+})();`);
+        }
+
+        // Right-click
+        if (options.rightClick) {
+          scripts.push(`document.addEventListener('contextmenu',function(e){e.preventDefault();return false;});`);
+        }
+
+        // Selection
+        if (options.select) {
+          scripts.push(`
+document.addEventListener('selectstart',function(e){e.preventDefault();return false;});
+document.addEventListener('dragstart',function(e){e.preventDefault();return false;});
+var s=document.createElement('style');s.textContent='*{user-select:none!important;-webkit-user-select:none!important;}';document.head.appendChild(s);`);
+        }
+
+        // Keyboard deterrence
+        if (options.keyboard) {
+          scripts.push(`
+document.addEventListener('keydown',function(e){
+  if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&(e.key==='I'||e.key==='J'||e.key==='C'))||(e.ctrlKey&&(e.key==='u'||e.key==='U'||e.key==='s'||e.key==='S'))){
+    e.preventDefault();e.stopPropagation();return false;
+  }
+});`);
+        }
+
+        const protectionScript = scripts.length
+          ? '<script>' + scripts.join('\n').replace(/<\/script>/gi, '<\\/script>') + '<\/script>'
+          : '';
+
+        let finalHTML;
+
+        if (options.obfuscate) {
+          // Base64 encode the content and decode at runtime
+          const b64 = toBase64(content);
+          finalHTML = '<!DOCTYPE html>\n' +
+'<html lang="en">\n' +
+'<head>\n' +
+'<meta charset="UTF-8">\n' +
+'<meta name="viewport" content="width=device-width,initial-scale=1.0">\n' +
+'<title>Protected</title>\n' +
+protectionScript + '\n' +
+'<script>\n' +
+'(function(){\n' +
+'  try{\n' +
+'    var d=decodeURIComponent(escape(atob(\'' + b64 + '\')));\n' +
+'    document.open();\n' +
+'    document.write(d);\n' +
+'    document.close();\n' +
+'  }catch(e){\n' +
+'    document.body.innerHTML=\'<p style="font-family:system-ui;padding:2rem">Unable to render protected content.</p>\';\n' +
+'  }\n' +
+'})();\n' +
+'<\/script>\n' +
+'</head>\n' +
+'<body></body>\n' +
+'</html>';
+        } else {
+          // Inject protection scripts into the original (or minified) HTML
+          if (protectionScript) {
+            // Prefer inject before </head>, else before </body>, else append
+            if (/<\/head>/i.test(content)) {
+              content = content.replace(/<\/head>/i, protectionScript + '</head>');
+            } else if (/<\/body>/i.test(content)) {
+              content = content.replace(/<\/body>/i, protectionScript + '</body>');
+            } else {
+              content += protectionScript;
+            }
+          }
+          finalHTML = content;
+        }
+
+        return finalHTML;
+      }
+
+      // Secure button
+      secureBtn.addEventListener('click', () => {
+        const source = inputEditor.value.trim();
+        if (!source) {
+          showToast('Please provide some HTML first');
+          return;
+        }
+
+        secureBtn.classList.add('loading');
+        secureBtn.disabled = true;
+
+        // Small delay for UX feel
+        setTimeout(() => {
+          try {
+            const options = {
+              obfuscate: document.getElementById('optObfuscate').checked,
+              minify: document.getElementById('optMinify').checked,
+              rightClick: document.getElementById('optRightClick').checked,
+              select: document.getElementById('optSelect').checked,
+              keyboard: document.getElementById('optKeyboard').checked,
+              iframe: document.getElementById('optIframe').checked,
+              domain: optDomain.checked,
+              domainValue: (domainInput.value || '').trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '')
+            };
+
+            if (options.domain && !options.domainValue) {
+              showToast('Enter a domain for restriction');
+              secureBtn.classList.remove('loading');
+              secureBtn.disabled = false;
+              return;
+            }
+
+            const protectedHTML = buildProtectedHTML(source, options);
+            outputEditor.value = protectedHTML;
+            protCount.textContent = protectedHTML.length.toLocaleString();
+            outputSection.classList.add('visible');
+            statusBadge.textContent = '✓ Protected successfully';
+            statusBadge.classList.add('visible', 'success');
+            showToast('HTML secured', true);
+
+            // Scroll to output on mobile
+            if (window.innerWidth < 1024) {
+              outputSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          } catch (err) {
+            showToast('Error generating protected HTML');
+            console.error(err);
+          } finally {
+            secureBtn.classList.remove('loading');
+            secureBtn.disabled = false;
+          }
+        }, 280);
+      });
+
+      // Copy
+      document.getElementById('copyBtn').addEventListener('click', async () => {
+        const text = outputEditor.value;
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Copied to clipboard', true);
+        } catch {
+          outputEditor.select();
+          document.execCommand('copy');
+          showToast('Copied', true);
+        }
+      });
+
+      // Download
+      document.getElementById('downloadBtn').addEventListener('click', () => {
+        const text = outputEditor.value;
+        if (!text) return;
+        const blob = new Blob([text], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'protected.html';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Download started', true);
+      });
+
+      // Preview
+      document.getElementById('previewBtn').addEventListener('click', () => {
+        const text = outputEditor.value;
+        if (!text) return;
+        const blob = new Blob([text], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        previewFrame.src = url;
+        previewModal.classList.add('open');
+      });
+
+      document.getElementById('closePreview').addEventListener('click', () => {
+        previewModal.classList.remove('open');
+        previewFrame.src = 'about:blank';
+      });
+
+      previewModal.addEventListener('click', (e) => {
+        if (e.target === previewModal) {
+          previewModal.classList.remove('open');
+          previewFrame.src = 'about:blank';
+        }
+      });
+
+      // Init
+      updateOrigCount();
+    })();
+  </script>
+</body>
+</html>

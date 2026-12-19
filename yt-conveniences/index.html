@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>YOUTUBE Conveniences by ZHH</title>
+<meta name="description" content="Download YouTube videos, thumbnails and copy descriptions. By Zeeshan Haider (ZHH)." />
+<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/yt-conveniences.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/yt-conveniences.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/yt-conveniences.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+
+  <header class="nav">
+    <div class="brand">
+      <div class="logo">ZHH</div>
+      <div class="brand-text">
+        <h1>YOUTUBE Conveniences</h1>
+        <span>by Zeeshan Haider</span>
+      </div>
+    </div>
+    <a class="wa-btn" href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.52 3.48A11.78 11.78 0 0 0 12.06 0C5.5 0 .2 5.3.2 11.86a11.8 11.8 0 0 0 1.6 5.94L0 24l6.36-1.66a11.86 11.86 0 0 0 5.7 1.45h.01c6.56 0 11.86-5.3 11.86-11.86 0-3.17-1.24-6.15-3.41-8.45ZM12.07 21.5h-.01a9.63 9.63 0 0 1-4.9-1.34l-.35-.2-3.77.98 1-3.67-.23-.38a9.64 9.64 0 0 1-1.48-5.12c0-5.33 4.34-9.66 9.68-9.66 2.58 0 5.01 1 6.84 2.83a9.6 9.6 0 0 1 2.83 6.83c0 5.33-4.34 9.67-9.67 9.67Zm5.31-7.23c-.29-.14-1.72-.85-1.98-.95-.27-.1-.46-.14-.66.15-.2.28-.76.94-.93 1.14-.17.2-.35.22-.64.07-.29-.14-1.23-.45-2.34-1.44a8.75 8.75 0 0 1-1.62-2.02c-.17-.28-.02-.44.13-.58.14-.13.29-.34.44-.5.14-.17.2-.29.29-.49.1-.2.05-.37-.02-.51-.07-.15-.66-1.6-.9-2.19-.24-.57-.48-.5-.66-.5h-.57c-.2 0-.5.07-.77.36-.27.29-1.02 1-1.02 2.45 0 1.44 1.05 2.83 1.2 3.03.14.2 2.07 3.15 5.01 4.42.7.3 1.25.48 1.67.62.7.22 1.34.19 1.84.11.56-.08 1.72-.7 1.97-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.2-.55-.34Z"/></svg>
+      Join WhatsApp Channel
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Download YouTube <span class="grad">Videos & Thumbnails</span></h2>
+      <p>Paste a YouTube link. Get the thumbnail, copy the description, and download the video — all in one place.</p>
+
+      <div class="input-card">
+        <input id="videoUrlInput" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off" />
+        <button id="fetchButton" class="btn-primary">
+          <span class="btn-label">Fetch</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="result" class="result hidden">
+      <div class="thumb-wrap">
+        <img id="thumbImg" alt="Video thumbnail" />
+        <button id="downloadThumbBtn" class="btn-ghost">⬇ Download Thumbnail (HD)</button>
+      </div>
+      <div class="info">
+        <h3 id="videoTitle"></h3>
+        <div class="meta">
+          <span id="videoAuthor"></span>
+          <span id="videoDuration"></span>
+        </div>
+        <div class="desc-wrap">
+          <label>Description</label>
+          <textarea id="videoDescription" readonly></textarea>
+          <button id="copyDescBtn" class="btn-ghost">📋 Copy Description</button>
+        </div>
+        <div class="downloads">
+          <label>Download Video</label>
+          <div id="downloadList" class="download-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> ZHH — Built by <strong>Zeeshan Haider</strong>. For personal use only.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

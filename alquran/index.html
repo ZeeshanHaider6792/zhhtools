@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ZHH TECH — Quran Web Platform</title>
+<meta name="description" content="Read and listen to the Holy Quran — Surah &amp; Juz navigation, verse-by-verse audio, translations, bookmarks. By ZHH TECH.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="styles.css">
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/alquran.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/alquran.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/alquran.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-theme="dark">
+
+<div id="app">
+
+  <!-- ============ HEADER ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <button class="icon-btn" id="sidebarToggle" aria-label="Toggle navigation" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="brand-mark">ZH</div>
+      <div class="brand-text">
+        <span class="name">ZHH TECH</span>
+        <span class="sub">Quran Platform</span>
+      </div>
+      <span class="dev-badge">Built by Zeeshan Haider</span>
+    </div>
+    <div class="top-controls">
+      <button class="icon-btn" id="bookmarksBtn" aria-label="Open bookmarks" title="Bookmarks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4V3z"/></svg>
+      </button>
+      <button class="icon-btn" id="settingsBtn" aria-label="Open settings" title="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1.04 1.56V21a2 2 0 01-4 0v-.09A1.7 1.7 0 008.9 19.4a1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.7 1.7 0 004.6 15a1.7 1.7 0 00-1.56-1.04H3a2 2 0 010-4h.09A1.7 1.7 0 004.6 8.9a1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06a1.7 1.7 0 001.87.34H9a1.7 1.7 0 001.04-1.56V3a2 2 0 014 0v.09a1.7 1.7 0 001.04 1.56 1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06A1.7 1.7 0 0019.4 8.9V9a1.7 1.7 0 001.56 1.04H21a2 2 0 010 4h-.09a1.7 1.7 0 00-1.56 1.04z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" id="searchInput" placeholder="Search Surah, verse, or keyword…" aria-label="Search">
+    </div>
+    <div class="tab-row" role="tablist">
+      <button class="tab-btn active" id="tabSurah" role="tab" aria-selected="true">Surah</button>
+      <button class="tab-btn" id="tabJuz" role="tab" aria-selected="false">Juz</button>
+    </div>
+    <div class="list-scroll" id="surahList" role="list"></div>
+    <div class="list-scroll hidden" id="juzList" role="list"></div>
+  </aside>
+
+  <!-- ============ MAIN READER ============ -->
+  <main id="mainContent">
+    <div class="welcome" id="welcomeScreen">
+      <div class="mark">ﷲ</div>
+      <h1>Read &amp; Listen to the Holy Quran</h1>
+      <p>Select a Surah or Juz from the panel to begin reading, with verse-by-verse audio recitation and translation, right where you left off.</p>
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div>© <span id="year"></span> ZHH TECH — Quran Web Platform. Built with care by Zeeshan Haider.</div>
+    <div class="footer-links">
+      <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.15l-.3-.18-3.1.83.83-3-.2-.32A8.2 8.2 0 1112 20.2zm4.5-6.15c-.24-.12-1.45-.72-1.68-.8-.22-.08-.38-.12-.55.12-.16.24-.63.8-.77.96-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.5.58.19 1.1.16 1.52.1.46-.07 1.45-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.46-.28z"/></svg>
+        WhatsApp
+      </a>
+      <a href="https://youtube.com/@ZHHTech" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 6.2a2.8 2.8 0 00-2-2C18.9 3.7 12 3.7 12 3.7s-6.9 0-8.5.5a2.8 2.8 0 00-2 2A29 29 0 001.5 12a29 29 0 00.5 5.8 2.8 2.8 0 002 2c1.6.5 8.5.5 8.5.5s6.9 0 8.5-.5a2.8 2.8 0 002-2 29 29 0 00.5-5.8 29 29 0 00-.5-5.8zM9.8 15.5V8.5l6 3.5-6 3.5z"/></svg>
+        YouTube
+      </a>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ AUDIO BAR ============ -->
+<div class="audio-bar" id="audioBar">
+  <div class="audio-now">
+    <span class="t1" id="audioNowTitle">—</span>
+    <span class="t2" id="audioNowMeta">—</span>
+  </div>
+  <div class="audio-controls">
+    <button id="prevAyahBtn" aria-label="Previous verse"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+    <button class="play-btn" id="playPauseBtn" aria-label="Play or pause">
+      <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      <svg id="pauseIcon" class="hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+    </button>
+    <button id="repeatBtn" aria-label="Repeat verse" title="Repeat this verse">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3"/></svg>
+    </button>
+    <button id="nextAyahBtn" aria-label="Next verse"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg></button>
+  </div>
+  <div class="scrubber-wrap">
+    <span id="curTime">0:00</span>
+    <input type="range" id="scrubber" min="0" max="100" value="0" aria-label="Seek">
+    <span id="durTime">0:00</span>
+  </div>
+  <div class="audio-extra">
+    <select id="reciterSelect" aria-label="Reciter"></select>
+    <select id="speedSelect" aria-label="Playback speed">
+      <option value="0.75">0.75×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.25">1.25×</option>
+      <option value="1.5">1.5×</option>
+      <option value="2">2×</option>
+    </select>
+  </div>
+  <audio id="audioEl" preload="none"></audio>
+</div>
+
+<!-- ============ SETTINGS MODAL ============ -->
+<div class="modal-overlay hidden" id="settingsModal">
+  <div class="modal">
+    <h2>Reading Settings</h2>
+    <div class="setting-row">
+      <label>Theme</label>
+      <div class="theme-swatches">
+        <button class="swatch dark active" data-theme="dark" aria-label="Dark theme"></button>
+        <button class="swatch light" data-theme="light" aria-label="Light theme"></button>
+        <button class="swatch sepia" data-theme="sepia" aria-label="Sepia theme"></button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <label>Arabic script</label>
+      <select id="scriptSelect">
+        <option value="quran-uthmani">Madani (Uthmani)</option>
+        <option value="quran-simple">Indopak (Simple)</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <label>Translation language</label>
+      <select id="translationSelect">
+        <option value="en.sahih">English — Saheeh International</option>
+        <option value="ur.jalandhry">Urdu — Jalandhry</option>
+        <option value="fr.hamidullah">French — Hamidullah</option>
+        <option value="es.cortes">Spanish — Cortés</option>
+        <option value="id.indonesian">Indonesian</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <label>Arabic font size</label>
+      <div class="font-stepper">
+        <button id="arabicMinus" aria-label="Decrease Arabic font size">−</button>
+        <button id="arabicPlus" aria-label="Increase Arabic font size">+</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <label>Translation font size</label>
+      <div class="font-stepper">
+        <button id="transMinus" aria-label="Decrease translation font size">−</button>
+        <button id="transPlus" aria-label="Increase translation font size">+</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <label>Show translation</label>
+      <input type="checkbox" id="showTranslationToggle" checked style="width:18px;height:18px;">
+    </div>
+    <button class="modal-close" id="closeSettings">Done</button>
+  </div>
+</div>
+
+<!-- ============ BOOKMARKS MODAL ============ -->
+<div class="modal-overlay hidden" id="bookmarksModal">
+  <div class="modal">
+    <h2>Bookmarked Verses</h2>
+    <div class="list-scroll" id="bookmarksList" style="max-height:50vh;overflow-y:auto;"></div>
+    <button class="modal-close" id="closeBookmarks">Close</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

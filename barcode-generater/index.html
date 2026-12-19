@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Z-H-H Barcode Generator — Create professional barcodes (Code128, EAN, UPC, QR & more) instantly. Free, fast, premium quality." />
+<meta name="author" content="Zeeshan Haider" />
+<meta name="keywords" content="barcode generator, QR code, Code128, EAN13, UPC, free barcode, Z-H-H" />
+<meta property="og:title" content="Z-H-H Barcode Generator" />
+<meta property="og:description" content="Generate any type of barcode for any purpose. Premium, animated, free." />
+<meta property="og:type" content="website" />
+<title>Z-H-H Barcode Generator | by Zeeshan Haider</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>▮</text></svg>" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<!-- Barcode + QR libs (CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs/qrcode.min.js"></script>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/barcode-generater.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/barcode-generater.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/barcode-generater.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<!-- Animated background blobs -->
+<div class="bg-blobs" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+</div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand" aria-label="Z-H-H Home">
+      <span class="brand-mark">Z<span class="dot">·</span>H<span class="dot">·</span>H</span>
+      <span class="brand-sub">Barcode Studio</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#generator">Generator</a>
+      <a href="#features">Features</a>
+      <a href="#types">Types</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="btn btn-wa" href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.05 4.91A10 10 0 0 0 2.2 17.4L1 23l5.74-1.5a10 10 0 0 0 14.31-9 10 10 0 0 0-2-7.59Zm-7 15.2a8.3 8.3 0 0 1-4.2-1.16l-.3-.18-3.4.89.91-3.31-.2-.34A8.3 8.3 0 1 1 12.05 20.1Zm4.55-6.22c-.25-.13-1.47-.72-1.7-.8s-.4-.13-.56.13-.65.8-.8.97-.3.19-.55.06a6.78 6.78 0 0 1-2-1.24 7.5 7.5 0 0 1-1.38-1.72c-.14-.25 0-.38.11-.5s.25-.3.37-.45a1.74 1.74 0 0 0 .25-.4.46.46 0 0 0 0-.44c-.06-.13-.55-1.34-.76-1.83s-.4-.42-.55-.43h-.47a.9.9 0 0 0-.66.31 2.77 2.77 0 0 0-.86 2.06 4.8 4.8 0 0 0 1 2.55 11 11 0 0 0 4.21 3.71 14.27 14.27 0 0 0 1.4.52 3.37 3.37 0 0 0 1.55.1 2.54 2.54 0 0 0 1.66-1.17 2.06 2.06 0 0 0 .14-1.17c-.06-.1-.22-.16-.47-.29Z"/></svg>
+      Join WhatsApp
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="top" class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy reveal">
+      <span class="chip">⚡ Premium Barcode Studio</span>
+      <h1>Generate <span class="grad">any barcode</span><br/>for any purpose of life.</h1>
+      <p class="lead">
+        Create production-ready barcodes & QR codes in seconds — Code128, EAN-13, UPC, ITF, Codabar, Pharmacode and more. Beautiful, fast, and 100% free.
+      </p>
+      <div class="hero-cta">
+        <a href="#generator" class="btn btn-primary">Start Generating →</a>
+        <a href="#features" class="btn btn-ghost">Explore Features</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>13+</strong><span>Barcode Types</span></div>
+        <div><strong>PNG / SVG</strong><span>Export Formats</span></div>
+        <div><strong>0$</strong><span>Forever Free</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="card-3d">
+        <div class="scan-line"></div>
+        <svg id="heroBarcode" class="hero-barcode"></svg>
+        <div class="card-meta">
+          <span>CODE128</span><span>Z-H-H • PREMIUM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GENERATOR -->
+<section id="generator" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Studio</span>
+      <h2>Barcode <span class="grad">Generator</span></h2>
+      <p>Pick a type, enter your value, customize the look — download in one click.</p>
+    </div>
+
+    <div class="studio">
+      <!-- Controls -->
+      <div class="panel reveal">
+        <div class="field">
+          <label for="type">Barcode Type</label>
+          <select id="type">
+            <optgroup label="Linear (1D)">
+              <option value="CODE128" selected>CODE128 (recommended)</option>
+              <option value="CODE128A">CODE128 A</option>
+              <option value="CODE128B">CODE128 B</option>
+              <option value="CODE128C">CODE128 C (numeric)</option>
+              <option value="CODE39">CODE39</option>
+              <option value="EAN13">EAN-13</option>
+              <option value="EAN8">EAN-8</option>
+              <option value="EAN5">EAN-5</option>
+              <option value="EAN2">EAN-2</option>
+              <option value="UPC">UPC-A</option>
+              <option value="ITF14">ITF-14</option>
+              <option value="ITF">ITF</option>
+              <option value="MSI">MSI</option>
+              <option value="MSI10">MSI 10</option>
+              <option value="MSI11">MSI 11</option>
+              <option value="pharmacode">Pharmacode</option>
+              <option value="codabar">Codabar</option>
+            </optgroup>
+            <optgroup label="2D">
+              <option value="QR">QR Code</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="value">Value / Data</label>
+          <input id="value" type="text" placeholder="Enter text, number or URL…" value="ZHH-2026-PREMIUM" />
+          <small id="hint" class="hint">Tip: CODE128 accepts letters, numbers & symbols.</small>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="fg">Foreground</label>
+            <input id="fg" type="color" value="#0b0f1a" />
+          </div>
+          <div class="field">
+            <label for="bg">Background</label>
+            <input id="bg" type="color" value="#ffffff" />
+          </div>
+          <div class="field">
+            <label for="width">Bar Width <span id="widthVal">2</span></label>
+            <input id="width" type="range" min="1" max="6" step="1" value="2" />
+          </div>
+          <div class="field">
+            <label for="height">Height <span id="heightVal">100</span>px</label>
+            <input id="height" type="range" min="40" max="220" step="2" value="100" />
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="check">
+            <input id="showText" type="checkbox" checked />
+            <span>Show value text</span>
+          </label>
+          <label class="check">
+            <input id="transparent" type="checkbox" />
+            <span>Transparent background</span>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="generateBtn" class="btn btn-primary">⚡ Generate</button>
+          <button id="downloadPng" class="btn btn-ghost">⬇ PNG</button>
+          <button id="downloadSvg" class="btn btn-ghost">⬇ SVG</button>
+          <button id="printBtn" class="btn btn-ghost">🖨 Print</button>
+          <button id="copyBtn" class="btn btn-ghost">📋 Copy</button>
+        </div>
+        <p id="status" class="status"></p>
+      </div>
+
+      <!-- Preview -->
+      <div class="preview reveal">
+        <div class="preview-frame" id="previewFrame">
+          <svg id="barcode"></svg>
+          <div id="qrcode" style="display:none"></div>
+        </div>
+        <div class="preview-meta">
+          <span id="metaType">CODE128</span>
+          <span id="metaValue">ZHH-2026-PREMIUM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="section alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why Z-H-H</span>
+      <h2>Crafted for <span class="grad">professionals</span></h2>
+      <p>Everything you need to create, customize and ship barcodes — without the bloat.</p>
+    </div>
+
+    <div class="grid-features">
+      <article class="feature reveal"><div class="ic">⚡</div><h3>Instant Generation</h3><p>Real-time rendering as you type. No waiting, no uploads.</p></article>
+      <article class="feature reveal"><div class="ic">🎨</div><h3>Full Customization</h3><p>Colors, sizes, transparency and text — make it match your brand.</p></article>
+      <article class="feature reveal"><div class="ic">📦</div><h3>13+ Formats</h3><p>From CODE128 to QR — covering retail, logistics, pharma & more.</p></article>
+      <article class="feature reveal"><div class="ic">⬇</div><h3>PNG & SVG Export</h3><p>Download print-ready raster or infinite-scale vector files.</p></article>
+      <article class="feature reveal"><div class="ic">🖨</div><h3>One-Click Print</h3><p>Print directly from your browser with optimized layout.</p></article>
+      <article class="feature reveal"><div class="ic">🔒</div><h3>100% Private</h3><p>Everything runs locally in your browser. Your data never leaves.</p></article>
+      <article class="feature reveal"><div class="ic">📱</div><h3>Fully Responsive</h3><p>Works flawlessly on desktop, tablet and mobile devices.</p></article>
+      <article class="feature reveal"><div class="ic">💸</div><h3>Forever Free</h3><p>No sign-up, no limits, no watermarks. Built with love.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- TYPES -->
+<section id="types" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Use Cases</span>
+      <h2>Pick the right <span class="grad">barcode</span> for the job</h2>
+    </div>
+    <div class="grid-types">
+      <div class="type reveal"><h4>CODE128</h4><p>Best for shipping, packaging & general purpose. Alphanumeric.</p></div>
+      <div class="type reveal"><h4>EAN-13 / UPC</h4><p>Retail products and supermarket scanning worldwide.</p></div>
+      <div class="type reveal"><h4>CODE39</h4><p>Industry, automotive & defense logistics.</p></div>
+      <div class="type reveal"><h4>ITF-14</h4><p>Cartons, cases and shipping containers.</p></div>
+      <div class="type reveal"><h4>Pharmacode</h4><p>Pharmaceutical packaging quality control.</p></div>
+      <div class="type reveal"><h4>QR Code</h4><p>URLs, Wi-Fi, contact cards, payments — anything digital.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / BRAND -->
+<section id="about" class="section alt">
+  <div class="container about-grid">
+    <div class="reveal">
+      <span class="eyebrow">About the Brand</span>
+      <h2>Built by <span class="grad">Zeeshan Haider</span></h2>
+      <p class="lead-sm">
+        <strong>Z-H-H</strong> is a personal brand by developer <strong>Zeeshan Haider</strong>, dedicated to crafting premium, free, and beautifully engineered web tools. This Barcode Generator is part of that mission — fast, private, and a joy to use.
+      </p>
+      <a class="btn btn-primary" href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener">
+        Join my WhatsApp Channel →
+      </a>
+    </div>
+    <div class="brand-card reveal">
+      <div class="brand-glow"></div>
+      <div class="brand-big">Z·H·H</div>
+      <div class="brand-tag">by Zeeshan Haider</div>
+      <div class="brand-line"></div>
+      <p>Premium tools. Honest code. Zero noise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <div class="brand-mark">Z<span class="dot">·</span>H<span class="dot">·</span>H</div>
+      <p>© <span id="year"></span> Z-H-H Barcode Studio · Crafted by Zeeshan Haider</p>
+    </div>
+    <div class="footer-links">
+      <a href="#generator">Generator</a>
+      <a href="#features">Features</a>
+      <a href="#types">Types</a>
+      <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener">WhatsApp Channel</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a class="fab-wa" href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener" aria-label="Join WhatsApp Channel">
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M19.05 4.91A10 10 0 0 0 2.2 17.4L1 23l5.74-1.5a10 10 0 0 0 14.31-9 10 10 0 0 0-2-7.59Zm-7 15.2a8.3 8.3 0 0 1-4.2-1.16l-.3-.18-3.4.89.91-3.31-.2-.34A8.3 8.3 0 1 1 12.05 20.1Zm4.55-6.22c-.25-.13-1.47-.72-1.7-.8s-.4-.13-.56.13-.65.8-.8.97-.3.19-.55.06a6.78 6.78 0 0 1-2-1.24 7.5 7.5 0 0 1-1.38-1.72c-.14-.25 0-.38.11-.5s.25-.3.37-.45a1.74 1.74 0 0 0 .25-.4.46.46 0 0 0 0-.44c-.06-.13-.55-1.34-.76-1.83s-.4-.42-.55-.43h-.47a.9.9 0 0 0-.66.31 2.77 2.77 0 0 0-.86 2.06 4.8 4.8 0 0 0 1 2.55 11 11 0 0 0 4.21 3.71 14.27 14.27 0 0 0 1.4.52 3.37 3.37 0 0 0 1.55.1 2.54 2.54 0 0 0 1.66-1.17 2.06 2.06 0 0 0 .14-1.17c-.06-.1-.22-.16-.47-.29Z"/></svg>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>

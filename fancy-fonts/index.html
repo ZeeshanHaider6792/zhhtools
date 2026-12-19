@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>𝓕𝓪𝓷𝓬𝔂 𝓕𝓸𝓷𝓽 𝓖𝓮𝓷 | ZHH</title>
+
+    <!-- Google Font + Icons (optional) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --glass: rgba(20, 20, 40, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --accent: #b388ff;
+            --accent2: #00e5ff;
+            --glow: 0 0 30px rgba(0, 229, 255, 0.15);
+            --radius: 28px;
+        }
+
+        body {
+            background: #0b0b14;
+            background-image: radial-gradient(circle at 20% 30%, #1e1a36 0%, #05050a 90%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            padding: 20px;
+            color: #f0f0ff;
+        }
+
+        /* main card */
+        .app {
+            width: 100%;
+            max-width: 820px;
+            background: var(--glass);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 28px 30px 40px;
+            box-shadow: var(--glow), inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+            transition: all 0.2s ease;
+        }
+
+        /* header */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            padding-bottom: 16px;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #ff6fd8, #a78bfa, #4dd0e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+
+        .brand small {
+            font-size: 0.6rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.25);
+            margin-top: 2px;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        .badge i {
+            margin-right: 6px;
+            color: var(--accent2);
+        }
+
+        /* input area */
+        .input-area {
+            margin-bottom: 28px;
+        }
+
+        .input-area textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 18px 22px;
+            font-size: 1.2rem;
+            font-family: 'Inter', monospace;
+            color: #f5f5ff;
+            resize: vertical;
+            outline: none;
+            transition: 0.2s;
+            min-height: 80px;
+            backdrop-filter: blur(4px);
+        }
+
+        .input-area textarea:focus {
+            border-color: var(--accent2);
+            box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.07);
+        }
+
+        .input-area textarea::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+            font-weight: 300;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: flex-end;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.2);
+            margin-top: 6px;
+            padding-right: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* output grid */
+        .output-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 620px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .output-grid::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .output-grid::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .output-grid::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+        }
+
+        .font-row {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            transition: 0.15s ease;
+            padding: 2px 2px 2px 18px;
+        }
+
+        .font-row:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.07);
+        }
+
+        .font-row input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 14px 10px 14px 0;
+            font-size: 1rem;
+            color: #e8e8ff;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.2px;
+            min-width: 0;
+        }
+
+        .font-row input::selection {
+            background: rgba(179, 136, 255, 0.3);
+        }
+
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.02);
+            border: none;
+            border-left: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--accent);
+            padding: 14px 22px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.15s;
+            border-radius: 0 16px 16px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(179, 136, 255, 0.02);
+        }
+
+        .copy-btn i {
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+
+        .copy-btn:hover {
+            background: rgba(179, 136, 255, 0.08);
+            color: #d4c0ff;
+        }
+
+        .copy-btn:active {
+            background: rgba(179, 136, 255, 0.15);
+            transform: scale(0.96);
+        }
+
+        /* toast alert */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 10, 20, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 12px 32px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: #b8b8ff;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            opacity: 0;
+            transform: translateX(-50%) translateY(10px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast i {
+            margin-right: 10px;
+            color: var(--accent2);
+        }
+
+        /* responsive */
+        @media (max-width: 550px) {
+            .app {
+                padding: 18px 16px 30px;
+            }
+
+            .brand h1 {
+                font-size: 1.8rem;
+            }
+
+            .badge {
+                font-size: 0.55rem;
+                padding: 4px 12px;
+            }
+
+            .font-row {
+                padding-left: 12px;
+            }
+
+            .font-row input {
+                font-size: 0.85rem;
+                padding: 12px 6px 12px 0;
+            }
+
+            .copy-btn {
+                padding: 12px 16px;
+                font-size: 0.6rem;
+                gap: 4px;
+            }
+        }
+    </style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/fancy-fonts.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/fancy-fonts.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/fancy-fonts.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+    <div class="app">
+        <!-- Header -->
+        <div class="header">
+            <div class="brand">
+                <h1>✦ Fancy Fonts</h1>
+                <small>developed by Zeeshan Hacker</small>
+            </div>
+            <span class="badge"><i class="fas fa-magic"></i> 40+ styles</span>
+        </div>
+
+        <!-- Input -->
+        <div class="input-area">
+            <textarea id="userInput" rows="2" placeholder="Type anything …">ZHH HACKS</textarea>
+            <div class="stats"><span id="charCount">10</span> characters</div>
+        </div>
+
+        <!-- Output -->
+        <div id="outputList" class="output-grid"></div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Copied!</span></div>
+
+    <script>
+        (function() {
+            const input = document.getElementById('userInput');
+            const outputList = document.getElementById('outputList');
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            const charCount = document.getElementById('charCount');
+
+            // ---------- 1. EXTENDED CHARACTER MAPS (40+ styles) ----------
+            const alphabet = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+            // All maps (full uppercase + lowercase)
+            const maps = {
+                fraktur: "𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ",
+                boldFraktur: "𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅",
+                cursive: "𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩",
+                script: "𝒶𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿𝓀𝓁𝓂𝓃𝑜𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏𝒜𝐵𝒞𝒟𝐸𝒻𝒢𝐻𝐼𝒥𝒦𝐿𝑀𝒩𝒪𝒫𝒬𝑅𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵",
+                doubleStruck: "𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕶𝕫𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ",
+                fullWidth: "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ",
+                smallCaps: "ᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ",
+                mono: "𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉",
+                boldSerif: "𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙",
+                boldItalicSans: "𝙖𝙗𝙘𝙙𝙚𝙛𝙜𝙝𝙞𝙟𝙠𝙡𝙢𝙣𝙤𝙥𝙦𝙧𝙨𝙩𝙪𝙫𝙬𝙭𝙮𝙯𝘼𝘽𝘾𝘿𝙀𝙁𝙂𝙃𝙄𝙅𝙆𝙇𝙈𝙉𝙊𝙋𝙌𝙍𝙎𝙏𝙐𝙑𝙒𝙓𝙔𝙕",
+                italicSans: "𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡",
+                boldSans: "𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝗱𝘆𝘇𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭",
+                circles: "ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ",
+                squares: "🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉",
+                darkSquares: "🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉",
+                // extra fancy
+                parenthesized: "⒜⒝⒞⒟⒠⒡⒢⒣⒤⒥⒦⒧⒨⒩⒪⒫⒬⒭⒮⒯⒰⒱⒲⒳⒴⒵ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ",
+                mathBold: "𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙",
+                mathItalic: "𝑎𝑏𝑐𝑑𝑒𝑓𝑔ℎ𝑖𝑗𝑘𝑙𝑚𝑛𝑜𝑝𝑞𝑟𝑠𝑡𝑢𝑣𝑤𝑥𝑦𝑧𝐴𝐵𝐶𝐷𝐸𝐹𝐺𝐻𝐼𝐽𝐾𝐿𝑀𝑁𝑂𝑃𝑄𝑅𝑆𝑇𝑈𝑉𝑊𝑋𝑌𝑍",
+                monoSerif: "𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉",
+                // more decorative
+                regional: "🇦🇧🇨🇩🇪🇫🇬🇭🇮🇯🇰🇱🇲🇳🇴🇵🇶🇷🇸🇹🇺🇻🇼🇽🇾🇿🇦🇧🇨🇩🇪🇫🇬🇭🇮🇯🇰🇱🇲🇳🇴🇵🇶🇷🇸🇹🇺🇻🇼🇽🇾🇿",
+                // extra squares
+                blackSquares: "🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉"
+            };
+
+            // ---------- 2. TRANSFORMS (flip, mirror, diacritics) ----------
+            const flipMap = { "a": "ɐ", "b": "q", "c": "ɔ", "d": "p", "e": "ǝ", "f": "ɟ", "g": "ƃ", "h": "ɥ", "i": "ᴉ", "j": "ɾ", "k": "ʞ", "l": "l", "m": "ɯ", "n": "u", "o": "o", "p": "d", "q": "b", "r": "ɹ", "s": "s", "t": "ʇ", "u": "n", "v": "ʌ", "w": "ʍ", "x": "x", "y": "ʎ", "z": "z" };
+            const mirrorMap = { "a": "ɒ", "b": "d", "c": "ɔ", "d": "b", "e": "ɘ", "f": "Ꮈ", "g": "Ꭾ", "h": "ʜ", "i": "i", "j": "ꞁ", "k": "ʞ", "l": "l", "m": "m", "n": "n", "o": "o", "p": "q", "q": "p", "r": "ɿ", "s": "ꙅ", "t": "ƚ", "u": "υ", "v": "v", "w": "w", "x": "x", "y": "ʏ", "z": "ƹ" };
+
+            function applyMap(str, map) {
+                return str.split('').map(c => {
+                    const idx = alphabet.indexOf(c);
+                    return idx > -1 ? [...map][idx] : c;
+                }).join('');
+            }
+
+            function flipText(str) {
+                return str.split('').reverse().map(c => flipMap[c] || c).join('');
+            }
+
+            function mirrorText(str) {
+                return str.split('').reverse().map(c => mirrorMap[c] || c).join('');
+            }
+
+            // diacritic overload
+            function addDiacritic(str, char) {
+                return str.split('').join(char) + char;
+            }
+
+            // ---------- 3. DECORATORS (many new) ----------
+            const decorators = [
+                "✋  [TEXT]  😈🌷",
+                "🐓 ★ 🐤 🎀 [TEXT] 🎀 🐤 ★ 🐓",
+                "👊😎 [TEXT] ★🐙",
+                "💀☆ [TEXT] ☞🐙",
+                "『[TEXT]』",
+                "【[TEXT]】",
+                " (っ◔◡◔)っ ♥ [TEXT] ♥",
+                "˜”*°•.˜”*°• [TEXT] •°*”˜.•°*”˜",
+                "[̲̅[TEXT]]",
+                "✴ 🎀 [TEXT] 🎀 ✴",
+                "👣🎯 [TEXT] ✊🍧",
+                "🍔🍓 [TEXT] 🍟🐠",
+                "]|I{•------» [TEXT] «------•}I|[",
+                "💞🎄 [TEXT] 👤♕",
+                "🐊♤ [TEXT] 🐳👺",
+                "🎄🎅 [TEXT] ♨🍩",
+                "🐢 🎀 [TEXT] 🎀 🐢",
+                "🐞 ★ 🐾 🎀 [TEXT] 🎀 🐾 ★ 🐞",
+                "`•.¸¸.•´´¯`••._.• [TEXT] •._.••`¯´´•.¸¸.•`",
+                "§ 🎀 [TEXT] 🎀 §",
+                "✴｡ 🎀 [TEXT] 🎀 ｡✴",
+                "🐳 🎀 [TEXT] 🎀 🐳",
+                "—(••÷ 🎀 [TEXT] 🎀 ÷••(—",
+                "|!¤*'~``~'*¤!| [TEXT] |!¤*'~``~'*¤!|",
+                "♘💔 [TEXT] ♗🐸",
+                "🐲😎 [TEXT] ☢♙",
+                "¸,ø¤º°`°º¤ø,¸¸,ø¤º° [TEXT] °º¤ø,¸¸,ø¤º°`°º¤ø,¸",
+                "█▇▆▅▄▃▂► [TEXT] ◄▂▃▄▅▆▇█",
+                "♧☹ [TEXT] 💜♝",
+                "💢♖ [TEXT] ♖♙",
+                "ඏ🐚 [TEXT] ♝💚",
+                "🔥💔 [TEXT] 🎉♜",
+                "😈☞ [TEXT] 💲♤",
+                "♔☠ [TEXT] 💚💢",
+                ". 🎀 [TEXT] 🎀 .",
+                "☆ 🎀 [TEXT] 🎀 ☆",
+                "♡ [TEXT] ♡",
+                "☾ [TEXT] ☽",
+                "꧁༺ [TEXT] ༻꧂",
+                "༄ [TEXT] ༄",
+                "✧ [TEXT] ✧"
+            ];
+
+            // ---------- RENDER ----------
+            function render() {
+                const val = input.value || "ZHH HACKS";
+                outputList.innerHTML = '';
+                charCount.textContent = val.length;
+
+                // 1. all mapped styles
+                Object.keys(maps).forEach(key => {
+                    addRow(applyMap(val, maps[key]));
+                });
+
+                // 2. logic transforms
+                addRow(flipText(val));
+                addRow(mirrorText(val));
+                addRow(val.split('').join('̶') + '̶'); // strike
+                addRow(val.split('').join('̴') + '̴'); // tilde
+                addRow(val.split('').join('̲') + '̲'); // underline
+                addRow(val.split('').join('̾') + '̾'); // top mess
+                addRow(val.split('').map(c => c + '҉').join('')); // glitch
+                addRow(val.split('').join('⃝') + '⃝'); // circle combine
+                addRow(val.split('').join('̷') + '̷'); // slash
+
+                // 3. decorators
+                decorators.forEach(temp => {
+                    addRow(temp.replace("[TEXT]", val));
+                });
+            }
+
+            // helper: add row with copy
+            function addRow(text) {
+                const row = document.createElement('div');
+                row.className = 'font-row';
+
+                const inp = document.createElement('input');
+                inp.type = 'text';
+                inp.readOnly = true;
+                inp.value = text;
+                inp.setAttribute('spellcheck', 'false');
+
+                const btn = document.createElement('button');
+                btn.className = 'copy-btn';
+                btn.innerHTML = '<i class="fas fa-copy"></i> COPY';
+                btn.onclick = () => {
+                    inp.select();
+                    try {
+                        document.execCommand('copy');
+                    } catch (_) { /* fallback */ }
+                    // show toast
+                    toastMsg.textContent = 'Copied!';
+                    toast.classList.add('show');
+                    setTimeout(() => toast.classList.remove('show'), 1200);
+                    // also copy using clipboard API if available
+                    if (navigator.clipboard) {
+                        navigator.clipboard.writeText(inp.value).catch(() => {});
+                    }
+                };
+
+                row.appendChild(inp);
+                row.appendChild(btn);
+                outputList.appendChild(row);
+            }
+
+            // events
+            input.addEventListener('input', render);
+            window.addEventListener('load', render);
+
+            // extra: click on toast to dismiss
+            toast.addEventListener('click', () => toast.classList.remove('show'));
+
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="ZHH QR Code Scanner — Free, fast, beautiful QR scanner by Zeeshan Haider. Scan URLs, WiFi, vCard, wallet & product codes from your camera or an uploaded image." />
+<meta name="author" content="Zeeshan Haider (Z-H-H)" />
+<meta name="theme-color" content="#0b0f1a" />
+<meta property="og:title" content="ZHH QR Code Scanner" />
+<meta property="og:description" content="Scan any QR code instantly — camera or image upload. Built by Zeeshan Haider." />
+<meta property="og:type" content="website" />
+<title>ZHH QR Code Scanner — Free Online QR Scanner by Zeeshan Haider</title>
+<link rel="stylesheet" href="styles.css" />
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/qr-code-scanner.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/qr-code-scanner.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/qr-code-scanner.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a href="#" class="brand" aria-label="Z-H-H Home">
+      <span class="brand-mark">Z<span>·</span>H<span>·</span>H</span>
+      <span class="brand-tag">QR Scanner</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#scanner">Scanner</a>
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <a class="btn btn-whatsapp" href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.5 0 .2 5.3.2 11.84a11.7 11.7 0 0 0 1.62 5.94L0 24l6.4-1.68a11.83 11.83 0 0 0 5.64 1.44h.01c6.54 0 11.84-5.3 11.84-11.84 0-3.16-1.23-6.13-3.37-8.44ZM12.05 21.5h-.01a9.65 9.65 0 0 1-4.92-1.35l-.36-.21-3.8 1 1.02-3.7-.23-.38a9.66 9.66 0 1 1 17.95-5.02 9.66 9.66 0 0 1-9.65 9.66Zm5.55-7.23c-.3-.15-1.8-.89-2.08-.99-.28-.1-.48-.15-.69.15-.2.3-.79.99-.97 1.2-.18.2-.36.22-.66.07-.3-.15-1.28-.47-2.43-1.5-.9-.8-1.51-1.79-1.69-2.09-.18-.3-.02-.46.13-.61.13-.13.3-.36.45-.54.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.07-.15-.69-1.66-.94-2.27-.25-.6-.5-.51-.69-.52l-.59-.01c-.2 0-.53.07-.81.38-.28.3-1.06 1.04-1.06 2.53s1.09 2.94 1.24 3.14c.15.2 2.14 3.27 5.18 4.59.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.8-.74 2.05-1.45.25-.71.25-1.32.18-1.45-.07-.13-.27-.2-.57-.35Z"/></svg>
+        Join Channel
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="pill">✨ 100% Free · No Sign-up · Privacy-first</span>
+        <h1>ZHH <span class="grad">QR Code</span> Scanner</h1>
+        <p class="lead">Scan any QR code in seconds — websites, WiFi, digital wallets, vCard contacts, products and more. Use your camera live or upload a saved image. Everything runs in your browser.</p>
+        <div class="hero-cta">
+          <a href="#scanner" class="btn btn-primary">Start Scanning</a>
+          <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener" class="btn btn-ghost">Join WhatsApp Channel</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>0</strong><span>Sign-ups required</span></div>
+          <div><strong>2</strong><span>Scan modes</span></div>
+          <div><strong>∞</strong><span>Free scans</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="scan-frame">
+              <span class="corner tl"></span><span class="corner tr"></span>
+              <span class="corner bl"></span><span class="corner br"></span>
+              <div class="scan-line"></div>
+              <div class="qr-pattern"></div>
+            </div>
+          </div>
+        </div>
+        <div class="glow"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scanner" class="scanner-section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Scan a QR Code</h2>
+        <p>Choose camera mode for live scanning, or upload an image to decode an existing QR.</p>
+      </div>
+
+      <div class="scanner-card">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="camera" role="tab">📷 Camera</button>
+          <button class="tab" data-tab="upload" role="tab">🖼️ Upload Image</button>
+        </div>
+
+        <div class="tab-panel" id="panel-camera">
+          <div class="video-wrap">
+            <video id="video" playsinline muted></video>
+            <canvas id="canvas" hidden></canvas>
+            <div class="video-overlay" id="videoOverlay">
+              <div class="overlay-msg">Click <strong>Start Camera</strong> to begin scanning</div>
+            </div>
+            <div class="scan-target" aria-hidden="true">
+              <span class="corner tl"></span><span class="corner tr"></span>
+              <span class="corner bl"></span><span class="corner br"></span>
+            </div>
+          </div>
+          <div class="controls">
+            <button id="startBtn" class="btn btn-primary">▶ Start Camera</button>
+            <button id="stopBtn" class="btn btn-ghost" disabled>■ Stop</button>
+            <select id="cameraSelect" class="select" aria-label="Choose camera"></select>
+          </div>
+        </div>
+
+        <div class="tab-panel hidden" id="panel-upload">
+          <label for="fileInput" class="dropzone" id="dropzone">
+            <div class="dropzone-icon">⬆️</div>
+            <div><strong>Click to upload</strong> or drag &amp; drop a QR image</div>
+            <div class="dropzone-hint">PNG, JPG, WEBP, GIF — up to 10MB</div>
+            <input type="file" id="fileInput" accept="image/*" hidden />
+          </label>
+          <canvas id="uploadCanvas" hidden></canvas>
+        </div>
+
+        <div id="result" class="result hidden">
+          <div class="result-head">
+            <span class="result-type" id="resultType">QR Detected</span>
+            <button class="icon-btn" id="copyBtn" title="Copy">📋 Copy</button>
+          </div>
+          <div class="result-content" id="resultContent"></div>
+          <div class="result-actions" id="resultActions"></div>
+          <div class="raw">
+            <details>
+              <summary>Show raw text</summary>
+              <pre id="rawText"></pre>
+            </details>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="rescanBtn">Scan Another</button>
+        </div>
+
+        <div id="error" class="error hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="container">
+      <div class="section-head">
+        <h2>Built for <span class="grad">every QR type</span></h2>
+        <p>One scanner, all formats — beautifully presented.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature"><div class="ficon">🌐</div><h3>Websites & Links</h3><p>Open URLs safely with a confirmation step.</p></div>
+        <div class="feature"><div class="ficon">📶</div><h3>WiFi Networks</h3><p>Decode SSID, password, and security type.</p></div>
+        <div class="feature"><div class="ficon">💳</div><h3>Digital Wallets</h3><p>UPI, PayPal and payment links — formatted.</p></div>
+        <div class="feature"><div class="ficon">👤</div><h3>vCard / Bio</h3><p>Save contact info directly from the QR.</p></div>
+        <div class="feature"><div class="ficon">📦</div><h3>Products & Objects</h3><p>Scan SKUs, batch codes and inventory tags.</p></div>
+        <div class="feature"><div class="ficon">📧</div><h3>Email & SMS</h3><p>Compose mail or text in one tap.</p></div>
+        <div class="feature"><div class="ficon">🔒</div><h3>Privacy First</h3><p>All decoding happens on your device.</p></div>
+        <div class="feature"><div class="ficon">⚡</div><h3>Lightning Fast</h3><p>Instant detection powered by jsQR.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="container about-inner">
+      <div class="about-card">
+        <div class="avatar">ZH</div>
+        <h2>About the Developer</h2>
+        <p class="dev-name">Zeeshan Haider</p>
+        <p class="dev-brand">Founder of <strong>Z‑H‑H</strong></p>
+        <p>Z‑H‑H builds clean, fast, free web tools that just work. The ZHH QR Code Scanner is part of the same toolkit family as the ZHH QR Code Generator — created with love for creators, students, and businesses.</p>
+        <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.5 0 .2 5.3.2 11.84a11.7 11.7 0 0 0 1.62 5.94L0 24l6.4-1.68a11.83 11.83 0 0 0 5.64 1.44h.01c6.54 0 11.84-5.3 11.84-11.84 0-3.16-1.23-6.13-3.37-8.44Z"/></svg>
+          Join My WhatsApp Channel
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© <span id="year"></span> <strong>Z‑H‑H</strong> · Crafted by Zeeshan Haider</div>
+    <div class="foot-links">
+      <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener">WhatsApp Channel</a>
+      <a href="#scanner">Scanner</a>
+      <a href="#about">About</a>
+    </div>
+  </div>
+</footer>
+
+<script src="jsqr.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

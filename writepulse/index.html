@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="theme-color" content="#060811">
+  <title>ZHH WritePulse — ZHH Tools</title>
+  <meta name="description" content="Writing Intelligence, Readability Score, SEO Keywords & De-Fluff Cleaner. Free online tool on ZHH Tools by Zeeshan Haider.">
+  <link rel="canonical" href="https://zhhtools.pages.dev/writepulse/">
+  <link rel="icon" type="image/png" href="/icons/writepulse.png">
+  <meta property="og:title" content="ZHH WritePulse — ZHH Tools">
+  <meta property="og:description" content="Writing Intelligence, Readability Score, SEO Keywords & De-Fluff Cleaner.">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/writepulse.png">
+  <meta property="og:url" content="https://zhhtools.pages.dev/writepulse/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/writepulse.png">
+  <style>
+:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
+body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
+.wrap{max-width:920px;margin:0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
+.brand{font-size:13px;color:var(--muted);font-weight:600}
+h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
+label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
+input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
+.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
+.stat span{font-size:12px;color:var(--muted)}
+canvas{max-width:100%;border-radius:14px;display:block}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="/">← ZHH Tools</a>
+      <span class="brand">ZHH Tools • Free & Fast</span>
+    </div>
+    <h1>ZHH WritePulse</h1>
+    <p class="sub">Writing Intelligence, Readability Score, SEO Keywords & De-Fluff Cleaner.</p>
+    <div class="card"><textarea id="t" rows="7" placeholder="Paste your article, essay, or copy here..."></textarea><div class="grid" id="st"></div><div class="btns" style="margin-top:12px"><button class="btn" id="clean">Clean Extra Spaces</button></div></div>
+  </div>
+  <script>const t=document.getElementById('t'),st=document.getElementById('st');
+function run(){const s=t.value.trim(),w=s?s.split(/\s+/).length:0,sent=s?s.split(/[.!?]+/).filter(Boolean).length:0,min=Math.max(1,Math.ceil(w/200));
+st.innerHTML=`<div class="stat"><b>${w}</b><span>Words</span></div><div class="stat"><b>${s.length}</b><span>Characters</span></div><div class="stat"><b>${sent}</b><span>Sentences</span></div><div class="stat"><b>${min} min</b><span>Read Time</span></div>`;}
+t.oninput=run;document.getElementById('clean').onclick=()=>{t.value=t.value.replace(/[ 	]+/g,' ').replace(/
+{3,}/g,'
+
+').trim();run();};run();</script>
+</body>
+</html>

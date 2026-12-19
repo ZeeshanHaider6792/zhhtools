@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ZHH Official YouTube Downloader Pro - Free HD Video & Audio Download</title>
+<meta name="title" content="ZHH Official YouTube Downloader Pro - Free HD Video & Audio Download">
+<meta name="description" content="Download YouTube videos and audio in HD quality. ZHH Official YouTube Downloader Pro by Zeeshan Haider. Fast, free, unlimited YouTube video and audio downloader. Supports MP4, MP3, HD, 4K, no watermark.">
+<meta name="keywords" content="ZHH Official, YouTube Downloader, ZHH YouTube, ZHH Tools, ZHH Downloader, YouTube video downloader HD, free YouTube download, YouTube MP4 download, YouTube audio extractor, YouTube MP3 download">
+<meta name="author" content="Zeeshan Haider (ZHH)">
+<meta name="theme-color" content="#07040f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"ZHH Official YouTube Downloader Pro","alternateName":"ZHH Downloader, ZHH Tools, ZHH YT Downloader","url":"https://zhhtools.pages.dev/","description":"Free YouTube video downloader. Download HD videos and audio with ZHH Tools. Fast, unlimited, and secure.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","author":{"@type":"Person","name":"Zeeshan Haider"},"publisher":{"@type":"Organization","name":"ZHH Tools"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["HD Video Download","4K Quality","Audio Extraction","Fast Processing","Unlimited Downloads"]}
+</script>
+<style>
+/* PERF RULES: only transform/opacity are animated. No backdrop-filter, no blur filters, no blend modes. */
+:root{--bg:#07040f;--red:#ff2a4d;--pink:#ff4fd8;--cyan:#27e3ff;--vio:#7c4dff;--line:rgba(255,255,255,.12);--t2:rgba(255,255,255,.74);--t3:rgba(255,255,255,.45);--ease:cubic-bezier(.2,.9,.25,1);--rim:conic-gradient(var(--red),var(--pink),var(--cyan),var(--vio),var(--red))}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:#fff;min-height:100vh;overflow-x:hidden;line-height:1.6;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:0}}
+/* BACKGROUND (GPU layers) */
+.bg{position:fixed;inset:0;z-index:-3;overflow:hidden;contain:strict}
+.blob{position:absolute;border-radius:50%;will-change:transform;transform:translateZ(0)}
+.b1{width:900px;height:900px;left:-300px;top:-350px;background:radial-gradient(circle,rgba(255,42,77,.5),transparent 68%);animation:d1 20s ease-in-out infinite alternate}
+.b2{width:900px;height:900px;right:-300px;bottom:-350px;background:radial-gradient(circle,rgba(124,77,255,.5),transparent 68%);animation:d2 24s ease-in-out infinite alternate}
+.b3{width:700px;height:700px;left:40%;top:30%;background:radial-gradient(circle,rgba(39,227,255,.22),transparent 68%);animation:d3 28s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate3d(45vw,30vh,0) scale(1.2)}}
+@keyframes d2{to{transform:translate3d(-40vw,-30vh,0) scale(1.15)}}
+@keyframes d3{to{transform:translate3d(-35vw,20vh,0) scale(.85)}}
+.grid{position:absolute;left:-50%;right:-50%;bottom:-10%;height:75%;-webkit-mask-image:linear-gradient(to top,#000 5%,transparent 80%);mask-image:linear-gradient(to top,#000 5%,transparent 80%);transform:perspective(500px) rotateX(62deg);transform-origin:bottom}
+.grid i{position:absolute;left:0;right:0;top:-60px;bottom:0;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:60px 60px;will-change:transform;animation:gm 3s linear infinite}
+@keyframes gm{to{transform:translate3d(0,60px,0)}}
+#fx{position:fixed;inset:0;z-index:-2;pointer-events:none}
+/* FOREGROUND */
+.fg{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.shard{position:absolute;border:1px solid var(--line);background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.01));will-change:transform;animation:fl 10s ease-in-out infinite}
+.s1{width:90px;height:90px;left:4%;top:18%;border-radius:24px;--r:20deg}
+.s2{width:56px;height:56px;right:6%;top:30%;border-radius:50%;animation-delay:-3s;--r:-30deg}
+.s3{width:120px;height:46px;left:8%;bottom:12%;border-radius:40px;animation-delay:-5s;--r:-12deg}
+.s4{width:70px;height:70px;right:9%;bottom:16%;border-radius:18px;animation-delay:-2s;--r:35deg}
+@keyframes fl{0%,100%{transform:translate3d(0,0,0) rotate(var(--r))}50%{transform:translate3d(0,-36px,0) rotate(calc(var(--r) + 22deg))}}
+.spot{position:fixed;left:0;top:0;width:480px;height:480px;margin:-240px 0 0 -240px;border-radius:50%;z-index:4;pointer-events:none;background:radial-gradient(circle,rgba(255,79,216,.15),transparent 65%);will-change:transform;transform:translate3d(-999px,-999px,0)}
+.scan{position:fixed;left:0;right:0;top:0;height:140px;z-index:89;pointer-events:none;background:linear-gradient(transparent,rgba(39,227,255,.06),transparent);will-change:transform;animation:sc 8s linear infinite}
+@keyframes sc{from{transform:translate3d(0,-140px,0)}to{transform:translate3d(0,100vh,0)}}
+.bar{position:fixed;left:0;right:0;height:50vh;z-index:91;background:#000;pointer-events:none;transform:scaleY(1);animation:cine 1.2s var(--ease) .1s forwards}
+.bar.t{top:0;transform-origin:top}.bar.b{bottom:0;transform-origin:bottom}
+@keyframes cine{to{transform:scaleY(0)}}
+/* LAYOUT */
+.wrap{position:relative;z-index:6;max-width:980px;margin:0 auto;padding:28px 20px 40px}
+.reveal{opacity:0;transform:translate3d(0,36px,0);animation:rev .9s var(--ease) forwards}
+@keyframes rev{to{opacity:1;transform:none}}
+header{text-align:center;padding:46px 0 26px}
+/* logo with GPU-rotating rim */
+.logo{position:relative;width:96px;height:96px;margin:0 auto 22px;border-radius:28px;overflow:hidden;box-shadow:0 0 50px rgba(255,42,77,.45)}
+.logo::before{content:'';position:absolute;inset:-50%;background:var(--rim);animation:rot 4s linear infinite;will-change:transform}
+.logo svg{position:absolute;inset:3px;width:90px;height:90px;border-radius:25px;z-index:2}
+.eyebrow{font:600 .72rem 'JetBrains Mono',monospace;letter-spacing:.42em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+h1{font-size:clamp(2rem,7.2vw,4.4rem);font-weight:800;line-height:1.08;letter-spacing:-.03em;filter:drop-shadow(0 6px 30px rgba(255,42,77,.35))}
+h1 .ch{display:inline-block;opacity:0;transform:translate3d(0,50px,0) scale(.7);animation:ch .8s var(--ease) forwards;background:linear-gradient(120deg,#fff 10%,var(--pink) 60%,var(--red));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@keyframes ch{to{opacity:1;transform:none}}
+h1 .sp{display:inline-block;width:.28em}
+.sub{font-size:clamp(1rem,3.4vw,1.45rem);color:var(--t2);margin-top:16px;font-weight:300;min-height:2em}
+.sub b{font-weight:800;color:var(--pink)}
+.caret{display:inline-block;width:3px;height:1.1em;background:var(--pink);vertical-align:-.2em;margin-left:4px;animation:blink .8s steps(2) infinite}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.chip{padding:7px 16px;border-radius:99px;font-size:.78rem;font-weight:600;border:1px solid var(--line);background:rgba(255,255,255,.07);will-change:transform;animation:cf 4s ease-in-out infinite}
+.chip:nth-child(2){animation-delay:-1s}.chip:nth-child(3){animation-delay:-2s}.chip:nth-child(4){animation-delay:-3s}
+@keyframes cf{50%{transform:translate3d(0,-6px,0)}}
+/* MAIN CARD: rotating rim clipped by overflow */
+.card{position:relative;overflow:hidden;border-radius:30px;padding:34px 28px;isolation:isolate;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.card::before{content:'';position:absolute;inset:-60%;z-index:-2;background:conic-gradient(transparent 0 60%,var(--cyan),var(--pink),var(--red),transparent);animation:rot 6s linear infinite;will-change:transform}
+.card::after{content:'';position:absolute;inset:1.5px;border-radius:28.5px;z-index:-1;background:linear-gradient(160deg,#1a0f33,#0d0719 70%)}
+.title{display:flex;align-items:center;gap:12px;font-size:1.3rem;font-weight:800;margin-bottom:22px}
+.title svg{width:26px;height:26px;stroke:var(--pink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translate3d(0,4px,0)}}
+.lbl{font:.72rem 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--t3);margin-bottom:10px}
+.field{position:relative;overflow:hidden;border-radius:20px;padding:2px;background:var(--line);isolation:isolate;transition:box-shadow .4s,transform .4s var(--ease)}
+.field::before{content:'';position:absolute;inset:-100%;z-index:-1;background:var(--rim);opacity:0;animation:rot 3s linear infinite;animation-play-state:paused;transition:opacity .4s}
+.field:focus-within{box-shadow:0 0 40px rgba(255,79,216,.35);transform:scale(1.01)}
+.field:focus-within::before{opacity:1;animation-play-state:running}
+.url{position:relative;width:100%;border:0;outline:0;border-radius:18px;padding:20px 22px;font:500 1rem 'Sora',sans-serif;color:#fff;background:#0d0719}
+.url::placeholder{color:var(--t3)}
+.go{position:relative;overflow:hidden;width:100%;margin-top:18px;border:0;border-radius:20px;padding:19px;cursor:pointer;font:800 1.08rem 'Sora',sans-serif;color:#fff;letter-spacing:.04em;background:linear-gradient(110deg,var(--red),var(--pink),var(--vio));box-shadow:0 12px 34px rgba(255,42,77,.45);transition:transform .3s var(--ease)}
+.go::after{content:'';position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:translate3d(-150%,0,0) skewX(-20deg);will-change:transform;animation:sw 3s ease-in-out infinite}
+@keyframes sw{to{transform:translate3d(350%,0,0) skewX(-20deg)}}
+.go:hover{transform:translate3d(0,-3px,0) scale(1.01)}
+.go:active{transform:scale(.97)}
+.go:disabled{opacity:.6;cursor:wait}
+.go span{position:relative;z-index:2;display:inline-flex;align-items:center;gap:10px}
+.go svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+.loader{display:none;align-items:center;justify-content:center;gap:18px;margin-top:22px}
+.eq{display:flex;gap:5px;align-items:flex-end;height:36px}
+.eq i{width:6px;height:36px;border-radius:4px;background:linear-gradient(to top,var(--red),var(--cyan));transform-origin:bottom;transform:scaleY(.2);animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.12s}.eq i:nth-child(3){animation-delay:.24s}.eq i:nth-child(4){animation-delay:.36s}.eq i:nth-child(5){animation-delay:.48s}
+@keyframes eq{50%{transform:scaleY(1)}}
+.loader em{font:normal .85rem 'JetBrains Mono',monospace;color:var(--t2)}
+.term{margin-top:24px;border-radius:18px;overflow:hidden;background:#05020c;border:1px solid var(--line)}
+.th{display:flex;align-items:center;gap:8px;padding:11px 16px;background:rgba(255,255,255,.05);border-bottom:1px solid var(--line)}
+.th i{width:11px;height:11px;border-radius:50%}
+.th i:nth-child(1){background:#ff5f57}.th i:nth-child(2){background:#febc2e}.th i:nth-child(3){background:#28c840}
+.th span{margin-left:8px;font:.72rem 'JetBrains Mono',monospace;color:var(--t3);letter-spacing:.1em}
+.out{padding:16px 18px;font:.88rem 'JetBrains Mono',monospace;color:#7dffb0;min-height:60px;word-break:break-word}
+.out .caret{background:#7dffb0}
+/* RESULTS */
+.results{display:none;margin-top:44px}
+.results.show{display:block}
+.stitle{font-size:1.5rem;font-weight:800;text-align:center;margin-bottom:24px;color:var(--pink)}
+.vcard{display:grid;grid-template-columns:1fr;gap:22px;border-radius:26px;padding:20px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);animation:rev .8s var(--ease) both}
+@media(min-width:760px){.vcard{grid-template-columns:42% 1fr;align-items:center}}
+.thumb{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:#000;box-shadow:0 18px 44px rgba(255,42,77,.35)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform;transform:scale(1.12);animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.02) translate3d(-2%,-1%,0)}}
+.thumb::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--cyan);box-shadow:0 0 14px 3px var(--cyan);will-change:transform;animation:ls 2.8s ease-in-out infinite alternate}
+@keyframes ls{to{transform:translate3d(0,calc(min(42vw,300px)),0)}}
+.rec{position:absolute;top:12px;left:12px;z-index:2;display:flex;align-items:center;gap:7px;font:600 .7rem 'JetBrains Mono',monospace;padding:5px 11px;border-radius:99px;background:rgba(0,0,0,.65)}
+.rec::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1s infinite}
+.vinfo h4{font-size:1.2rem;font-weight:800;line-height:1.35}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.mi{display:flex;align-items:center;gap:7px;font-size:.82rem;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.vinfo p{color:var(--t3);font:.8rem 'JetBrains Mono',monospace}
+.opts{display:grid;gap:18px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));perspective:1000px}
+.opt{position:relative;text-align:center;border-radius:24px;padding:28px 20px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid var(--line);opacity:0;will-change:transform;animation:rev .7s var(--ease) forwards;transition:border-color .3s,box-shadow .3s}
+.opt:nth-child(2){animation-delay:.12s}.opt:nth-child(3){animation-delay:.24s}
+.opt:hover{border-color:var(--pink);box-shadow:0 22px 50px rgba(255,79,216,.28)}
+.q{font-size:2.6rem;font-weight:800;line-height:1.1;color:#fff}
+.f{margin-top:6px;font-weight:600;color:var(--pink)}
+.z{color:var(--t3);font-size:.82rem;margin-bottom:18px}
+.dl{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:99px;text-decoration:none;font-weight:700;font-size:.9rem;color:#fff;background:linear-gradient(110deg,var(--red),var(--pink));box-shadow:0 10px 26px rgba(255,42,77,.4);transition:transform .3s var(--ease)}
+.dl:hover{transform:translate3d(0,-3px,0) scale(1.05);color:#fff}
+.dl svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mq{margin:50px -20px 0;overflow:hidden;border-block:1px solid var(--line);padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.mq div{display:flex;gap:44px;width:max-content;will-change:transform;animation:mq 24s linear infinite;font:800 1.05rem 'Sora',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.5)}
+@keyframes mq{to{transform:translate3d(-50%,0,0)}}
+footer{text-align:center;padding:36px 0 10px}
+.dev{font:.8rem 'JetBrains Mono',monospace;letter-spacing:.2em;color:var(--t3)}
+.dev b{color:var(--pink)}
+.cp{margin-top:6px;font-size:.78rem;color:var(--t3)}
+/* TOASTS */
+.toasts{position:fixed;top:calc(16px + env(safe-area-inset-top));right:16px;z-index:200;display:flex;flex-direction:column;gap:12px;width:min(360px,calc(100vw - 32px));pointer-events:none}
+.toast{position:relative;overflow:hidden;display:flex;gap:14px;align-items:center;padding:15px 18px;border-radius:18px;background:rgba(22,12,40,.96);border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.55),0 0 24px -6px var(--c);will-change:transform;animation:ti .6s cubic-bezier(.2,1.3,.4,1) forwards}
+.toast.out{animation:to .4s ease-in forwards}
+@keyframes ti{from{opacity:0;transform:translate3d(120%,0,0)}to{opacity:1;transform:none}}
+@keyframes to{to{opacity:0;transform:translate3d(120%,0,0)}}
+.tic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--c)}
+.tic svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tt{font-size:.88rem;line-height:1.4;min-width:0;word-break:break-word}.tt b{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--c)}
+.tp{position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--c);transform-origin:left;animation:tp 4s linear forwards}
+@keyframes tp{to{transform:scaleX(0)}}
+@media(max-width:700px){.s1,.s3,.grid{display:none}.b1,.b2{width:600px;height:600px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/yt-saver.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/yt-saver.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/yt-saver.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid"><i></i></div></div>
+<canvas id="fx"></canvas>
+<div class="fg"><div class="shard s1"></div><div class="shard s2"></div><div class="shard s3"></div><div class="shard s4"></div></div>
+<div class="spot" id="spot"></div><div class="scan"></div>
+<div class="bar t"></div><div class="bar b"></div>
+<div class="toasts" id="toasts"></div>
+
+<div class="wrap">
+<header>
+  <div class="logo reveal"><svg viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="24" fill="#ff1744"/><path d="M72 50L38 69.6V30.4L72 50Z" fill="#fff"/></svg></div>
+  <div class="eyebrow reveal" style="animation-delay:.2s">ZHH Tools &bull; Official</div>
+  <h1 id="h1" aria-label="ZHH Official Downloader Pro"></h1>
+  <p class="sub reveal" style="animation-delay:1.4s">Download <b id="tw"></b><span class="caret"></span></p>
+  <div class="chips reveal" style="animation-delay:1.7s"><span class="chip">4K Ultra HD</span><span class="chip">MP3 Audio</span><span class="chip">No Watermark</span><span class="chip">Unlimited</span></div>
+</header>
+
+<main class="card reveal" style="animation-delay:.8s">
+  <h2 class="title"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>Download YouTube Videos</h2>
+  <div class="lbl">// YouTube Video URL</div>
+  <div class="field"><input type="text" id="videoUrl" class="url" placeholder="Paste YouTube URL here..." autocomplete="off" spellcheck="false"></div>
+  <button class="go" id="fetchBtn"><span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Get Video</span></button>
+  <div class="loader" id="loader"><div class="eq"><i></i><i></i><i></i><i></i><i></i></div><em>Processing your request...</em></div>
+  <div class="term"><div class="th"><i></i><i></i><i></i><span>DOWNLOADER_TERMINAL</span></div>
+  <div class="out" id="output">&gt; System Ready. Paste a YouTube URL and click "Get Video".<span class="caret"></span></div></div>
+</main>
+
+<section class="results" id="results">
+  <h2 class="stitle">Video Preview &amp; Options</h2>
+  <div class="vcard">
+    <div class="thumb"><div class="rec">READY</div><img id="videoThumbnail" src="" alt="Video Thumbnail"></div>
+    <div class="vinfo"><h4 id="videoTitle">YouTube Video Title</h4>
+      <div class="meta"><div class="mi">&#128100; <span id="videoAuthor">Channel Name</span></div><div class="mi">&#9201; <span id="videoDuration">HD</span></div></div>
+      <p id="videoDescription">Video description will appear here</p></div>
+  </div>
+  <div class="opts" id="videoResults"></div>
+</section>
+
+<div class="mq"><div><span>HD Video</span><span>&#10022;</span><span>MP3 Audio</span><span>&#10022;</span><span>4K Quality</span><span>&#10022;</span><span>Lightning Fast</span><span>&#10022;</span><span>Unlimited</span><span>&#10022;</span><span>HD Video</span><span>&#10022;</span><span>MP3 Audio</span><span>&#10022;</span><span>4K Quality</span><span>&#10022;</span><span>Lightning Fast</span><span>&#10022;</span><span>Unlimited</span><span>&#10022;</span></div></div>
+
+<footer><div class="dev">POWERED BY <b>ZEESHAN HAIDER (ZHH)</b></div><p class="cp">&copy; ZHH Tools. All rights reserved.</p></footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const $=id=>document.getElementById(id);
+const input=$('videoUrl'),btn=$('fetchBtn'),loader=$('loader'),out=$('output'),results=$('results');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* headline: transform+opacity only */
+const h1=$('h1');
+['ZHH Official','Downloader Pro'].forEach((line,li)=>{
+  const row=document.createElement('div');row.setAttribute('aria-hidden','true');
+  [...line].forEach((c,i)=>{const s=document.createElement('span');
+    if(c===' ')s.className='sp';else{s.className='ch';s.textContent=c;s.style.animationDelay=(1+li*.45+i*.04)+'s'}
+    row.appendChild(s)});
+  h1.appendChild(row)});
+
+/* typewriter */
+const words=['HD Videos','4K Ultra Footage','MP3 Audio','Shorts & Reels','Your Favourite Music'];
+let wi=0,ci=0,del=false;const tw=$('tw');
+(function type(){const w=words[wi];ci+=del?-1:1;tw.textContent=w.slice(0,ci);
+  let d=del?35:75;
+  if(!del&&ci===w.length){del=true;d=1400}else if(del&&ci===0){del=false;wi=(wi+1)%words.length;d=350}
+  setTimeout(type,d)})();
+
+/* toasts */
+const IC={ok:'<path d="M5 12l5 5L20 7"/>',err:'<path d="M6 6l12 12M18 6L6 18"/>',warn:'<path d="M12 8v5m0 4h.01"/>',info:'<path d="M12 11v6m0-10h.01"/>'};
+const CO={ok:'#2dff9b',err:'#ff2a4d',warn:'#ffc633',info:'#27e3ff'};
+function toast(type,title,msg){
+  const t=document.createElement('div');t.className='toast';t.style.setProperty('--c',CO[type]);
+  t.innerHTML=`<div class="tic"><svg viewBox="0 0 24 24">${IC[type]}</svg></div><div class="tt"><b></b><span></span></div><div class="tp"></div>`;
+  t.querySelector('b').textContent=title;t.querySelector('span').textContent=msg;
+  const box=$('toasts');while(box.children.length>3)box.firstChild.remove();
+  box.appendChild(t);
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),400)},4000)}
+
+/* terminal typing (single text node update) */
+let tmr;
+function log(msg){clearTimeout(tmr);const n=document.createTextNode('');out.textContent='';out.append(n);
+  const c=document.createElement('span');c.className='caret';out.append(c);
+  const txt='> '+msg;let i=0;(function k(){n.nodeValue=txt.slice(0,++i);if(i<txt.length)tmr=setTimeout(k,14)})()}
+
+btn.addEventListener('pointerdown',e=>{const r=btn.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');
+  s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;btn.appendChild(s);setTimeout(()=>s.remove(),600)});
+
+function extractYouTubeID(url){
+  const m=url.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/);
+  return(m&&m[2].length===11)?m[2]:null}
+
+btn.addEventListener('click',async()=>{
+  const url=input.value.trim();
+  if(!url){log('Error: Please enter a valid YouTube URL.');toast('warn','Empty link','Please paste a YouTube URL first.');return}
+  const id=extractYouTubeID(url);
+  if(!id){log('Error: Invalid YouTube URL format.');toast('err','Invalid URL','That does not look like a YouTube link.');return}
+  loader.style.display='flex';btn.disabled=true;
+  log(`Parsing video ID: ${id}... Querying metadata...`);toast('info','Scanning','Fetching video details...');
+  const done=()=>{loader.style.display='none';btn.disabled=false};
+  try{
+    const r=await fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${id}`);
+    const d=await r.json();done();
+    if(d.error||!d.title){log('Warning: Could not fetch video details from API. Displaying default options.');toast('warn','Limited info','Showing default options.');render(id,'YouTube Video',d.author_name||'YouTube Channel')}
+    else{log(`Found: "${d.title}" by ${d.author_name}`);toast('ok','Video found',d.title);render(id,d.title,d.author_name)}
+  }catch(e){done();log('Network notice: Using direct fallback parsing.');toast('warn','Network notice','Using direct fallback parsing.');render(id,'YouTube Video','YouTube Channel')}
+});
+input.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click()});
+
+const DL='<svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>';
+const MU='<svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+function render(id,title,author){
+  $('videoTitle').textContent=title;$('videoAuthor').textContent=author;
+  $('videoThumbnail').src=`https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+  $('videoDescription').textContent=`Ready to download. Video ID: ${id}`;
+  const href=`https://www.youtube.com/watch?v=${id}`;
+  const o=(q,f,z,l,ic)=>`<div class="opt"><div class="q">${q}</div><div class="f">${f}</div><div class="z">${z}</div><a href="${href}" target="_blank" rel="noopener noreferrer" class="dl">${ic}${l}</a></div>`;
+  $('videoResults').innerHTML=o('1080p','MP4 Video','Full HD','Download HD',DL)+o('720p','MP4 Video','HD Standard','Download 720p',DL)+o('Audio','MP3 Audio','High Bitrate','Extract Audio',MU);
+  results.classList.add('show');
+  results.querySelector('.vcard').style.animation='none';void results.offsetWidth;results.querySelector('.vcard').style.animation='';
+  setTimeout(()=>results.scrollIntoView({behavior:'smooth',block:'start'}),120);
+  setTimeout(()=>toast('ok','Options ready','Pick a quality below.'),600)}
+
+/* 3D tilt via event delegation + rAF (no per-card listeners) */
+const opts=$('videoResults');let tEl=null,tx=0,ty=0,tq=false;
+opts.addEventListener('pointermove',e=>{const c=e.target.closest('.opt');if(!c)return;
+  const r=c.getBoundingClientRect();tEl=c;tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;
+  if(!tq){tq=true;requestAnimationFrame(()=>{tq=false;if(tEl)tEl.style.transform=`rotateY(${tx*14}deg) rotateX(${-ty*14}deg)`})}});
+opts.addEventListener('pointerout',e=>{const c=e.target.closest('.opt');if(c&&!c.contains(e.relatedTarget)){c.style.transform='';tEl=null}});
+
+/* cursor state (shared, applied once per frame) */
+const spot=$('spot');let mx=-999,my=-999;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+
+/* lightweight particle field: no shadowBlur, no line mesh, DPR capped, pauses when hidden */
+const cv=$('fx'),g=cv.getContext('2d',{alpha:true});let W,H,P=[],run=true;
+const N=()=>Math.min(matchMedia('(pointer:coarse)').matches?28:55,Math.floor(innerWidth*innerHeight/22000));
+const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:N()},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.6,vx:(Math.random()-.5)*.3,vy:-Math.random()*.5-.15,c:['#ff4fd8','#27e3ff','#ff2a4d','#ffffff'][Math.random()*4|0],a:Math.random()*.5+.3}))};
+let rt;rs();addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(rs,200)});
+document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(loop)});
+function loop(){
+  if(!run)return;
+  spot.style.transform=`translate3d(${mx}px,${my}px,0)`;
+  if(!reduce){
+    g.clearRect(0,0,W,H);
+    for(const p of P){
+      const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;
+      if(d2<14400){const d=Math.sqrt(d2)||1;p.x+=dx/d*1.6;p.y+=dy/d*1.6}
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.y<-8){p.y=H+8;p.x=Math.random()*W}if(p.x<-8)p.x=W+8;else if(p.x>W+8)p.x=-8;
+      g.globalAlpha=p.a;g.fillStyle=p.c;g.fillRect(p.x,p.y,p.r*2,p.r*2)}
+  }
+  requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+setTimeout(()=>toast('info','System online','ZHH Downloader Pro is ready.'),1600);
+});
+</script>
+</body>
+</html>

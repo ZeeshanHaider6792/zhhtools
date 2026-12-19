@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ZHH HARD ENCRYPTER | ZHHTools</title>
+<meta name="description" content="ZHH HARD ENCRYPTER by Zeeshan Haider – Convert clean HTML into heavily obfuscated document.write(unescape) protected files." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<style>
+  :root {
+    --bg: #05030a;
+    --bg2: #0c0818;
+    --fg: #f2eefc;
+    --muted: #9b8fb8;
+    --border: rgba(180,140,255,0.12);
+    --border2: rgba(180,140,255,0.22);
+    --card: rgba(14,10,28,0.88);
+    --neon: #c084fc;
+    --neon2: #f472b6;
+    --cyan: #22d3ee;
+    --success: #4ade80;
+    --danger: #fb7185;
+    --font: 'Outfit', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --display: 'Syne', 'Outfit', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { color-scheme: dark; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--fg);
+    min-height: 100vh;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  /* Heavy ambient */
+  .bg-noise {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+  .bg-glow {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 70% 50% at 15% 0%, rgba(192,132,252,0.18), transparent 55%),
+      radial-gradient(ellipse 55% 45% at 90% 15%, rgba(244,114,182,0.14), transparent 50%),
+      radial-gradient(ellipse 50% 40% at 50% 100%, rgba(34,211,238,0.08), transparent 50%);
+  }
+  .scanline {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    opacity: 0.4;
+  }
+  .orb {
+    position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0;
+    animation: drift 20s ease-in-out infinite;
+  }
+  .orb.a { width: 480px; height: 480px; top: -160px; right: -100px; background: var(--neon); opacity: 0.16; }
+  .orb.b { width: 400px; height: 400px; bottom: -120px; left: -80px; background: var(--neon2); opacity: 0.12; animation-delay: -9s; }
+  @keyframes drift {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(-20px,15px) scale(1.08); }
+  }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    border-bottom: 1px solid var(--border);
+    background: rgba(5,3,10,0.8);
+    backdrop-filter: blur(20px) saturate(1.5);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  }
+  .header-inner {
+    max-width: 920px; margin: 0 auto;
+    padding: 0.95rem 1.35rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 0.85rem;
+    text-decoration: none; color: inherit;
+  }
+  .brand-mark {
+    width: 46px; height: 46px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--neon), var(--neon2));
+    display: grid; place-items: center;
+    box-shadow:
+      0 0 32px -4px rgba(192,132,252,0.55),
+      inset 0 1px 0 rgba(255,255,255,0.3);
+    position: relative;
+  }
+  .brand-mark::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2);
+  }
+  .brand-mark i { color: #12081c; font-size: 1.25rem; }
+  .brand-text h1 {
+    font-family: var(--display);
+    font-size: 1.18rem; font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1.15;
+  }
+  .brand-text span {
+    font-size: 0.68rem; color: var(--muted); font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .live {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.4rem 0.9rem; border-radius: 999px;
+    background: rgba(192,132,252,0.1);
+    border: 1px solid rgba(192,132,252,0.3);
+    color: var(--neon); font-size: 0.72rem; font-weight: 600;
+  }
+  .live .pulse {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--neon);
+    box-shadow: 0 0 10px var(--neon);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+  }
+
+  main {
+    position: relative; z-index: 10;
+    max-width: 920px; margin: 0 auto;
+    padding: 2.4rem 1.35rem 4.5rem;
+  }
+
+  .hero {
+    text-align: center;
+    margin-bottom: 2.6rem;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    padding: 0.35rem 0.85rem; border-radius: 999px;
+    background: rgba(244,114,182,0.1);
+    border: 1px solid rgba(244,114,182,0.28);
+    color: var(--neon2);
+    font-size: 0.68rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.16em;
+    margin-bottom: 1.05rem;
+  }
+  .hero h2 {
+    font-family: var(--display);
+    font-size: clamp(1.9rem, 5vw, 2.7rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.12;
+    margin-bottom: 0.7rem;
+    background: linear-gradient(120deg, #fff 20%, var(--neon) 50%, var(--neon2) 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p {
+    color: var(--muted);
+    max-width: 460px;
+    margin: 0 auto;
+    font-size: 0.95rem;
+  }
+
+  /* Heavy cards */
+  .panel {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1.35rem;
+    padding: 1.5rem 1.45rem;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.03) inset,
+      0 30px 60px -28px rgba(0,0,0,0.7),
+      0 0 80px -40px rgba(192,132,252,0.15);
+  }
+  .panel::before {
+    content: '';
+    position: absolute; top: 0; left: 12%; right: 12%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon), var(--neon2), transparent);
+    opacity: 0.6;
+  }
+  .panel + .panel { margin-top: 1.25rem; }
+
+  .panel-label {
+    display: flex; align-items: center; gap: 0.55rem;
+    font-size: 0.76rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .panel-label .icon {
+    width: 30px; height: 30px; border-radius: 9px;
+    background: linear-gradient(135deg, rgba(192,132,252,0.2), rgba(244,114,182,0.15));
+    color: var(--neon);
+    display: grid; place-items: center;
+    font-size: 0.82rem;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 180px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1.05rem 1.15rem;
+    color: var(--fg);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  textarea:focus {
+    border-color: rgba(192,132,252,0.5);
+    box-shadow: 0 0 0 3px rgba(192,132,252,0.12);
+  }
+  textarea::placeholder { color: rgba(155,143,184,0.5); }
+  #output { min-height: 200px; }
+
+  .options {
+    display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem;
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    background: rgba(0,0,0,0.25);
+    border-radius: 0.9rem;
+    border: 1px solid var(--border);
+  }
+  .opt {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.84rem; color: var(--muted);
+    cursor: pointer; user-select: none;
+  }
+  .opt input {
+    appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--border2);
+    background: rgba(0,0,0,0.4);
+    cursor: pointer;
+    position: relative;
+    transition: 0.15s;
+  }
+  .opt input:checked {
+    background: linear-gradient(135deg, var(--neon), var(--neon2));
+    border-color: transparent;
+  }
+  .opt input:checked::after {
+    content: '✓';
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    font-size: 0.7rem; color: #12081c; font-weight: 700;
+  }
+  .opt:hover { color: var(--fg); }
+
+  .actions {
+    display: flex; flex-wrap: wrap; gap: 0.7rem;
+    margin-top: 1.15rem;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.78rem 1.3rem;
+    border-radius: 0.85rem;
+    font-family: var(--font);
+    font-weight: 600; font-size: 0.9rem;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s, filter 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
+    user-select: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .btn-main {
+    background: linear-gradient(120deg, var(--neon), var(--neon2));
+    color: #12081c;
+    box-shadow: 0 10px 32px -8px rgba(192,132,252,0.5);
+  }
+  .btn-main:hover:not(:disabled) {
+    filter: brightness(1.08);
+    box-shadow: 0 14px 40px -6px rgba(192,132,252,0.6);
+  }
+
+  .btn-soft {
+    background: rgba(255,255,255,0.04);
+    border-color: var(--border);
+    color: var(--muted);
+  }
+  .btn-soft:hover:not(:disabled) {
+    color: var(--neon);
+    border-color: rgba(192,132,252,0.4);
+    background: rgba(192,132,252,0.08);
+  }
+
+  .btn-ok {
+    background: rgba(74,222,128,0.12);
+    border-color: rgba(74,222,128,0.3);
+    color: var(--success);
+  }
+  .btn-ok:hover:not(:disabled) { background: rgba(74,222,128,0.2); }
+
+  .btn-file { position: relative; overflow: hidden; }
+  .btn-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+  .toast {
+    display: none;
+    margin-top: 1rem;
+    padding: 0.85rem 1.05rem;
+    border-radius: 0.85rem;
+    font-size: 0.875rem; font-weight: 500;
+    align-items: center; gap: 0.6rem;
+    animation: rise 0.3s ease;
+  }
+  .toast.show { display: flex; }
+  .toast.ok { background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.28); color: var(--success); }
+  .toast.err { background: rgba(251,113,133,0.1); border: 1px solid rgba(251,113,133,0.28); color: var(--danger); }
+  .toast.info { background: rgba(192,132,252,0.1); border: 1px solid rgba(192,132,252,0.25); color: var(--neon); }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .result-box { display: none; }
+  .result-box.show { display: block; animation: rise 0.35s ease; }
+
+  .stats {
+    display: flex; flex-wrap: wrap; gap: 0.55rem;
+    margin-bottom: 1rem;
+  }
+  .stat {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .stat strong { color: var(--fg); font-weight: 600; }
+  .stat.hot { border-color: rgba(192,132,252,0.35); color: var(--neon); }
+
+  .note {
+    margin-top: 1.6rem;
+    padding: 1.2rem 1.3rem;
+    border-radius: 1.2rem;
+    background: linear-gradient(145deg, rgba(192,132,252,0.08), rgba(34,211,238,0.04));
+    border: 1px solid rgba(192,132,252,0.18);
+  }
+  .note h3 {
+    display: flex; align-items: center; gap: 0.45rem;
+    font-size: 0.82rem; font-weight: 700;
+    color: var(--neon);
+    margin-bottom: 0.5rem;
+  }
+  .note ul {
+    margin: 0 0 0 1.1rem;
+    color: var(--muted);
+    font-size: 0.84rem;
+  }
+  .note li { margin: 0.3rem 0; }
+  .note code {
+    font-family: var(--mono); font-size: 0.78em;
+    background: rgba(0,0,0,0.3);
+    padding: 0.1em 0.4em; border-radius: 4px;
+    color: var(--cyan);
+  }
+
+  footer {
+    position: relative; z-index: 10;
+    border-top: 1px solid var(--border);
+    padding: 1.9rem 1.35rem 2.2rem;
+    text-align: center;
+  }
+  .foot-brand {
+    font-family: var(--display);
+    font-weight: 800; font-size: 1.08rem;
+    margin-bottom: 0.3rem;
+  }
+  .foot-brand span { color: var(--neon); }
+  .foot-dev { color: var(--muted); font-size: 0.86rem; margin-bottom: 0.4rem; }
+  .foot-dev strong { color: var(--fg); }
+  .foot-copy { color: var(--muted); font-size: 0.72rem; opacity: 0.8; }
+
+  @media (max-width: 560px) {
+    .actions { flex-direction: column; }
+    .btn { width: 100%; }
+    .header-inner { padding: 0.8rem 1rem; }
+    main { padding: 1.8rem 1rem 3.5rem; }
+  }
+</style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/hard-encrypter.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/hard-encrypter.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/hard-encrypter.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <div class="bg-noise"></div>
+  <div class="bg-glow"></div>
+  <div class="scanline"></div>
+  <div class="orb a"></div>
+  <div class="orb b"></div>
+
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="#">
+        <div class="brand-mark"><i class="fa-solid fa-lock"></i></div>
+        <div class="brand-text">
+          <h1>ZHH HARD ENCRYPTER</h1>
+          <span>ZHHTools · Zeeshan Haider</span>
+        </div>
+      </a>
+      <div class="live"><span class="pulse"></span> Encrypt Ready</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-tag"><i class="fa-solid fa-bolt"></i> Heavy Obfuscation</div>
+      <h2>Lock Your HTML Hard</h2>
+      <p>Turn clean HTML into heavily weighted <code style="color:var(--neon);font-family:var(--mono);font-size:0.88em">document.write(unescape(...))</code> style protected files — same format as those hard encrypted pages.</p>
+    </section>
+
+    <div class="panel">
+      <div class="panel-label"><span class="icon"><i class="fa-solid fa-code"></i></span> Clean HTML Input</div>
+      <textarea id="input" placeholder="Paste your clean HTML here (full page or fragment)..."></textarea>
+
+      <div class="options">
+        <label class="opt"><input type="checkbox" id="optProtect" checked /> Anti-devtools + anti-proxy scripts</label>
+        <label class="opt"><input type="checkbox" id="optFull" checked /> Full file wrapper (script + HTML)</label>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-main" id="encryptBtn" type="button">
+          <i class="fa-solid fa-lock"></i> Encrypt Hard
+        </button>
+        <button class="btn btn-soft" id="clearBtn" type="button">
+          <i class="fa-solid fa-eraser"></i> Clear
+        </button>
+        <label class="btn btn-soft btn-file">
+          <i class="fa-solid fa-folder-open"></i> Load HTML
+          <input type="file" id="fileInput" accept=".html,.htm,.txt" />
+        </label>
+      </div>
+      <div class="toast" id="toast"></div>
+    </div>
+
+    <div class="panel result-box" id="resultPanel">
+      <div class="panel-label"><span class="icon"><i class="fa-solid fa-shield-halved"></i></span> Encrypted Output</div>
+      <div class="stats" id="stats"></div>
+      <textarea id="output" readonly placeholder="Encrypted payload will appear here..."></textarea>
+      <div class="actions">
+        <button class="btn btn-ok" id="copyBtn" type="button">
+          <i class="fa-solid fa-copy"></i> Copy Encrypted
+        </button>
+        <button class="btn btn-soft" id="downloadBtn" type="button">
+          <i class="fa-solid fa-download"></i> Download .html
+        </button>
+      </div>
+    </div>
+
+    <div class="note">
+      <h3><i class="fa-solid fa-circle-info"></i> What gets generated</h3>
+      <ul>
+        <li>Percent-encoded payload via <code>unescape('%3C...%3E')</code></li>
+        <li>Wrapped in <code>document.write(...)</code> so the browser rebuilds the page</li>
+        <li>Optional anti-devtools / console / iframe / proxy protection scripts</li>
+        <li>All processing happens in your browser — nothing is uploaded</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <div class="foot-brand">ZHH<span>Tools</span> · ZHH HARD ENCRYPTER</div>
+    <div class="foot-dev">Developed by <strong>Zeeshan Haider</strong></div>
+    <div class="foot-copy">&copy; 2026 Zeeshan Haider · All rights reserved</div>
+  </footer>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const input = $('input');
+  const output = $('output');
+  const toast = $('toast');
+  const resultPanel = $('resultPanel');
+  const stats = $('stats');
+  const fileInput = $('fileInput');
+  const optProtect = $('optProtect');
+  const optFull = $('optFull');
+
+  function showToast(msg, type) {
+    toast.className = 'toast show ' + type;
+    const icon = type === 'ok' ? 'fa-circle-check' : type === 'err' ? 'fa-circle-xmark' : 'fa-circle-info';
+    toast.innerHTML = '<i class="fa-solid ' + icon + '"></i> ' + msg;
+  }
+
+  function percentEncode(str) {
+    let out = '';
+    for (let i = 0; i < str.length; i++) {
+      const c = str.charCodeAt(i);
+      // Encode everything that is not alphanumeric for max obfuscation weight
+      if ((c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122)) {
+        out += str[i];
+      } else {
+        out += '%' + c.toString(16).toUpperCase().padStart(2, '0');
+      }
+    }
+    return out;
+  }
+
+  // Protection scripts (same style as heavy protected files, no brand names)
+  const PROTECT_SCRIPT = `(function(){
+var _c=console;
+Object.defineProperty(window,'console',{
+get:function(){if(_c._commandLineAPI)throw"Console usage is blocked.";return _c;},
+set:function(v){_c=v;}
+});
+setInterval(function(){
+if(window.console&&(window.console.firebug||window.console.exception)){window.location.reload();}
+},1000);
+})();
+(function(){
+var element=new Image();
+Object.defineProperty(element,'id',{
+get:function(){
+document.body.innerHTML='<h1 style="color:red;text-align:center;margin-top:20%">Dev tools Blocked</h1>';
+throw new Error("Dev tools Blocked");
+}
+});
+setInterval(function(){console.log(element);console.clear();},1000);
+})();
+(function(){
+if(window.self!==window.top){window.top.location=window.self.location;}
+if(window.location.hostname.indexOf('proxy')!==-1||window.location.hostname.indexOf('translate')!==-1){
+document.body.innerHTML='<h1>Anti-Proxy Protection Active</h1>';
+throw new Error("Proxy usage blocked.");
+}
+})();`;
+
+  function encrypt() {
+    let html = (input.value || '').trim();
+    if (!html) {
+      showToast('Please paste or load some HTML first.', 'err');
+      return;
+    }
+
+    // Normalize: if user pasted only body content, keep as-is
+    let payload = html;
+
+    if (optProtect.checked) {
+      // Prepend protection as a script block inside the payload
+      payload = '<script>' + PROTECT_SCRIPT + '<\/script>\n' + payload;
+    }
+
+    const encoded = percentEncode(payload);
+    let finalOut;
+
+    if (optFull.checked) {
+      finalOut =
+        '<script type="text/javascript">\n' +
+        '/* Hard Html Encryption By ZHHTools - ZHH HARD ENCRYPTER */\n' +
+        "document.write(unescape('" + encoded + "'));\n" +
+        '<\/script>';
+    } else {
+      finalOut = "document.write(unescape('" + encoded + "'));";
+    }
+
+    output.value = finalOut;
+    resultPanel.classList.add('show');
+
+    const ratio = ((finalOut.length / html.length) * 100).toFixed(0);
+    stats.innerHTML =
+      '<span class="stat">Source <strong>' + html.length.toLocaleString() + '</strong> chars</span>' +
+      '<span class="stat">Encrypted <strong>' + finalOut.length.toLocaleString() + '</strong> chars</span>' +
+      '<span class="stat hot"><i class="fa-solid fa-weight-hanging"></i> Weight ~' + ratio + '%</span>' +
+      (optProtect.checked ? '<span class="stat hot"><i class="fa-solid fa-shield"></i> Protection ON</span>' : '');
+
+    showToast('HTML encrypted successfully.', 'ok');
+    resultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  $('encryptBtn').addEventListener('click', encrypt);
+
+  $('clearBtn').addEventListener('click', () => {
+    input.value = '';
+    output.value = '';
+    resultPanel.classList.remove('show');
+    toast.className = 'toast';
+  });
+
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      input.value = reader.result;
+      showToast('Loaded: ' + file.name + ' (' + (file.size / 1024).toFixed(1) + ' KB)', 'info');
+    };
+    reader.onerror = () => showToast('Failed to read file.', 'err');
+    reader.readAsText(file);
+    fileInput.value = '';
+  });
+
+  $('copyBtn').addEventListener('click', async () => {
+    if (!output.value) return;
+    try {
+      await navigator.clipboard.writeText(output.value);
+      showToast('Copied to clipboard.', 'ok');
+    } catch {
+      output.select();
+      document.execCommand('copy');
+      showToast('Copied to clipboard.', 'ok');
+    }
+  });
+
+  $('downloadBtn').addEventListener('click', () => {
+    if (!output.value) return;
+    const blob = new Blob([output.value], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'encrypted-protected.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('Download started.', 'ok');
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') encrypt();
+  });
+})();
+</script>
+</body>
+</html>

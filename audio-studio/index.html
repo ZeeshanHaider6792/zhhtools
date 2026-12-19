@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Z-H-H Audio Studio</title>
+  <meta name="description" content="Z-H-H Audio Studio — Transform your music with Lofi, Bass Boost, DJ Mode, 8D Audio and more. Free premium audio editor by Zeeshan Hacker." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@400;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/audio-studio.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/audio-studio.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/audio-studio.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!--  PARTICLES                                                    -->
+<!-- ============================================================ -->
+<div id="particles-container"></div>
+
+<!-- ============================================================ -->
+<!--  NEON LIGHTS                                                  -->
+<!-- ============================================================ -->
+<div id="neon-lights">
+  <div class="neon-orb" style="top:-128px;left:-128px;width:384px;height:384px;background:radial-gradient(circle,rgba(176,0,255,0.15) 0%,transparent 70%);animation:glow-pulse 3s ease-in-out infinite;"></div>
+  <div class="neon-orb" style="top:-128px;right:-128px;width:384px;height:384px;background:radial-gradient(circle,rgba(0,204,255,0.12) 0%,transparent 70%);animation:glow-pulse 3.5s ease-in-out infinite 0.5s;"></div>
+  <div class="neon-orb" style="top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(255,0,128,0.06) 0%,transparent 70%);animation:glow-pulse 4s ease-in-out infinite 1s;"></div>
+  <div class="neon-orb" style="bottom:-128px;left:-128px;width:320px;height:320px;background:radial-gradient(circle,rgba(0,255,136,0.1) 0%,transparent 70%);animation:glow-pulse 4s ease-in-out infinite 0.8s;"></div>
+  <div class="neon-orb" style="bottom:-128px;right:-128px;width:320px;height:320px;background:radial-gradient(circle,rgba(255,102,0,0.1) 0%,transparent 70%);animation:glow-pulse 3.2s ease-in-out infinite 1.2s;"></div>
+  <div class="neon-line-top"></div>
+  <div class="neon-line-bottom"></div>
+  <div class="neon-line-left"></div>
+  <div class="neon-line-right"></div>
+</div>
+
+<!-- ============================================================ -->
+<!--  WHATSAPP POPUP                                               -->
+<!-- ============================================================ -->
+<div id="wa-backdrop" onclick="dismissWA()"></div>
+<div id="wa-popup">
+  <div class="wa-card">
+    <div class="wa-top-bar"></div>
+    <div class="wa-glow"></div>
+    <div class="wa-body">
+      <button class="wa-close" onclick="dismissWA()">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div class="wa-icon-wrap">
+        <div class="wa-icon">
+          <div class="wa-icon-circle">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.478 2 2 6.478 2 12c0 1.85.504 3.585 1.379 5.078L2.05 22l5.063-1.307A9.94 9.94 0 0012 21.999c5.523 0 10-4.478 10-10S17.523 2 12 2z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+          </div>
+          <div class="wa-pulse"></div>
+          <div class="wa-bell">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="wa-title">Join Z-H-H Channel!</div>
+      <div class="wa-by">by <span>Zeeshan Hacker</span></div>
+      <div class="wa-features">
+        <div class="wa-feature">
+          <div class="wa-feature-icon" style="background:rgba(176,0,255,0.13);color:#b000ff">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+          </div>
+          <p>Exclusive audio tips &amp; tricks</p>
+        </div>
+        <div class="wa-feature">
+          <div class="wa-feature-icon" style="background:rgba(0,204,255,0.13);color:#00ccff">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <p>Join 1000+ music lovers</p>
+        </div>
+        <div class="wa-feature">
+          <div class="wa-feature-icon" style="background:rgba(37,211,102,0.13);color:#25d366">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          </div>
+          <p>New features &amp; updates first</p>
+        </div>
+      </div>
+      <button class="wa-join-btn" onclick="joinWA()">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.478 2 2 6.478 2 12c0 1.85.504 3.585 1.379 5.078L2.05 22l5.063-1.307A9.94 9.94 0 0012 21.999c5.523 0 10-4.478 10-10S17.523 2 12 2z"/></svg>
+        Join WhatsApp Channel
+      </button>
+      <button class="wa-later-btn" onclick="dismissWA()">Maybe later</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  PAGE                                                         -->
+<!-- ============================================================ -->
+<div class="page-wrap">
+  <div class="content-layer">
+
+    <!-- HEADER -->
+    <header>
+      <div class="header-inner">
+        <div class="logo">
+          <div class="logo-icon-wrap">
+            <div class="logo-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+            </div>
+            <div class="logo-zap">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+          </div>
+          <div class="logo-text">
+            <h1 class="gradient-text-purple">Z-H-H</h1>
+            <p>Audio Studio</p>
+          </div>
+        </div>
+        <nav>
+          <a href="#">Home</a>
+          <a href="#">Effects</a>
+          <a href="#">Download</a>
+          <a href="#">About</a>
+        </nav>
+        <div class="free-badge">100% Free</div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="container" style="padding-top:2rem;padding-bottom:2rem;">
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-badge glass" style="display:inline-flex;">
+          <div class="eq-bars" id="eq-bars"></div>
+          <span class="hero-badge-text">Premium Audio Studio</span>
+        </div>
+        <h1><span class="gradient-text-purple glow-text-purple">Z-H-H</span></h1>
+        <p class="hero-subtitle">Audio <span class="gradient-text-cyan glow-text-cyan">Studio</span></p>
+        <p class="hero-desc">
+          Transform your music with professional-grade audio effects.
+          Lofi, Bass Boost, DJ Mode, 8D Audio and much more — completely
+          <span>free</span> with premium quality.
+        </p>
+        <div class="hero-tags">
+          <div class="hero-tag" style="border:1px solid rgba(176,0,255,0.5)">100% Free</div>
+          <div class="hero-tag" style="border:1px solid rgba(0,204,255,0.5)">No Sign-up</div>
+          <div class="hero-tag" style="border:1px solid rgba(255,0,128,0.5)">HD Quality</div>
+          <div class="hero-tag" style="border:1px solid rgba(0,255,136,0.5)">Instant Download</div>
+        </div>
+      </section>
+
+      <!-- UPLOAD -->
+      <section id="upload-section">
+        <!-- Empty drop zone -->
+        <div class="upload-zone" id="upload-zone">
+          <input type="file" id="file-input" accept=".mp3,.wav,.ogg,.flac,.aac,.m4a,audio/*" style="display:none" />
+          <div class="upload-icon-wrap">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+          </div>
+          <h3>Drop Your Audio File Here</h3>
+          <p>or click to browse your files</p>
+          <div class="upload-formats">
+            <span class="fmt-badge">MP3</span><span class="fmt-badge">WAV</span>
+            <span class="fmt-badge">OGG</span><span class="fmt-badge">FLAC</span>
+            <span class="fmt-badge">AAC</span><span class="fmt-badge">M4A</span>
+          </div>
+          <p class="upload-note">Maximum file size: 500 MB</p>
+        </div>
+
+        <!-- File loaded state -->
+        <div class="file-loaded glass-strong hidden" id="file-loaded">
+          <div class="file-loaded-row">
+            <div class="file-loaded-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+            </div>
+            <div class="file-loaded-info">
+              <div class="file-loaded-label">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>File loaded successfully!</span>
+              </div>
+              <div class="file-name" id="file-name-display"></div>
+              <div class="file-size" id="file-size-display"></div>
+            </div>
+            <button class="file-remove-btn" onclick="removeFile()">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="waveform-section">
+            <div class="waveform-header">
+              <span>Audio Waveform</span>
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+            </div>
+            <div class="waveform-bars" id="waveform-bars"></div>
+          </div>
+          <button class="change-file-btn" onclick="document.getElementById('file-input2').click()">Click to upload a different file</button>
+          <input type="file" id="file-input2" accept=".mp3,.wav,.ogg,.flac,.aac,.m4a,audio/*" style="display:none" />
+        </div>
+      </section>
+
+      <!-- EFFECTS -->
+      <section id="effects-section">
+        <div class="section-title">
+          <h2><span class="gradient-text-purple">Choose Your</span> <span style="color:#fff">Effect</span></h2>
+          <p>Click any effect card to transform your audio instantly</p>
+        </div>
+        <div class="effects-grid" id="effects-grid"></div>
+      </section>
+
+      <!-- PROCESSOR -->
+      <section id="processor-section" class="hidden"></section>
+
+      <!-- NO FILE WARNING -->
+      <div id="no-file-warning">
+        <div class="no-file-box">
+          <p>Please upload an audio file first!</p>
+          <p>Supported: MP3, WAV, OGG, FLAC, AAC, M4A</p>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-brand-logo">
+              <div class="footer-logo-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+              </div>
+              <span class="footer-logo-name gradient-text-purple">Z-H-H</span>
+            </div>
+            <p>Transform your music with professional-grade audio effects. Free, fast, and premium quality — no sign-up required.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Audio Effects</h4>
+            <div class="footer-effects-grid">
+              <button class="footer-effect-item">Lofi Mode</button>
+              <button class="footer-effect-item">Bass Boost</button>
+              <button class="footer-effect-item">DJ Mode</button>
+              <button class="footer-effect-item">8D Audio</button>
+              <button class="footer-effect-item">Reverb</button>
+              <button class="footer-effect-item">Slowed + Reverb</button>
+              <button class="footer-effect-item">Speed Up</button>
+              <button class="footer-effect-item">Echo</button>
+              <button class="footer-effect-item">Chipmunk</button>
+              <button class="footer-effect-item">Vaporwave</button>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener noreferrer" class="footer-wa-btn">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              Join WhatsApp Channel
+            </a>
+            <div class="footer-notes">
+              <p>Support Formats: MP3, WAV, OGG, FLAC, AAC, M4A</p>
+              <p>Download Quality: 128 — 320 kbps</p>
+              <p>All processing done locally — 100% private</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-made">
+            <span>Made with</span>
+            <svg class="footer-heart" fill="currentColor" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            <span>by</span>
+            <span class="footer-made-name">Zeeshan Hacker</span>
+          </div>
+          <div class="footer-copy">
+            <span>© 2025 Z-H-H Audio Studio</span>
+            <div class="footer-divider"></div>
+            <span>All rights reserved</span>
+          </div>
+          <div class="footer-badge">100% Free Forever</div>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /content-layer -->
+</div><!-- /page-wrap -->
+
+<script src="app.js"></script>
+</body>
+</html>

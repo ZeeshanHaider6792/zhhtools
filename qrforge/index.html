@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="theme-color" content="#060811">
+  <title>ZHH QRForge — ZHH Tools</title>
+  <meta name="description" content="Clean Instant QR Code Generator & Downloader. Free online tool on ZHH Tools by Zeeshan Haider.">
+  <link rel="canonical" href="https://zhhtools.pages.dev/qrforge/">
+  <link rel="icon" type="image/png" href="/icons/qrforge.png">
+  <meta property="og:title" content="ZHH QRForge — ZHH Tools">
+  <meta property="og:description" content="Clean Instant QR Code Generator & Downloader.">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/qrforge.png">
+  <meta property="og:url" content="https://zhhtools.pages.dev/qrforge/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/qrforge.png">
+  <style>
+:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
+body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
+.wrap{max-width:920px;margin:0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
+.brand{font-size:13px;color:var(--muted);font-weight:600}
+h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
+label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
+input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
+.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
+.stat span{font-size:12px;color:var(--muted)}
+canvas{max-width:100%;border-radius:14px;display:block}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="/">← ZHH Tools</a>
+      <span class="brand">ZHH Tools • Free & Fast</span>
+    </div>
+    <h1>ZHH QRForge</h1>
+    <p class="sub">Clean Instant QR Code Generator & Downloader.</p>
+    <div class="card"><label>Text or URL</label><input id="q" value="https://zhhtools.pages.dev"><div class="btns"><button class="btn" id="gen">Generate QR</button><a class="btn sec" id="dl" download="zhh-qr.png">Download PNG</a></div><div style="margin-top:16px;text-align:center"><img id="im" alt="QR Code" style="background:#fff;padding:12px;border-radius:16px;max-width:260px"></div></div>
+  </div>
+  <script>function gen(){const v=encodeURIComponent(document.getElementById('q').value||'https://zhhtools.pages.dev');const u=`https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${v}`;document.getElementById('im').src=u;document.getElementById('dl').href=u;}
+document.getElementById('gen').onclick=gen;gen();</script>
+</body>
+</html>

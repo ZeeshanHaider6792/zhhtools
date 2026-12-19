@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060811">
+  <title>Page Not Found — ZHH Tools</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .wrap404{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;text-align:center}
+    .box404{max-width:520px;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:30px 22px;backdrop-filter:var(--blur);box-shadow:var(--card-shadow)}
+    .code404{font-size:clamp(3.2rem,12vw,5rem);font-weight:800;line-height:1;background:linear-gradient(135deg,var(--accent-2),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px}
+    .path-pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;color:#fca5a5;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.35);padding:4px 12px;border-radius:999px;margin:8px 0 16px;word-break:break-all}
+    .quick-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+    .q-chip{font-size:12.5px;color:#e2e8f0;text-decoration:none;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+    .q-chip:hover{border-color:var(--accent);color:#fff}
+    .ta{width:100%;background:rgba(4,8,20,.85);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:12px;padding:11px;font-size:13.5px;margin-bottom:12px;font-family:inherit;outline:none}
+    .ta:focus{border-color:var(--accent)}
+  </style>
+</head>
+<body class="static-bg">
+  <div class="wrap404">
+    <div class="box404">
+      <div class="code404">404</div>
+      <h1 style="font-size:21px;font-weight:800;margin-bottom:6px;">Tool or Page Not Found</h1>
+      <div class="path-pill" id="brokenPath">/</div>
+      <p style="color:var(--muted);font-size:14px;line-height:1.55;">This tool link may have moved or has a typo. You can jump back to ZHH Tools or notify the admin in one tap.</p>
+
+      <div class="quick-links">
+        <a class="q-chip" href="/img2pdf/">Image to PDF</a>
+        <a class="q-chip" href="/img-compresser/">Image Compressor</a>
+        <a class="q-chip" href="/auramesh/">AuraMesh</a>
+        <a class="q-chip" href="/filedna/">FileDNA</a>
+      </div>
+
+      <div class="modal-actions" style="margin-top:16px;">
+        <a href="/" class="m-btn secondary">← ZHH Tools Home</a>
+        <button type="button" class="m-btn primary" id="tellAdminBtn">Tell Admin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tell Admin Modal with Pre-Filled Tool & Error Message -->
+  <div class="modal-backdrop" id="tellModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close-x" id="closeTell">×</button>
+      <div class="modal-badge">Tell Admin</div>
+      <h2 class="modal-title">Report Broken Tool</h2>
+      <p class="modal-msg" style="margin-bottom:10px;">Default details are pre-filled below. You can edit or add your own message:</p>
+      <textarea class="ta" id="tellText" rows="4"></textarea>
+      <div id="tellStatus" style="font-size:13px;color:#6ee7b7;min-height:18px;margin-bottom:10px;font-weight:600;"></div>
+      <div class="modal-actions">
+        <button type="button" class="m-btn secondary" id="cancelTell">Cancel</button>
+        <button type="button" class="m-btn primary" id="sendTell">Send to Admin</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyBuXTYm0DmtD8JfWZcqHzbD-V4Mxv5wgWA",
+      authDomain: "zhhtools.firebaseapp.com",
+      projectId: "zhhtools",
+      storageBucket: "zhhtools.firebasestorage.app",
+      messagingSenderId: "701616651215",
+      appId: "1:701616651215:web:75e5d7571bd1c699cc70ba"
+    });
+    const db = getFirestore(app);
+
+    const path = location.pathname + location.search;
+    document.getElementById("brokenPath").textContent = path;
+    const tellText = document.getElementById("tellText");
+    tellText.value = `I opened "${path}" on ZHH Tools and got a 404 / tool not loading error. Please fix it soon!`;
+
+    const modal = document.getElementById("tellModal");
+    document.getElementById("tellAdminBtn").onclick = () => modal.classList.add("open");
+    document.getElementById("closeTell").onclick = document.getElementById("cancelTell").onclick = () => modal.classList.remove("open");
+
+    document.getElementById("sendTell").onclick = async () => {
+      const st = document.getElementById("tellStatus");
+      const msg = tellText.value.trim();
+      if (!msg) return;
+      st.textContent = "Sending report...";
+      try {
+        await addDoc(collection(db, "inbox"), {
+          type: "tell_admin_404",
+          tool: path,
+          message: msg.slice(0, 1900),
+          read: false,
+          createdAt: serverTimestamp(),
+          page: path
+        });
+        st.textContent = "Report sent to Admin! Thank you.";
+        setTimeout(() => modal.classList.remove("open"), 1300);
+      } catch (e) {
+        st.textContent = "Failed to send right now. Please try again.";
+      }
+    };
+  </script>
+</body>
+</html>

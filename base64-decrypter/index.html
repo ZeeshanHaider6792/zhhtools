@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base64 Decrypter | ZHH Tools</title>
+  <meta name="description" content="Simple and fast Base64 decoder by ZHH Tools. Decode Base64 strings instantly.">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/base64-decrypter.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/base64-decrypter.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/base64-decrypter.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>ZHH Tools</h1>
+      <p class="tagline">Base64 Decrypter</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="tool-card">
+        <label for="base64-input">Base64 Input</label>
+        <textarea
+          id="base64-input"
+          placeholder="Paste your Base64 encoded text here..."
+          rows="8"
+          spellcheck="false"
+        ></textarea>
+        <div class="char-count" id="input-count">0 characters</div>
+
+        <div class="button-row">
+          <button id="decrypt-btn" class="btn btn-primary" type="button">Decrypt Base64</button>
+          <button id="clear-btn" class="btn btn-secondary" type="button">Clear</button>
+        </div>
+
+        <div id="error-message" class="error-message" role="alert" hidden></div>
+
+        <label for="output-box">Decoded Result</label>
+        <textarea
+          id="output-box"
+          placeholder="Decoded text will appear here..."
+          rows="8"
+          readonly
+          spellcheck="false"
+        ></textarea>
+        <div class="char-count" id="output-count">0 characters</div>
+
+        <div class="button-row">
+          <button id="copy-btn" class="btn btn-primary" type="button" disabled>Copy Result</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Developed by <strong>Zeeshan Haider (Dev)</strong></p>
+      <p class="footer-brand">ZHH Tools</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

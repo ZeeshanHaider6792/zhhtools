@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="ZHH HTML Bundler — Combine HTML, CSS & JS into one standalone file. 100% client-side by Zeeshan Haider.">
+<meta name="theme-color" content="#0a0e17">
+<title>ZHH HTML Bundler — HTML + CSS + JS → ONE HTML</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#070b14;--bg2:#0c1220;--card:rgba(16,24,40,.72);--card-border:rgba(99,179,237,.18);
+--accent:#63b3ed;--accent2:#4299e1;--accent-glow:rgba(99,179,237,.35);
+--success:#48bb78;--danger:#fc8181;--warn:#f6ad55;--text:#e2e8f0;--muted:#94a3b8;
+--glass:rgba(15,23,42,.65);--radius:16px;--shadow:0 8px 32px rgba(0,0,0,.45);
+--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+html{scroll-behavior:smooth}
+body{
+font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;
+overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+/* Animated background */
+.bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-gradient{
+position:absolute;inset:-50%;
+background:radial-gradient(ellipse 80% 60% at 20% 30%,rgba(66,153,225,.12),transparent 50%),
+radial-gradient(ellipse 70% 50% at 80% 70%,rgba(72,187,120,.08),transparent 50%),
+radial-gradient(ellipse 50% 40% at 50% 50%,rgba(99,179,237,.06),transparent 60%);
+animation:bgMove 28s ease-in-out infinite alternate;
+}
+@keyframes bgMove{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-4%,3%) scale(1.05)}}
+.particle{
+position:absolute;width:3px;height:3px;border-radius:50%;background:var(--accent);
+opacity:.25;animation:float linear infinite;
+}
+@keyframes float{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:.3}90%{opacity:.2}100%{transform:translateY(-10vh) scale(1);opacity:0}}
+.app{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 16px 48px}
+/* Header */
+.header{
+padding:28px 0 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;
+}
+.logo{
+font-size:clamp(1.6rem,4vw,2.15rem);font-weight:800;letter-spacing:-.03em;
+background:linear-gradient(135deg,#63b3ed 0%,#90cdf4 40%,#48bb78 100%);
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+text-shadow:0 0 40px rgba(99,179,237,.3);
+}
+.tagline{font-size:.85rem;color:var(--muted);font-weight:500;letter-spacing:.04em}
+.privacy-badge{
+margin-top:10px;display:inline-flex;align-items:center;gap:8px;
+padding:6px 14px;border-radius:999px;font-size:.72rem;font-weight:600;
+background:rgba(72,187,120,.12);border:1px solid rgba(72,187,120,.3);color:#68d391;
+}
+.privacy-badge svg{width:14px;height:14px;flex-shrink:0}
+/* Main grid */
+.main-grid{display:grid;gap:20px;margin-top:12px}
+@media(min-width:900px){.main-grid{grid-template-columns:1fr 1fr}}
+/* Cards */
+.card{
+background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+border:1px solid var(--card-border);border-radius:var(--radius);padding:20px;
+box-shadow:var(--shadow);transition:border-color .25s,box-shadow .25s;
+}
+.card:hover{border-color:rgba(99,179,237,.35)}
+.card-title{font-size:.95rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.card-title span.icon{font-size:1.1rem}
+/* Upload zones */
+.drop-all{
+border:2px dashed rgba(99,179,237,.35);border-radius:14px;padding:28px 16px;
+text-align:center;cursor:pointer;transition:all .3s;background:rgba(99,179,237,.04);
+position:relative;overflow:hidden;margin-bottom:16px;
+}
+.drop-all:hover,.drop-all.dragover{
+border-color:var(--accent);background:rgba(99,179,237,.1);
+box-shadow:0 0 30px var(--accent-glow);
+}
+.drop-all.dragover::after{
+content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(99,179,237,.15),transparent);
+animation:shimmer 1.2s infinite;
+}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.drop-all-icon{font-size:2rem;margin-bottom:8px;opacity:.8}
+.drop-all h3{font-size:.95rem;font-weight:600;margin-bottom:4px}
+.drop-all p{font-size:.78rem;color:var(--muted)}
+.file-zones{display:grid;gap:12px}
+@media(min-width:600px){.file-zones{grid-template-columns:repeat(3,1fr)}}
+.file-zone{
+border:1.5px dashed rgba(148,163,184,.3);border-radius:12px;padding:16px 12px;
+text-align:center;cursor:pointer;transition:all .25s;background:rgba(15,23,42,.4);
+min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+position:relative;
+}
+.file-zone:hover,.file-zone.dragover{border-color:var(--accent);background:rgba(99,179,237,.08)}
+.file-zone.has-file{border-style:solid;border-color:rgba(72,187,120,.45);background:rgba(72,187,120,.08)}
+.file-zone .fz-icon{font-size:1.5rem}
+.file-zone .fz-label{font-size:.8rem;font-weight:600;color:var(--muted)}
+.file-zone .fz-name{font-size:.75rem;font-weight:500;color:var(--text);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-zone .fz-size{font-size:.68rem;color:var(--muted)}
+.file-zone .remove-btn{
+position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;
+background:rgba(252,129,129,.2);border:1px solid rgba(252,129,129,.4);color:#fc8181;
+font-size:.7rem;cursor:pointer;display:none;align-items:center;justify-content:center;
+transition:background .2s;
+}
+.file-zone.has-file .remove-btn{display:flex}
+.file-zone .remove-btn:hover{background:rgba(252,129,129,.4)}
+input[type=file]{display:none}
+/* Status & actions */
+.status-bar{
+margin-top:14px;padding:10px 14px;border-radius:10px;font-size:.8rem;
+background:rgba(15,23,42,.6);border:1px solid rgba(148,163,184,.15);
+display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+}
+.status-item{display:flex;align-items:center;gap:5px}
+.dot{width:8px;height:8px;border-radius:50%}
+.dot.ok{background:var(--success);box-shadow:0 0 6px var(--success)}
+.dot.miss{background:var(--danger);box-shadow:0 0 6px var(--danger)}
+.dot.wait{background:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{
+appearance:none;border:none;cursor:pointer;font-family:inherit;font-weight:600;
+font-size:.85rem;padding:12px 20px;border-radius:12px;transition:all .25s;
+display:inline-flex;align-items:center;justify-content:center;gap:8px;
+position:relative;overflow:hidden;
+}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+.btn-primary{
+background:linear-gradient(135deg,#4299e1,#63b3ed);color:#0a0e17;
+box-shadow:0 4px 20px rgba(66,153,225,.4);
+}
+.btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 28px rgba(66,153,225,.55)}
+.btn-primary:active:not(:disabled){transform:translateY(0)}
+.btn-secondary{
+background:rgba(99,179,237,.12);color:var(--accent);border:1px solid rgba(99,179,237,.3);
+}
+.btn-secondary:hover:not(:disabled){background:rgba(99,179,237,.2)}
+.btn-danger{
+background:rgba(252,129,129,.12);color:var(--danger);border:1px solid rgba(252,129,129,.3);
+}
+.btn-danger:hover:not(:disabled){background:rgba(252,129,129,.22)}
+.btn-success{
+background:linear-gradient(135deg,#38a169,#48bb78);color:#fff;
+box-shadow:0 4px 20px rgba(72,187,120,.35);
+}
+.btn-success:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 28px rgba(72,187,120,.5)}
+/* Results panel */
+.results{display:none;margin-top:20px}
+.results.visible{display:block;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.success-banner{
+display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;
+background:rgba(72,187,120,.12);border:1px solid rgba(72,187,120,.35);margin-bottom:16px;
+}
+.success-check{
+width:42px;height:42px;border-radius:50%;background:var(--success);
+display:flex;align-items:center;justify-content:center;flex-shrink:0;
+animation:pop .5s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.success-check svg{width:22px;height:22px;stroke:#fff;stroke-width:3;fill:none}
+.stats-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.stat-chip{
+padding:8px 14px;border-radius:10px;font-size:.75rem;font-weight:600;
+background:rgba(15,23,42,.7);border:1px solid rgba(148,163,184,.2);
+}
+.stat-chip span{color:var(--accent);margin-left:4px}
+.notice{
+font-size:.72rem;color:var(--muted);padding:8px 12px;border-radius:8px;
+background:rgba(246,173,85,.08);border:1px solid rgba(246,173,85,.25);margin-bottom:14px;
+}
+/* Tabs */
+.tabs{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap}
+.tab{
+padding:8px 16px;border-radius:8px;font-size:.8rem;font-weight:600;cursor:pointer;
+background:transparent;border:1px solid transparent;color:var(--muted);transition:all .2s;
+}
+.tab.active{background:rgba(99,179,237,.15);border-color:rgba(99,179,237,.35);color:var(--accent)}
+.tab:hover:not(.active){color:var(--text)}
+.panel{display:none}
+.panel.active{display:block}
+/* Code editor */
+.editor-wrap{
+border-radius:12px;overflow:hidden;border:1px solid rgba(99,179,237,.2);
+background:#0d1117;position:relative;
+}
+.editor-toolbar{
+display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:rgba(15,23,42,.9);
+border-bottom:1px solid rgba(148,163,184,.12);align-items:center;
+}
+.editor-toolbar .tool-btn{
+padding:5px 10px;border-radius:6px;font-size:.7rem;font-weight:600;
+background:rgba(99,179,237,.1);border:1px solid rgba(99,179,237,.25);color:var(--accent);
+cursor:pointer;transition:background .2s;
+}
+.editor-toolbar .tool-btn:hover{background:rgba(99,179,237,.22)}
+.search-box{
+flex:1;min-width:120px;padding:5px 10px;border-radius:6px;font-size:.75rem;
+background:rgba(15,23,42,.8);border:1px solid rgba(148,163,184,.2);color:var(--text);
+outline:none;font-family:var(--mono);
+}
+.search-box:focus{border-color:var(--accent)}
+.editor-body{display:flex;max-height:420px;overflow:auto}
+.line-nums{
+padding:12px 8px 12px 12px;text-align:right;font-family:var(--mono);font-size:.72rem;
+line-height:1.55;color:#4a5568;user-select:none;background:#0a0e14;
+border-right:1px solid rgba(148,163,184,.1);min-width:42px;
+}
+.code-area{
+flex:1;padding:12px;margin:0;font-family:var(--mono);font-size:.72rem;
+line-height:1.55;color:#e2e8f0;white-space:pre-wrap;word-break:break-word;
+background:transparent;border:none;outline:none;resize:none;tab-size:2;
+min-height:200px;caret-color:var(--accent);
+}
+/* Syntax colors (simple) */
+.hl-tag{color:#f97583}.hl-attr{color:#79b8ff}.hl-str{color:#9ecbff}
+.hl-com{color:#6a737d}.hl-kw{color:#f97583}.hl-num{color:#79b8ff}
+/* Preview iframe */
+.preview-frame{
+width:100%;height:420px;border:none;border-radius:12px;
+background:#fff;box-shadow:inset 0 0 0 1px rgba(148,163,184,.15);
+}
+.preview-wrap{border-radius:12px;overflow:hidden;border:1px solid rgba(99,179,237,.2)}
+/* History */
+.history-list{list-style:none;display:flex;flex-direction:column;gap:8px;max-height:200px;overflow-y:auto}
+.history-item{
+padding:10px 12px;border-radius:10px;background:rgba(15,23,42,.6);
+border:1px solid rgba(148,163,184,.15);font-size:.78rem;display:flex;
+justify-content:space-between;align-items:center;gap:8px;cursor:pointer;
+transition:border-color .2s;
+}
+.history-item:hover{border-color:var(--accent)}
+.history-item .h-meta{color:var(--muted);font-size:.7rem}
+/* Errors */
+.error-toast{
+position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
+background:rgba(30,10,10,.95);border:1px solid rgba(252,129,129,.4);
+color:#feb2b2;padding:12px 20px;border-radius:12px;font-size:.85rem;font-weight:500;
+box-shadow:0 8px 32px rgba(0,0,0,.5);z-index:100;transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+max-width:90vw;text-align:center;
+}
+.error-toast.show{transform:translateX(-50%) translateY(0)}
+/* Loading overlay */
+.loading-overlay{
+position:fixed;inset:0;background:rgba(7,11,20,.75);backdrop-filter:blur(6px);
+z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;
+}
+.loading-overlay.show{display:flex}
+.spinner{
+width:48px;height:48px;border:3px solid rgba(99,179,237,.2);
+border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:.9rem;color:var(--muted);font-weight:500}
+/* Footer */
+.footer{
+margin-top:40px;text-align:center;padding:20px 0;font-size:.72rem;color:var(--muted);
+border-top:1px solid rgba(148,163,184,.1);
+}
+.footer a{color:var(--accent);text-decoration:none}
+/* Responsive tweaks */
+@media(max-width:599px){
+.actions{flex-direction:column}
+.btn{width:100%}
+.editor-body{max-height:320px}
+.preview-frame{height:320px}
+.header{padding-top:20px}
+}
+/* Keyboard hint */
+.kbd{
+display:inline-block;padding:1px 5px;border-radius:4px;font-size:.65rem;
+background:rgba(148,163,184,.15);border:1px solid rgba(148,163,184,.25);
+font-family:var(--mono);
+}
+</style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/html-bundler.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/html-bundler.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/html-bundler.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="bg-canvas" id="bgCanvas">
+  <div class="bg-gradient"></div>
+</div>
+
+<div class="app">
+  <header class="header">
+    <div class="logo">ZHH HTML Bundler</div>
+    <div class="tagline">HTML + CSS + JS → ONE HTML</div>
+    <div class="privacy-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      100% Client-Side · Files never leave your browser
+    </div>
+  </header>
+
+  <div class="main-grid">
+    <!-- Left: Upload -->
+    <section class="card" id="uploadCard">
+      <div class="card-title"><span class="icon">📂</span> Source Files</div>
+
+      <div class="drop-all" id="dropAll" tabindex="0" role="button" aria-label="Drop all three files here">
+        <div class="drop-all-icon">⬇</div>
+        <h3>Drop all three files here</h3>
+        <p>or click individual zones below · HTML · CSS · JS</p>
+      </div>
+
+      <div class="file-zones">
+        <div class="file-zone" id="zoneHtml" data-type="html">
+          <button class="remove-btn" data-remove="html" title="Remove" aria-label="Remove HTML">✕</button>
+          <div class="fz-icon">📄</div>
+          <div class="fz-label">HTML</div>
+          <div class="fz-name" id="nameHtml">index.html</div>
+          <div class="fz-size" id="sizeHtml"></div>
+        </div>
+        <div class="file-zone" id="zoneCss" data-type="css">
+          <button class="remove-btn" data-remove="css" title="Remove" aria-label="Remove CSS">✕</button>
+          <div class="fz-icon">🎨</div>
+          <div class="fz-label">CSS</div>
+          <div class="fz-name" id="nameCss">style.css</div>
+          <div class="fz-size" id="sizeCss"></div>
+        </div>
+        <div class="file-zone" id="zoneJs" data-type="js">
+          <button class="remove-btn" data-remove="js" title="Remove" aria-label="Remove JS">✕</button>
+          <div class="fz-icon">⚡</div>
+          <div class="fz-label">JavaScript</div>
+          <div class="fz-name" id="nameJs">script.js</div>
+          <div class="fz-size" id="sizeJs"></div>
+        </div>
+      </div>
+
+      <input type="file" id="inputHtml" accept=".html,.htm,text/html">
+      <input type="file" id="inputCss" accept=".css,text/css">
+      <input type="file" id="inputJs" accept=".js,text/javascript,application/javascript">
+      <input type="file" id="inputAll" accept=".html,.htm,.css,.js,text/html,text/css,text/javascript" multiple>
+
+      <div class="status-bar" id="statusBar">
+        <div class="status-item"><span class="dot wait" id="dotHtml"></span> HTML</div>
+        <div class="status-item"><span class="dot wait" id="dotCss"></span> CSS</div>
+        <div class="status-item"><span class="dot wait" id="dotJs"></span> JS</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="btnBundle" disabled>
+          <span>⚡</span> Bundle Into One HTML
+        </button>
+        <button class="btn btn-danger" id="btnClear">Clear All</button>
+      </div>
+    </section>
+
+    <!-- Right: Info / History -->
+    <section class="card">
+      <div class="card-title"><span class="icon">ℹ️</span> How it works</div>
+      <ol style="font-size:.82rem;color:var(--muted);padding-left:18px;display:flex;flex-direction:column;gap:8px">
+        <li>Select or drop your <strong style="color:var(--text)">index.html</strong>, <strong style="color:var(--text)">style.css</strong> and <strong style="color:var(--text)">script.js</strong>.</li>
+        <li>Click <strong style="color:var(--accent)">Bundle Into One HTML</strong>.</li>
+        <li>External &lt;link&gt; and &lt;script src&gt; for those files are removed.</li>
+        <li>CSS is injected into &lt;style&gt; and JS into &lt;script&gt;.</li>
+        <li>Download a single self-contained <strong style="color:var(--text)">index.html</strong>.</li>
+      </ol>
+      <p style="font-size:.75rem;color:var(--muted);margin-top:14px;line-height:1.6">
+        External images, fonts, CDNs and APIs stay as original URLs.<br>
+        <span class="kbd">Ctrl</span> / <span class="kbd">⌘</span> + <span class="kbd">Enter</span> to bundle · <span class="kbd">Esc</span> to clear
+      </p>
+
+      <div class="card-title" style="margin-top:22px"><span class="icon">🕒</span> Session History</div>
+      <ul class="history-list" id="historyList">
+        <li style="font-size:.78rem;color:var(--muted);padding:8px 0">No bundles yet this session.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- Results -->
+  <section class="results" id="results">
+    <div class="success-banner">
+      <div class="success-check">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div>
+        <div style="font-weight:700;font-size:1rem">Bundled successfully</div>
+        <div style="font-size:.8rem;color:var(--muted)">Your standalone HTML is ready · Status: <strong style="color:var(--success)">READY</strong></div>
+      </div>
+    </div>
+
+    <div class="stats-row" id="statsRow"></div>
+    <div class="notice">External resources (images, fonts, CDNs, APIs) remain linked to their original URLs.</div>
+
+    <div class="actions" style="margin-bottom:16px">
+      <button class="btn btn-success" id="btnDownload"><span>⬇</span> DOWNLOAD INDEX.HTML</button>
+      <button class="btn btn-secondary" id="btnCopy">Copy HTML</button>
+      <button class="btn btn-secondary" id="btnDownloadAgain">Download Again</button>
+      <button class="btn btn-danger" id="btnNew">Clear / Start New</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="code">Code Viewer</button>
+      <button class="tab" data-tab="preview">Live Preview</button>
+    </div>
+
+    <div class="panel active" id="panelCode">
+      <div class="editor-wrap">
+        <div class="editor-toolbar">
+          <button class="tool-btn" id="btnSelectAll">Select All</button>
+          <button class="tool-btn" id="btnCopyCode">Copy</button>
+          <button class="tool-btn" id="btnWrap">Toggle Wrap</button>
+          <input type="text" class="search-box" id="searchBox" placeholder="Search in code…">
+        </div>
+        <div class="editor-body">
+          <div class="line-nums" id="lineNums"></div>
+          <pre class="code-area" id="codeArea" contenteditable="false" spellcheck="false"></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panelPreview">
+      <div class="preview-wrap">
+        <iframe class="preview-frame" id="previewFrame" sandbox="allow-scripts allow-same-origin" title="Live preview of bundled HTML"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    ZHH HTML Bundler · Built by <strong style="color:var(--text)">Zeeshan Haider</strong> · 100% client-side · No server · No tracking
+  </footer>
+</div>
+
+<div class="loading-overlay" id="loading">
+  <div class="spinner"></div>
+  <div class="loading-text">Bundling your files…</div>
+</div>
+
+<div class="error-toast" id="errorToast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- State ----------
+  const state = {
+    html: null, // { name, size, content }
+    css: null,
+    js: null,
+    bundled: null,
+    history: []
+  };
+
+  // ---------- DOM ----------
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => document.querySelectorAll(s);
+
+  const zoneHtml = $('#zoneHtml');
+  const zoneCss = $('#zoneCss');
+  const zoneJs = $('#zoneJs');
+  const dropAll = $('#dropAll');
+  const inputHtml = $('#inputHtml');
+  const inputCss = $('#inputCss');
+  const inputJs = $('#inputJs');
+  const inputAll = $('#inputAll');
+  const btnBundle = $('#btnBundle');
+  const btnClear = $('#btnClear');
+  const results = $('#results');
+  const codeArea = $('#codeArea');
+  const lineNums = $('#lineNums');
+  const previewFrame = $('#previewFrame');
+  const loading = $('#loading');
+  const errorToast = $('#errorToast');
+  const historyList = $('#historyList');
+  const statsRow = $('#statsRow');
+
+  // ---------- Particles ----------
+  function createParticles() {
+    const canvas = $('#bgCanvas');
+    for (let i = 0; i < 28; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDuration = (12 + Math.random() * 18) + 's';
+      p.style.animationDelay = (Math.random() * 12) + 's';
+      p.style.width = p.style.height = (1.5 + Math.random() * 2.5) + 'px';
+      canvas.appendChild(p);
+    }
+  }
+  createParticles();
+
+  // ---------- Helpers ----------
+  function formatSize(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / 1048576).toFixed(2) + ' MB';
+  }
+
+  function showError(msg) {
+    errorToast.textContent = msg;
+    errorToast.classList.add('show');
+    clearTimeout(showError._t);
+    showError._t = setTimeout(() => errorToast.classList.remove('show'), 3800);
+  }
+
+  function updateStatus() {
+    const setDot = (id, ok) => {
+      const d = $(id);
+      d.className = 'dot ' + (ok ? 'ok' : 'wait');
+    };
+    setDot('#dotHtml', !!state.html);
+    setDot('#dotCss', !!state.css);
+    setDot('#dotJs', !!state.js);
+    btnBundle.disabled = !(state.html && state.css && state.js);
+  }
+
+  function updateZone(type, fileObj) {
+    const zone = type === 'html' ? zoneHtml : type === 'css' ? zoneCss : zoneJs;
+    const nameEl = $('#name' + type.charAt(0).toUpperCase() + type.slice(1));
+    const sizeEl = $('#size' + type.charAt(0).toUpperCase() + type.slice(1));
+    if (fileObj) {
+      zone.classList.add('has-file');
+      nameEl.textContent = fileObj.name;
+      sizeEl.textContent = formatSize(fileObj.size);
+    } else {
+      zone.classList.remove('has-file');
+      nameEl.textContent = type === 'html' ? 'index.html' : type === 'css' ? 'style.css' : 'script.js';
+      sizeEl.textContent = '';
+    }
+    updateStatus();
+  }
+
+  function detectType(file) {
+    const n = file.name.toLowerCase();
+    const t = (file.type || '').toLowerCase();
+    if (n.endsWith('.html') || n.endsWith('.htm') || t.includes('html')) return 'html';
+    if (n.endsWith('.css') || t.includes('css')) return 'css';
+    if (n.endsWith('.js') || t.includes('javascript') || t === 'text/javascript') return 'js';
+    return null;
+  }
+
+  function readFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || file.size === 0) {
+        reject(new Error('Empty file: ' + (file && file.name)));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => resolve({
+        name: file.name,
+        size: file.size,
+        content: reader.result
+      });
+      reader.onerror = () => reject(new Error('Failed to read ' + file.name));
+      reader.readAsText(file);
+    });
+  }
+
+  async function handleFiles(fileList) {
+    const files = Array.from(fileList);
+    if (!files.length) return;
+
+    const byType = { html: null, css: null, js: null };
+    const unknown = [];
+
+    for (const f of files) {
+      const type = detectType(f);
+      if (!type) {
+        unknown.push(f.name);
+        continue;
+      }
+      if (byType[type]) {
+        showError('Duplicate ' + type.toUpperCase() + ' file ignored: ' + f.name);
+        continue;
+      }
+      try {
+        byType[type] = await readFile(f);
+      } catch (e) {
+        showError(e.message);
+      }
+    }
+
+    if (unknown.length) {
+      showError('Unsupported file type: ' + unknown.join(', '));
+    }
+
+    if (byType.html) {
+      state.html = byType.html;
+      updateZone('html', state.html);
+    }
+    if (byType.css) {
+      state.css = byType.css;
+      updateZone('css', state.css);
+    }
+    if (byType.js) {
+      state.js = byType.js;
+      updateZone('js', state.js);
+    }
+  }
+
+  // ---------- Zone events ----------
+  function setupZone(zone, input, type) {
+    zone.addEventListener('click', (e) => {
+      if (e.target.closest('.remove-btn')) return;
+      input.click();
+    });
+    zone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      zone.classList.add('dragover');
+    });
+    zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+    zone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      zone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+    });
+    input.addEventListener('change', () => {
+      if (input.files.length) handleFiles(input.files);
+      input.value = '';
+    });
+  }
+
+  setupZone(zoneHtml, inputHtml, 'html');
+  setupZone(zoneCss, inputCss, 'css');
+  setupZone(zoneJs, inputJs, 'js');
+
+  // Drop-all
+  dropAll.addEventListener('click', () => inputAll.click());
+  dropAll.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropAll.classList.add('dragover');
+  });
+  dropAll.addEventListener('dragleave', () => dropAll.classList.remove('dragover'));
+  dropAll.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropAll.classList.remove('dragover');
+    if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+  });
+  inputAll.addEventListener('change', () => {
+    if (inputAll.files.length) handleFiles(inputAll.files);
+    inputAll.value = '';
+  });
+
+  // Remove buttons
+  $$('.remove-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const type = btn.dataset.remove;
+      state[type] = null;
+      updateZone(type, null);
+    });
+  });
+
+  // ---------- Bundling ----------
+  function escapeScriptContent(js) {
+    // Prevent premature script-tag termination inside generated output
+    return String(js).replace(new RegExp('<\\/' + 'script', 'gi'), '<\\/script');
+  }
+
+  function removeExternalRefs(html, cssName, jsName) {
+    let out = html;
+
+    // Remove <link ... href="...cssName...">
+    const cssBase = cssName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const linkRe = new RegExp(
+      '<link\\s+[^>]*href\\s*=\\s*["\'](?:\\.\\/)?(?:[^"\']*\\/)?' + cssBase + '["\'][^>]*>',
+      'gi'
+    );
+    out = out.replace(linkRe, '');
+
+    // Also common patterns without exact name match if single stylesheet
+    out = out.replace(/<link\s+[^>]*rel\s*=\s*["']stylesheet["'][^>]*href\s*=\s*["'][^"']*\.css["'][^>]*>/gi, (m) => {
+      if (m.toLowerCase().includes(cssName.toLowerCase()) || !cssName) return '';
+      return m;
+    });
+
+    // Remove external script tags that reference the chosen JS file
+    const jsBase = jsName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const scriptRe = new RegExp(
+      '<script\\s+[^>]*src\\s*=\\s*["\'](?:\\.\\/)?(?:[^"\']*\\/)?' + jsBase + '["\'][^>]*>\\s*</' + 'script>',
+      'gi'
+    );
+    out = out.replace(scriptRe, '');
+
+    // Self-closing or empty
+    out = out.replace(
+      new RegExp('<script\\s+[^>]*src\\s*=\\s*["\'](?:\\.\\/)?(?:[^"\']*\\/)?' + jsBase + '["\'][^>]*\\/?>', 'gi'),
+      ''
+    );
+
+    return out;
+  }
+
+  function injectAssets(html, cssContent, jsContent) {
+    let out = html;
+    const styleBlock = '<style>\n' + cssContent + '\n</style>';
+    // Build closing tag in pieces so the HTML parser never sees a literal closing script tag in source
+    const scriptBlock = '<script>\n' + escapeScriptContent(jsContent) + '\n</' + 'script>';
+
+    // Ensure <head>
+    if (!/<head[\s>]/i.test(out)) {
+      if (/<html[\s>]/i.test(out)) {
+        out = out.replace(/<html([^>]*)>/i, '<html$1>\n<head></head>');
+      } else {
+        out = '<!DOCTYPE html>\n<html>\n<head></head>\n' + out + '\n</html>';
+      }
+    }
+
+    // Inject CSS into <head> (before </head>)
+    if (/<\/head>/i.test(out)) {
+      out = out.replace(/<\/head>/i, styleBlock + '\n</head>');
+    } else {
+      // Fallback: after <head> or at start of body
+      out = out.replace(/<head([^>]*)>/i, '<head$1>\n' + styleBlock);
+    }
+
+    // Inject JS before </body>
+    if (/<\/body>/i.test(out)) {
+      out = out.replace(/<\/body>/i, scriptBlock + '\n</body>');
+    } else if (/<\/html>/i.test(out)) {
+      out = out.replace(/<\/html>/i, scriptBlock + '\n</html>');
+    } else {
+      out += '\n' + scriptBlock;
+    }
+
+    return out;
+  }
+
+  function bundle() {
+    if (!state.html || !state.css || !state.js) {
+      showError('Please provide HTML, CSS and JavaScript files.');
+      return;
+    }
+
+    loading.classList.add('show');
+
+    // Simulate slight delay for UX
+    setTimeout(() => {
+      try {
+        let html = state.html.content;
+        const css = state.css.content;
+        const js = state.js.content;
+
+        // Remove external refs for the selected filenames
+        html = removeExternalRefs(html, state.css.name, state.js.name);
+
+        // Also try common default names just in case
+        if (state.css.name !== 'style.css') {
+          html = removeExternalRefs(html, 'style.css', state.js.name);
+        }
+        if (state.js.name !== 'script.js') {
+          html = removeExternalRefs(html, state.css.name, 'script.js');
+        }
+
+        const bundled = injectAssets(html, css, js);
+
+        // Basic validity check
+        if (!bundled || bundled.length < 20) {
+          throw new Error('Bundling produced empty or invalid output.');
+        }
+
+        state.bundled = bundled;
+        showResults(bundled);
+        addHistory(bundled);
+      } catch (err) {
+        showError('Bundling failed: ' + (err.message || 'Unknown error'));
+      } finally {
+        loading.classList.remove('show');
+      }
+    }, 320);
+  }
+
+  function showResults(bundled) {
+    const lines = bundled.split('\n').length;
+    const chars = bundled.length;
+    const size = new Blob([bundled]).size;
+    const before = (state.html.size + state.css.size + state.js.size);
+
+    statsRow.innerHTML = `
+      <div class="stat-chip">Size <span>${formatSize(size)}</span></div>
+      <div class="stat-chip">Lines <span>${lines.toLocaleString()}</span></div>
+      <div class="stat-chip">Characters <span>${chars.toLocaleString()}</span></div>
+      <div class="stat-chip">Sources <span>3</span></div>
+      <div class="stat-chip">Before <span>${formatSize(before)}</span></div>
+      <div class="stat-chip">Status <span style="color:var(--success)">READY</span></div>
+    `;
+
+    // Code viewer
+    renderCode(bundled);
+
+    // Live preview
+    try {
+      const doc = previewFrame.contentDocument || previewFrame.contentWindow.document;
+      doc.open();
+      doc.write(bundled);
+      doc.close();
+    } catch (e) {
+      // Fallback via srcdoc
+      previewFrame.srcdoc = bundled;
+    }
+
+    results.classList.add('visible');
+    results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderCode(code) {
+    // Simple syntax highlight for HTML-ish content
+    const escaped = code
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+    // Very lightweight highlighting
+    let highlighted = escaped
+      .replace(/(&lt;\/?[a-zA-Z][a-zA-Z0-9]*)/g, '<span class="hl-tag">$1</span>')
+      .replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="hl-com">$1</span>')
+      .replace(/(["'])(.*?)\1/g, '<span class="hl-str">$1$2$1</span>');
+
+    codeArea.innerHTML = highlighted;
+
+    const lineCount = code.split('\n').length;
+    let nums = '';
+    for (let i = 1; i <= lineCount; i++) {
+      nums += i + '\n';
+    }
+    lineNums.textContent = nums;
+  }
+
+  function addHistory(bundled) {
+    const entry = {
+      id: Date.now(),
+      time: new Date().toLocaleTimeString(),
+      size: new Blob([bundled]).size,
+      lines: bundled.split('\n').length,
+      content: bundled
+    };
+    state.history.unshift(entry);
+    if (state.history.length > 8) state.history.pop();
+    renderHistory();
+  }
+
+  function renderHistory() {
+    if (!state.history.length) {
+      historyList.innerHTML = '<li style="font-size:.78rem;color:var(--muted);padding:8px 0">No bundles yet this session.</li>';
+      return;
+    }
+    historyList.innerHTML = state.history.map((h) => `
+      <li class="history-item" data-id="${h.id}">
+        <div>
+          <div>index.html · ${formatSize(h.size)}</div>
+          <div class="h-meta">${h.lines} lines · ${h.time}</div>
+        </div>
+        <span style="color:var(--accent);font-size:.75rem">Restore</span>
+      </li>
+    `).join('');
+
+    historyList.querySelectorAll('.history-item').forEach((el) => {
+      el.addEventListener('click', () => {
+        const id = +el.dataset.id;
+        const entry = state.history.find((x) => x.id === id);
+        if (entry) {
+          state.bundled = entry.content;
+          showResults(entry.content);
+        }
+      });
+    });
+  }
+
+  // ---------- Download / Copy ----------
+  function downloadHtml() {
+    if (!state.bundled) return;
+    const blob = new Blob([state.bundled], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'index.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function copyHtml() {
+    if (!state.bundled) return;
+    navigator.clipboard.writeText(state.bundled).then(() => {
+      showError('Copied to clipboard ✓'); // reuse toast, green-ish via message
+      errorToast.style.borderColor = 'rgba(72,187,120,.5)';
+      errorToast.style.color = '#9ae6b4';
+      errorToast.style.background = 'rgba(10,30,20,.95)';
+      setTimeout(() => {
+        errorToast.style.borderColor = '';
+        errorToast.style.color = '';
+        errorToast.style.background = '';
+      }, 2000);
+    }).catch(() => showError('Copy failed — select and copy manually.'));
+  }
+
+  // ---------- Clear ----------
+  function clearAll() {
+    state.html = state.css = state.js = state.bundled = null;
+    updateZone('html', null);
+    updateZone('css', null);
+    updateZone('js', null);
+    results.classList.remove('visible');
+    codeArea.innerHTML = '';
+    lineNums.textContent = '';
+    try {
+      const doc = previewFrame.contentDocument;
+      if (doc) { doc.open(); doc.write(''); doc.close(); }
+    } catch (_) {}
+    previewFrame.removeAttribute('srcdoc');
+  }
+
+  // ---------- Events ----------
+  btnBundle.addEventListener('click', bundle);
+  btnClear.addEventListener('click', clearAll);
+  $('#btnDownload').addEventListener('click', downloadHtml);
+  $('#btnDownloadAgain').addEventListener('click', downloadHtml);
+  $('#btnCopy').addEventListener('click', copyHtml);
+  $('#btnCopyCode').addEventListener('click', copyHtml);
+  $('#btnNew').addEventListener('click', clearAll);
+
+  $('#btnSelectAll').addEventListener('click', () => {
+    const range = document.createRange();
+    range.selectNodeContents(codeArea);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  });
+
+  let wrapOn = true;
+  $('#btnWrap').addEventListener('click', () => {
+    wrapOn = !wrapOn;
+    codeArea.style.whiteSpace = wrapOn ? 'pre-wrap' : 'pre';
+    codeArea.style.wordBreak = wrapOn ? 'break-word' : 'normal';
+  });
+
+  // Search
+  $('#searchBox').addEventListener('input', (e) => {
+    const q = e.target.value.trim();
+    if (!q || !state.bundled) {
+      renderCode(state.bundled || '');
+      return;
+    }
+    // Simple highlight of matches (re-render with mark)
+    const code = state.bundled;
+    const escaped = code
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+    const highlighted = escaped.replace(re, (m) => `<mark style="background:#f6ad55;color:#000;border-radius:2px">${m}</mark>`);
+    codeArea.innerHTML = highlighted;
+  });
+
+  // Tabs
+  $$('.tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      $$('.tab').forEach((t) => t.classList.remove('active'));
+      $$('.panel').forEach((p) => p.classList.remove('active'));
+      tab.classList.add('active');
+      const id = tab.dataset.tab === 'code' ? 'panelCode' : 'panelPreview';
+      $('#' + id).classList.add('active');
+    });
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      if (!btnBundle.disabled) bundle();
+    }
+    if (e.key === 'Escape') {
+      clearAll();
+    }
+  });
+
+  // Prevent accidental navigation away with files loaded
+  window.addEventListener('beforeunload', (e) => {
+    if (state.html || state.css || state.js || state.bundled) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cliff Survival Climber — ZHH Typing Studio</title>
+  <link rel="stylesheet" href="../../shared/theme.css" />
+</head>
+<body>
+  <script src="../../shared/sound.js"></script>
+  <script src="../../shared/words.js"></script>
+  <script src="../../shared/game-engine.js"></script>
+  <script>
+    ZHH_GAME_ENGINE.mountSurvivalGame({
+      slug: "cliff-climber",
+      title: "Cliff Survival Climber",
+      unit: "m",
+      unitLabel: "ALTITUDE",
+      soundType: "climb",
+      intactLabel: "BOTH HANDS",
+      damagedLabel: "1 HAND ONLY!",
+      damageCallout: "RIGHT HAND INJURED — SINGLE-HAND PHYSICS!",
+      defeatCallout: "GRIP LOST!",
+      defeatTitle: "Fell From The Cliff",
+      defeatSub: "Your grip gave out against the mountain wind.",
+      createScene(ctx, state) {
+        let climbOffset = 0;
+        let targetClimb = 0;
+        let climbStep = 0;
+        let heavePulse = 0;
+
+        // Pendulum physics for single-hand damaged dangle
+        let swingAngle = 0;
+        let swingVel = 0;
+
+        // Fall physics on defeat
+        let fallY = 0;
+        let fallX = 0;
+        let fallVy = 0;
+        let fallVx = 0;
+        let fallRot = 0;
+        let ropeSnapped = false;
+
+        let particles = [];
+        let snowflakes = [];
+        let holds = [];
+        let crags = [];
+
+        function seedEnvironment() {
+          snowflakes = [];
+          for (let i = 0; i < 65; i++) {
+            snowflakes.push({
+              x: Math.random(),
+              y: Math.random(),
+              r: 1 + Math.random() * 2.4,
+              vx: -28 - Math.random() * 45,
+              vy: 18 + Math.random() * 34,
+              a: 0.25 + Math.random() * 0.6
+            });
+          }
+          holds = [];
+          for (let i = 0; i < 28; i++) {
+            holds.push({
+              y: i * 52,
+              xOff: -12 + ((i * 37) % 34) - 16,
+              w: 16 + ((i * 19) % 14),
+              h: 9 + ((i * 13) % 7),
+              chalk: (i % 3 === 0)
+            });
+          }
+          crags = [];
+          for (let i = 0; i < 24; i++) {
+            crags.push({
+              y: i * 70,
+              jag: 16 + Math.sin(i * 1.7) * 18 + Math.cos(i * 3.1) * 10
+            });
+          }
+        }
+
+        function spawnRocks(x, y, count, color = "#94a3b8", speed = 1) {
+          for (let i = 0; i < count; i++) {
+            particles.push({
+              x: x + (Math.random() - 0.5) * 20,
+              y: y + (Math.random() - 0.5) * 14,
+              vx: (-40 - Math.random() * 110) * speed,
+              vy: (-60 + Math.random() * 90) * speed,
+              r: 2 + Math.random() * 4,
+              life: 0.65 + Math.random() * 0.65,
+              maxLife: 1.3,
+              color,
+              rot: Math.random() * Math.PI * 2,
+              vrot: (Math.random() - 0.5) * 10
+            });
+          }
+        }
+
+        function drawLimb(x1, y1, x2, y2, w1, w2, col) {
+          ctx.strokeStyle = col;
+          ctx.lineCap = "round";
+          ctx.lineWidth = w1;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        }
+
+        seedEnvironment();
+
+        return {
+          reset() {
+            climbOffset = 0;
+            targetClimb = 0;
+            climbStep = 0;
+            heavePulse = 0;
+            swingAngle = 0;
+            swingVel = 0;
+            fallY = 0;
+            fallX = 0;
+            fallVy = 0;
+            fallVx = 0;
+            fallRot = 0;
+            ropeSnapped = false;
+            particles = [];
+          },
+
+          onCorrect({ damaged }) {
+            climbStep++;
+            targetClimb += damaged ? 24 : 36;
+            heavePulse = 1;
+            const wallX = state.width * 0.62;
+            const charY = state.height * 0.52;
+            spawnRocks(wallX - 10, charY - 26, damaged ? 9 : 6, "#cbd5e1", 0.9);
+            if (damaged) {
+              // Strained single-hand pull creates pendulum momentum
+              swingVel += (Math.random() > 0.5 ? 1 : -1) * 1.9;
+            }
+          },
+
+          onDamage() {
+            swingAngle = 0.28;
+            swingVel = -3.8;
+            const wallX = state.width * 0.62;
+            const charY = state.height * 0.52;
+            spawnRocks(wallX - 4, charY - 25, 22, "#f87171", 1.45);
+            spawnRocks(wallX - 4, charY - 25, 16, "#cbd5e1", 1.25);
+          },
+
+          onDefeat() {
+            ropeSnapped = true;
+            fallVx = -130;
+            fallVy = -140;
+            const wallX = state.width * 0.62;
+            const charY = state.height * 0.52;
+            spawnRocks(wallX - 6, charY - 30, 32, "#e2e8f0", 1.7);
+          },
+
+          update(dt) {
+            climbOffset += (targetClimb - climbOffset) * Math.min(1, dt * 8.5);
+            heavePulse = Math.max(0, heavePulse - dt * 3.8);
+
+            if (state.status === "damaged") {
+              // Real damped pendulum physics + alpine wind gust forcing
+              const windForce = Math.sin(state.time * 2.7) * 2.2 + Math.cos(state.time * 5.3) * 1.1;
+              const accel = -14.5 * Math.sin(swingAngle) - 1.35 * swingVel + windForce;
+              swingVel += accel * dt;
+              swingAngle += swingVel * dt;
+            } else if (state.status !== "defeated") {
+              swingAngle *= Math.pow(0.01, dt);
+              swingVel *= Math.pow(0.01, dt);
+            }
+
+            if (state.status === "defeated") {
+              fallVy += 880 * dt;
+              fallX += fallVx * dt;
+              fallY += fallVy * dt;
+              fallRot -= 4.2 * dt;
+            }
+
+            // Update snow
+            for (const s of snowflakes) {
+              s.x += (s.vx * dt) / Math.max(400, state.width);
+              s.y += ((s.vy + (targetClimb - climbOffset) * 2.2) * dt) / Math.max(300, state.height);
+              if (s.x < -0.05) s.x = 1.05;
+              if (s.y > 1.05) { s.y = -0.05; s.x = Math.random(); }
+            }
+
+            // Update rock/chalk particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+              const p = particles[i];
+              p.vy += 420 * dt;
+              p.x += p.vx * dt;
+              p.y += p.vy * dt;
+              p.rot += p.vrot * dt;
+              p.life -= dt;
+              if (p.life <= 0) particles.splice(i, 1);
+            }
+          },
+
+          render(ctx, W, H) {
+            // 1. Alpine Twilight Sky Gradient
+            const sky = ctx.createLinearGradient(0, 0, 0, H);
+            sky.addColorStop(0, "#0b132b");
+            sky.addColorStop(0.45, "#1c2d52");
+            sky.addColorStop(0.82, "#355070");
+            sky.addColorStop(1, "#6d597a");
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, W, H);
+
+            // Soft aurora glow
+            const glow = ctx.createRadialGradient(W * 0.25, H * 0.22, 10, W * 0.25, H * 0.22, W * 0.55);
+            glow.addColorStop(0, state.comboFire ? "rgba(251, 146, 60, 0.28)" : "rgba(56, 189, 248, 0.22)");
+            glow.addColorStop(1, "rgba(56, 189, 248, 0)");
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, W, H);
+
+            // Distant parallax mountain peaks
+            const mScroll1 = (climbOffset * 0.08) % 240;
+            ctx.fillStyle = "rgba(18, 28, 52, 0.65)";
+            ctx.beginPath();
+            ctx.moveTo(0, H);
+            ctx.lineTo(0, H * 0.62 + mScroll1 * 0.25);
+            ctx.lineTo(W * 0.16, H * 0.36 + mScroll1 * 0.25);
+            ctx.lineTo(W * 0.34, H * 0.54 + mScroll1 * 0.25);
+            ctx.lineTo(W * 0.52, H * 0.28 + mScroll1 * 0.25);
+            ctx.lineTo(W * 0.72, H * 0.6 + mScroll1 * 0.25);
+            ctx.lineTo(W, H * 0.45 + mScroll1 * 0.25);
+            ctx.lineTo(W, H);
+            ctx.closePath();
+            ctx.fill();
+
+            // Mid mountain ridge with snow highlight
+            const mScroll2 = (climbOffset * 0.16) % 240;
+            ctx.fillStyle = "rgba(26, 40, 68, 0.82)";
+            ctx.beginPath();
+            ctx.moveTo(0, H);
+            ctx.lineTo(0, H * 0.76 + mScroll2 * 0.25);
+            ctx.lineTo(W * 0.22, H * 0.5 + mScroll2 * 0.25);
+            ctx.lineTo(W * 0.46, H * 0.72 + mScroll2 * 0.25);
+            ctx.lineTo(W * 0.65, H * 0.58 + mScroll2 * 0.25);
+            ctx.lineTo(W, H);
+            ctx.closePath();
+            ctx.fill();
+
+            // 2. Vertical Granite Cliff Wall (Right side, ~38% of screen width)
+            const wallEdge = W * 0.62;
+            const spanH = 24 * 70;
+            const wallGrad = ctx.createLinearGradient(wallEdge - 30, 0, W, 0);
+            wallGrad.addColorStop(0, "#334155");
+            wallGrad.addColorStop(0.22, "#1e293b");
+            wallGrad.addColorStop(1, "#0f172a");
+
+            ctx.fillStyle = wallGrad;
+            ctx.beginPath();
+            ctx.moveTo(W + 30, -40);
+            ctx.lineTo(wallEdge, -40);
+            for (let y = -70; y <= H + 90; y += 35) {
+              const worldY = y - climbOffset;
+              const jag = Math.sin(worldY * 0.018) * 14 + Math.cos(worldY * 0.047) * 9;
+              ctx.lineTo(wallEdge + jag, y);
+            }
+            ctx.lineTo(W + 30, H + 60);
+            ctx.closePath();
+            ctx.fill();
+
+            // Illuminated icy rim along cliff face
+            ctx.strokeStyle = "rgba(186, 230, 253, 0.34)";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            for (let y = -70; y <= H + 90; y += 35) {
+              const worldY = y - climbOffset;
+              const jag = Math.sin(worldY * 0.018) * 14 + Math.cos(worldY * 0.047) * 9;
+              if (y === -70) ctx.moveTo(wallEdge + jag, y);
+              else ctx.lineTo(wallEdge + jag, y);
+            }
+            ctx.stroke();
+
+            // Sculpted rock facets & holds
+            const holdCycle = 28 * 52;
+            for (const h of holds) {
+              let sy = ((h.y + climbOffset) % holdCycle + holdCycle) % holdCycle - 60;
+              if (sy < -40 || sy > H + 40) continue;
+              const worldY = sy - climbOffset;
+              const jag = Math.sin(worldY * 0.018) * 14 + Math.cos(worldY * 0.047) * 9;
+              const hx = wallEdge + jag + Math.max(2, h.xOff * 0.45);
+              ctx.fillStyle = h.chalk ? "#64748b" : "#475569";
+              ctx.beginPath();
+              ctx.roundRect(hx - 6, sy, h.w, h.h, 4);
+              ctx.fill();
+              if (h.chalk) {
+                ctx.fillStyle = "rgba(241, 245, 249, 0.55)";
+                ctx.fillRect(hx - 3, sy + 1, h.w * 0.5, 3);
+              }
+            }
+
+            // 3. Climbing Safety Rope
+            const anchorX = wallEdge + 4;
+            const anchorY = H * 0.52;
+            if (!ropeSnapped) {
+              ctx.strokeStyle = "#f59e0b";
+              ctx.lineWidth = 2.6;
+              ctx.beginPath();
+              const ropeX = anchorX - 30 + Math.sin(swingAngle) * 32;
+              ctx.moveTo(ropeX, anchorY + 12);
+              ctx.quadraticCurveTo(ropeX - 24 + Math.sin(state.time * 3) * 12, H * 0.78, anchorX - 18, H + 30);
+              ctx.stroke();
+            }
+
+            // 4. Articulated Mountain Climber
+            ctx.save();
+            const gripX = wallEdge + Math.sin((anchorY - climbOffset) * 0.018) * 14;
+            const gripY = anchorY - 38;
+
+            if (state.status === "defeated") {
+              ctx.translate(gripX - 38 + fallX, anchorY + fallY);
+              ctx.rotate(fallRot);
+            } else if (state.status === "damaged") {
+              // Pivot directly around the ONE gripping hand!
+              ctx.translate(gripX, gripY);
+              ctx.rotate(swingAngle);
+              // Muscle strain tremor
+              const tremor = Math.sin(state.time * 42) * 1.3;
+              ctx.translate(tremor, 38 - heavePulse * 8);
+            } else {
+              const bob = Math.sin(climbStep * 1.4) * 3 - heavePulse * 7;
+              ctx.translate(gripX - 26, anchorY + bob);
+            }
+
+            const isDamaged = state.status === "damaged";
+            const isDefeated = state.status === "defeated";
+            const phase = climbStep % 2 === 0 ? 1 : -1;
+
+            // Backpack
+            ctx.fillStyle = "#0ea5e9";
+            ctx.beginPath();
+            ctx.roundRect(-24, -18, 16, 30, 6);
+            ctx.fill();
+            ctx.fillStyle = "#0284c7";
+            ctx.fillRect(-24, -6, 16, 6);
+
+            // Legs (2-segment articulated with knees)
+            const lFootY = isDamaged ? 46 + Math.sin(state.time * 5.2) * 6 : (phase > 0 ? 36 : 24);
+            const rFootY = isDamaged ? 42 + Math.cos(state.time * 4.7) * 7 : (phase > 0 ? 22 : 38);
+            const lFootX = isDamaged ? -8 + Math.sin(state.time * 4) * 7 : 18;
+            const rFootX = isDamaged ? 4 + Math.cos(state.time * 4) * 6 : 22;
+
+            // Back leg
+            drawLimb(-2, 16, lFootX * 0.5 - 6, 16 + (lFootY - 16) * 0.55, 7, 6, "#1e293b");
+            drawLimb(lFootX * 0.5 - 6, 16 + (lFootY - 16) * 0.55, lFootX, lFootY, 6, 5, "#0f172a");
+            // Front leg
+            drawLimb(2, 16, rFootX * 0.5 + 2, 16 + (rFootY - 16) * 0.52, 8, 7, "#334155");
+            drawLimb(rFootX * 0.5 + 2, 16 + (rFootY - 16) * 0.52, rFootX, rFootY, 7, 6, "#1e293b");
+
+            // Torso (insulated alpine jacket)
+            ctx.fillStyle = state.comboFire ? "#f97316" : "#ef4444";
+            ctx.beginPath();
+            ctx.roundRect(-11, -18, 22, 36, 9);
+            ctx.fill();
+            // Reflective chest stripe
+            ctx.fillStyle = "rgba(255,255,255,0.75)";
+            ctx.fillRect(-10, -4, 20, 4);
+
+            // Left Arm (Good gripping arm in intact & damaged states)
+            if (isDamaged) {
+              // Stretched tight upward directly to pivot grip point (0, -38)
+              drawLimb(0, -14, 0, -26, 6.5, 6, "#ef4444");
+              drawLimb(0, -26, 0, -38, 6, 5, "#fbbf24");
+              // Glove
+              ctx.fillStyle = "#f8fafc";
+              ctx.beginPath(); ctx.arc(0, -38, 5, 0, Math.PI * 2); ctx.fill();
+            } else if (isDefeated) {
+              drawLimb(-2, -14, -18, -32, 6.5, 5, "#ef4444");
+              drawLimb(4, -14, 22, -26, 6.5, 5, "#dc2626");
+            } else {
+              const reachL = phase > 0 ? -42 : -28;
+              const reachR = phase > 0 ? -26 : -44;
+              // Far arm
+              drawLimb(4, -14, 16, reachL * 0.5 - 6, 6.5, 6, "#b91c1c");
+              drawLimb(16, reachL * 0.5 - 6, 26, reachL, 6, 5, "#f8fafc");
+              // Near arm
+              drawLimb(2, -14, 14, reachR * 0.5 - 6, 7, 6, "#ef4444");
+              drawLimb(14, reachR * 0.5 - 6, 26, reachR, 6, 5, "#f8fafc");
+            }
+
+            // Right Arm (INJURED & DANGLING LIMP when damaged!)
+            if (isDamaged) {
+              const limpSway = Math.sin(state.time * 6.5 + 1.2) * 5;
+              drawLimb(7, -12, 16 + limpSway * 0.5, 4, 6.5, 5.5, "#991b1b");
+              drawLimb(16 + limpSway * 0.5, 4, 13 + limpSway, 21, 5.5, 5, "#fca5a5");
+              // Red injury pulse glow on limp hand
+              ctx.fillStyle = "rgba(248, 113, 113, 0.7)";
+              ctx.beginPath();
+              ctx.arc(13 + limpSway, 21, 6 + Math.sin(state.time * 12) * 2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            // Head + Beanie + Headlamp cone
+            ctx.fillStyle = "#fde68a";
+            ctx.beginPath(); ctx.arc(2, -27, 10, 0, Math.PI * 2); ctx.fill();
+            // Beanie
+            ctx.fillStyle = "#38bdf8";
+            ctx.beginPath(); ctx.arc(1, -30, 10.5, Math.PI, Math.PI * 2); ctx.fill();
+            // Headlamp light cone
+            const beam = ctx.createLinearGradient(8, -30, 95, -45);
+            beam.addColorStop(0, "rgba(254, 240, 138, 0.42)");
+            beam.addColorStop(1, "rgba(254, 240, 138, 0)");
+            ctx.fillStyle = beam;
+            ctx.beginPath();
+            ctx.moveTo(10, -31);
+            ctx.lineTo(96, -58);
+            ctx.lineTo(96, -12);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.restore();
+
+            // 5. Snowflakes & Wind Streaks
+            ctx.fillStyle = "#ffffff";
+            for (const s of snowflakes) {
+              ctx.globalAlpha = s.a;
+              ctx.beginPath();
+              ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+
+            // 6. Crumbling Rocks / Sparks
+            for (const p of particles) {
+              ctx.save();
+              ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.r, -p.r * 0.7, p.r * 2, p.r * 1.4);
+              ctx.restore();
+            }
+
+            // 7. Canyon Fog Mist at bottom
+            const fog = ctx.createLinearGradient(0, H * 0.78, 0, H);
+            fog.addColorStop(0, "rgba(15, 23, 42, 0)");
+            fog.addColorStop(1, "rgba(15, 23, 42, 0.78)");
+            ctx.fillStyle = fog;
+            ctx.fillRect(0, H * 0.78, W, H * 0.22);
+          }
+        };
+      }
+    });
+  </script>
+</body>
+</html>

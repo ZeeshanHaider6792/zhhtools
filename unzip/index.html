@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZHH UNZIP - Free Online ZIP Extractor | ZHH Tools</title>
+    <meta name="description" content="ZHH UNZIP is a fast and privacy-friendly ZIP extractor that lets you extract ZIP files directly in your browser. Powerful ZIP Extraction. Simplified.">
+    
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="ZHH UNZIP - Free Online ZIP Extractor">
+    <meta property="og:description" content="Extract ZIP files quickly, securely and effortlessly entirely in your browser.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- zip.js Library for extraction and password support -->
+    <script src="https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.4.26/dist/zip.min.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #050814;
+            --surface: rgba(10, 15, 30, 0.5);
+            --surface-hover: rgba(20, 30, 50, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+            --primary: #00f0ff;
+            --primary-glow: rgba(0, 240, 255, 0.4);
+            --secondary: #0077ff;
+            --text-main: #ffffff;
+            --text-muted: #8b9bb4;
+            --error: #ff3366;
+            --success: #00ffaa;
+            
+            --font-heading: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 119, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.08) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* Typography */
+        h1, h2, h3, h4, h5 { font-family: var(--font-heading); }
+        
+        .title-neon {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px var(--primary-glow);
+            letter-spacing: -1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        /* Layout */
+        header {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            background: rgba(5, 8, 20, 0.7);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .brand {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .brand i { color: var(--primary); }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass {
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        
+        /* Buttons */
+        .btn {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: #000;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px var(--primary-glow);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 240, 255, 0.6);
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+            color: var(--primary);
+        }
+
+        /* Hero & 3D ZIP */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .zip-3d-container {
+            perspective: 1000px;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .zip-box {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(-20deg) rotateY(30deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .zip-3d-container:hover .zip-box {
+            transform: rotateX(-10deg) rotateY(180deg);
+        }
+        
+        .face {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, rgba(0,240,255,0.2), rgba(0,119,255,0.4));
+            border: 2px solid var(--primary);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary);
+            box-shadow: inset 0 0 20px var(--primary-glow);
+            border-radius: 10px;
+        }
+        .front  { transform: translateZ(60px); }
+        .back   { transform: rotateY(180deg) translateZ(60px); }
+        .right  { transform: rotateY(90deg) translateZ(60px); }
+        .left   { transform: rotateY(-90deg) translateZ(60px); }
+        .top    { transform: rotateX(90deg) translateZ(60px); }
+        .bottom { transform: rotateX(-90deg) translateZ(60px); }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Upload Area */
+        .upload-area {
+            padding: 4rem 2rem;
+            text-align: center;
+            border: 2px dashed var(--border);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .upload-area:hover, .upload-area.dragover {
+            border-color: var(--primary);
+            background: rgba(0, 240, 255, 0.05);
+            box-shadow: inset 0 0 30px var(--primary-glow);
+        }
+        
+        .upload-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 10px var(--primary-glow));
+        }
+        .upload-area h3 { margin-bottom: 0.5rem; font-size: 1.5rem; }
+        .upload-area p { color: var(--text-muted); margin-bottom: 1.5rem; }
+        
+        #file-input { display: none; }
+        
+        .privacy-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--success);
+        }
+
+        /* Progress Section */
+        .progress-section {
+            text-align: center;
+            padding: 3rem;
+        }
+        .progress-bar-bg {
+            width: 100%;
+            height: 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 6px;
+            margin: 1.5rem 0;
+            overflow: hidden;
+            position: relative;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+        .progress-status {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .progress-detail {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+
+        /* Dashboard Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .stat-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .stat-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            background: rgba(0, 240, 255, 0.1);
+            padding: 1rem;
+            border-radius: 12px;
+        }
+        .stat-info h4 { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.25rem; }
+        .stat-info p { font-size: 1.5rem; font-weight: 700; font-family: var(--font-heading); }
+
+        /* File Explorer */
+        .explorer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+        }
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+        .search-box input {
+            width: 100%;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            transition: all 0.3s;
+        }
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+        
+        .filters {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            scrollbar-width: none;
+        }
+        .filters::-webkit-scrollbar { display: none; }
+        .filter-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .file-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+        .file-item:hover {
+            border-color: var(--border);
+            background: rgba(255,255,255,0.03);
+        }
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            overflow: hidden;
+        }
+        .file-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            width: 30px;
+            text-align: center;
+        }
+        .file-details { display: flex; flex-direction: column; overflow: hidden; }
+        .file-name {
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .file-path {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .file-size {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            min-width: 70px;
+            text-align: right;
+            margin-right: 1rem;
+        }
+        .file-actions { display: flex; align-items: center; }
+        .btn-icon {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-icon:hover {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 0 10px var(--primary-glow);
+            transform: scale(1.05);
+        }
+
+        .actions-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .modal-content {
+            width: 90%;
+            max-width: 450px;
+            padding: 2.5rem;
+            text-align: center;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+        .modal-icon {
+            font-size: 3rem;
+            color: #ffaa00;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(255, 170, 0, 0.4);
+        }
+        .modal-content h3 { margin-bottom: 0.5rem; }
+        .modal-content p { color: var(--text-muted); margin-bottom: 1.5rem; }
+        
+        .pwd-input-group {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+        .pwd-input-group input {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1rem;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            font-family: var(--font-body);
+        }
+        .pwd-input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+        .pwd-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+        .pwd-toggle:hover { color: #fff; }
+        
+        .modal-error {
+            color: var(--error);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            min-height: 20px;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        /* Message Area */
+        #global-message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+        }
+        #global-message.error {
+            display: block;
+            background: rgba(255, 51, 102, 0.1);
+            border: 1px solid var(--error);
+            color: var(--error);
+        }
+        #global-message.success {
+            display: block;
+            background: rgba(0, 255, 170, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        /* Utilities */
+        .hidden { display: none !important; }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+        footer a { color: var(--primary); text-decoration: none; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title-neon { font-size: 2rem; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .file-size { display: none; }
+            .upload-area { padding: 2rem 1rem; }
+            .modal-content { padding: 1.5rem; }
+        }
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .actions-bar { flex-direction: column; align-items: stretch; text-align: center; }
+            .btn { justify-content: center; }
+        }
+
+    </style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/unzip.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/unzip.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/unzip.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <i class="fas fa-box-open"></i> ZHH Tools
+        </div>
+        <a href="#" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;"><i class="fas fa-home"></i> Home</a>
+    </header>
+
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <div class="hero" id="hero-section">
+            <div class="zip-3d-container">
+                <div class="zip-box">
+                    <div class="face front"><i class="fas fa-file-archive"></i></div>
+                    <div class="face back"><i class="fas fa-file-archive"></i></div>
+                    <div class="face right"></div>
+                    <div class="face left"></div>
+                    <div class="face top"></div>
+                    <div class="face bottom"></div>
+                </div>
+            </div>
+            <h1 class="title-neon">ZHH UNZIP</h1>
+            <p class="subtitle">Powerful ZIP Extraction. Simplified.</p>
+        </div>
+
+        <!-- Upload Section -->
+        <div id="upload-section" class="glass upload-area">
+            <input type="file" id="file-input" accept=".zip,application/zip,application/x-zip-compressed">
+            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+            <h3>Drop your ZIP file here</h3>
+            <p>or</p>
+            <button class="btn" onclick="document.getElementById('file-input').click()">
+                <i class="fas fa-folder-open"></i> Choose ZIP File
+            </button>
+            <p style="margin-top: 1rem; font-size: 0.85rem; margin-bottom: 0;">ZIP archives only</p>
+            <div class="privacy-note">
+                <i class="fas fa-shield-alt"></i> Your files are processed locally in your browser.
+            </div>
+        </div>
+
+        <div id="global-message"></div>
+
+        <!-- Progress Section -->
+        <div id="progress-section" class="glass progress-section hidden">
+            <div class="zip-3d-container" style="width: 80px; height: 80px; margin-bottom: 1rem;">
+                <div class="zip-box" style="animation-duration: 2s;">
+                    <div class="face front" style="font-size: 2rem;"><i class="fas fa-cog fa-spin"></i></div>
+                    <div class="face back" style="font-size: 2rem;"><i class="fas fa-cog fa-spin"></i></div>
+                    <div class="face right"></div>
+                    <div class="face left"></div>
+                    <div class="face top"></div>
+                    <div class="face bottom"></div>
+                </div>
+            </div>
+            <h3 class="progress-status" id="progress-status-text">Preparing Archive...</h3>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress-bar"></div>
+            </div>
+            <p class="progress-detail" id="progress-detail-text">0 / 0 files</p>
+        </div>
+
+        <!-- Results / Dashboard -->
+        <div id="results-section" class="hidden">
+            
+            <div class="stats-grid">
+                <div class="glass stat-card">
+                    <i class="fas fa-file-alt stat-icon"></i>
+                    <div class="stat-info">
+                        <h4>FILES</h4>
+                        <p id="stat-files">0</p>
+                    </div>
+                </div>
+                <div class="glass stat-card">
+                    <i class="fas fa-folder stat-icon"></i>
+                    <div class="stat-info">
+                        <h4>FOLDERS</h4>
+                        <p id="stat-folders">0</p>
+                    </div>
+                </div>
+                <div class="glass stat-card">
+                    <i class="fas fa-hdd stat-icon"></i>
+                    <div class="stat-info">
+                        <h4>SIZE</h4>
+                        <p id="stat-size">0 B</p>
+                    </div>
+                </div>
+                <div class="glass stat-card" style="border-color: rgba(0, 255, 170, 0.3);">
+                    <i class="fas fa-check-circle stat-icon" style="color: var(--success); background: rgba(0, 255, 170, 0.1);"></i>
+                    <div class="stat-info">
+                        <h4>STATUS</h4>
+                        <p style="color: var(--success); font-size: 1.2rem;">Completed</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass" style="padding: 2rem;">
+                <div class="explorer-header">
+                    <div class="filters" id="file-filters">
+                        <button class="filter-btn active" data-filter="All">All</button>
+                        <button class="filter-btn" data-filter="Images">Images</button>
+                        <button class="filter-btn" data-filter="Documents">Documents</button>
+                        <button class="filter-btn" data-filter="Videos">Videos</button>
+                        <button class="filter-btn" data-filter="Audio">Audio</button>
+                        <button class="filter-btn" data-filter="Code">Code</button>
+                        <button class="filter-btn" data-filter="Other">Other</button>
+                    </div>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search extracted files...">
+                    </div>
+                </div>
+
+                <div class="file-list" id="file-list-container">
+                    <!-- Files injected by JS -->
+                </div>
+
+                <div class="actions-bar">
+                    <button class="btn btn-outline" id="btn-reset">
+                        <i class="fas fa-redo"></i> Extract Another ZIP
+                    </button>
+                    <button class="btn" id="btn-download-all">
+                        <i class="fas fa-download"></i> Download All as ZIP
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 ZHH Tools. Developed by <strong>Zeeshan Haider</strong>.</p>
+    </footer>
+
+    <!-- Password Modal -->
+    <div class="modal-overlay" id="password-modal">
+        <div class="glass modal-content">
+            <i class="fas fa-lock modal-icon"></i>
+            <h3>Password Required</h3>
+            <p>This ZIP archive is password protected.</p>
+            
+            <div class="pwd-input-group">
+                <input type="password" id="zip-password" placeholder="Enter ZIP password" autocomplete="off">
+                <i class="fas fa-eye pwd-toggle" id="pwd-toggle-btn"></i>
+            </div>
+            
+            <div class="modal-error" id="pwd-error"></div>
+            
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="btn-cancel-pwd">Cancel</button>
+                <button class="btn" id="btn-unlock-pwd"><i class="fas fa-key"></i> Unlock</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ZHH UNZIP - Core Application Logic
+         * Developed by Zeeshan Haider
+         */
+
+        // Configure zip.js
+        zip.configure({
+            useWebWorkers: true
+        });
+
+        // State variables
+        let extractedFilesData = [];
+        let currentFilter = 'All';
+        let currentSearchQuery = '';
+
+        // DOM Elements
+        const uploadSection = document.getElementById('upload-section');
+        const fileInput = document.getElementById('file-input');
+        const progressSection = document.getElementById('progress-section');
+        const resultsSection = document.getElementById('results-section');
+        const heroSection = document.getElementById('hero-section');
+        
+        const progressBar = document.getElementById('progress-bar');
+        const progressStatus = document.getElementById('progress-status-text');
+        const progressDetail = document.getElementById('progress-detail-text');
+        
+        const globalMessage = document.getElementById('global-message');
+        
+        const pwdModal = document.getElementById('password-modal');
+        const pwdInput = document.getElementById('zip-password');
+        const pwdToggleBtn = document.getElementById('pwd-toggle-btn');
+        const pwdError = document.getElementById('pwd-error');
+        const btnUnlockPwd = document.getElementById('btn-unlock-pwd');
+        const btnCancelPwd = document.getElementById('btn-cancel-pwd');
+        
+        const fileListContainer = document.getElementById('file-list-container');
+        const searchInput = document.getElementById('search-input');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        
+        const btnReset = document.getElementById('btn-reset');
+        const btnDownloadAll = document.getElementById('btn-download-all');
+
+        // Setup Event Listeners
+        function init() {
+            // Drag and drop events
+            uploadSection.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadSection.classList.add('dragover');
+            });
+            uploadSection.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                uploadSection.classList.remove('dragover');
+            });
+            uploadSection.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadSection.classList.remove('dragover');
+                if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                    handleFile(e.dataTransfer.files[0]);
+                }
+            });
+
+            // File input event
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files.length > 0) {
+                    handleFile(e.target.files[0]);
+                }
+            });
+
+            // Password toggle
+            pwdToggleBtn.addEventListener('click', () => {
+                if (pwdInput.type === 'password') {
+                    pwdInput.type = 'text';
+                    pwdToggleBtn.classList.remove('fa-eye');
+                    pwdToggleBtn.classList.add('fa-eye-slash');
+                } else {
+                    pwdInput.type = 'password';
+                    pwdToggleBtn.classList.remove('fa-eye-slash');
+                    pwdToggleBtn.classList.add('fa-eye');
+                }
+            });
+            
+            pwdInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') btnUnlockPwd.click();
+            });
+
+            // Search and Filters
+            searchInput.addEventListener('input', (e) => {
+                currentSearchQuery = e.target.value.toLowerCase();
+                renderFileList();
+            });
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    currentFilter = e.target.getAttribute('data-filter');
+                    renderFileList();
+                });
+            });
+
+            // Actions
+            btnReset.addEventListener('click', resetTool);
+            btnDownloadAll.addEventListener('click', handleDownloadAll);
+        }
+
+        function showMessage(msg, type = 'error') {
+            globalMessage.textContent = msg;
+            globalMessage.className = type;
+            setTimeout(() => { globalMessage.className = ''; globalMessage.style.display = 'none'; }, 5000);
+        }
+
+        // Format bytes nicely
+        function formatBytes(bytes, decimals = 2) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const dm = decimals < 0 ? 0 : decimals;
+            const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+        }
+
+        // Determine file type category based on extension
+        function getFileTypeCat(filename) {
+            const ext = filename.split('.').pop().toLowerCase();
+            if (['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg', 'ico', 'bmp'].includes(ext)) return 'Images';
+            if (['pdf', 'doc', 'docx', 'txt', 'rtf', 'xls', 'xlsx', 'ppt', 'pptx', 'csv'].includes(ext)) return 'Documents';
+            if (['mp4', 'mkv', 'webm', 'avi', 'mov'].includes(ext)) return 'Videos';
+            if (['mp3', 'wav', 'ogg', 'm4a', 'flac'].includes(ext)) return 'Audio';
+            if (['html', 'css', 'js', 'json', 'xml', 'py', 'java', 'cpp', 'php', 'ts', 'jsx', 'tsx'].includes(ext)) return 'Code';
+            return 'Other';
+        }
+
+        // Get corresponding fontawesome icon for UI
+        function getFileIcon(typeCat) {
+            switch(typeCat) {
+                case 'Images': return 'fa-image';
+                case 'Documents': return 'fa-file-word';
+                case 'Videos': return 'fa-video';
+                case 'Audio': return 'fa-music';
+                case 'Code': return 'fa-code';
+                default: return 'fa-file';
+            }
+        }
+
+        // Security check for ZipSlip
+        function isSafePath(path) {
+            if (path.startsWith('/') || path.startsWith('\\')) return false;
+            if (path.includes('../') || path.includes('..\\')) return false;
+            return true;
+        }
+
+        // Handle File Selection
+        async function handleFile(file) {
+            if (!file.name.toLowerCase().endsWith('.zip')) {
+                showMessage('Please upload a valid .zip file.');
+                return;
+            }
+
+            resetExtractionState();
+            
+            uploadSection.classList.add('hidden');
+            heroSection.classList.add('hidden');
+            progressSection.classList.remove('hidden');
+            progressStatus.textContent = 'Reading ZIP Archive...';
+            progressDetail.textContent = 'Analyzing structure...';
+            progressBar.style.width = '10%';
+
+            try {
+                const zipReader = new zip.ZipReader(new zip.BlobReader(file));
+                const entries = await zipReader.getEntries();
+                
+                // Security filtering and counting valid files
+                const safeFileEntries = entries.filter(e => !e.directory && isSafePath(e.filename));
+                
+                if (safeFileEntries.length === 0) {
+                    throw new Error("No valid files found or archive is empty.");
+                }
+
+                // Check for password
+                const firstEncrypted = safeFileEntries.find(e => e.encrypted);
+                let password = null;
+
+                if (firstEncrypted) {
+                    progressStatus.textContent = 'Password Required...';
+                    let passwordValid = false;
+                    
+                    while (!passwordValid) {
+                        password = await promptForPassword();
+                        if (password === null) {
+                            // User cancelled
+                            await zipReader.close();
+                            resetTool();
+                            return;
+                        }
+                        
+                        try {
+                            // Test extraction on first encrypted file
+                            progressStatus.textContent = 'Verifying password...';
+                            await firstEncrypted.getData(new zip.BlobWriter(), { password });
+                            passwordValid = true;
+                        } catch (err) {
+                            if (err.message.includes('password') || err.message === zip.ERR_BAD_PASSWORD) {
+                                pwdError.textContent = "Incorrect password. Please try again.";
+                            } else {
+                                throw err;
+                            }
+                        }
+                    }
+                }
+
+                // Start Extraction
+                progressStatus.textContent = 'Extracting Files...';
+                await extractFiles(safeFileEntries, password);
+                
+                await zipReader.close();
+
+                // Extraction Complete
+                showDashboard();
+
+            } catch (error) {
+                console.error(error);
+                let errorMsg = 'Unable to extract ZIP. The archive may be corrupted or unsupported.';
+                if(error.message.includes("allocation size overflow") || error.message.includes("memory")) {
+                    errorMsg = 'Browser memory limits exceeded for this large archive.';
+                }
+                showMessage(errorMsg);
+                resetTool();
+            }
+        }
+
+        // Custom promise to pause execution and wait for modal UI
+        function promptForPassword() {
+            return new Promise((resolve) => {
+                pwdModal.classList.add('active');
+                pwdInput.value = '';
+                pwdError.textContent = '';
+                pwdInput.focus();
+
+                const cleanup = () => {
+                    btnUnlockPwd.onclick = null;
+                    btnCancelPwd.onclick = null;
+                    pwdModal.classList.remove('active');
+                };
+
+                btnUnlockPwd.onclick = () => {
+                    if (pwdInput.value) {
+                        cleanup();
+                        resolve(pwdInput.value);
+                    } else {
+                        pwdError.textContent = "Please enter a password.";
+                    }
+                };
+
+                btnCancelPwd.onclick = () => {
+                    cleanup();
+                    resolve(null);
+                };
+            });
+        }
+
+        // Main extraction loop
+        async function extractFiles(entries, password) {
+            let extractedCount = 0;
+            const totalFiles = entries.length;
+            
+            for (const entry of entries) {
+                try {
+                    const blob = await entry.getData(new zip.BlobWriter(), { password });
+                    
+                    extractedCount++;
+                    const percent = Math.floor((extractedCount / totalFiles) * 100);
+                    
+                    // Update UI Progress
+                    progressBar.style.width = percent + '%';
+                    progressDetail.textContent = `${extractedCount} / ${totalFiles} files • ${entry.filename.split('/').pop()}`;
+                    
+                    // Store extracted file data securely
+                    extractedFilesData.push({
+                        name: entry.filename.split('/').pop(),
+                        path: entry.filename,
+                        size: entry.uncompressedSize,
+                        blob: blob,
+                        url: URL.createObjectURL(blob), // object URL for immediate download link
+                        typeCat: getFileTypeCat(entry.filename)
+                    });
+
+                } catch (err) {
+                    console.warn("Failed to extract specific file:", entry.filename, err);
+                }
+            }
+        }
+
+        function showDashboard() {
+            progressSection.classList.add('hidden');
+            resultsSection.classList.remove('hidden');
+
+            // Calculate stats
+            const totalFiles = extractedFilesData.length;
+            const totalSize = extractedFilesData.reduce((acc, file) => acc + file.size, 0);
+            
+            // Calculate unique folders
+            const foldersSet = new Set();
+            extractedFilesData.forEach(file => {
+                const parts = file.path.split('/');
+                if (parts.length > 1) {
+                    parts.pop(); // remove filename
+                    foldersSet.add(parts.join('/'));
+                }
+            });
+
+            document.getElementById('stat-files').textContent = totalFiles;
+            document.getElementById('stat-folders').textContent = foldersSet.size;
+            document.getElementById('stat-size').textContent = formatBytes(totalSize);
+
+            renderFileList();
+        }
+
+        function renderFileList() {
+            fileListContainer.innerHTML = '';
+
+            let filtered = extractedFilesData;
+
+            if (currentFilter !== 'All') {
+                filtered = filtered.filter(f => f.typeCat === currentFilter);
+            }
+
+            if (currentSearchQuery.trim() !== '') {
+                filtered = filtered.filter(f => f.name.toLowerCase().includes(currentSearchQuery) || f.path.toLowerCase().includes(currentSearchQuery));
+            }
+
+            if (filtered.length === 0) {
+                fileListContainer.innerHTML = '<div style="text-align:center; color: var(--text-muted); padding: 2rem;">No files match your search or filter.</div>';
+                return;
+            }
+
+            // Document fragment for better performance
+            const fragment = document.createDocumentFragment();
+
+            filtered.forEach(file => {
+                const el = document.createElement('div');
+                el.className = 'file-item';
+                
+                const iconClass = getFileIcon(file.typeCat);
+                const sizeStr = formatBytes(file.size);
+
+                el.innerHTML = `
+                    <div class="file-info">
+                        <i class="fas ${iconClass} file-icon"></i>
+                        <div class="file-details">
+                            <span class="file-name" title="${file.name}">${file.name}</span>
+                            <span class="file-path" title="${file.path}">${file.path}</span>
+                        </div>
+                    </div>
+                    <div class="file-actions">
+                        <span class="file-size">${sizeStr}</span>
+                        <a href="${file.url}" download="${file.name}" class="btn-icon" title="Download ${file.name}">
+                            <i class="fas fa-download"></i>
+                        </a>
+                    </div>
+                `;
+                fragment.appendChild(el);
+            });
+
+            fileListContainer.appendChild(fragment);
+        }
+
+        async function handleDownloadAll() {
+            if (extractedFilesData.length === 0) return;
+
+            btnDownloadAll.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Zipping...';
+            btnDownloadAll.disabled = true;
+
+            try {
+                // Create a new ZIP in memory containing the extracted blobs
+                const blobWriter = new zip.BlobWriter("application/zip");
+                const writer = new zip.ZipWriter(blobWriter);
+
+                for(let file of extractedFilesData) {
+                    await writer.add(file.path, new zip.BlobReader(file.blob));
+                }
+
+                const zipBlob = await writer.close();
+                const url = URL.createObjectURL(zipBlob);
+                
+                // Trigger download
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ZHH_Extracted_${Date.now()}.zip`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                
+                // Cleanup new zip object url after short delay
+                setTimeout(() => URL.revokeObjectURL(url), 5000);
+                
+            } catch (err) {
+                console.error("Error creating download zip", err);
+                alert("Could not generate ZIP for Download All due to memory/processing limits. Please download files individually.");
+            }
+
+            btnDownloadAll.innerHTML = '<i class="fas fa-download"></i> Download All as ZIP';
+            btnDownloadAll.disabled = false;
+        }
+
+        function resetExtractionState() {
+            // Clean up memory
+            extractedFilesData.forEach(file => {
+                if(file.url) URL.revokeObjectURL(file.url);
+            });
+            extractedFilesData = [];
+            currentFilter = 'All';
+            currentSearchQuery = '';
+            searchInput.value = '';
+            
+            filterBtns.forEach(b => b.classList.remove('active'));
+            filterBtns[0].classList.add('active'); // Set 'All' active
+            
+            progressBar.style.width = '0%';
+            progressDetail.textContent = '';
+            fileInput.value = ''; // clear file input
+        }
+
+        function resetTool() {
+            resetExtractionState();
+            
+            resultsSection.classList.add('hidden');
+            progressSection.classList.add('hidden');
+            
+            heroSection.classList.remove('hidden');
+            uploadSection.classList.remove('hidden');
+            
+            globalMessage.style.display = 'none';
+        }
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', init);
+
+    </script>
+</body>
+</html>

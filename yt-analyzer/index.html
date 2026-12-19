@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ZHH YouTube Channel Analyzer - Premium free tool by Zeeshan Haider / ZHH Tools" />
+  <title>ZHH YouTube Channel Analyzer | ZHH Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-card: #121826;
+      --bg-input: #1a2234;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --success: #22c55e;
+      --error: #ef4444;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --bg-card: #ffffff;
+        --bg-input: #f1f5f9;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #64748b;
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      }
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+      padding-top: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: white;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Search */
+    .search-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .input-wrapper {
+      flex: 1;
+      min-width: 200px;
+      position: relative;
+    }
+
+    .input-wrapper::before {
+      content: '@';
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-weight: 500;
+      pointer-events: none;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 14px 13px 32px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    input[type="text"]::placeholder {
+      color: var(--text-muted);
+    }
+
+    .btn {
+      padding: 13px 20px;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-input);
+      color: var(--text);
+    }
+
+    /* Loading */
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .loading.active {
+      display: block;
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin: 0 auto 14px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Error */
+    .error-box {
+      display: none;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      color: var(--error);
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      margin-bottom: 24px;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .error-box.active {
+      display: flex;
+    }
+
+    .error-box svg {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Results */
+    .results {
+      display: none;
+    }
+
+    .results.active {
+      display: block;
+    }
+
+    /* Channel Header */
+    .channel-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--border);
+      flex-shrink: 0;
+      background: var(--bg-input);
+    }
+
+    .channel-meta {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .channel-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 2px;
+    }
+
+    .channel-handle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .channel-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      max-height: 4.6em;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+    }
+
+    .channel-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      color: var(--accent);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .channel-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* Details */
+    .details-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .details-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .detail-label {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .detail-value {
+      text-align: right;
+      word-break: break-all;
+      font-weight: 500;
+    }
+
+    .detail-value a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .detail-value a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .channel-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .channel-meta {
+        text-align: center;
+      }
+
+      .channel-link {
+        justify-content: center;
+      }
+
+      .input-group {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/yt-analyzer.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/yt-analyzer.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/yt-analyzer.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-logo">ZHH</div>
+        <span class="brand-name">ZHH Tools</span>
+      </div>
+      <h1>YouTube Channel Analyzer</h1>
+      <p class="subtitle">Instant public stats for any channel</p>
+    </header>
+
+    <div class="search-card">
+      <div class="input-group">
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="usernameInput"
+            placeholder="username or handle"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <button class="btn btn-primary" id="analyzeBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          Analyze
+        </button>
+        <button class="btn btn-secondary" id="clearBtn" style="display:none;">Clear</button>
+      </div>
+    </div>
+
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p class="loading-text">Fetching channel data…</p>
+    </div>
+
+    <div class="error-box" id="errorBox">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <span id="errorMessage"></span>
+    </div>
+
+    <div class="results" id="results">
+      <!-- Channel header -->
+      <div class="channel-header" id="channelHeader"></div>
+
+      <!-- Stats cards -->
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <!-- Additional details -->
+      <div class="details-card" id="detailsCard" style="display:none;">
+        <div class="details-title">Channel Details</div>
+        <div id="detailsList"></div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Built by <strong>Zeeshan Haider</strong> · <a href="#" rel="noopener">ZHH Tools</a></p>
+      <p style="margin-top:6px;opacity:0.7;">Public data only · No login required</p>
+    </footer>
+  </div>
+
+  <script>
+    // ============================================
+    // API endpoint – change this single constant
+    // ============================================
+    const API_BASE = "https://ftgm-hacks.vercel.app/api/yt?username=";
+
+    // DOM elements
+    const usernameInput = document.getElementById('usernameInput');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const loading = document.getElementById('loading');
+    const errorBox = document.getElementById('errorBox');
+    const errorMessage = document.getElementById('errorMessage');
+    const results = document.getElementById('results');
+    const channelHeader = document.getElementById('channelHeader');
+    const statsGrid = document.getElementById('statsGrid');
+    const detailsCard = document.getElementById('detailsCard');
+    const detailsList = document.getElementById('detailsList');
+
+    // Helpers
+    function cleanUsername(raw) {
+      if (!raw) return '';
+      let u = raw.trim();
+      // Remove common prefixes
+      u = u.replace(/^https?:\/\/(www\.)?youtube\.com\//i, '');
+      u = u.replace(/^@/, '');
+      u = u.replace(/^c\//i, '');
+      u = u.replace(/^channel\//i, '');
+      u = u.replace(/^user\//i, '');
+      u = u.split(/[/?#]/)[0];
+      return u.trim();
+    }
+
+    function formatNumber(value) {
+      if (value == null || value === '') return null;
+      // If already a formatted string like "14.5M subscribers"
+      if (typeof value === 'string') {
+        // Extract number part if possible
+        const match = value.match(/([\d.,]+)\s*([KMBTkmbt]?)/);
+        if (match) {
+          return value; // keep original nice format from API
+        }
+        return value;
+      }
+      const num = Number(value);
+      if (isNaN(num)) return String(value);
+      if (num >= 1e9) return (num / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'B';
+      if (num >= 1e6) return (num / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
+      if (num >= 1e3) return (num / 1e3).toFixed(1).replace(/\.?0+$/, '') + 'K';
+      return num.toLocaleString();
+    }
+
+    function showError(msg) {
+      errorMessage.textContent = msg;
+      errorBox.classList.add('active');
+      results.classList.remove('active');
+      loading.classList.remove('active');
+      analyzeBtn.disabled = false;
+    }
+
+    function hideError() {
+      errorBox.classList.remove('active');
+    }
+
+    function resetUI() {
+      hideError();
+      results.classList.remove('active');
+      loading.classList.remove('active');
+      channelHeader.innerHTML = '';
+      statsGrid.innerHTML = '';
+      detailsList.innerHTML = '';
+      detailsCard.style.display = 'none';
+      clearBtn.style.display = 'none';
+      analyzeBtn.disabled = false;
+    }
+
+    function extractChannel(data) {
+      // Dynamically locate channel object regardless of nesting changes
+      if (!data || typeof data !== 'object') return null;
+
+      // Common paths
+      if (data.creator_info?.channel) return data.creator_info.channel;
+      if (data.channel) return data.channel;
+      if (data.data?.channel) return data.data.channel;
+      if (data.result?.channel) return data.result.channel;
+
+      // Fallback: look for an object that has typical channel keys
+      const candidates = [];
+      function walk(obj, depth = 0) {
+        if (!obj || typeof obj !== 'object' || depth > 4) return;
+        const keys = Object.keys(obj);
+        const hasChannelish = keys.some(k =>
+          /username|handle|subscriber|avatar|channelUrl|description/i.test(k)
+        );
+        if (hasChannelish && (obj.username || obj.handle || obj.subscriberCount || obj.avatarUrl)) {
+          candidates.push(obj);
+        }
+        for (const k of keys) {
+          if (typeof obj[k] === 'object') walk(obj[k], depth + 1);
+        }
+      }
+      walk(data);
+      return candidates[0] || null;
+    }
+
+    function renderChannel(channel) {
+      if (!channel || typeof channel !== 'object') {
+        showError('No usable channel data found in the response.');
+        return;
+      }
+
+      // Dynamically map known & unknown fields
+      const name = channel.name || channel.title || channel.channelName || null;
+      const username = channel.username || channel.handle || channel.customUrl || null;
+      const avatar = channel.avatarUrl || channel.avatar || channel.thumbnail || channel.profilePicture || null;
+      const description = channel.description || channel.about || null;
+      const channelUrl = channel.channelUrl || channel.url || channel.link || null;
+      const channelId = channel.channelId || channel.id || null;
+
+      // Stats – collect whatever numeric / count-like fields exist
+      const stats = [];
+
+      const subRaw = channel.subscriberCount || channel.subscribers || channel.subCount;
+      if (subRaw != null && subRaw !== '') {
+        stats.push({ label: 'Subscribers', value: formatNumber(subRaw) });
+      }
+
+      const videoRaw = channel.videoCount || channel.videos || channel.totalVideos;
+      if (videoRaw != null && videoRaw !== '') {
+        stats.push({ label: 'Videos', value: formatNumber(videoRaw) });
+      }
+
+      const viewRaw = channel.viewCount || channel.views || channel.totalViews;
+      if (viewRaw != null && viewRaw !== '') {
+        stats.push({ label: 'Total Views', value: formatNumber(viewRaw) });
+      }
+
+      // Any other interesting count-like fields
+      const extraStatKeys = Object.keys(channel).filter(k =>
+        /count|total|views|subs|videos|likes|comments/i.test(k) &&
+        !['subscriberCount', 'videoCount', 'viewCount'].includes(k)
+      );
+      extraStatKeys.forEach(k => {
+        const val = channel[k];
+        if (val != null && val !== '' && typeof val !== 'object') {
+          const label = k
+            .replace(/([A-Z])/g, ' $1')
+            .replace(/^./, s => s.toUpperCase())
+            .replace(/Count$/i, '')
+            .trim();
+          stats.push({ label, value: formatNumber(val) });
+        }
+      });
+
+      // Build header
+      let headerHTML = '';
+      if (avatar) {
+        headerHTML += `<img class="avatar" src="${escapeHtml(avatar)}" alt="Channel avatar" loading="lazy" onerror="this.style.display='none'" />`;
+      }
+      headerHTML += `<div class="channel-meta">`;
+      if (name) {
+        headerHTML += `<div class="channel-name">${escapeHtml(name)}</div>`;
+      } else if (username) {
+        headerHTML += `<div class="channel-name">${escapeHtml(username)}</div>`;
+      }
+      if (username) {
+        headerHTML += `<div class="channel-handle">${escapeHtml(username.startsWith('@') ? username : '@' + username)}</div>`;
+      }
+      if (description) {
+        headerHTML += `<p class="channel-desc">${escapeHtml(description)}</p>`;
+      }
+      if (channelUrl) {
+        headerHTML += `
+          <a class="channel-link" href="${escapeHtml(channelUrl)}" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.75 15.5V8.5l6.5 3.5-6.5 3.5z"/></svg>
+            Open on YouTube
+          </a>`;
+      }
+      headerHTML += `</div>`;
+      channelHeader.innerHTML = headerHTML;
+
+      // Stats cards
+      statsGrid.innerHTML = '';
+      if (stats.length) {
+        stats.forEach(s => {
+          const card = document.createElement('div');
+          card.className = 'stat-card';
+          card.innerHTML = `
+            <div class="stat-value">${escapeHtml(String(s.value))}</div>
+            <div class="stat-label">${escapeHtml(s.label)}</div>
+          `;
+          statsGrid.appendChild(card);
+        });
+      }
+
+      // Additional details (everything else that is useful)
+      const detailRows = [];
+      if (channelId) detailRows.push({ label: 'Channel ID', value: channelId });
+      if (channelUrl) detailRows.push({ label: 'Channel URL', value: channelUrl, isLink: true });
+
+      // Any remaining simple string/number fields
+      const skipKeys = new Set([
+        'name', 'title', 'channelName', 'username', 'handle', 'customUrl',
+        'avatarUrl', 'avatar', 'thumbnail', 'profilePicture',
+        'description', 'about', 'channelUrl', 'url', 'link',
+        'channelId', 'id', 'subscriberCount', 'subscribers', 'subCount',
+        'videoCount', 'videos', 'totalVideos', 'viewCount', 'views', 'totalViews'
+      ]);
+      Object.keys(channel).forEach(k => {
+        if (skipKeys.has(k)) return;
+        const v = channel[k];
+        if (v == null || v === '' || typeof v === 'object') return;
+        const label = k
+          .replace(/([A-Z])/g, ' $1')
+          .replace(/^./, s => s.toUpperCase())
+          .trim();
+        detailRows.push({ label, value: String(v) });
+      });
+
+      detailsList.innerHTML = '';
+      if (detailRows.length) {
+        detailsCard.style.display = 'block';
+        detailRows.forEach(row => {
+          const div = document.createElement('div');
+          div.className = 'detail-row';
+          let valueHTML = escapeHtml(row.value);
+          if (row.isLink) {
+            valueHTML = `<a href="${escapeHtml(row.value)}" target="_blank" rel="noopener noreferrer">${escapeHtml(row.value)}</a>`;
+          }
+          div.innerHTML = `
+            <span class="detail-label">${escapeHtml(row.label)}</span>
+            <span class="detail-value">${valueHTML}</span>
+          `;
+          detailsList.appendChild(div);
+        });
+      } else {
+        detailsCard.style.display = 'none';
+      }
+
+      results.classList.add('active');
+      clearBtn.style.display = 'inline-flex';
+      loading.classList.remove('active');
+      analyzeBtn.disabled = false;
+    }
+
+    function escapeHtml(str) {
+      if (str == null) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function analyzeChannel() {
+      const raw = usernameInput.value;
+      const username = cleanUsername(raw);
+
+      if (!username) {
+        showError('Please enter a YouTube username or channel handle.');
+        return;
+      }
+
+      hideError();
+      results.classList.remove('active');
+      loading.classList.add('active');
+      analyzeBtn.disabled = true;
+      clearBtn.style.display = 'none';
+
+      try {
+        const res = await fetch(API_BASE + encodeURIComponent(username), {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (!res.ok) {
+          if (res.status === 404) {
+            throw new Error('Channel not found. Please check the username and try again.');
+          }
+          if (res.status === 429) {
+            throw new Error('API rate limit reached. Please wait a moment and try again.');
+          }
+          if (res.status >= 500) {
+            throw new Error('The analysis service is temporarily unavailable. Please try again later.');
+          }
+          throw new Error(`Request failed (${res.status}). Please try again.`);
+        }
+
+        let data;
+        try {
+          data = await res.json();
+        } catch {
+          throw new Error('Received an invalid response from the server.');
+        }
+
+        // Handle explicit failure status
+        if (data && data.status === false) {
+          throw new Error(data.message || data.error || 'Channel could not be found.');
+        }
+
+        // Empty response
+        if (!data || (typeof data === 'object' && Object.keys(data).length === 0)) {
+          throw new Error('Empty response received. The channel may not exist or the service returned no data.');
+        }
+
+        const channel = extractChannel(data);
+        if (!channel) {
+          throw new Error('Could not extract channel information from the response. The API structure may have changed.');
+        }
+
+        // Minimal sanity check
+        if (!channel.username && !channel.name && !channel.avatarUrl && !channel.subscriberCount) {
+          throw new Error('Channel data appears incomplete or the username is invalid.');
+        }
+
+        renderChannel(channel);
+
+      } catch (err) {
+        console.error(err);
+        if (err.name === 'TypeError' && err.message.includes('fetch')) {
+          showError('Network error. Please check your connection and try again.');
+        } else {
+          showError(err.message || 'Something went wrong while analyzing the channel.');
+        }
+      }
+    }
+
+    // Event listeners
+    analyzeBtn.addEventListener('click', analyzeChannel);
+
+    usernameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        analyzeChannel();
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      usernameInput.value = '';
+      resetUI();
+      usernameInput.focus();
+    });
+
+    // Focus input on load
+    usernameInput.focus();
+  </script>
+</body>
+</html>

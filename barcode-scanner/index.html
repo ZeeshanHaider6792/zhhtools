@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+<meta name="description" content="Z-H-H Barcode Scanner — Scan QR codes, EAN, UPC, Code-128 and more from your camera or images. Premium, fast, free." />
+<meta name="author" content="Zeeshan Haider" />
+<meta name="theme-color" content="#0b0f1a" />
+<title>Z-H-H Barcode Scanner — Scan Any Code Instantly</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23111827'/><g stroke='%2300e6a8' stroke-width='4'><path d='M10 14v8M10 42v8M54 14v8M54 42v8M10 14h8M46 14h8M10 50h8M46 50h8'/></g><g fill='%2300e6a8'><rect x='18' y='20' width='3' height='24'/><rect x='24' y='20' width='2' height='24'/><rect x='29' y='20' width='4' height='24'/><rect x='36' y='20' width='2' height='24'/><rect x='40' y='20' width='3' height='24'/><rect x='46' y='20' width='2' height='24'/></g></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<!-- ZXing for camera + image barcode/QR scanning (UMD build) -->
+<script src="html5-qrcode.min.js" defer></script>
+<script src="script.js" defer></script>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/barcode-scanner.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/barcode-scanner.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/barcode-scanner.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<!-- Animated background -->
+<div class="bg-blobs" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <div class="grid-overlay"></div>
+</div>
+
+<!-- Navbar -->
+<header class="nav">
+  <a href="#top" class="brand" aria-label="Z-H-H home">
+    <span class="brand-logo">
+      <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="url(#g1)"/>
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e6a8"/><stop offset="1" stop-color="#5b8cff"/></linearGradient></defs>
+        <g fill="#0b0f1a"><rect x="14" y="18" width="3" height="28"/><rect x="20" y="18" width="2" height="28"/><rect x="25" y="18" width="4" height="28"/><rect x="32" y="18" width="2" height="28"/><rect x="36" y="18" width="3" height="28"/><rect x="42" y="18" width="2" height="28"/><rect x="47" y="18" width="3" height="28"/></g>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <strong>Z-H-H</strong>
+      <em>Barcode Scanner</em>
+    </span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#scanner">Scanner</a>
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#about">About</a>
+  </nav>
+  <a class="btn btn-ghost wa-mini" href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20.5 3.5A11.9 11.9 0 0 0 3.2 19.3L2 22l2.8-1.1a11.9 11.9 0 0 0 17.7-10.3 11.8 11.8 0 0 0-2-7.1Zm-8.5 18a9.9 9.9 0 0 1-5.1-1.4l-.4-.2-2.4.9.8-2.5-.2-.4A9.9 9.9 0 1 1 12 21.5Zm5.6-7.4c-.3-.2-1.8-.9-2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.1 8.1 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.4-.5a1.6 1.6 0 0 0 .3-.4.4.4 0 0 0 0-.4l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7c0 1.6 1.1 3.1 1.3 3.4a12.4 12.4 0 0 0 4.8 4.2c2.9 1.1 2.9.7 3.4.7a3 3 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.4Z"/></svg>
+    Channel
+  </a>
+</header>
+
+<!-- Hero / Scanner -->
+<main id="top">
+<section class="hero" id="scanner">
+  <div class="hero-copy reveal">
+    <span class="eyebrow"><i class="dot"></i> Live • Camera & Image Scanner</span>
+    <h1>Scan <span class="grad">any barcode</span> instantly.</h1>
+    <p class="lead">A premium, lightning-fast barcode &amp; QR scanner for everyday life — products, tickets, payments, links, Wi-Fi, contacts and more. Works directly in your browser. No installs.</p>
+    <div class="hero-cta">
+      <a href="#scan-card" class="btn btn-primary"><span>Start Scanning</span></a>
+      <a href="#features" class="btn btn-ghost">Explore features</a>
+    </div>
+    <ul class="trust">
+      <li>✓ 15+ formats</li>
+      <li>✓ Works offline-friendly</li>
+      <li>✓ 100% in-browser privacy</li>
+    </ul>
+  </div>
+
+  <div class="scan-card reveal" id="scan-card">
+    <div class="scan-tabs" role="tablist">
+      <button class="tab active" role="tab" data-tab="camera" aria-selected="true">📷 Camera</button>
+      <button class="tab" role="tab" data-tab="image" aria-selected="false">🖼️ Image</button>
+    </div>
+
+    <!-- Camera panel -->
+    <div class="panel" data-panel="camera">
+      <div class="viewport">
+        <video id="video" playsinline muted autoplay></video>
+        <div class="overlay">
+          <div class="frame">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="laser"></div>
+          </div>
+          <div class="hint" id="cam-hint">Point at a barcode or QR code</div>
+        </div>
+      </div>
+      <div class="controls">
+        <label class="select">
+          <span>Camera</span>
+          <select id="cameraSelect" aria-label="Choose camera"></select>
+        </label>
+        <button class="btn btn-primary" id="startBtn">Start camera</button>
+        <button class="btn btn-ghost" id="stopBtn" disabled>Stop</button>
+        <button class="btn btn-ghost" id="torchBtn" disabled>🔦 Torch</button>
+      </div>
+    </div>
+
+    <!-- Image panel -->
+    <div class="panel hidden" data-panel="image">
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="image/*" hidden />
+        <div class="dz-inner">
+          <div class="dz-icon">⬆</div>
+          <div class="dz-title">Drop an image, or click to upload</div>
+          <div class="dz-sub">PNG, JPG, WebP, BMP — any barcode or QR</div>
+        </div>
+        <img id="preview" alt="" />
+      </label>
+      <div class="controls">
+        <button class="btn btn-primary" id="decodeImageBtn" disabled>Decode image</button>
+        <button class="btn btn-ghost" id="clearImageBtn" disabled>Clear</button>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="result" id="result" aria-live="polite">
+      <div class="result-empty">Awaiting scan…</div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section" id="features">
+  <header class="section-head reveal">
+    <span class="eyebrow"><i class="dot"></i> Features</span>
+    <h2>Everything you need from a modern scanner.</h2>
+    <p>Built for speed, accuracy and a beautiful experience on every device.</p>
+  </header>
+  <div class="features">
+    <article class="feature reveal"><div class="ico">⚡</div><h3>Real-time decoding</h3><p>Continuous frame analysis with on-device decoding for instant feedback.</p></article>
+    <article class="feature reveal"><div class="ico">🧠</div><h3>15+ formats</h3><p>QR, Data Matrix, Aztec, PDF417, Code-128/39/93, EAN-13/8, UPC-A/E, ITF, Codabar.</p></article>
+    <article class="feature reveal"><div class="ico">🖼️</div><h3>Scan from images</h3><p>Drop a photo or screenshot and decode any code embedded in the image.</p></article>
+    <article class="feature reveal"><div class="ico">🔦</div><h3>Torch &amp; camera switch</h3><p>Toggle the flashlight and pick the best camera for low-light scanning.</p></article>
+    <article class="feature reveal"><div class="ico">🔐</div><h3>Privacy-first</h3><p>All decoding happens locally in your browser. Your camera feed never leaves your device.</p></article>
+    <article class="feature reveal"><div class="ico">📜</div><h3>Smart history</h3><p>Auto-saves recent scans with type detection: URL, Wi-Fi, vCard, email, phone, text.</p></article>
+    <article class="feature reveal"><div class="ico">📋</div><h3>One-tap actions</h3><p>Copy, open links, dial numbers, send emails, and share results instantly.</p></article>
+    <article class="feature reveal"><div class="ico">📱</div><h3>Mobile-first design</h3><p>Crafted for phones with a fluid layout that scales beautifully to desktops.</p></article>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats reveal">
+  <div class="stat"><strong data-count="15">0</strong><span>Barcode formats</span></div>
+  <div class="stat"><strong data-count="60">0</strong><span>FPS scanning</span></div>
+  <div class="stat"><strong data-count="100">0</strong><span>% in-browser</span></div>
+  <div class="stat"><strong data-count="0">0</strong><span>Tracking cookies</span></div>
+</section>
+
+<!-- How it works -->
+<section class="section" id="how">
+  <header class="section-head reveal">
+    <span class="eyebrow"><i class="dot"></i> How it works</span>
+    <h2>Three steps. Zero friction.</h2>
+  </header>
+  <ol class="steps">
+    <li class="step reveal"><div class="num">01</div><h3>Open the scanner</h3><p>Allow camera access or upload an image — whichever fits the moment.</p></li>
+    <li class="step reveal"><div class="num">02</div><h3>Point &amp; capture</h3><p>Align the code inside the frame. Decoding happens automatically.</p></li>
+    <li class="step reveal"><div class="num">03</div><h3>Act on the result</h3><p>Open URLs, copy text, save to history or share — all in one tap.</p></li>
+  </ol>
+</section>
+
+<!-- History -->
+<section class="section" id="history-section">
+  <header class="section-head reveal">
+    <span class="eyebrow"><i class="dot"></i> History</span>
+    <h2>Your recent scans</h2>
+    <p>Stored locally on this device only. Clear any time.</p>
+  </header>
+  <div class="history-tools reveal">
+    <button class="btn btn-ghost" id="exportHistoryBtn">Export JSON</button>
+    <button class="btn btn-ghost" id="clearHistoryBtn">Clear history</button>
+  </div>
+  <ul class="history" id="history"></ul>
+</section>
+
+<!-- About -->
+<section class="section about" id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <span class="eyebrow"><i class="dot"></i> About</span>
+      <h2>Crafted by <span class="grad">Zeeshan Haider</span> — Z-H-H Studio.</h2>
+      <p>Z-H-H builds premium, lightweight web tools that respect your time and your privacy. The Barcode Scanner is part of a growing toolkit designed to make everyday tasks effortless.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener">Join WhatsApp Channel</a>
+        <a class="btn btn-ghost" href="#scanner">Try the scanner</a>
+      </div>
+    </div>
+    <aside class="profile-card reveal">
+      <div class="avatar">ZH</div>
+      <div class="profile-meta">
+        <strong>Zeeshan Haider</strong>
+        <span>Founder &amp; Developer · Z-H-H</span>
+      </div>
+      <ul class="profile-list">
+        <li>🎯 Mission: simple tools, premium feel</li>
+        <li>🚀 Performance-first engineering</li>
+        <li>🔒 Privacy by design</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="brand small">
+        <span class="brand-text"><strong>Z-H-H</strong><em>Barcode Scanner</em></span>
+      </div>
+      <p class="muted">© <span id="year"></span> Z-H-H · Built by Zeeshan Haider</p>
+    </div>
+    <div class="footer-links">
+      <a href="#scanner">Scanner</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+</main>
+
+<!-- Floating WhatsApp -->
+<a class="wa-fab" href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener" aria-label="Join WhatsApp Channel">
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M20.5 3.5A11.9 11.9 0 0 0 3.2 19.3L2 22l2.8-1.1a11.9 11.9 0 0 0 17.7-10.3 11.8 11.8 0 0 0-2-7.1Zm-8.5 18a9.9 9.9 0 0 1-5.1-1.4l-.4-.2-2.4.9.8-2.5-.2-.4A9.9 9.9 0 1 1 12 21.5Zm5.6-7.4c-.3-.2-1.8-.9-2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.1 8.1 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.4-.5a1.6 1.6 0 0 0 .3-.4.4.4 0 0 0 0-.4l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7c0 1.6 1.1 3.1 1.3 3.4a12.4 12.4 0 0 0 4.8 4.2c2.9 1.1 2.9.7 3.4.7a3 3 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.4Z"/></svg>
+  <span>Join Channel</span>
+</a>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

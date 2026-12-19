@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="ZHH Image and Wallpaper Search Engine — Search and download premium HD, 4K wallpapers and images for desktop and mobile. Trending wallpapers and live video wallpapers included." />
+<meta name="author" content="Zeeshan Haider (Z-H-H)" />
+<meta property="og:title" content="ZHH Image and Wallpaper Search Engine" />
+<meta property="og:description" content="Search & download premium wallpapers and images in multiple resolutions. Trending and live wallpapers by Z-H-H." />
+<meta property="og:type" content="website" />
+<title>ZHH Image and Wallpaper Search Engine | by Zeeshan Haider</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='Inter,Arial' font-weight='800' font-size='22' fill='white'%3EZHH%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/img-search.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/img-search.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/img-search.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="nav">
+  <div class="nav-inner container">
+    <a class="brand" href="#" aria-label="ZHH home">
+      <span class="brand-mark">ZHH</span>
+      <span class="brand-text">
+        <strong>ZHH</strong>
+        <small>Image &amp; Wallpaper Search</small>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="#" data-cat="all" class="nav-link active">All</a>
+      <a href="#" data-cat="trending" class="nav-link">🔥 Trending</a>
+      <a href="#" data-cat="wallpapers" class="nav-link">Wallpapers</a>
+      <a href="#" data-cat="live" class="nav-link">Live</a>
+      <a href="#about" class="nav-link">About</a>
+    </nav>
+    <a class="wa-btn" href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .2 5.3.2 11.86c0 2.09.55 4.13 1.6 5.93L0 24l6.38-1.67a11.86 11.86 0 0 0 5.67 1.45h.01c6.55 0 11.86-5.3 11.86-11.86 0-3.17-1.24-6.15-3.4-8.44ZM12.06 21.5h-.01a9.6 9.6 0 0 1-4.9-1.34l-.35-.21-3.79.99 1.01-3.69-.23-.38a9.62 9.62 0 1 1 17.86-5.01c0 5.31-4.32 9.64-9.59 9.64Zm5.27-7.21c-.29-.14-1.71-.84-1.97-.94-.27-.1-.46-.14-.65.14-.19.29-.74.94-.91 1.13-.17.19-.34.22-.62.07-.29-.14-1.22-.45-2.32-1.43-.86-.76-1.43-1.7-1.6-1.99-.17-.29-.02-.45.13-.59.13-.13.29-.34.43-.51.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.14-.65-1.57-.89-2.15-.23-.56-.47-.48-.65-.49l-.55-.01c-.19 0-.51.07-.78.36-.27.29-1.02 1-1.02 2.43 0 1.43 1.04 2.81 1.18 3 .14.19 2.05 3.13 4.97 4.39.69.3 1.23.48 1.65.62.69.22 1.32.19 1.81.12.55-.08 1.71-.7 1.95-1.37.24-.67.24-1.25.17-1.37-.07-.12-.26-.19-.55-.34Z"/></svg>
+      Join WhatsApp Channel
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <span class="kicker">Premium · 4K · Free Downloads</span>
+    <h1 class="hero-title">Search Stunning <span class="grad">Wallpapers</span> &amp; Images</h1>
+    <p class="hero-sub">Millions of HD &amp; 4K visuals for desktop, mobile and live wallpapers. Curated by <strong>Z‑H‑H</strong>.</p>
+
+    <form id="searchForm" class="search">
+      <input id="searchInput" type="text" placeholder="Try: nature, cyberpunk, sunset, anime, abstract…" autocomplete="off" />
+      <select id="orientation" aria-label="Orientation">
+        <option value="all">All</option>
+        <option value="horizontal">Desktop</option>
+        <option value="vertical">Mobile</option>
+      </select>
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="chips" id="chips">
+      <button class="chip" data-q="trending">🔥 Trending</button>
+      <button class="chip" data-q="nature">Nature</button>
+      <button class="chip" data-q="abstract">Abstract</button>
+      <button class="chip" data-q="anime">Anime</button>
+      <button class="chip" data-q="space">Space</button>
+      <button class="chip" data-q="cars">Cars</button>
+      <button class="chip" data-q="city night">City Night</button>
+      <button class="chip" data-q="minimal">Minimal</button>
+      <button class="chip" data-q="dark">Dark</button>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<main class="container">
+  <div class="section-head">
+    <h2 id="sectionTitle">🔥 Trending Wallpapers</h2>
+    <div class="tabs" id="typeTabs">
+      <button class="tab active" data-type="image">Images</button>
+      <button class="tab" data-type="video">Live Wallpapers</button>
+    </div>
+  </div>
+
+  <div id="status" class="status">Loading premium picks…</div>
+  <div id="grid" class="grid"></div>
+
+  <div class="more-wrap">
+    <button id="loadMore" class="more-btn" hidden>Load More</button>
+  </div>
+</main>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="container about-inner">
+    <div>
+      <h3>About <span class="grad">ZHH</span></h3>
+      <p>ZHH Image &amp; Wallpaper Search Engine is a premium discovery tool built by <strong>Zeeshan Haider</strong>. Find, preview and download high-quality images, desktop &amp; mobile wallpapers, and live video wallpapers — all in one elegant place.</p>
+      <a class="wa-btn solid" href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener">Join the Z‑H‑H WhatsApp Channel →</a>
+    </div>
+    <div class="about-card">
+      <div class="badge">Developer</div>
+      <h4>Zeeshan Haider</h4>
+      <p>Brand: <strong>Z‑H‑H</strong></p>
+      <p class="muted">Designing premium digital experiences.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>© <span id="yr"></span> <strong>ZHH Image &amp; Wallpaper Search Engine</strong> — Built by Zeeshan Haider (Z‑H‑H)</p>
+    <p class="muted small">Image &amp; video data powered by Pixabay API.</p>
+  </div>
+</footer>
+
+<!-- LIGHTBOX MODAL -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-overlay" data-close></div>
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="Close">×</button>
+    <div class="modal-media" id="modalMedia"></div>
+    <div class="modal-info">
+      <div>
+        <h3 id="modalTitle">Preview</h3>
+        <p class="muted small" id="modalMeta"></p>
+      </div>
+      <div class="downloads" id="downloads"></div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZHH Universal Code Decoder</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #09090b;
+  --bg-elevated: #111113;
+  --surface: #161618;
+  --surface-hover: #1c1c1f;
+  --border: rgba(255,255,255,0.06);
+  --border-strong: rgba(255,255,255,0.1);
+  --text: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-soft: rgba(59,130,246,0.14);
+  --accent-border: rgba(59,130,246,0.28);
+  --success: #22c55e;
+  --success-soft: rgba(34,197,94,0.1);
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --shadow: 0 0 0 1px rgba(255,255,255,0.03), 0 8px 40px rgba(0,0,0,0.4);
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { height: 100%; }
+
+body {
+  min-height: 100%;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle ambient glow */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(59,130,246,0.08), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 85% 5%, rgba(99,102,241,0.05), transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #3b82f6 0%, #6366f1 100%);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: -0.3px;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(59,130,246,0.3);
+  flex-shrink: 0;
+}
+
+.brand-text h1 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.brand-text p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 1px;
+  letter-spacing: 0.2px;
+}
+
+.badge-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.badge.live {
+  color: var(--success);
+  background: var(--success-soft);
+  border-color: rgba(34,197,94,0.2);
+}
+
+.badge.live::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+  margin-right: 6px;
+  vertical-align: 1px;
+  box-shadow: 0 0 6px rgba(34,197,94,0.5);
+}
+
+/* ── Stats bar ── */
+.analysis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 720px) {
+  .analysis { grid-template-columns: 1fr 1fr; }
+}
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  transition: border-color 0.15s;
+}
+
+.stat:hover { border-color: var(--border-strong); }
+
+.stat .label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.stat .value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat .value.ok { color: var(--success); }
+.stat .value.warn { color: var(--warning); }
+
+.stat .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: #93c5fd;
+  border: 1px solid var(--accent-border);
+}
+
+.tag.green {
+  background: var(--success-soft);
+  color: #86efac;
+  border-color: rgba(34,197,94,0.25);
+}
+
+.tag.orange {
+  background: rgba(245,158,11,0.1);
+  color: #fcd34d;
+  border-color: rgba(245,158,11,0.25);
+}
+
+/* ── Progress ── */
+.progress-wrap {
+  display: none;
+  margin-bottom: 16px;
+}
+
+.progress-wrap.show { display: block; }
+
+.progress-bar {
+  height: 3px;
+  background: var(--surface);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), #6366f1);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.progress-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* ── Controls ── */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2), 0 0 0 0 transparent;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #2563eb;
+  box-shadow: 0 2px 8px rgba(59,130,246,0.35);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-success {
+  background: transparent;
+  color: var(--success);
+  border-color: rgba(34,197,94,0.3);
+}
+
+.btn-success:hover:not(:disabled) {
+  background: var(--success-soft);
+  border-color: rgba(34,197,94,0.5);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.options {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+  font-weight: 500;
+}
+
+.opt input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: all 0.12s;
+}
+
+.opt input:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.opt input:checked::after {
+  content: '';
+  position: absolute;
+  left: 3.5px;
+  top: 1px;
+  width: 4px;
+  height: 7px;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.opt:hover { color: var(--text); }
+
+/* ── Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  .options { margin-left: 0; width: 100%; }
+}
+
+/* ── Panels ── */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 480px;
+  box-shadow: var(--shadow);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255,255,255,0.015);
+}
+
+.panel-head h2 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--text-muted);
+}
+
+.panel-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.btn-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.12s;
+  font-size: 13px;
+}
+
+.btn-icon:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.panel-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+}
+
+/* Dropzone */
+.dropzone {
+  margin: 12px 12px 0;
+  padding: 18px 16px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: rgba(255,255,255,0.01);
+}
+
+.dropzone:hover,
+.dropzone.dragover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.dropzone .dz-icon {
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+  opacity: 0.7;
+}
+
+.dropzone p {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.dropzone p span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.dropzone .dz-hint {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+/* Editors */
+.editor,
+.output-code {
+  flex: 1;
+  width: 100%;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.65;
+  padding: 14px 16px;
+  tab-size: 2;
+}
+
+.editor::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+  font-family: var(--font);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+.output-code {
+  display: none;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 0;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255,255,255,0.01);
+}
+
+.tab {
+  padding: 10px 14px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.12s;
+  font-family: var(--font);
+  letter-spacing: 0.2px;
+}
+
+.tab:hover { color: var(--text-secondary); }
+
+.tab.active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+/* Empty state */
+.output-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+}
+
+.empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-muted);
+  padding: 40px 20px;
+}
+
+.empty-state .es-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.empty-state p {
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.empty-state .es-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* ── Footer ── */
+.footer {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  padding-top: 8px;
+}
+
+.footer span {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* ── Modal ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(6px);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay.show { display: flex; }
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+}
+
+.modal h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.modal p {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+  line-height: 1.55;
+}
+
+.modal input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.85rem;
+  outline: none;
+  margin-bottom: 18px;
+  transition: border-color 0.12s;
+}
+
+.modal input:focus {
+  border-color: var(--accent);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* ── Toast ── */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 200;
+  max-width: 90vw;
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast.err {
+  border-color: rgba(239,68,68,0.3);
+  color: #fca5a5;
+}
+
+.toast.ok {
+  border-color: rgba(34,197,94,0.25);
+}
+
+/* Scrollbar */
+.editor::-webkit-scrollbar,
+.output-code::-webkit-scrollbar {
+  width: 6px;
+}
+.editor::-webkit-scrollbar-track,
+.output-code::-webkit-scrollbar-track {
+  background: transparent;
+}
+.editor::-webkit-scrollbar-thumb,
+.output-code::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.08);
+  border-radius: 3px;
+}
+.editor::-webkit-scrollbar-thumb:hover,
+.output-code::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.14);
+}
+
+/* Selection */
+::selection {
+  background: rgba(59,130,246,0.3);
+  color: #fff;
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="brand">
+      <div class="logo">ZHH</div>
+      <div class="brand-text">
+        <h1>ZHH Universal Code Decoder</h1>
+        <p>Detect · Decode · Deobfuscate · Format</p>
+      </div>
+    </div>
+    <div class="badge-row">
+      <span class="badge live">Local Only</span>
+      <span class="badge">ZHH Hard Encrypter</span>
+      <span class="badge">Client-Side</span>
+    </div>
+  </header>
+
+  <div class="analysis" id="analysis">
+    <div class="stat">
+      <div class="label">Status</div>
+      <div class="value" id="st-status">Ready</div>
+    </div>
+    <div class="stat">
+      <div class="label">Detected Patterns</div>
+      <div class="value" id="st-patterns">—</div>
+      <div class="tags" id="st-tags"></div>
+    </div>
+    <div class="stat">
+      <div class="label">Input Size</div>
+      <div class="value" id="st-size">0 B</div>
+    </div>
+    <div class="stat">
+      <div class="label">Output Size</div>
+      <div class="value" id="st-out">—</div>
+    </div>
+  </div>
+
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">Processing…</div>
+  </div>
+
+  <div class="controls">
+    <button class="btn btn-primary" id="btnDecode" onclick="runDecode()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+      Analyze &amp; Decode
+    </button>
+    <button class="btn btn-ghost" onclick="clearAll()">Clear</button>
+    <button class="btn btn-ghost" onclick="copyOut()" id="btnCopy" disabled>Copy</button>
+    <button class="btn btn-success" onclick="downloadOut()" id="btnDl" disabled>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      Download
+    </button>
+    <div class="options">
+      <label class="opt"><input type="checkbox" id="optStrip" checked> Strip protections</label>
+      <label class="opt"><input type="checkbox" id="optBeautify" checked> Beautify HTML</label>
+      <label class="opt"><input type="checkbox" id="optAuto" checked> Auto-run</label>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Input</h2>
+        <div class="panel-actions">
+          <button class="btn-icon" title="Upload file" onclick="document.getElementById('fileIn').click()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+          </button>
+          <button class="btn-icon" title="Clear input" onclick="clearInput()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="dropzone" id="dropzone">
+          <div class="dz-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
+          </div>
+          <p>Drop file here or <span>browse</span></p>
+          <p class="dz-hint">.html · .js · .txt — ZHH / Base64 / Hex / Nested</p>
+        </div>
+        <input type="file" id="fileIn" hidden accept=".html,.htm,.js,.mjs,.cjs,.css,.json,.txt,.xml,.svg,.php">
+        <textarea class="editor" id="input" placeholder="Paste encrypted or obfuscated code here…
+
+Supports ZHH Hard Encrypter, outer hex wrappers,
+nested Base64, fromCharCode arrays, and more."></textarea>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Output</h2>
+        <div class="panel-actions">
+          <button class="btn-icon" title="Copy output" onclick="copyOut()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="decoded" onclick="switchTab('decoded')">Decoded</button>
+        <button class="tab" data-tab="clean" onclick="switchTab('clean')">Clean HTML</button>
+        <button class="tab" data-tab="original" onclick="switchTab('original')">Original</button>
+        <button class="tab" data-tab="log" onclick="switchTab('log')">Log</button>
+      </div>
+      <div class="panel-body">
+        <div class="output-wrap">
+          <div class="empty-state" id="emptyState">
+            <div class="es-icon">◈</div>
+            <p>Decoded output will appear here</p>
+            <p class="es-sub">Upload or paste code, then run Analyze</p>
+          </div>
+          <textarea class="output-code" id="output" readonly></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    ZHH UNIVERSAL CODE DECODER · BY <span>ZEESHAN HAIDER</span>
+  </footer>
+</div>
+
+<div class="modal-overlay" id="pwdModal">
+  <div class="modal">
+    <h3>Password Required</h3>
+    <p>This file appears to use a password lock. Enter the password to continue, or cancel to attempt automatic bypass.</p>
+    <input type="password" id="pwdInput" placeholder="Enter password…" autocomplete="off">
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closePwd(false)">Cancel / Bypass</button>
+      <button class="btn btn-primary" onclick="closePwd(true)">Unlock</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   ZHH UNIVERSAL CODE DECODER — Production Engine v3
+   Fully reverses the multi-layer ZHH Hard Encrypter pattern:
+   variable-split → reverse → atob → charCode-35 → hex4 → write
+   + outer hex-escape wrappers + common encodings.
+   ═══════════════════════════════════════════════════════════ */
+
+const $ = id => document.getElementById(id);
+let currentOut = { decoded: '', clean: '', original: '', log: [] };
+let activeTab = 'decoded';
+let processing = false;
+let fileName = 'decoded';
+
+function toast(msg, type = 'ok') {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function setProgress(pct, label) {
+  $('progressWrap').classList.add('show');
+  $('progressFill').style.width = pct + '%';
+  $('progressLabel').textContent = label || '';
+}
+
+function hideProgress() {
+  setTimeout(() => $('progressWrap').classList.remove('show'), 400);
+}
+
+function fmtSize(n) {
+  if (n < 1024) return n + ' B';
+  if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+  return (n / 1048576).toFixed(2) + ' MB';
+}
+
+function updateStats(status, patterns, size, outSize) {
+  $('st-status').textContent = status;
+  $('st-status').className = 'value ' + (status === 'Decoded' ? 'ok' : status === 'Error' ? 'warn' : '');
+  $('st-patterns').textContent = patterns.length ? patterns.length + ' layer(s)' : '—';
+  const tags = $('st-tags');
+  tags.innerHTML = '';
+  patterns.forEach(p => {
+    const s = document.createElement('span');
+    s.className = 'tag' + (p.includes('ZHH') ? ' green' : p.includes('Password') ? ' orange' : '');
+    s.textContent = p;
+    tags.appendChild(s);
+  });
+  $('st-size').textContent = fmtSize(size);
+  $('st-out').textContent = outSize != null ? fmtSize(outSize) : '—';
+}
+
+function switchTab(name) {
+  activeTab = name;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+  const out = $('output');
+  const empty = $('emptyState');
+  const map = { decoded: currentOut.decoded, clean: currentOut.clean, original: currentOut.original, log: currentOut.log.join('\n') };
+  const val = map[name] || '';
+  if (!val) {
+    out.style.display = 'none';
+    empty.style.display = 'flex';
+  } else {
+    empty.style.display = 'none';
+    out.style.display = 'block';
+    out.value = val;
+  }
+}
+
+function showOutput() {
+  $('btnCopy').disabled = !currentOut.decoded;
+  $('btnDl').disabled = !currentOut.decoded;
+  switchTab(activeTab);
+}
+
+const dropzone = $('dropzone');
+const fileIn = $('fileIn');
+const input = $('input');
+
+dropzone.addEventListener('click', () => fileIn.click());
+dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+dropzone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropzone.classList.remove('dragover');
+  if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+});
+fileIn.addEventListener('change', () => { if (fileIn.files[0]) loadFile(fileIn.files[0]); });
+
+function loadFile(file) {
+  fileName = file.name.replace(/\.[^.]+$/, '') || 'decoded';
+  const reader = new FileReader();
+  reader.onload = () => {
+    input.value = reader.result;
+    if ($('optAuto').checked) runDecode();
+  };
+  reader.onerror = () => toast('Failed to read file', 'err');
+  reader.readAsText(file);
+}
+
+input.addEventListener('paste', () => {
+  setTimeout(() => { if ($('optAuto').checked && input.value.trim()) runDecode(); }, 50);
+});
+
+function clearInput() {
+  input.value = '';
+  fileName = 'decoded';
+}
+
+function clearAll() {
+  clearInput();
+  currentOut = { decoded: '', clean: '', original: '', log: [] };
+  showOutput();
+  updateStats('Ready', [], 0, null);
+  toast('Cleared');
+}
+
+function copyOut() {
+  const text = currentOut[activeTab] || currentOut.decoded;
+  if (!text) return;
+  navigator.clipboard.writeText(text).then(() => toast('Copied to clipboard')).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    toast('Copied');
+  });
+}
+
+function downloadOut() {
+  const text = currentOut.clean || currentOut.decoded;
+  if (!text) return;
+  const blob = new Blob([text], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = fileName + '-decoded-by-zhh.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Download started');
+}
+
+function safeAtob(str) {
+  try {
+    str = str.replace(/-/g, '+').replace(/_/g, '/');
+    while (str.length % 4) str += '=';
+    return atob(str);
+  } catch (e) { return null; }
+}
+
+function isMostlyPrintable(s) {
+  if (!s || s.length < 4) return false;
+  let ok = 0;
+  const len = Math.min(s.length, 2000);
+  for (let i = 0; i < len; i++) {
+    const c = s.charCodeAt(i);
+    if ((c >= 32 && c < 127) || c === 9 || c === 10 || c === 13 || c > 127) ok++;
+  }
+  return (ok / len) > 0.85;
+}
+
+function unescapeHexString(s) {
+  return s.replace(/\\x([0-9a-fA-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
+          .replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
+          .replace(/\\([0-7]{1,3})/g, (_, o) => String.fromCharCode(parseInt(o, 8)));
+}
+
+function tryURIDecode(s) {
+  try {
+    const d = decodeURIComponent(s);
+    return d !== s ? d : null;
+  } catch (e) { return null; }
+}
+
+function tryHTMLEntities(s) {
+  const ta = document.createElement('textarea');
+  ta.innerHTML = s;
+  const d = ta.value;
+  return d !== s ? d : null;
+}
+
+
+/* ── Pattern: ZHH Encryptor self-decoding shell (META + PAYLOAD_B64) ── */
+function unpackSelfDecodingShell(src) {
+  if (!src.includes('PAYLOAD_B64') || !src.includes('META=')) return null;
+  try {
+    const metaM = src.match(/META\s*=\s*(\{[^}]+\})/);
+    const payM = src.match(/PAYLOAD_B64\s*=\s*["']([^"']+)["']/);
+    const keyM = src.match(/DEFAULT_KEY\s*=\s*["']([^"']*)["']/);
+    if (!metaM || !payM) return null;
+    const meta = JSON.parse(metaM[1]);
+    const layers = (meta.layers || []).slice().reverse();
+    let key = keyM ? keyM[1] : 'zhh-secret-key';
+    // Ask user for password if needed (browser prompt; async path uses modal)
+    if (meta.needsKey) {
+      if (typeof prompt === 'function') {
+        const entered = prompt('This file is password-protected. Enter password:', key);
+        if (entered === null) return null;
+        key = entered;
+      }
+    }
+    let data = null;
+    try {
+      const bin = atob(payM[1]);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      data = new TextDecoder().decode(bytes);
+    } catch (e) { return null; }
+    if (!data) return null;
+
+    function b64Bytes(b64) {
+      const bin = atob(b64);
+      const u = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      return u;
+    }
+    function bytesStr(u) { return new TextDecoder().decode(u); }
+    function b64Str(b64) { try { return bytesStr(b64Bytes(b64)); } catch (e) { return null; } }
+
+    for (const id of layers) {
+      let next = null;
+      switch (id) {
+        case 'minify': next = data; break;
+        case 'base64': next = b64Str(data); break;
+        case 'base64url': {
+          let t = data.replace(/-/g,'+').replace(/_/g,'/');
+          while (t.length % 4) t += '=';
+          next = b64Str(t); break;
+        }
+        case 'hex': {
+          const u = new Uint8Array(data.length / 2);
+          for (let i = 0; i < data.length; i += 2) u[i/2] = parseInt(data.substr(i,2), 16);
+          next = bytesStr(u); break;
+        }
+        case 'hexesc':
+          next = data.replace(/\\x([0-9a-fA-F]{2})/g, (_,h) => String.fromCharCode(parseInt(h,16)));
+          break;
+        case 'unicode':
+          next = data.replace(/\\u([0-9a-fA-F]{4})/g, (_,h) => String.fromCharCode(parseInt(h,16)));
+          break;
+        case 'url':
+          try { next = decodeURIComponent(data); } catch (e) { next = data; }
+          break;
+        case 'htmlent': {
+          const ta = document.createElement('textarea'); ta.innerHTML = data; next = ta.value; break;
+        }
+        case 'reverse': next = data.split('').reverse().join(''); break;
+        case 'rot13': case 'caesar': {
+          const shift = id === 'rot13' ? 13 : (meta.shift || 13);
+          next = data.replace(/[a-zA-Z]/g, c => {
+            const base = c <= 'Z' ? 65 : 97;
+            return String.fromCharCode(((c.charCodeAt(0) - base - shift + 26) % 26) + base);
+          });
+          break;
+        }
+        case 'xor': {
+          const d = b64Bytes(data);
+          const kb = new TextEncoder().encode(key);
+          const o = new Uint8Array(d.length);
+          for (let i = 0; i < d.length; i++) o[i] = d[i] ^ kb[i % kb.length];
+          next = bytesStr(o); break;
+        }
+        case 'rc4': {
+          const sbox = []; for (let i = 0; i < 256; i++) sbox[i] = i;
+          let j = 0;
+          for (let i = 0; i < 256; i++) {
+            j = (j + sbox[i] + key.charCodeAt(i % key.length)) & 255;
+            [sbox[i], sbox[j]] = [sbox[j], sbox[i]];
+          }
+          const d = b64Bytes(data);
+          const o = new Uint8Array(d.length);
+          let ii = 0; j = 0;
+          for (let k = 0; k < d.length; k++) {
+            ii = (ii + 1) & 255; j = (j + sbox[ii]) & 255;
+            [sbox[ii], sbox[j]] = [sbox[j], sbox[ii]];
+            o[k] = d[k] ^ sbox[(sbox[ii] + sbox[j]) & 255];
+          }
+          next = bytesStr(o); break;
+        }
+        case 'aes': {
+          // AES needs async - mark for special handling
+          return { __aes: true, data, key, remaining: layers.slice(layers.indexOf(id) + 1) };
+        }
+        case 'fromchar':
+          try { next = (new Function('return (' + data + ')'))(); } catch (e) { next = null; }
+          break;
+        case 'zhh': {
+          const b64 = data.split('').reverse().join('');
+          const shifted = b64Bytes(b64);
+          let hex = '';
+          for (let i = 0; i < shifted.length; i++) hex += String.fromCharCode((shifted[i] - 35 + 256) & 255);
+          let r = '';
+          for (let j = 0; j < hex.length; j += 4) {
+            const c = parseInt(hex.substr(j, 4), 16);
+            if (!isNaN(c)) r += String.fromCharCode(c);
+          }
+          next = r; break;
+        }
+        default: next = data;
+      }
+      if (next == null) return null;
+      data = next;
+    }
+    return data;
+  } catch (e) {
+    console.error('shell unpack', e);
+    return null;
+  }
+}
+
+async function unpackSelfDecodingShellAsync(src) {
+  const sync = unpackSelfDecodingShell(src);
+  if (!sync || !sync.__aes) return sync;
+  // Handle AES
+  try {
+    let data = sync.data;
+    const key = sync.key;
+    const combined = (() => {
+      const bin = atob(data);
+      const u = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      return u;
+    })();
+    const iv = combined.slice(0, 12);
+    const cipher = combined.slice(12);
+    const raw = new TextEncoder().encode(key.padEnd(32, '0').slice(0, 32));
+    const cryptoKey = await crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, cryptoKey, cipher);
+    data = new TextDecoder().decode(new Uint8Array(plain));
+    // remaining layers after aes
+    for (const id of sync.remaining) {
+      // simplified - most remaining would already be handled if aes is last
+      if (id === 'minify') continue;
+    }
+    return data;
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+}
+
+
+
+/* ── Pattern: RAHUL Toolkit / array-hex reverse XOR ──
+   var arr=["3800","0d00",...];
+   concat → reverse → parseInt every 4 hex chars →
+   fromCharCode(code ^ KEY ^ (i % 7)) → document.write
+*/
+function unpackRahulToolkit(src) {
+  try {
+    // Detect: array of 4-char hex strings + reverse + fromCharCode + XOR pattern
+    if (!/var\s+\w+\s*=\s*\[/.test(src)) return null;
+    if (!/split\s*\(\s*['"]['"]\s*\)\s*\.reverse\s*\(\s*\)/.test(src) && !/\.reverse\s*\(\s*\)\s*\.join/.test(src)) return null;
+    if (!/fromCharCode/.test(src) && !/String\s*\[\s*['"]fromCharCode['"]\s*\]/.test(src)) return null;
+
+    // Extract first large hex-string array
+    const arrMatch = src.match(/var\s+\w+\s*=\s*\[((?:"[0-9a-fA-F]{2,8}"\s*,?\s*){20,})\]/);
+    if (!arrMatch) return null;
+
+    const items = [];
+    const re = /"([0-9a-fA-F]+)"/g;
+    let m;
+    while ((m = re.exec(arrMatch[1])) !== null) items.push(m[1]);
+    if (items.length < 20) return null;
+
+    // XOR key: look for var KEY = number near fromCharCode loop
+    let key = 190; // default from sample
+    const keyMatch = src.match(/var\s+\w+\s*=\s*(\d{2,3})\s*;\s*(?:var\s+\w+\s*=\s*['"]['"]|[\s\S]{0,80}fromCharCode)/);
+    if (keyMatch) {
+      const k = parseInt(keyMatch[1], 10);
+      if (k >= 1 && k <= 255) key = k;
+    }
+    // Also try: ^ NUMBER ^
+    const xorMatch = src.match(/\^\s*(\d{2,3})\s*\^\s*\(/);
+    if (xorMatch) {
+      const k = parseInt(xorMatch[1], 10);
+      if (k >= 1 && k <= 255) key = k;
+    }
+
+    // Concat + reverse
+    let concat = items.join('');
+    const rev = concat.split('').reverse().join('');
+
+    // Parse 4-char hex chunks (most common). Fallback: use item length if consistent
+    const chunkLen = items[0].length || 4;
+    const codes = [];
+    for (let i = 0; i < rev.length; i += chunkLen) {
+      const chunk = rev.substring(i, i + chunkLen);
+      if (chunk.length < chunkLen) break;
+      const n = parseInt(chunk, 16);
+      if (isNaN(n)) return null;
+      codes.push(n);
+    }
+    if (codes.length < 20) return null;
+
+    // Detect mod pattern: (i%7) or (i%N)
+    let mod = 7;
+    const modMatch = src.match(/%\s*(\d+)\s*\)/);
+    if (modMatch) {
+      const md = parseInt(modMatch[1], 10);
+      if (md >= 2 && md <= 32) mod = md;
+    }
+
+    let out = '';
+    for (let i = 0; i < codes.length; i++) {
+      out += String.fromCharCode(codes[i] ^ key ^ (i % mod));
+    }
+
+    // Sanity: should look like HTML/JS
+    if (out.length < 50) return null;
+    const printable = out.split('').filter(c => {
+      const code = c.charCodeAt(0);
+      return code === 9 || code === 10 || code === 13 || (code >= 32 && code < 127) || code >= 160;
+    }).length;
+    if (printable / out.length < 0.7) return null;
+
+    return out;
+  } catch (e) {
+    console.error('RahulToolkit unpack', e);
+    return null;
+  }
+}
+
+
+/* ── Pattern A: Outer document.write("\x3c...") ── */
+
+/* ── Pattern: AMAN-CODE-VAULT multi-pass XOR + Base64 ──
+   PASSES=N, ALGO=xor|rot13|base64, VAULT_KEY='...'
+   deobfuscate: for i=passes-1..0: xorPass(atob(out), KEY+i) or rot13/atob
+*/
+function unpackAmanVault(src) {
+  try {
+    if (!/VAULT_KEY|deobfuscate|PASSES\s*=/.test(src)) return null;
+    if (!/PAYLOAD\s*=/.test(src) && !/const\s+PAYLOAD/.test(src)) return null;
+
+    // Extract constants
+    let key = null;
+    let m = src.match(/VAULT_KEY\s*=\s*['"]([^'"]+)['"]/);
+    if (m) key = m[1];
+    if (!key) {
+      m = src.match(/const\s+KEY\s*=\s*['"]([^'"]+)['"]/);
+      if (m) key = m[1];
+    }
+    if (!key) return null;
+
+    let passes = 1;
+    m = src.match(/PASSES\s*=\s*(\d+)/);
+    if (m) passes = Math.min(16, Math.max(1, parseInt(m[1], 10)));
+
+    let algo = 'xor';
+    m = src.match(/ALGO\s*=\s*['"]([^'"]+)['"]/);
+    if (m) algo = m[1].toLowerCase();
+
+    // Extract PAYLOAD string (may be long)
+    m = src.match(/(?:const|var|let)\s+PAYLOAD\s*=\s*["']([A-Za-z0-9+/=]+)["']/);
+    if (!m) {
+      // try template or concatenated
+      m = src.match(/PAYLOAD\s*=\s*["']([A-Za-z0-9+/=]{80,})["']/);
+    }
+    if (!m) return null;
+    let out = m[1];
+
+    function atobBinary(str) {
+      try {
+        let s = str.replace(/\s/g, '');
+        const pad = (4 - (s.length % 4)) % 4;
+        if (pad) s += '='.repeat(pad);
+        const bin = atob(s);
+        return bin;
+      } catch (e) {
+        // strip invalid
+        let s = str.replace(/[^A-Za-z0-9+/=]/g, '');
+        const pad = (4 - (s.length % 4)) % 4;
+        if (pad) s += '='.repeat(pad);
+        return atob(s);
+      }
+    }
+
+    function xorPass(str, k) {
+      let r = '';
+      for (let i = 0; i < str.length; i++) {
+        r += String.fromCharCode(str.charCodeAt(i) ^ k.charCodeAt(i % k.length));
+      }
+      return r;
+    }
+
+    function rot13(str) {
+      return str.replace(/[a-zA-Z]/g, c => {
+        const base = c <= 'Z' ? 65 : 97;
+        return String.fromCharCode((c.charCodeAt(0) - base + 13) % 26 + base);
+      });
+    }
+
+    // Optional: decodeURIComponent(escape(x)) for final UTF-8
+    function b64decUnicode(str) {
+      try {
+        return decodeURIComponent(escape(atobBinary(str)));
+      } catch (e) {
+        return atobBinary(str);
+      }
+    }
+
+    for (let i = passes - 1; i >= 0; i--) {
+      if (algo === 'xor') {
+        const bin = atobBinary(out);
+        out = xorPass(bin, key + i);
+      } else if (algo === 'rot13') {
+        out = rot13(b64decUnicode(out));
+      } else {
+        out = b64decUnicode(out);
+      }
+    }
+
+    if (!out || out.length < 30) return null;
+    // Prefer printable / HTML-looking result
+    const sample = out.slice(0, 200);
+    if (!/<[a-zA-Z!]|function |var |const |let |\{|<!DOCTYPE/i.test(sample) &&
+        !/[a-zA-Z]{4,}/.test(sample)) {
+      // still accept if mostly printable
+      let printable = 0;
+      for (let i = 0; i < Math.min(out.length, 500); i++) {
+        const c = out.charCodeAt(i);
+        if (c === 9 || c === 10 || c === 13 || (c >= 32 && c < 127)) printable++;
+      }
+      if (printable / Math.min(out.length, 500) < 0.65) return null;
+    }
+    return out;
+  } catch (e) {
+    console.error('AmanVault unpack', e);
+    return null;
+  }
+}
+
+
+
+/* ── Pattern: eval(unescape(...)) + XOR digit-key (HTML Guardian style) ──
+   function f(s){
+     var tmp=s.split("DELIM");
+     s=unescape(tmp[0]);
+     k=unescape(tmp[1]+"SUFFIX");
+     for(...) fromCharCode((parseInt(k.charAt(i%k.length))^s.charCodeAt(i))+-OFFSET)
+   }
+   document.write(f('percent-encoded-payload DELIM keypart'));
+*/
+function unpackEscapeXorEval(src) {
+  try {
+    // Must look like eval(unescape(...)) style (HTML Guardian / similar)
+    if (!/eval\s*\(\s*unescape\s*\(/.test(src)) return null;
+    // fromCharCode / document.write are often %XX-encoded — do NOT require plain text
+
+    // --- Extract ALL eval(unescape('...%...')) blocks ---
+    const escBlocks = [];
+    const blockRe = /eval\s*\(\s*unescape\s*\(\s*['"]((?:%[0-9A-Fa-f]{2})+)['"]\s*\)/g;
+    let bm;
+    while ((bm = blockRe.exec(src)) !== null) {
+      escBlocks.push(bm[1]);
+    }
+
+    // --- Find the concatenated form: unescape('...') + 'PAYLOAD' + unescape('...') ---
+    let arg = null;
+    let m = src.match(
+      /unescape\s*\(\s*['"](?:%[0-9A-Fa-f]{2})+['"]\s*\)\s*\+\s*['"]([\s\S]*?)['"]\s*\+\s*unescape\s*\(/
+    );
+    if (m) arg = m[1];
+
+    // Fallback: last long %XX string in a quote after a +
+    if (!arg || arg.length < 40) {
+      m = src.match(/\+\s*['"]((?:%[0-9A-Fa-f]{2}){40,}[\s\S]*?)['"]\s*\+/);
+      if (m) arg = m[1];
+    }
+    if (!arg || arg.length < 40) return null;
+
+    // --- Decode function definition to get delim / suffix / offset ---
+    let delim = null, suffix = null, offset = 4;
+    for (const block of escBlocks) {
+      try {
+        const fnCode = unescape(block);
+        if (!/split|fromCharCode|charCodeAt/.test(fnCode)) continue;
+        let mm = fnCode.match(/\.split\s*\(\s*["']([^"']+)["']\s*\)/);
+        if (mm) delim = mm[1];
+        mm = fnCode.match(/\[\s*1\s*\]\s*\+\s*["']([^"']+)["']/);
+        if (mm) suffix = mm[1];
+        mm = fnCode.match(/\+\s*-\s*(\d+)|\+\s*\(\s*-(\d+)\s*\)|-\s*(\d+)\s*\)/);
+        if (mm) offset = parseInt(mm[1] || mm[2] || mm[3], 10);
+        if (delim) break;
+      } catch (e) {}
+    }
+    // Fallback: numeric delimiter embedded in payload before key digits
+    if (!delim) {
+      const dm = arg.match(/(\d{6,12})((?:%[0-9A-Fa-f]{2}){4,})$/);
+      if (dm) delim = dm[1];
+    }
+    if (!delim) {
+      // common defaults used by this packer family
+      for (const cand of ['14973578', '12345678', '87654321', '31415926']) {
+        if (arg.indexOf(cand) >= 0) { delim = cand; break; }
+      }
+    }
+    if (!delim) return null;
+    if (!suffix) {
+      // try to find trailing digits after delim in payload
+      const after = arg.split(delim)[1] || '';
+      const sm = after.match(/((?:%[0-9A-Fa-f]{2})+)/);
+      // suffix is appended in code, common: 813794
+      suffix = '813794';
+    }
+
+    function pctDecode(str) {
+      let out = '', i = 0;
+      while (i < str.length) {
+        if (str[i] === '%' && i + 2 < str.length &&
+            /[0-9A-Fa-f]{2}/.test(str.substring(i + 1, i + 3))) {
+          out += String.fromCharCode(parseInt(str.substring(i + 1, i + 3), 16));
+          i += 3;
+        } else {
+          out += str[i];
+          i++;
+        }
+      }
+      return out;
+    }
+
+    const parts = arg.split(delim);
+    if (parts.length < 2) return null;
+
+    const data = pctDecode(parts[0]);
+    const key = pctDecode(parts.slice(1).join(delim) + suffix);
+    if (!data.length || !key.length) return null;
+
+    let out = '';
+    for (let i = 0; i < data.length; i++) {
+      const kc = key.charAt(i % key.length);
+      let kv = parseInt(kc, 10);
+      if (isNaN(kv)) kv = kc.charCodeAt(0);
+      let code = (kv ^ data.charCodeAt(i)) - offset;
+      if (code < 0) code += 256;
+      out += String.fromCharCode(code & 0xFF);
+    }
+
+    if (out.length < 30) return null;
+
+    // Reject if we accidentally returned only the decoder function itself
+    if (/^\s*function\s+\w+\s*\(\s*s\s*\)/.test(out) && out.length < 500) return null;
+    if (/var\s+tmp\s*=\s*s\.split/.test(out) && !/<[a-zA-Z!\/]/.test(out.slice(0, 200))) return null;
+
+    const sample = out.slice(0, 400);
+    let printable = 0;
+    for (let i = 0; i < Math.min(out.length, 500); i++) {
+      const c = out.charCodeAt(i);
+      if (c === 9 || c === 10 || c === 13 || (c >= 32 && c < 127)) printable++;
+    }
+    if (printable / Math.min(out.length, 500) < 0.55) return null;
+
+    return out;
+  } catch (e) {
+    console.error('EscapeXorEval unpack', e);
+    return null;
+  }
+}
+
+
+
+/* ── Pattern: Hex-dash offset (dark-toolkit / php-style packers)
+   const p="49-2e-51-..."; const k=13;
+   p.split('-').map(c => String.fromCharCode(parseInt(c,16)-k)).join('')
+*/
+function unpackHexDash(src) {
+  try {
+    // Match const/var p = "hex-hex-hex..." (single-line or multiline after =)
+    let m = src.match(/(?:const|var|let)\s+p\s*=\s*[\r\n\s]*"([0-9a-fA-F]{1,6}(?:-[0-9a-fA-F]{1,6}){30,})"/);
+    if (!m) m = src.match(/(?:const|var|let)\s+\w+\s*=\s*[\r\n\s]*"([0-9a-fA-F]{1,6}(?:-[0-9a-fA-F]{1,6}){30,})"/);
+    // Fallback: any long dashed hex string in quotes
+    if (!m) m = src.match(/"([0-9a-fA-F]{1,6}(?:-[0-9a-fA-F]{1,6}){40,})"/);
+    if (!m) return null;
+    const payload = m[1];
+
+    let key = 13;
+    const km = src.match(/(?:const|var|let)\s+k\s*=\s*(\d{1,3})\s*;/);
+    if (km) key = parseInt(km[1], 10);
+    else {
+      const km2 = src.match(/parseInt\s*\(\s*\w+\s*,\s*16\s*\)\s*-\s*(\d{1,3})/);
+      if (km2) key = parseInt(km2[1], 10);
+    }
+
+    const parts = payload.split('-');
+    if (parts.length < 30) return null;
+    let out = '';
+    for (let i = 0; i < parts.length; i++) {
+      const part = parts[i];
+      const n = parseInt(part, 16);
+      if (isNaN(n)) continue;
+      // 2-char hex = byte; longer hex = full Unicode codepoint (mathematical bold etc.)
+      if (part.length <= 2) {
+        let code = n - key;
+        if (code < 0) code += 256;
+        out += String.fromCharCode(code & 0xFF);
+      } else {
+        let code = n - key;
+        if (code < 0) code = n;
+        out += String.fromCharCode(code);
+      }
+    }
+    if (out.length < 40) return null;
+    // Sanity: accept HTML structure or mostly printable (incl. Unicode)
+    const sample = out.slice(0, 400);
+    if (/<[a-zA-Z!\/]|function |var |const |\{/.test(sample)) return out;
+    let printable = 0;
+    for (let i = 0; i < Math.min(out.length, 500); i++) {
+      const c = out.charCodeAt(i);
+      if (c === 9 || c === 10 || c === 13 || (c >= 32 && c < 127) || c > 159) printable++;
+    }
+    if (printable / Math.min(out.length, 500) < 0.50) return null;
+    return out;
+  } catch (e) {
+    console.error('HexDash unpack', e);
+    return null;
+  }
+}
+
+/* ── Pattern: ZXH Official — XOR byte array + reverse + atob
+   var key=[191,220,169,93];
+   var data=[0x82,0xe8,...];
+   xor each byte, reverse string, atob → HTML
+*/
+function unpackZXHOfficial(src) {
+  try {
+    // Need a large hex/number array and a small key array
+    if (!/0x[0-9a-fA-F]{2}/.test(src) && !/String\.fromCharCode/.test(src)) return null;
+
+    // Key: short array of 2-16 numbers
+    let key = null;
+    const keyRe = /var\s+(_k\w+|[a-zA-Z_$][\w$]*)\s*=\s*\[(\s*\d{1,3}\s*(?:,\s*\d{1,3}\s*){1,15})\]/g;
+    let km;
+    while ((km = keyRe.exec(src)) !== null) {
+      const nums = km[2].split(',').map(x => parseInt(x.trim(), 10)).filter(n => !isNaN(n));
+      if (nums.length >= 2 && nums.length <= 16 && nums.every(n => n >= 0 && n <= 255)) {
+        key = nums;
+        break;
+      }
+    }
+    if (!key) return null;
+
+    // Data: large array with 0xNN or decimals
+    const dataRe = /var\s+(_d\w+|[a-zA-Z_$][\w$]*)\s*=\s*\[([^\]]{200,})\]/;
+    const dm = src.match(dataRe);
+    if (!dm) return null;
+    const toks = dm[2].match(/0x[0-9a-fA-F]+|\d+/g);
+    if (!toks || toks.length < 50) return null;
+    const data = toks.map(t => parseInt(t, 0));
+
+    // XOR
+    let s = '';
+    for (let i = 0; i < data.length; i++) {
+      s += String.fromCharCode(data[i] ^ key[i % key.length]);
+    }
+    // Reverse
+    s = s.split('').reverse().join('');
+
+    // atob (often base64 of HTML)
+    function tryAtob(str) {
+      try {
+        let t = str.replace(/\s/g, '');
+        const pad = (4 - (t.length % 4)) % 4;
+        if (pad) t += '='.repeat(pad);
+        return atob(t);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    let decoded = tryAtob(s);
+    if (!decoded) {
+      // maybe already plain after xor+reverse
+      if (s.length > 40 && /<[a-zA-Z!\/]/.test(s.slice(0, 200))) return s;
+      return null;
+    }
+
+    // decodeURIComponent(escape(...)) for UTF-8
+    try {
+      decoded = decodeURIComponent(escape(decoded));
+    } catch (e) {}
+
+    if (decoded.length < 40) return null;
+    const sample = decoded.slice(0, 300);
+    if (!/<[a-zA-Z!\/]|function |var |const |\{/.test(sample)) {
+      let printable = 0;
+      for (let i = 0; i < Math.min(decoded.length, 500); i++) {
+        const c = decoded.charCodeAt(i);
+        if (c === 9 || c === 10 || c === 13 || (c >= 32 && c < 127)) printable++;
+      }
+      if (printable / Math.min(decoded.length, 500) < 0.55) return null;
+    }
+    return decoded;
+  } catch (e) {
+    console.error('ZXHOfficial unpack', e);
+    return null;
+  }
+}
+
+
+function unpackOuterHexWrite(src) {
+  const m = src.match(/document\.write\s*\(\s*["']((?:\\x[0-9a-fA-F]{2}){20,})["']\s*\)/);
+  if (!m) return null;
+  try {
+    const unescaped = unescapeHexString(m[1]);
+    if (unescaped && unescaped.length > 50 && (unescaped.includes('<') || unescaped.includes('function'))) {
+      return unescaped;
+    }
+  } catch (e) {}
+  return null;
+}
+
+/* ── Resolve concat of many small string vars ── */
+function resolveConcat(src, expr) {
+  const single = expr.match(/^["'](.*)["']$/s);
+  if (single) return single[1];
+
+  const vars = {};
+  const re = /(?:var\s+)?([a-zA-Z_$][\w$]*)\s*=\s*["']([^"']*)["']/g;
+  let m;
+  while ((m = re.exec(src)) !== null) {
+    vars[m[1]] = m[2];
+  }
+
+  const parts = expr.split(/\s*\+\s*/);
+  let out = '';
+  for (const p of parts) {
+    const clean = p.trim();
+    const lit = clean.match(/^["'](.*)["']$/s);
+    if (lit) {
+      out += lit[1];
+    } else if (vars[clean] !== undefined) {
+      out += vars[clean];
+    } else {
+      const found = src.match(new RegExp('(?:var\\s+)?' + clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*=\\s*["\']([^"\']*)["\']'));
+      if (found) out += found[1];
+    }
+  }
+  return out || null;
+}
+
+/* ── Pattern B: Classic ZHH Hard Encrypter chain ── */
+function unpackZHHChain(src) {
+  let payload = null;
+
+  // atob( VAR.split("").reverse().join("") )
+  const atobRev = src.match(/atob\s*\(\s*([a-zA-Z_$][\w$]*)\s*\.split\s*\(\s*["']{2}\s*\)\s*\.reverse\s*\(\s*\)\s*\.join\s*\(\s*["']{2}\s*\)\s*\)/);
+  if (atobRev) {
+    const varName = atobRev[1];
+    const assignRe = new RegExp('(?:var\\s+)?' + varName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*=\\s*([^;]+);', 'm');
+    const assign = src.match(assignRe);
+    if (assign) {
+      payload = resolveConcat(src, assign[1].trim());
+    }
+  }
+
+  // Fallback: large concat before split/reverse
+  if (!payload) {
+    const big = src.match(/([a-zA-Z_$][\w$]*)\s*=\s*([a-zA-Z_$][\w$]*(?:\s*\+\s*[a-zA-Z_$][\w$]*){5,})\s*;[\s\S]{0,500}?\.split\s*\(\s*["']{2}\s*\)\s*\.reverse/);
+    if (big) {
+      payload = resolveConcat(src, big[2]);
+    }
+  }
+
+  // Fallback: single long string reversed
+  if (!payload) {
+    const m = src.match(/\.split\s*\(\s*["']{2}\s*\)\s*\.reverse\s*\(\s*\)\s*\.join\s*\(\s*["']{2}\s*\)/);
+    if (m) {
+      const before = src.slice(Math.max(0, m.index - 5000), m.index);
+      const lastStr = before.match(/["']([A-Za-z0-9+/=]{80,})["']\s*;?\s*$/);
+      if (lastStr) payload = lastStr[1];
+    }
+  }
+
+  // Aggressive: collect ALL short string vars and concatenate in order of appearance
+  if (!payload || payload.length < 40) {
+    const allStrs = [];
+    const re2 = /(?:var\s+)?[a-zA-Z_$][\w$]*\s*=\s*["']([^"']{8,})["']/g;
+    let m2;
+    while ((m2 = re2.exec(src)) !== null) {
+      allStrs.push(m2[1]);
+    }
+    if (allStrs.length > 10) {
+      const candidate = allStrs.join('');
+      if (candidate.length > 80) payload = candidate;
+    }
+  }
+
+  if (!payload || payload.length < 40) return null;
+
+  try {
+    const reversed = payload.split('').reverse().join('');
+    const b64 = safeAtob(reversed);
+    if (!b64) return null;
+
+    let shifted = '';
+    for (let i = 0; i < b64.length; i++) {
+      shifted += String.fromCharCode(b64.charCodeAt(i) - 35);
+    }
+
+    let result = '';
+    for (let i = 0; i < shifted.length; i += 4) {
+      const chunk = shifted.substr(i, 4);
+      if (chunk.length < 4) break;
+      const code = parseInt(chunk, 16);
+      if (isNaN(code)) continue;
+      result += String.fromCharCode(code);
+    }
+
+    if (result.length > 50 && (result.includes('<') || result.includes('function') || result.includes('document') || result.includes('var '))) {
+      return result;
+    }
+
+    // Try without the -35 shift (rare variants)
+    result = '';
+    for (let i = 0; i < b64.length; i += 4) {
+      const chunk = b64.substr(i, 4);
+      if (chunk.length < 4) break;
+      const code = parseInt(chunk, 16);
+      if (!isNaN(code)) result += String.fromCharCode(code);
+    }
+    if (result.length > 50 && isMostlyPrintable(result)) return result;
+
+  } catch (e) {
+    return null;
+  }
+  return null;
+}
+
+/* ── Pattern C: Simple / nested atob ── */
+function unpackSimpleAtob(src) {
+  const m = src.match(/atob\s*\(\s*["']([A-Za-z0-9+/=]{100,})["']\s*\)/);
+  if (m) {
+    const decoded = safeAtob(m[1]);
+    if (decoded && isMostlyPrintable(decoded)) return decoded;
+  }
+  const m2 = src.match(/atob\s*\(\s*([a-zA-Z_$][\w$]*)\s*\)/);
+  if (m2) {
+    const v = m2[1];
+    const assign = src.match(new RegExp('(?:var\\s+)?' + v + '\\s*=\\s*["\']([A-Za-z0-9+/=]{80,})["\']'));
+    if (assign) {
+      const decoded = safeAtob(assign[1]);
+      if (decoded && isMostlyPrintable(decoded)) return decoded;
+    }
+  }
+  return null;
+}
+
+/* ── Pattern D: fromCharCode array ── */
+function unpackFromCharCodeArray(src) {
+  const m = src.match(/\[((?:\d+\s*,\s*){20,}\d+)\]/);
+  if (!m) return null;
+  try {
+    const nums = m[1].split(',').map(x => parseInt(x.trim(), 10)).filter(n => !isNaN(n));
+    if (nums.length < 20) return null;
+    let s = '';
+    for (const n of nums) s += String.fromCharCode(n);
+    if (isMostlyPrintable(s) && (s.includes('<') || s.includes('function') || s.includes('var '))) return s;
+    s = '';
+    for (let i = nums.length - 1; i >= 0; i--) s += String.fromCharCode(nums[i]);
+    if (isMostlyPrintable(s)) return s;
+  } catch (e) {}
+  return null;
+}
+
+/* ── Pattern E: ZHH fixed-key (73) ── */
+function unpackZHHFixedKey(src) {
+  const hexMatch = src.match(/(?:var\s+)?P\s*=\s*["']([0-9a-fA-F]{100,})["']/);
+  if (!hexMatch) return null;
+  try {
+    let b64 = '';
+    const hex = hexMatch[1];
+    for (let i = 0; i < hex.length; i += 2) {
+      b64 += String.fromCharCode(parseInt(hex.substr(i, 2), 16));
+    }
+    const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    const key = 73;
+    const out = new Uint8Array(bytes.length);
+    for (let k = 0; k < bytes.length; k++) {
+      out[k] = (bytes[k] - (key + (k % 7)) + 512) & 0xff;
+    }
+    const result = new TextDecoder().decode(out);
+    if (result.length > 30 && isMostlyPrintable(result)) return result;
+  } catch (e) {}
+  return null;
+}
+
+/* ── Pattern F: unescape ── */
+function unpackUnescape(src) {
+  const m = src.match(/(?:document\.write|eval)\s*\(\s*unescape\s*\(\s*["']([^"']{50,})["']\s*\)\s*\)/);
+  if (m) {
+    try {
+      const d = unescape(m[1]);
+      if (d && d.length > 40) return d;
+    } catch (e) {}
+  }
+  return null;
+}
+
+/* ── Pattern: phpKobo / nested Function constructor (best-effort)
+   Commercial HTML obfuscator — full static reverse is not always possible.
+   We detect it and try a safe iframe capture of document.write / innerHTML.
+*/
+function isPhpKobo(src) {
+  return /phpkobo\.com\/html-obfuscator/i.test(src)
+    || /Obfuscated By FTGM/i.test(src)
+    || (/;Function\s*\(\s*['"]/.test(src) && /_WZWjLh7l2|_L55c0Y|_M6i90P9/.test(src))
+    || (/;Function\s*\(\s*['"]/.test(src) && src.length > 15000 && /constructor/.test(src));
+}
+
+/* Run obfuscated HTML in a hidden iframe and capture the deobfuscated DOM.
+   Works for phpKobo / FTGM / similar nested-Function packers that rewrite the page. */
+async function unpackPhpKoboAsync(src) {
+  if (!isPhpKobo(src)) return null;
+  try {
+    return await new Promise((resolve) => {
+      let done = false;
+      const finish = (val) => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        try { iframe.remove(); } catch (e) {}
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        resolve(val);
+      };
+
+      const iframe = document.createElement('iframe');
+      iframe.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:800px;height:600px;opacity:0;pointer-events:none;border:0';
+      // same-origin so we can read the resulting DOM after the packer runs
+      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+      document.body.appendChild(iframe);
+
+      // Ensure a full document so the packer can document.open/write
+      let html = src;
+      if (!/^\s*<!DOCTYPE/i.test(html) && !/^\s*<html/i.test(html)) {
+        html = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>' + html + '</body></html>';
+      }
+
+      const blob = new Blob([html], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+
+      const timer = setTimeout(() => {
+        tryRead(true);
+      }, 5000);
+
+      function looksClean(text) {
+        if (!text || text.length < 80) return false;
+        // still packed?
+        if (/;Function\s*\(\s*['"]/.test(text) && /_WZWjLh7l2|_L55c0Y/.test(text)) return false;
+        if (/Obfuscated By FTGM/i.test(text) && text.length > 30000) return false;
+        return /<[a-zA-Z!\/]/.test(text.slice(0, 800));
+      }
+
+      function tryRead(isFinal) {
+        try {
+          const idoc = iframe.contentDocument;
+          if (!idoc) { if (isFinal) finish(null); return; }
+          let out = idoc.documentElement ? idoc.documentElement.outerHTML : '';
+          if (out && !/^<!DOCTYPE/i.test(out)) out = '<!DOCTYPE html>\n' + out;
+          // Prefer body content if head still looks empty/minimal but body is rich
+          if (looksClean(out)) {
+            finish(out);
+            return;
+          }
+          const body = idoc.body ? idoc.body.innerHTML : '';
+          if (isFinal) {
+            if (looksClean(out)) finish(out);
+            else if (body && body.length > 100 && !/;Function\s*\(/.test(body)) {
+              finish('<!DOCTYPE html>\n<html><head><meta charset="UTF-8"></head><body>' + body + '</body></html>');
+            } else finish(null);
+          }
+        } catch (e) {
+          if (isFinal) finish(null);
+        }
+      }
+
+      iframe.onload = () => {
+        // Packer usually finishes quickly after load
+        setTimeout(() => tryRead(false), 400);
+        setTimeout(() => tryRead(false), 1200);
+        setTimeout(() => tryRead(true), 2800);
+      };
+
+      try {
+        iframe.src = url;
+      } catch (e) {
+        finish(null);
+      }
+    });
+  } catch (e) {
+    console.error('phpKobo/FTGM unpack', e);
+    return null;
+  }
+}
+
+function stripProtections(html) {
+  if (!html) return html;
+  let s = html;
+  s = s.replace(/<script[^>]*>[\s\S]*?(?:Dev tools Blocked|console\.clear|devtools|firebug|_commandLineAPI|debugger;|Anti-Proxy|contextmenu|selectstart|keydown.*F12|Ctrl\+U|Ctrl\+Shift)[\s\S]*?<\/script>/gi, '');
+  s = s.replace(/<script[^>]*>[\s\S]*?Object\.defineProperty\s*\(\s*(?:window|document)\s*,\s*['"]console['"][\s\S]*?<\/script>/gi, '');
+  s = s.replace(/<script[^>]*>[\s\S]*?setInterval\s*\(\s*function\s*\(\)\s*\{[\s\S]*?console\.(?:log|clear)[\s\S]*?<\/script>/gi, '');
+  s = s.replace(/oncontextmenu\s*=\s*["']return\s+false["']/gi, '');
+  s = s.replace(/onselectstart\s*=\s*["']return\s+false["']/gi, '');
+  s = s.replace(/onkeydown\s*=\s*["'][^"']*["']/gi, '');
+  s = s.replace(/<!--\[PROTECTED:[^\]]+\]-->/g, '');
+  s = s.replace(/<script[^>]*>\s*<\/script>/gi, '');
+  return s.trim();
+}
+
+function beautifyHTML(html) {
+  if (!html || html.length > 800000) return html;
+  try {
+    let out = '';
+    let indent = 0;
+    const tokens = html.replace(/(>)(<)(\/*)/g, '$1\n$2$3').split('\n');
+    for (let line of tokens) {
+      line = line.trim();
+      if (!line) continue;
+      if (line.match(/^<\/\w/)) indent = Math.max(0, indent - 1);
+      out += '  '.repeat(indent) + line + '\n';
+      if (line.match(/^<\w[^>]*[^\/]>$/) && !line.match(/^<(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)/i)) {
+        indent++;
+      }
+    }
+    return out.trim();
+  } catch (e) {
+    return html;
+  }
+}
+
+async function runDecode() {
+  if (processing) return;
+  const src = input.value;
+  if (!src || !src.trim()) {
+    toast('Paste or upload code first', 'err');
+    return;
+  }
+
+  processing = true;
+  $('btnDecode').disabled = true;
+  currentOut.original = src;
+  currentOut.log = [];
+  const patterns = [];
+  let result = src;
+
+  const log = (msg) => {
+    currentOut.log.push('[' + new Date().toLocaleTimeString() + '] ' + msg);
+  };
+
+  try {
+    setProgress(5, 'Analyzing structure…');
+    log('Input size: ' + src.length + ' chars');
+    let unpacked = null;
+
+    // Safe wrapper so one bad unpacker never kills the whole pipeline
+    const tryUnpack = (fn, label) => {
+      try {
+        const out = fn(result);
+        if (out && typeof out === 'string' && out.length > 20 && out !== result) {
+          result = out;
+          patterns.push(label);
+          log('✓ ' + label + ' → ' + out.length + ' chars');
+          return true;
+        }
+      } catch (e) {
+        log('⚠ ' + label + ' skipped: ' + (e.message || e));
+        console.error(label, e);
+      }
+      return false;
+    };
+
+    // EARLY: eval(unescape)+XOR (must run before generic percent-unescape)
+    setProgress(6, 'Checking eval(unescape) XOR wrapper…');
+    tryUnpack(unpackEscapeXorEval, 'eval(unescape) XOR (digit-key)');
+
+    // Hex-dash offset packer (dark-toolkit / obfuscated-page style)
+    setProgress(7, 'Checking hex-dash offset packer…');
+    tryUnpack(unpackHexDash, 'Hex-Dash Offset');
+
+    // phpKobo / FTGM nested Function packer (iframe DOM capture)
+    setProgress(7.2, 'Checking phpKobo / FTGM packer…');
+    if (isPhpKobo(result)) {
+      try {
+        const pk = await unpackPhpKoboAsync(result);
+        if (pk && typeof pk === 'string' && pk.length > 80) {
+          result = pk;
+          patterns.push('FTGM/phpKobo (captured)');
+          log('✓ FTGM/phpKobo deobfuscated via runtime capture → ' + pk.length + ' chars');
+        } else {
+          patterns.push('FTGM/phpKobo (detected — capture failed)');
+          log('⚠ FTGM/phpKobo detected but iframe capture returned empty. Try again or use offline tools.');
+        }
+      } catch (e) {
+        patterns.push('FTGM/phpKobo (detected — error)');
+        log('⚠ FTGM/phpKobo capture error: ' + (e.message || e));
+      }
+    }
+
+    // ZXH Official XOR array + reverse + atob
+    setProgress(7.5, 'Checking ZXH Official XOR array…');
+    tryUnpack(unpackZXHOfficial, 'ZXH Official (XOR+reverse+atob)');
+
+    // Pass 0: ZHH Encryptor self-decoding shell
+    setProgress(8, 'Checking self-decoding shell…');
+    if (result.includes('PAYLOAD_B64') && result.includes('META=')) {
+      try {
+        unpacked = await unpackSelfDecodingShellAsync(result);
+        if (unpacked && typeof unpacked === 'string' && unpacked.length > 20) {
+          result = unpacked;
+          patterns.push('ZHH Encryptor Shell');
+          log('✓ Unpacked self-decoding shell → ' + unpacked.length + ' chars');
+        }
+      } catch (e) {
+        log('⚠ Shell unpack skipped: ' + (e.message || e));
+      }
+    }
+
+    // Pass 0.5: RAHUL Toolkit (array hex → reverse → XOR → fromCharCode)
+    setProgress(10, 'Checking RAHUL Toolkit / array-hex XOR…');
+    tryUnpack(unpackRahulToolkit, 'RAHUL Toolkit (hex-array XOR)');
+
+    // Pass 0.6: AMAN-CODE-VAULT multi-pass XOR/Base64
+    setProgress(11, 'Checking AMAN-CODE-VAULT multi-pass…');
+    tryUnpack(unpackAmanVault, 'AMAN-CODE-VAULT (XOR+Base64)');
+
+    // Pass 1: Outer hex document.write
+    setProgress(12, 'Checking outer hex-escape wrapper…');
+    tryUnpack(unpackOuterHexWrite, 'Outer Hex document.write');
+
+    // Pass 2: ZHH Hard Encrypter chain (main)
+    setProgress(28, 'Detecting ZHH reverse→atob→-35→hex chain…');
+    tryUnpack(unpackZHHChain, 'ZHH Hard Encrypter');
+
+    // Pass 3: Fixed-key ZHH
+    setProgress(42, 'Checking ZHH fixed-key (73)…');
+    tryUnpack(unpackZHHFixedKey, 'ZHH Fixed-Key (73)');
+
+    // Pass 4: Nested atob
+    setProgress(55, 'Trying nested Base64…');
+    for (let i = 0; i < 5; i++) {
+      if (!tryUnpack(unpackSimpleAtob, i === 0 ? 'Base64' : 'Base64 (nested)')) break;
+    }
+
+    if (/^[A-Za-z0-9+/=\s]{100,}$/.test(result.trim())) {
+      try {
+        const d = safeAtob(result.replace(/\s/g, ''));
+        if (d && isMostlyPrintable(d)) {
+          result = d;
+          patterns.push('Raw Base64');
+          log('✓ Raw Base64 payload');
+        }
+      } catch (e) {}
+    }
+
+    // Pass 5: fromCharCode
+    setProgress(65, 'Checking String.fromCharCode arrays…');
+    tryUnpack(unpackFromCharCodeArray, 'fromCharCode Array');
+
+    // Pass 6: unescape / URI / entities
+    setProgress(72, 'Checking unescape / URI / entities…');
+    tryUnpack(unpackUnescape, 'unescape()');
+
+    for (let i = 0; i < 3; i++) {
+      let changed = false;
+      try {
+        let d = tryURIDecode(result);
+        if (d) { result = d; patterns.push('URL Decode'); changed = true; log('✓ URL decode'); }
+        d = tryHTMLEntities(result);
+        if (d) { result = d; patterns.push('HTML Entities'); changed = true; log('✓ HTML entities'); }
+        const ue = unescapeHexString(result);
+        if (ue !== result && isMostlyPrintable(ue)) {
+          result = ue;
+          patterns.push('JS Escapes');
+          changed = true;
+          log('✓ JS escape sequences');
+        }
+      } catch (e) {}
+      if (!changed) break;
+    }
+
+    // Pass 7: Second chance ZHH chain
+    setProgress(82, 'Second-pass ZHH chain…');
+    if (result.includes('split("")') && result.includes('reverse') && result.includes('atob') && (result.includes('-35') || result.includes('- 35'))) {
+      tryUnpack(unpackZHHChain, 'ZHH Hard Encrypter (pass 2)');
+    }
+    tryUnpack(unpackOuterHexWrite, 'Outer Hex (nested)');
+
+    setProgress(90, 'Cleaning & formatting…');
+
+    let clean = result;
+    if ($('optStrip').checked) {
+      const before = clean.length;
+      clean = stripProtections(result);
+      if (clean.length !== before) {
+        patterns.push('Protections Stripped');
+        log('✓ Removed anti-devtools / console / context-menu blockers');
+      }
+    }
+
+    if ($('optBeautify').checked && (clean.includes('<html') || clean.includes('<!DOCTYPE') || clean.includes('<body') || clean.includes('<div'))) {
+      clean = beautifyHTML(clean);
+      log('✓ HTML beautified');
+    }
+
+    if (/password|pwd|USE_PWD\s*=\s*true|prompt\s*\(\s*['"]pass/i.test(src) && !patterns.some(p => p.includes('ZHH'))) {
+      patterns.push('Password Lock (detected)');
+      log('⚠ Password-related code detected');
+    }
+
+    currentOut.decoded = result;
+    currentOut.clean = clean;
+    currentOut.log.push('── Done ──');
+    currentOut.log.push('Final size: ' + result.length + ' chars');
+
+    setProgress(100, 'Complete');
+    updateStats(patterns.length ? 'Decoded' : 'No layers', patterns, src.length, clean.length);
+    showOutput();
+    activeTab = 'clean';
+    switchTab('clean');
+
+    if (patterns.length) {
+      toast('Decoded ' + patterns.length + ' layer(s) successfully');
+    } else {
+      // Still show input so user can inspect — not a hard failure
+      toast('No matching packer found — showing original source', 'err');
+      currentOut.decoded = src;
+      currentOut.clean = src;
+      showOutput();
+      updateStats('No layers', [], src.length, src.length);
+    }
+  } catch (err) {
+    log('ERROR: ' + err.message);
+    updateStats('Error', patterns, src.length, null);
+    toast('Decode error: ' + err.message, 'err');
+    console.error(err);
+  } finally {
+    processing = false;
+    $('btnDecode').disabled = false;
+    hideProgress();
+  }
+}
+
+let pwdResolver = null;
+function askPassword() {
+  return new Promise(resolve => {
+    pwdResolver = resolve;
+    $('pwdModal').classList.add('show');
+    $('pwdInput').value = '';
+    $('pwdInput').focus();
+  });
+}
+function closePwd(ok) {
+  $('pwdModal').classList.remove('show');
+  if (pwdResolver) pwdResolver(ok ? $('pwdInput').value : null);
+  pwdResolver = null;
+}
+
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    e.preventDefault();
+    runDecode();
+  }
+});
+
+updateStats('Ready', [], 0, null);
+</script>
+</body>
+</html>

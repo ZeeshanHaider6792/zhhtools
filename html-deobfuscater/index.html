@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Base64 HTML Decoder — Decode Base64 to HTML Online | ZHHTools</title>
+  <meta name="description" content="Free online Base64 HTML decoder and HTML deobfuscator. Decode Base64 to readable HTML with full UTF-8 support, formatting and a sandboxed preview — all in your browser." />
+  <meta name="author" content="Zeeshan Haider" />
+  <link rel="canonical" href="/zhh/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZHHTools" />
+  <meta property="og:title" content="ZHH Base64 HTML Decoder — Decode Base64 to HTML" />
+  <meta property="og:description" content="Paste Base64-encoded HTML and decode it instantly. UTF-8 safe, sandboxed preview, 100% client-side." />
+  <meta property="og:url" content="/zhh/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZHH Base64 HTML Decoder" />
+  <meta name="twitter:description" content="Decode Base64-encoded HTML in your browser. Nothing is uploaded." />
+
+  <link rel="stylesheet" href="./style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ZHH Base64 HTML Decoder",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any (web browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Zeeshan Haider" },
+    "publisher": { "@type": "Organization", "name": "ZHHTools" },
+    "description": "Online Base64 HTML decoder and HTML deobfuscator with UTF-8 support and a sandboxed preview. Runs entirely in the browser."
+  }
+  </script>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/html-deobfuscater.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/html-deobfuscater.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/html-deobfuscater.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to the decoder</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="ZHHTools home">
+        <span class="brand-mark" aria-hidden="true">ZHH</span>
+        <span class="brand-text">
+          <span class="brand-name">ZHHTools</span>
+          <span class="brand-sub">Base64 HTML Decoder · by Zeeshan Haider</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <a href="#top">Home</a>
+        <a href="#workspace">Decoder</a>
+        <a href="#preview-section">Preview</a>
+        <a href="#about">About</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="theme-toggle" role="group" aria-label="Color theme">
+          <button type="button" data-theme="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme="system" aria-pressed="true">System</button>
+        </div>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero">
+      <span class="pill">100% client-side · nothing is uploaded</span>
+      <h1>Decode Base64 HTML Instantly</h1>
+      <p>
+        Paste Base64-encoded markup and turn it back into normal, readable HTML.
+        Full UTF-8 support, a lightweight formatter, and a sandboxed preview — everything runs
+        locally in your browser. Base64 is an encoding format, not encryption.
+      </p>
+      <p class="privacy-line">Your code stays in your browser. Nothing is uploaded.</p>
+    </section>
+
+    <section class="wrap" id="workspace" aria-label="Base64 decoder workspace">
+      <div class="workspace">
+        <!-- Left panel -->
+        <section class="card" id="input-card" aria-labelledby="input-title">
+          <div class="card-head">
+            <h2 class="card-title" id="input-title">Base64 Input</h2>
+            <div class="card-tools">
+              <button class="btn btn-sm" id="btn-paste" type="button">Paste</button>
+              <button class="btn btn-sm" id="btn-sample" type="button">Sample</button>
+              <button class="btn btn-sm" id="btn-import" type="button">Import file</button>
+              <button class="btn btn-sm" id="btn-clear-input" type="button">Clear</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <label class="sr-only" for="b64-input">Base64 encoded HTML input</label>
+            <textarea
+              class="code" id="b64-input" spellcheck="false" autocomplete="off"
+              aria-describedby="in-count"
+              placeholder="PGRpdj48aDE+SGVsbG8gV29ybGQ8L2gxPjxwPkJhc2U2NCBpcyBlbmNvZGluZywgbm90IGVuY3J5cHRpb24uPC9wPjwvZGl2Pg=="></textarea>
+            <input type="file" id="file-input" class="sr-only" accept=".txt,.html,.htm,.base64,.b64,text/plain,text/html" />
+          </div>
+          <div class="card-foot">
+            <span id="in-count" aria-live="off">0 characters · 0 tokens</span>
+            <span style="margin-left:auto">Tip: drop a .txt, .html or .base64 file here</span>
+          </div>
+        </section>
+
+        <!-- Right panel -->
+        <section class="card" aria-labelledby="output-title">
+          <div class="card-head">
+            <h2 class="card-title" id="output-title">Decoded HTML</h2>
+            <div class="card-tools">
+              <button class="btn btn-sm" id="btn-copy" type="button">Copy</button>
+              <button class="btn btn-sm" id="btn-download" type="button">Download</button>
+              <button class="btn btn-sm" id="btn-save-html" type="button">Save as .html</button>
+              <button class="btn btn-sm" id="btn-select" type="button">Select all</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <pre class="code-out" id="html-output" tabindex="0" role="region" aria-label="Decoded HTML output"><span class="placeholder">Decoded HTML will appear here.</span></pre>
+          </div>
+          <div class="card-foot">
+            <span id="out-count">0 characters · 0 lines</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Center action area -->
+      <div class="actions" role="group" aria-label="Primary decoder actions">
+        <button class="btn btn-primary btn-lg" id="btn-decode" type="button">Decode HTML</button>
+        <button class="btn btn-lg" id="btn-auto" type="button">Auto Detect &amp; Decode</button>
+        <button class="btn btn-lg" id="btn-zhh" type="button">Decrypt ZHH Page</button>
+        <button class="btn btn-lg btn-ghost" id="btn-clear-all" type="button">Clear All</button>
+      </div>
+
+      <p id="status" class="alert" role="status" aria-live="polite"></p>
+      <p id="live-region" class="sr-only" role="status" aria-live="polite"></p>
+
+      <!-- Extra tools -->
+      <div class="toolbar" aria-label="Extra tools">
+        <span class="group-label">Tools</span>
+        <button class="btn btn-sm" id="btn-b64-to-html" type="button">Base64 → HTML</button>
+        <button class="btn btn-sm" id="btn-encode" type="button">HTML → Base64</button>
+        <button class="btn btn-sm" id="btn-format" type="button">Format HTML</button>
+        <button class="btn btn-sm" id="btn-minify" type="button">Minify HTML</button>
+        <button class="btn btn-sm" id="btn-copy-2" type="button">Copy</button>
+        <button class="btn btn-sm" id="btn-import-2" type="button">Import File</button>
+        <button class="btn btn-sm" id="btn-export" type="button">Export Result</button>
+        <button class="btn btn-sm" id="btn-count" type="button">Character Count</button>
+      </div>
+    </section>
+
+    <!-- Preview -->
+    <section class="wrap" id="preview-section" style="margin-top:18px">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">HTML Preview</h2>
+          <div class="card-tools">
+            <button class="btn btn-sm btn-primary" id="btn-preview" type="button">Preview</button>
+            <button class="btn btn-sm" id="btn-refresh" type="button">Refresh Preview</button>
+            <button class="btn btn-sm" id="btn-hide-preview" type="button">Hide Preview</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="note">
+            The preview renders inside a sandboxed iframe that is isolated from this page.
+            Decoded HTML is untrusted: it can contain scripts, trackers or requests to external
+            resources. Only preview code you understand.
+          </p>
+          <div id="preview-wrap" hidden>
+            <iframe
+              id="preview-frame" class="preview-frame" title="Sandboxed preview of the decoded HTML"
+              sandbox="allow-scripts" referrerpolicy="no-referrer" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Info cards -->
+    <section class="wrap info-grid" id="privacy">
+      <article class="card info-card">
+        <div class="badge-dot" aria-hidden="true">✓</div>
+        <h3>100% Client-Side</h3>
+        <p>Your code is processed locally in your browser. No server upload is required, and there are no analytics or external code-processing APIs.</p>
+      </article>
+      <article class="card info-card">
+        <div class="badge-dot" aria-hidden="true">語</div>
+        <h3>Full UTF-8 Support</h3>
+        <p>Decoding uses TextDecoder, so English, Urdu, Arabic, Hindi, emoji and every other Unicode character survive the round trip intact.</p>
+      </article>
+      <article class="card info-card">
+        <div class="badge-dot" aria-hidden="true">⛨</div>
+        <h3>Isolated Preview</h3>
+        <p>Decoded markup is never injected into this page's DOM. Previews run in a sandboxed iframe that cannot reach the parent application.</p>
+      </article>
+    </section>
+
+    <section class="wrap prose" id="about">
+      <h2>About the ZHH Base64 HTML Decoder</h2>
+      <p>
+        ZHH Base64 HTML Decoder is a free online Base64 decoder and HTML deobfuscator for developers.
+        Paste an encoded string, decode Base64 HTML back to source, then format, minify, preview,
+        copy or download it. It also encodes HTML back to Base64 with correct UTF-8 handling.
+      </p>
+      <h3>Base64 is encoding, not encryption</h3>
+      <p>
+        Anyone can decode Base64 — it provides no confidentiality or security whatsoever. It exists to
+        represent binary or text data safely in text-only contexts, not to protect it.
+      </p>
+      <h3>About the formatter</h3>
+      <p>
+        The built-in formatter applies straightforward indentation rules and leaves script, style,
+        pre and textarea blocks untouched. It is a readability helper, not a full production-grade
+        HTML parser, so unusual or malformed markup may not be reflowed perfectly.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div style="font-weight:800">ZHHTools</div>
+        <div class="copy">Built by Zeeshan Haider (Dev)</div>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#top">Home</a>
+        <a href="#top">ZHHTools</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <script src="./script.js"></script>
+</body>
+</html>

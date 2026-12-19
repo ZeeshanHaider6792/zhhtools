@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Classic Speed Test — ZHH Typing Studio</title>
+  <link rel="stylesheet" href="../shared/theme.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 76px 16px 28px;
+    }
+
+    .classic-wrap {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Adaptive Performance Header Bar */
+    .telemetry-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-radius: 24px;
+    }
+
+    .tele-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tele-metric {
+      display: flex;
+      flex-direction: column;
+      min-width: 68px;
+    }
+    .tele-val {
+      font-size: 1.45rem;
+      font-weight: 850;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+    .tele-val.accent { color: var(--accent); }
+    .tele-val.timer { color: var(--warning); }
+    .tele-lbl {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .dur-switcher {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--surface-muted);
+      padding: 5px;
+      border-radius: 999px;
+      box-shadow: var(--clay-inset);
+    }
+    .dur-chip {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+    .dur-chip.active {
+      background: var(--accent-grad);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(91, 108, 255, 0.35);
+    }
+
+    /* Progress Bar */
+    .time-progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      box-shadow: var(--clay-inset);
+      overflow: hidden;
+    }
+    .time-progress-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--accent-grad);
+      border-radius: 999px;
+      transition: width 0.25s linear;
+    }
+
+    /* Crisp Distraction-Free Typing Surface */
+    .typing-surface {
+      position: relative;
+      padding: 28px 28px;
+      border-radius: 28px;
+      cursor: text;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .text-viewport {
+      position: relative;
+      height: 152px; /* ~3.5 clean lines */
+      overflow: hidden;
+      mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 84%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 84%, transparent 100%);
+    }
+
+    .text-stream {
+      position: relative;
+      font-family: var(--font-mono);
+      font-size: clamp(1.12rem, 2.6vw, 1.48rem);
+      line-height: 2.05;
+      letter-spacing: 0.015em;
+      color: var(--text-muted);
+      user-select: none;
+      transition: transform 0.22s var(--ease-spring);
+      word-break: break-word;
+    }
+
+    .text-stream span.ch {
+      position: relative;
+      transition: color 0.08s ease;
+    }
+    .text-stream span.ch.correct {
+      color: var(--text-primary);
+    }
+    .text-stream span.ch.wrong {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-radius: 4px;
+    }
+
+    /* Smooth Floating Caret */
+    .live-caret {
+      position: absolute;
+      width: 3px;
+      height: 1.55em;
+      background: var(--accent);
+      border-radius: 4px;
+      box-shadow: 0 0 12px var(--accent);
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      transition: left 0.075s ease-out, top 0.14s ease-out;
+      animation: caretBlink 1s infinite ease-in-out;
+    }
+    .live-caret.typing {
+      animation: none;
+      opacity: 1;
+    }
+    @keyframes caretBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.22; }
+    }
+
+    .focus-prompt {
+      position: absolute;
+      inset: 0;
+      background: var(--glass-bg);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      border-radius: 28px;
+    }
+    .focus-prompt.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .bottom-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pb-strip {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .pb-strip strong { color: var(--accent); }
+
+    @media (max-width: 580px) {
+      .typing-surface { padding: 18px 16px; min-height: 180px; }
+      .text-viewport { height: 136px; }
+      .telemetry-bar { padding: 12px 14px; }
+      .tele-val { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-transition-cover active" id="pageCover"></div>
+
+  <a class="utility-brand" href="../index.html" id="brandHome">
+    <span class="brand-dot">Z</span>
+    <span>Classic Test</span>
+  </a>
+  <div class="utility-bar">
+    <button class="icon-btn" data-sound-toggle aria-label="Toggle Sound"></button>
+    <button class="icon-btn" id="btnRestartTop" title="New Passage" aria-label="New Passage">
+      <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+    </button>
+    <a class="icon-btn" href="../index.html" id="homeIconBtn" title="Home" aria-label="Home">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+    </a>
+  </div>
+
+  <main class="classic-wrap step-enter">
+    <div class="clay-card telemetry-bar">
+      <div class="tele-group">
+        <div class="tele-metric">
+          <div class="tele-val timer" id="liveTimer">60s</div>
+          <div class="tele-lbl">Time Left</div>
+        </div>
+        <div class="tele-metric">
+          <div class="tele-val accent" id="liveWpm">0</div>
+          <div class="tele-lbl">Net WPM</div>
+        </div>
+        <div class="tele-metric">
+          <div class="tele-val" id="liveAcc">100%</div>
+          <div class="tele-lbl">Accuracy</div>
+        </div>
+        <div class="tele-metric">
+          <div class="tele-val" id="liveCombo">0</div>
+          <div class="tele-lbl">Streak</div>
+        </div>
+      </div>
+
+      <div class="dur-switcher" id="durSwitcher" aria-label="Switch duration">
+        <button class="dur-chip" data-sec="30">30s</button>
+        <button class="dur-chip" data-sec="60">1m</button>
+        <button class="dur-chip" data-sec="120">2m</button>
+        <button class="dur-chip" data-sec="300">5m</button>
+      </div>
+    </div>
+
+    <div class="time-progress-track">
+      <div class="time-progress-fill" id="timeBar"></div>
+    </div>
+
+    <div class="clay-card typing-surface" id="typingSurface">
+      <div class="text-viewport" id="textViewport">
+        <div class="text-stream" id="textStream"></div>
+      </div>
+      <div class="focus-prompt" id="focusPrompt">Tap here to resume typing</div>
+      <input
+        id="classicInput"
+        class="hidden-type-input"
+        type="text"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-label="Typing speed test input"
+      />
+    </div>
+
+    <div class="bottom-controls">
+      <div class="pb-strip" id="pbStrip">Personal Best: <strong>—</strong></div>
+      <div style="display:flex;gap:10px;">
+        <button class="clay-pill" id="btnNewText">↻ Restart Test</button>
+        <button class="clay-pill" id="btnTryGame">🎮 Try Random Game</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pro Result Modal -->
+  <div class="result-overlay" id="resultOverlay">
+    <div class="clay-card result-card">
+      <div class="rank-header">
+        <div class="rank-badge" id="resRankBadge">● Rookie</div>
+        <div class="record-pill" id="resRecordPill" style="display:none;">★ NEW RECORD</div>
+      </div>
+      <h2 class="result-title">Test Complete</h2>
+      <p class="result-sub" id="resSub">Here is your full classic typing breakdown.</p>
+
+      <div class="stats-grid four-col">
+        <div class="stat-tile">
+          <div class="stat-val accent" id="resWpm">0</div>
+          <div class="stat-lbl">Net WPM</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-val success" id="resAcc">100%</div>
+          <div class="stat-lbl">Accuracy</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-val" id="resRaw">0</div>
+          <div class="stat-lbl">Raw WPM</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-val" id="resCombo">0</div>
+          <div class="stat-lbl">Max Streak</div>
+        </div>
+      </div>
+
+      <div class="weak-keys-box">
+        <div class="weak-keys-title">
+          <span>Weak Keys Analyzer</span>
+          <span style="font-weight:600;opacity:0.75;">Top 3 Most-Missed Keys</span>
+        </div>
+        <div class="weak-keys-list" id="weakKeysList"></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="clay-btn-primary" id="btnResultAgain">Test Again</button>
+        <button class="clay-pill" id="btnResultGame">Play Random Game</button>
+        <a class="clay-pill" href="../index.html" id="btnResultHome">Main Menu</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/sound.js"></script>
+  <script src="../shared/words.js"></script>
+  <script>
+    (function () {
+      ZHH_DATA.initTheme();
+      ZHH_SOUND.bindToggles();
+
+      const pageCover = document.getElementById("pageCover");
+      requestAnimationFrame(() => setTimeout(() => pageCover.classList.remove("active"), 40));
+
+      function go(url) {
+        ZHH_SOUND.clayPop();
+        pageCover.classList.add("active");
+        setTimeout(() => { window.location.href = url; }, 280);
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      let duration = parseInt(params.get("duration") || "60", 10);
+      if (![30, 60, 120, 300].includes(duration)) duration = 60;
+
+      const textStream = document.getElementById("textStream");
+      const textViewport = document.getElementById("textViewport");
+      const typingSurface = document.getElementById("typingSurface");
+      const classicInput = document.getElementById("classicInput");
+      const focusPrompt = document.getElementById("focusPrompt");
+      const liveTimer = document.getElementById("liveTimer");
+      const liveWpm = document.getElementById("liveWpm");
+      const liveAcc = document.getElementById("liveAcc");
+      const liveCombo = document.getElementById("liveCombo");
+      const timeBar = document.getElementById("timeBar");
+      const pbStrip = document.getElementById("pbStrip");
+      const resultOverlay = document.getElementById("resultOverlay");
+
+      let text = "";
+      let spans = [];
+      let caretEl = null;
+      let cursor = 0;
+      let started = false;
+      let finished = false;
+      let timeLeft = duration;
+      let timerInterval = null;
+      let startTs = null;
+      let correctChars = 0;
+      let totalTyped = 0;
+      let combo = 0;
+      let maxCombo = 0;
+      let missMap = {};
+      let caretIdleTimer = null;
+
+      function updatePBDisplay() {
+        const pb = ZHH_DATA.getPB("classic_" + duration);
+        pbStrip.innerHTML = pb
+          ? `Personal Best (${duration}s): <strong>${pb.wpm} WPM</strong> (${pb.acc}% acc)`
+          : `Personal Best (${duration}s): <strong>No record yet</strong>`;
+      }
+
+      function syncDurChips() {
+        document.querySelectorAll(".dur-chip").forEach((b) => {
+          b.classList.toggle("active", parseInt(b.dataset.sec, 10) === duration);
+        });
+      }
+
+      function positionCaret() {
+        if (!caretEl || !spans.length) return;
+        const target = spans[Math.min(cursor, spans.length - 1)];
+        const left = cursor >= spans.length ? target.offsetLeft + target.offsetWidth : target.offsetLeft;
+        const top = target.offsetTop + 4;
+        caretEl.style.left = left + "px";
+        caretEl.style.top = top + "px";
+
+        // Keep active line smoothly centered vertically inside textViewport
+        const lineHeight = target.offsetHeight || 42;
+        const scrollShift = Math.max(0, top - lineHeight * 1.05);
+        textStream.style.transform = `translateY(${-scrollShift}px)`;
+      }
+
+      function buildTest() {
+        clearInterval(timerInterval);
+        started = false;
+        finished = false;
+        timeLeft = duration;
+        startTs = null;
+        cursor = 0;
+        correctChars = 0;
+        totalTyped = 0;
+        combo = 0;
+        maxCombo = 0;
+        missMap = {};
+
+        const targetWords = Math.max(120, Math.ceil(duration * 2.6));
+        text = ZHH_DATA.generateClassicText(targetWords);
+        textStream.innerHTML = "";
+        textStream.style.transform = "translateY(0)";
+
+        const frag = document.createDocumentFragment();
+        spans = [];
+        for (let i = 0; i < text.length; i++) {
+          const s = document.createElement("span");
+          s.className = "ch";
+          s.textContent = text[i];
+          frag.appendChild(s);
+          spans.push(s);
+        }
+        caretEl = document.createElement("div");
+        caretEl.className = "live-caret";
+        frag.appendChild(caretEl);
+        textStream.appendChild(frag);
+
+        liveTimer.textContent = duration + "s";
+        liveWpm.textContent = "0";
+        liveAcc.textContent = "100%";
+        liveCombo.textContent = "0";
+        timeBar.style.width = "100%";
+        resultOverlay.classList.remove("visible");
+
+        syncDurChips();
+        updatePBDisplay();
+        requestAnimationFrame(positionCaret);
+        focusInput();
+      }
+
+      function updateLiveStats() {
+        const elapsedMin = startTs ? Math.max((performance.now() - startTs) / 60000, 1 / 60) : 1 / 60;
+        const netWpm = Math.round((correctChars / 5) / elapsedMin);
+        const acc = totalTyped > 0 ? Math.round((correctChars / totalTyped) * 100) : 100;
+        liveWpm.textContent = netWpm;
+        liveAcc.textContent = acc + "%";
+        liveCombo.textContent = combo;
+      }
+
+      function finishTest() {
+        if (finished) return;
+        finished = true;
+        clearInterval(timerInterval);
+        ZHH_SOUND.finishFanfare();
+
+        const elapsedMin = Math.max(duration / 60, 0.5);
+        const netWpm = Math.round((correctChars / 5) / elapsedMin);
+        const rawWpm = Math.round((totalTyped / 5) / elapsedMin);
+        const acc = totalTyped > 0 ? Math.round((correctChars / totalTyped) * 100) : 100;
+        const rank = ZHH_DATA.getRank(netWpm);
+
+        const pbRes = ZHH_DATA.savePB("classic_" + duration, { wpm: netWpm, acc, rawWpm });
+        updatePBDisplay();
+
+        const badge = document.getElementById("resRankBadge");
+        badge.className = "rank-badge " + rank.cls;
+        badge.textContent = `${rank.icon} ${rank.name}`;
+
+        document.getElementById("resRecordPill").style.display = pbRes.isNew && netWpm > 0 ? "inline-flex" : "none";
+        document.getElementById("resSub").textContent = `${duration}-second Classic Speed Test summary`;
+        document.getElementById("resWpm").textContent = netWpm;
+        document.getElementById("resAcc").textContent = acc + "%";
+        document.getElementById("resRaw").textContent = rawWpm;
+        document.getElementById("resCombo").textContent = maxCombo;
+
+        const weak = ZHH_DATA.getTopWeakKeys(missMap, 3);
+        const listEl = document.getElementById("weakKeysList");
+        if (!weak.length) {
+          listEl.innerHTML = `<span style="color:var(--success);font-weight:700;font-size:0.88rem;">Flawless accuracy — zero missed keys!</span>`;
+        } else {
+          listEl.innerHTML = weak
+            .map((k) => `<div class="weak-key-cap">${k.label} <span>${k.count} miss${k.count > 1 ? "es" : ""}</span></div>`)
+            .join("");
+        }
+
+        classicInput.blur();
+        resultOverlay.classList.add("visible");
+      }
+
+      function startTimer() {
+        started = true;
+        startTs = performance.now();
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          liveTimer.textContent = Math.max(0, timeLeft) + "s";
+          timeBar.style.width = Math.max(0, (timeLeft / duration) * 100) + "%";
+          updateLiveStats();
+          if (timeLeft <= 0) {
+            finishTest();
+          }
+        }, 1000);
+      }
+
+      function processChar(ch) {
+        if (finished || cursor >= text.length) return;
+        if (!started) startTimer();
+
+        caretEl.classList.add("typing");
+        clearTimeout(caretIdleTimer);
+        caretIdleTimer = setTimeout(() => caretEl && caretEl.classList.remove("typing"), 450);
+
+        const expected = text[cursor];
+        totalTyped++;
+
+        if (ch === expected) {
+          spans[cursor].classList.add("correct");
+          spans[cursor].classList.remove("wrong");
+          correctChars++;
+          combo++;
+          if (combo > maxCombo) maxCombo = combo;
+          ZHH_SOUND.keyThock(combo);
+        } else {
+          spans[cursor].classList.add("wrong");
+          spans[cursor].classList.remove("correct");
+          missMap[expected] = (missMap[expected] || 0) + 1;
+          combo = 0;
+          ZHH_SOUND.errorTick();
+        }
+
+        cursor++;
+        positionCaret();
+        updateLiveStats();
+
+        if (cursor >= text.length) {
+          finishTest();
+        }
+      }
+
+      function processBackspace() {
+        if (finished || cursor <= 0) return;
+        cursor--;
+        if (spans[cursor].classList.contains("correct")) {
+          correctChars = Math.max(0, correctChars - 1);
+        }
+        spans[cursor].classList.remove("correct", "wrong");
+        ZHH_SOUND.keyThock(0);
+        positionCaret();
+        updateLiveStats();
+      }
+
+      let lastKeyHandledAt = 0;
+      window.addEventListener("keydown", (e) => {
+        if (resultOverlay.classList.contains("visible")) {
+          if (e.key === "Enter") { ZHH_SOUND.clayPop(); buildTest(); }
+          return;
+        }
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === "Backspace") {
+          e.preventDefault();
+          lastKeyHandledAt = performance.now();
+          processBackspace();
+          return;
+        }
+        if (e.key.length === 1) {
+          e.preventDefault();
+          lastKeyHandledAt = performance.now();
+          processChar(e.key);
+        }
+      });
+
+      // Mobile virtual keyboard input handler
+      classicInput.addEventListener("input", () => {
+        const val = classicInput.value;
+        classicInput.value = "";
+        if (!val) return;
+        if (performance.now() - lastKeyHandledAt < 25) return;
+        for (const ch of val) processChar(ch);
+      });
+
+      function focusInput() {
+        focusPrompt.classList.remove("show");
+        classicInput.focus({ preventScroll: true });
+      }
+
+      typingSurface.addEventListener("click", focusInput);
+      window.addEventListener("resize", () => requestAnimationFrame(positionCaret));
+
+      document.querySelectorAll(".dur-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          ZHH_SOUND.clayPop();
+          duration = parseInt(btn.dataset.sec, 10);
+          buildTest();
+        });
+      });
+
+      function launchRandomGame() {
+        const g = ZHH_DATA.pickNextRandomGame();
+        go(`../games/${g.slug}/index.html`);
+      }
+
+      document.getElementById("btnNewText").addEventListener("click", () => { ZHH_SOUND.clayPop(); buildTest(); });
+      document.getElementById("btnRestartTop").addEventListener("click", () => { ZHH_SOUND.clayPop(); buildTest(); });
+      document.getElementById("btnResultAgain").addEventListener("click", () => { ZHH_SOUND.clayPop(); buildTest(); });
+      document.getElementById("btnTryGame").addEventListener("click", launchRandomGame);
+      document.getElementById("btnResultGame").addEventListener("click", launchRandomGame);
+      document.getElementById("brandHome").addEventListener("click", (e) => { e.preventDefault(); go("../index.html"); });
+      document.getElementById("homeIconBtn").addEventListener("click", (e) => { e.preventDefault(); go("../index.html"); });
+      document.getElementById("btnResultHome").addEventListener("click", (e) => { e.preventDefault(); go("../index.html"); });
+
+      buildTest();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZHH Zipper — Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --line:#e7e9f0;
+  --accent:#2563eb; --accent2:#0ea5e9;
+  --txt:#12131a; --txt2:#767b8c;
+  --ok:#16a34a; --err:#e0453f;
+  --shadow:0 2px 6px rgba(20,20,43,.04), 0 10px 24px -10px rgba(20,20,43,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg); color:var(--txt);
+  min-height:100vh; padding:28px 16px 60px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:680px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.3px}
+.logo span{color:var(--accent)}
+.more-btn{
+  padding:9px 18px;border-radius:10px;background:var(--card);border:1px solid var(--line);
+  color:var(--txt);text-decoration:none;font-size:13px;font-weight:600;box-shadow:var(--shadow);
+  transition:border-color .15s, transform .15s;
+}
+.more-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.hero{text-align:center;margin-bottom:28px}
+.hero h1{font-size:30px;font-weight:800;letter-spacing:-.5px}
+.hero p{color:var(--txt2);margin-top:8px;font-size:14.5px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:24px;margin-bottom:18px;box-shadow:var(--shadow);
+}
+.drop{
+  border:1.5px dashed #cfd4e3;border-radius:12px;padding:34px 16px;text-align:center;cursor:pointer;
+  transition:border-color .15s, background .15s;
+}
+.drop.drag{border-color:var(--accent);background:#eff6ff}
+.drop b{font-size:14.5px;font-weight:600}
+.drop small{color:var(--txt2);display:block;margin-top:5px;font-size:12.5px}
+input[type=file]{display:none}
+#list{margin-top:16px;display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto}
+.row{
+  display:flex;align-items:center;gap:10px;background:#fafbfd;
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;
+}
+.row .meta{flex:1;min-width:0}
+.row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.row .sz{color:var(--txt2);font-size:11.5px}
+.row .rm{cursor:pointer;color:var(--txt2);background:none;border:none;font-size:13px;font-weight:600;padding:4px 8px}
+.row .rm:hover{color:var(--err)}
+.summary{display:flex;justify-content:space-between;color:var(--txt2);font-size:12.5px;margin-top:12px}
+.summary b{color:var(--txt)}
+.field{margin-bottom:16px}
+.field label{font-size:13px;font-weight:600;display:block;margin-bottom:7px;color:var(--txt2)}
+.field input[type=text],.field input[type=password]{
+  width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);
+  background:#fafbfd;color:var(--txt);font-size:14px;outline:none;font-family:inherit;
+  transition:border-color .15s;
+}
+.field input:focus{border-color:var(--accent)}
+.pwrow{display:flex;gap:8px}
+.pwrow .field{flex:1;margin-bottom:0}
+.eye{background:#fafbfd;border:1px solid var(--line);border-radius:10px;width:64px;cursor:pointer;color:var(--txt2);font-size:12.5px;font-weight:600;font-family:inherit}
+.toggle-line{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.toggle-line span{font-size:13.5px;font-weight:600}
+.switch{position:relative;width:42px;height:24px}
+.switch input{display:none}
+.slider{position:absolute;inset:0;background:#dfe2ea;border-radius:999px;cursor:pointer;transition:.2s}
+.slider:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch input:checked + .slider{background:var(--accent)}
+.switch input:checked + .slider:before{transform:translateX(18px)}
+#pwbox{display:none;margin-top:6px}
+.btn{
+  width:100%;padding:14px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-family:inherit;
+  box-shadow:0 8px 20px -8px rgba(37,99,235,.5);transition:transform .15s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.ghost{background:#fff;color:var(--txt);border:1px solid var(--line);box-shadow:none;margin-top:10px}
+#progWrap{display:none;margin-top:14px}
+#progBar{height:7px;border-radius:999px;background:#eef0f5;overflow:hidden}
+#progFill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .15s}
+#progTxt{font-size:12px;color:var(--txt2);margin-top:7px;text-align:center}
+#result{display:none;text-align:center}
+#resInfo{color:var(--txt2);font-size:13px;margin-top:2px}
+#result a{
+  display:inline-block;margin-top:12px;padding:12px 26px;border-radius:12px;text-decoration:none;
+  background:var(--ok);color:#fff;font-weight:700;font-size:14px;
+}
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;
+  background:#1a1c23;color:#fff;padding:11px 18px;border-radius:10px;
+  font-size:13px;transition:.25s;pointer-events:none;z-index:20;max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:var(--err)}
+footer{text-align:center;color:var(--txt2);font-size:12.5px;margin-top:24px}
+footer a{color:var(--accent);text-decoration:none;font-weight:600}
+</style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/zipper.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/zipper.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/zipper.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">ZH<span>H</span></div>
+    <a class="more-btn" href="https://zhhtools.pages.dev/" target="_blank" rel="noopener">View More Tools</a>
+  </header>
+
+  <div class="hero">
+    <h1>ZHH Zipper — Premium</h1>
+    <p>Compress and password-protect any file, right in your browser.</p>
+  </div>
+
+  <div class="card">
+    <div class="drop" id="drop">
+      <b>Drop files here or click to browse</b>
+      <small>Images, videos, music, APKs — any file type, any number</small>
+      <input type="file" id="fileInput" multiple>
+    </div>
+    <div id="list"></div>
+    <div class="summary" id="summary" style="display:none">
+      <span><b id="cnt">0</b> files</span>
+      <span>Total: <b id="totSize">0 B</b></span>
+      <span id="clearAll" style="cursor:pointer;color:var(--err);font-weight:600">Clear all</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="field">
+      <label>Output ZIP name</label>
+      <input type="text" id="zipName" placeholder="ZHH-Archive" value="ZHH-Archive">
+    </div>
+
+    <div class="toggle-line">
+      <span>Password-protect this ZIP</span>
+      <label class="switch"><input type="checkbox" id="pwToggle"><span class="slider"></span></label>
+    </div>
+
+    <div id="pwbox">
+      <div class="pwrow field">
+        <input type="password" id="pw1" placeholder="Set password">
+        <button class="eye" id="eye1" type="button">Show</button>
+      </div>
+      <div class="pwrow field" style="margin-top:10px">
+        <input type="password" id="pw2" placeholder="Confirm password">
+        <button class="eye" id="eye2" type="button">Show</button>
+      </div>
+    </div>
+
+    <button class="btn" id="makeBtn" style="margin-top:16px">Create ZIP</button>
+
+    <div id="progWrap">
+      <div id="progBar"><div id="progFill"></div></div>
+      <div id="progTxt">Compressing…</div>
+    </div>
+
+    <div id="result">
+      <div id="resInfo"></div>
+      <a id="dlLink" download>Download ZIP</a>
+      <button class="btn ghost" id="resetBtn">Zip More Files</button>
+    </div>
+  </div>
+
+  <footer>Built by <a href="https://zhhtools.pages.dev/" target="_blank" rel="noopener">ZHH Tools</a></footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.7.34/dist/zip.min.js"></script>
+<script>
+let files = [];
+const $=id=>document.getElementById(id);
+const drop=$('drop'), input=$('fileInput'), list=$('list'), summary=$('summary');
+
+function fmt(b){
+  if(b<1024) return b+' B';
+  const u=['KB','MB','GB']; let i=-1;
+  do{b/=1024;i++}while(b>=1024&&i<2);
+  return b.toFixed(1)+' '+u[i];
+}
+function toast(msg,err){
+  const t=$('toast'); t.textContent=msg; t.className='toast show'+(err?' err':'');
+  setTimeout(()=>t.className='toast',2400);
+}
+function render(){
+  list.innerHTML='';
+  files.forEach((f,i)=>{
+    const row=document.createElement('div'); row.className='row';
+    row.innerHTML=`<div class="meta"><div class="nm">${f.name}</div><div class="sz">${fmt(f.size)}</div></div>
+      <button class="rm" data-i="${i}">Remove</button>`;
+    list.appendChild(row);
+  });
+  summary.style.display = files.length? 'flex':'none';
+  $('cnt').textContent = files.length;
+  $('totSize').textContent = fmt(files.reduce((a,f)=>a+f.size,0));
+  list.querySelectorAll('.rm').forEach(b=>b.onclick=()=>{files.splice(+b.dataset.i,1);render();});
+}
+function addFiles(fl){
+  for(const f of fl) files.push(f);
+  render();
+}
+drop.onclick=()=>input.click();
+input.onchange=e=>addFiles(e.target.files);
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+$('clearAll').onclick=()=>{files=[];render();};
+
+$('pwToggle').onchange=e=>{$('pwbox').style.display=e.target.checked?'block':'none';};
+function eyeToggle(btn,inp){btn.onclick=()=>{inp.type=inp.type==='password'?'text':'password';btn.textContent=inp.type==='password'?'Show':'Hide';};}
+eyeToggle($('eye1'),$('pw1')); eyeToggle($('eye2'),$('pw2'));
+
+$('makeBtn').onclick=async()=>{
+  if(!files.length){toast('Add at least one file first',true);return;}
+  let pw='';
+  if($('pwToggle').checked){
+    pw=$('pw1').value;
+    if(!pw){toast('Enter a password or turn protection off',true);return;}
+    if(pw!==$('pw2').value){toast('Passwords do not match',true);return;}
+  }
+  $('makeBtn').disabled=true;
+  $('progWrap').style.display='block';
+  const totalBytes = files.reduce((a,f)=>a+f.size,0)||1;
+  let doneBytes=0;
+  try{
+    const zipWriter = new zip.ZipWriter(new zip.BlobWriter('application/zip'), pw?{password:pw,zipCrypto:false}:{});
+    for(const f of files){
+      await zipWriter.add(f.name, new zip.BlobReader(f), {
+        level:6,
+        onprogress:(p,t)=>{
+          const pct=Math.min(100, ((doneBytes + (p/t)*f.size)/totalBytes)*100);
+          $('progFill').style.width=pct+'%';
+          $('progTxt').textContent='Compressing… '+pct.toFixed(0)+'%';
+        }
+      });
+      doneBytes+=f.size;
+    }
+    const blob=await zipWriter.close();
+    const url=URL.createObjectURL(blob);
+    const name=($('zipName').value.trim()||'ZHH-Archive')+'.zip';
+    $('dlLink').href=url; $('dlLink').download=name;
+    $('resInfo').textContent=name+' — '+fmt(blob.size)+(pw?' — password protected':'');
+    $('progWrap').style.display='none';
+    $('result').style.display='block';
+    toast('ZIP created successfully');
+  }catch(err){
+    toast('Failed to create ZIP: '+err.message,true);
+    $('progWrap').style.display='none';
+  }
+  $('makeBtn').disabled=false;
+};
+
+$('resetBtn').onclick=()=>{
+  files=[]; render();
+  $('result').style.display='none';
+  $('progFill').style.width='0%';
+  $('pw1').value=''; $('pw2').value='';
+};
+</script>
+</body>
+</html>

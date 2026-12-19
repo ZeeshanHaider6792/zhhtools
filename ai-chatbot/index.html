@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Z-H-H AI — A premium multilingual AI assistant by Zeeshan Haider. Chat in any language with a beautifully designed, professional AI experience." />
+<meta name="author" content="Zeeshan Haider" />
+<meta name="theme-color" content="#0b0f1a" />
+<meta property="og:title" content="Z-H-H AI — Premium Multilingual AI Assistant" />
+<meta property="og:description" content="Chat with Z-H-H AI in any language. Built by Zeeshan Haider." />
+<meta property="og:type" content="website" />
+<title>Z-H-H AI — Premium Multilingual AI Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Sora,Arial' font-weight='800' font-size='28' fill='white'%3EZ%3C/text%3E%3C/svg%3E" />
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/ai-chatbot.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/ai-chatbot.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/ai-chatbot.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<!-- Premium Loading Screen -->
+<div id="loader" class="loader">
+  <div class="loader-inner">
+    <div class="orb">
+      <div class="orb-ring"></div>
+      <div class="orb-ring"></div>
+      <div class="orb-ring"></div>
+      <div class="orb-core">Z</div>
+    </div>
+    <div class="loader-brand">Z-H-H <span>AI</span></div>
+    <div class="loader-tag">Initializing intelligence…</div>
+    <div class="loader-bar"><span></span></div>
+  </div>
+</div>
+
+<!-- Animated background -->
+<div class="bg-fx">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="grid"></div>
+</div>
+
+<!-- App -->
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">
+        <span>Z</span>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">Z-H-H <em>AI</em></div>
+        <div class="brand-sub">Premium Multilingual Assistant</div>
+      </div>
+    </div>
+    <nav class="actions">
+      <button class="ghost-btn" id="newChatBtn" title="New chat">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        <span>New chat</span>
+      </button>
+      <button class="ghost-btn" id="devBtn" title="About developer">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+        <span>Developer</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="chat-wrap">
+    <section id="welcome" class="welcome">
+      <div class="halo"></div>
+      <h1 class="title">Meet <span class="grad">Z-H-H AI</span></h1>
+      <p class="subtitle">Your premium AI companion — fluent in every language, crafted with care by <strong>Zeeshan Haider</strong>.</p>
+      <div class="suggestions">
+        <button class="chip" data-q="Write a short poem about the stars">✨ Write a poem about the stars</button>
+        <button class="chip" data-q="Explain quantum computing simply">🧠 Explain quantum computing</button>
+        <button class="chip" data-q="Translate 'Good morning, have a wonderful day' to Arabic, French and Urdu">🌍 Translate into 3 languages</button>
+        <button class="chip" data-q="Give me 5 startup ideas using AI">🚀 5 AI startup ideas</button>
+      </div>
+    </section>
+
+    <section id="messages" class="messages" aria-live="polite"></section>
+  </main>
+
+  <footer class="composer-wrap">
+    <form id="composer" class="composer" autocomplete="off">
+      <button type="button" class="icon-btn" id="clearBtn" title="Clear">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2m-9 0v14a2 2 0 002 2h6a2 2 0 002-2V6"/></svg>
+      </button>
+      <textarea id="input" rows="1" placeholder="Ask Z-H-H AI anything in any language…" required></textarea>
+      <button type="submit" class="send-btn" id="sendBtn" title="Send">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      </button>
+    </form>
+    <div class="footer-line">© <span id="year"></span> Z-H-H AI · Designed & developed by <strong>Zeeshan Haider</strong></div>
+  </footer>
+</div>
+
+<!-- Developer Modal -->
+<div class="modal" id="devModal" role="dialog" aria-hidden="true">
+  <div class="modal-card">
+    <button class="modal-close" id="closeDev" aria-label="Close">×</button>
+    <div class="dev-avatar">ZH</div>
+    <h2>Zeeshan Haider</h2>
+    <p class="dev-role">Founder & Developer of <strong>Z-H-H AI</strong></p>
+    <p class="dev-bio">Building premium AI experiences with a passion for clean design and powerful functionality. Join the community for updates and more projects.</p>
+    <a class="wa-btn" href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" width="20" height="20" fill="currentColor"><path d="M19.11 17.39c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35zM16.02 4C9.93 4 5 8.93 5 15.02c0 1.94.51 3.83 1.47 5.49L5 27l6.66-1.44a10.96 10.96 0 004.36.91h.01c6.08 0 11.01-4.93 11.01-11.02C27.04 8.94 22.1 4 16.02 4zm6.41 17.43c-.27.76-1.59 1.45-2.18 1.51-.56.05-1.27.07-2.05-.13-.47-.12-1.08-.32-1.86-.66-3.27-1.41-5.4-4.7-5.57-4.92-.16-.22-1.32-1.76-1.32-3.36 0-1.6.84-2.39 1.14-2.71.3-.32.65-.4.87-.4h.62c.2 0 .47-.07.73.56.27.65.92 2.25 1 2.41.07.16.13.35.02.55-.1.2-.16.32-.32.5-.16.18-.34.4-.49.54-.16.16-.33.34-.14.66.18.32.81 1.34 1.74 2.17 1.2 1.07 2.21 1.4 2.52 1.56.32.16.5.13.69-.08.18-.21.79-.92.99-1.24.2-.32.41-.27.69-.16.27.11 1.74.82 2.04.97.3.15.5.22.57.34.07.13.07.74-.2 1.45z"/></svg>
+      Join WhatsApp Channel
+    </a>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

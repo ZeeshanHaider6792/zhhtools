@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="قرآن کریم کی تلاوت — شیخ مشاری راشد العفاسی کی آواز میں تمام پارے اور سورتیں سنیں۔ Quran Recitation with Z-H-H by Zeeshan Haider." />
+  <title>QURAN RECITATION WITH Z-H-H</title>
+
+  <!-- Favicon (crescent star emoji as SVG) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☪</text></svg>" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/quran-recitation.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/quran-recitation.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/quran-recitation.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <span class="header-moon">☪</span>
+
+    <h1 class="site-title">
+      <span class="gold">QURAN</span>
+      <span class="white"> RECITATION </span>
+      <span class="gold">WITH</span>
+      <span class="white"> Z-H-H</span>
+    </h1>
+
+    <hr class="divider-line" />
+
+    <p class="header-urdu">قرآن کریم کی تلاوت</p>
+    <p class="header-qari">قاری: شیخ مشاری راشد العفاسی</p>
+
+    <div class="header-pill">
+      <span>✦</span>
+      پارہ یا سورت منتخب کریں اور تلاوت سنیں
+      <span>✦</span>
+    </div>
+  </header>
+
+  <!-- ========== MAIN ========== -->
+  <main>
+
+    <!-- ===== AUDIO PLAYER ===== -->
+    <section id="player-section">
+      <div class="player-card">
+
+        <div id="player-arabic" class="player-title-arabic">—</div>
+        <div id="player-urdu"   class="player-title-urdu">—</div>
+        <div class="player-qari">قاری: شیخ مشاری راشد العفاسی</div>
+
+        <div id="player-error" class="player-error">
+          آڈیو لوڈ کرنے میں مسئلہ آ رہا ہے — متبادل سورس آزمایا جا رہا ہے…
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-wrapper">
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+            <input id="progress-input" type="range" class="progress-input" min="0" max="0" step="1" value="0" />
+          </div>
+        </div>
+        <div class="progress-times">
+          <span id="time-current">0:00</span>
+          <span id="time-duration">0:00</span>
+        </div>
+
+        <!-- Controls -->
+        <div class="player-controls">
+
+          <!-- Volume (left side) -->
+          <div class="volume-control">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+            </svg>
+            <input id="volume-slider" type="range" class="volume-slider" min="0" max="1" step="0.05" value="1" />
+          </div>
+
+          <!-- Play/Pause -->
+          <button id="play-btn" class="play-btn" disabled>
+            <!-- Spinner -->
+            <div id="spinner" class="spinner" style="display:flex;"></div>
+
+            <!-- Play icon -->
+            <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+
+            <!-- Pause icon -->
+            <svg id="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+          </button>
+
+          <!-- Spacer -->
+          <div style="flex:1;"></div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TABS ===== -->
+    <div class="tabs-wrapper">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="para">پاروں کی فہرست</button>
+        <button class="tab-btn" data-tab="surah">سورتوں کی فہرست</button>
+      </div>
+    </div>
+
+    <!-- ===== PARA PANEL ===== -->
+    <div id="para-panel" class="active">
+      <h2 class="section-title">قرآن کے پارے — ۳۰ سپاروں کی فہرست</h2>
+      <div id="para-grid" class="para-grid"></div>
+    </div>
+
+    <!-- ===== SURAH PANEL ===== -->
+    <div id="surah-panel">
+      <h2 class="section-title">قرآن کی سورتیں — ۱۱۴ سورتوں کی فہرست</h2>
+
+      <div class="search-wrapper">
+        <input
+          id="search-input"
+          type="text"
+          class="search-input"
+          placeholder="سورت تلاش کریں — نام یا نمبر لکھیں…"
+          autocomplete="off"
+        />
+      </div>
+
+      <div id="surah-list" class="surah-grid"></div>
+      <div id="no-results" class="no-results" style="display:none;">کوئی سورت نہیں ملی</div>
+    </div>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+
+    <a
+      href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="whatsapp-btn"
+    >
+      <!-- WhatsApp SVG logo -->
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      واٹس ایپ چینل جوائن کریں
+    </a>
+
+    <div class="brand-section">
+      <div class="brand-name">
+        <span class="star">✦</span>
+        Z-H-H
+        <span class="star">✦</span>
+      </div>
+      <p class="brand-dev">تیار کردہ: زیشان حیدر</p>
+      <p class="brand-dev-en">Developer: Zeeshan Haider &nbsp;|&nbsp; Brand: Z-H-H</p>
+      <div class="brand-divider"></div>
+      <p class="copyright">© 2025 Z-H-H — تمام حقوق محفوظ ہیں</p>
+      <p class="copyright-en">Audio Source: Islamic Network CDN &amp; mp3quran.net | Qari: Mishary Rashid Alafasy</p>
+    </div>
+
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

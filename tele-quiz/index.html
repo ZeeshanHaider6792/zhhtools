@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="ZHH Tele Quiz – Latest publicly available My Telenor daily quiz answers. Independent tool by ZHH Tools.">
+  <meta name="theme-color" content="#1a73e8">
+  <title>ZHH Tele Quiz – Daily Telenor Quiz Answers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --zhh-blue: #1a73e8;
+      --zhh-blue-dark: #1557b0;
+      --zhh-blue-light: #e8f0fe;
+      --zhh-soft: #f0f6ff;
+      --text-primary: #1a1a2e;
+      --text-secondary: #5f6368;
+      --text-muted: #9aa0a6;
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --border: #e8eaed;
+      --radius: 16px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 14px rgba(0,0,0,0.04);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Loading */
+    #loading-screen {
+      position: fixed; inset: 0; background: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 9999; transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #loading-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-icon {
+      width: 68px; height: 68px; background: var(--zhh-soft); border-radius: 18px;
+      display: flex; align-items: center; justify-content: center; font-size: 32px;
+      margin-bottom: 18px; animation: pulse 1.3s ease-in-out infinite;
+      box-shadow: 0 6px 20px rgba(26,115,232,0.12);
+    }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+    .loader-text { font-size: 13px; font-weight: 600; letter-spacing: 0.07em; color: var(--zhh-blue); text-transform: uppercase; }
+
+    /* Header */
+    .header {
+      background: var(--zhh-blue); color: #fff; padding: 14px 16px;
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 12px rgba(26,115,232,0.28);
+    }
+    .header-inner {
+      max-width: 640px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .header-brand { display: flex; align-items: center; gap: 9px; }
+    .header-logo { font-size: 22px; line-height: 1; }
+    .header-title { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+    .header-sub { font-size: 11px; opacity: 0.85; font-weight: 500; }
+    .header-date {
+      font-size: 12px; font-weight: 600;
+      background: rgba(255,255,255,0.18); padding: 5px 12px; border-radius: 20px; white-space: nowrap;
+    }
+
+    /* Main */
+    .main {
+      max-width: 640px; margin: 0 auto; padding: 20px 16px 48px;
+    }
+
+    .intro-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px 18px; box-shadow: var(--shadow); margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--zhh-blue-light); color: var(--zhh-blue);
+      font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px;
+    }
+    .intro-title {
+      font-size: 19px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.3; margin-bottom: 8px;
+    }
+    .intro-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+    /* Primary CTA card */
+    .cta-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px 18px; box-shadow: var(--shadow); margin-bottom: 14px; text-align: center;
+    }
+    .cta-icon { font-size: 40px; margin-bottom: 10px; }
+    .cta-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .cta-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 18px; line-height: 1.5; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 20px; border: none; border-radius: 12px;
+      font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer;
+      text-decoration: none; transition: background 0.2s, transform 0.12s, box-shadow 0.2s;
+      -webkit-tap-highlight-color: transparent; width: 100%; max-width: 320px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--zhh-blue); color: #fff;
+      box-shadow: 0 4px 14px rgba(26,115,232,0.35);
+    }
+    .btn-primary:hover { background: var(--zhh-blue-dark); }
+
+    .btn-secondary {
+      background: var(--zhh-soft); color: var(--zhh-blue); margin-top: 10px;
+    }
+    .btn-secondary:hover { background: var(--zhh-blue-light); }
+
+    /* Source list */
+    .sources {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px;
+    }
+    .sources-title {
+      font-size: 13px; font-weight: 600; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 12px;
+    }
+    .source-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: inherit;
+    }
+    .source-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .source-item:first-of-type { padding-top: 0; }
+    .source-name { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+    .source-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .source-arrow {
+      flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px;
+      background: var(--zhh-soft); color: var(--zhh-blue);
+      display: flex; align-items: center; justify-content: center; font-size: 14px;
+    }
+
+    /* Tip */
+    .tip {
+      background: var(--zhh-soft); border-radius: 12px; padding: 14px 16px;
+      font-size: 13px; color: var(--text-secondary); line-height: 1.55;
+    }
+    .tip strong { color: var(--zhh-blue); }
+
+    /* Footer */
+    .footer {
+      max-width: 640px; margin: 0 auto; padding: 8px 16px 36px; text-align: center;
+    }
+    .footer-brand { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    .footer-dev { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .footer-note {
+      font-size: 10px; color: var(--text-muted); margin-top: 10px; line-height: 1.45;
+      max-width: 420px; margin-left: auto; margin-right: auto;
+    }
+
+    @media (min-width: 480px) {
+      .intro-card, .cta-card, .sources { padding: 24px 22px; }
+      .intro-title { font-size: 21px; }
+    }
+  </style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/tele-quiz.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/tele-quiz.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/tele-quiz.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+  <div id="loading-screen">
+    <div class="loader-icon">🎁</div>
+    <div class="loader-text">Loading...</div>
+  </div>
+
+  <!-- YOUR HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="header-logo">🎁</span>
+        <div>
+          <div class="header-title">ZHH TELE QUIZ</div>
+          <div class="header-sub">ZHH Tools</div>
+        </div>
+      </div>
+      <div class="header-date" id="header-date"></div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section class="intro-card">
+      <div class="badge">📅 Daily Quiz Answers</div>
+      <h1 class="intro-title">My Telenor Answer Today — <span id="display-date"></span></h1>
+      <p class="intro-desc">
+        Find the latest publicly available My Telenor daily quiz questions and answers.
+        This independent tool is maintained by ZHH Tools and is not affiliated with Telenor.
+      </p>
+    </section>
+
+    <!-- Main CTA -->
+    <section class="cta-card">
+      <div class="cta-icon">🎯</div>
+      <h2 class="cta-title">View Today's Answers</h2>
+      <p class="cta-desc">
+        Open a public source that updates the quiz answers every day.
+        No login required.
+      </p>
+      <a class="btn btn-primary" id="btn-main" href="https://mytelenorquiztoday.live/" target="_blank" rel="noopener">
+        Open Today's Answers ↗
+      </a>
+      <a class="btn btn-secondary" href="https://mytelenoranswertoday.pk/" target="_blank" rel="noopener">
+        Alternative Source ↗
+      </a>
+    </section>
+
+    <!-- Other sources -->
+    <section class="sources">
+      <div class="sources-title">Other public sources</div>
+
+      <a class="source-item" href="https://mytelenorquiztoday.live/" target="_blank" rel="noopener">
+        <div>
+          <div class="source-name">mytelenorquiztoday.live</div>
+          <div class="source-meta">Updated daily · Verified answers</div>
+        </div>
+        <div class="source-arrow">↗</div>
+      </a>
+
+      <a class="source-item" href="https://mytelenoranswertoday.pk/" target="_blank" rel="noopener">
+        <div>
+          <div class="source-name">mytelenoranswertoday.pk</div>
+          <div class="source-meta">Public daily quiz page</div>
+        </div>
+        <div class="source-arrow">↗</div>
+      </a>
+
+      <a class="source-item" href="https://www.calculateage.online/" target="_blank" rel="noopener">
+        <div>
+          <div class="source-name">calculateage.online</div>
+          <div class="source-meta">Another public answer page</div>
+        </div>
+        <div class="source-arrow">↗</div>
+      </a>
+    </section>
+
+    <div class="tip">
+      <strong>Tip:</strong> Bookmark this page. Every day just open it and tap
+      <strong>Open Today's Answers</strong> — the linked sites update the quiz for you.
+      You never need to edit answers yourself.
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer-brand">ZHH Tools</p>
+    <p class="footer-dev">Developed by Zeeshan Haider</p>
+    <p class="footer-note">
+      This site is an independent information tool. It is not affiliated with, endorsed by, or connected to Telenor or My Telenor.
+      Links point to publicly available third-party pages that publish quiz answers.
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      var now = new Date();
+      var shortOpts = { day: 'numeric', month: 'short', year: 'numeric' };
+      var fullOpts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+
+      document.getElementById('header-date').textContent = now.toLocaleDateString('en-US', shortOpts);
+      document.getElementById('display-date').textContent = now.toLocaleDateString('en-US', shortOpts);
+
+      setTimeout(function () {
+        document.getElementById('loading-screen').classList.add('hidden');
+      }, 600);
+    })();
+  </script>
+</body>
+</html>

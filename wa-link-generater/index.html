@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZHH WhatsApp Chat Link Generator — Free wa.me Link Creator</title>
+  <meta name="description" content="Generate WhatsApp chat links instantly. Add your country code, phone number and an optional pre-filled message, then copy, open or share your wa.me link." />
+  <meta name="author" content="Zeeshan Haider" />
+  <meta name="theme-color" content="#2f6bff" />
+  <link rel="canonical" href="./index.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZHH" />
+  <meta property="og:title" content="ZHH WhatsApp Chat Link Generator" />
+  <meta property="og:description" content="Create a WhatsApp link with your phone number and optional pre-filled message — free, instant, no login." />
+  <meta property="og:url" content="./index.html" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZHH WhatsApp Chat Link Generator" />
+  <meta name="twitter:description" content="Create a WhatsApp link with your phone number and optional pre-filled message — free, instant, no login." />
+
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" />
+  <link rel="stylesheet" href="./style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZHH WhatsApp Chat Link Generator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "author": { "@type": "Person", "name": "Zeeshan Haider" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/wa-link-generater.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/wa-link-generater.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/wa-link-generater.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <a class="skip-link" href="#generator">Skip to generator</a>
+
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- ============================ NAVIGATION ============================ -->
+  <header class="nav" id="nav">
+    <div class="wrap nav__inner">
+      <a class="logo" href="#home" aria-label="ZHH home">
+        <span class="logo__mark">ZHH</span>
+        <span class="logo__text">WhatsApp Links<small>by Zeeshan Haider</small></span>
+      </a>
+
+      <nav class="nav__links" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        </button>
+        <button class="icon-btn nav__burger" id="navBurger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav__drawer" id="navDrawer" aria-label="Mobile navigation">
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main id="home">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero wrap">
+      <span class="eyebrow">Premium WhatsApp Toolkit</span>
+      <h1>Generate WhatsApp <span>Chat Links</span> Instantly</h1>
+      <p>'''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
+                                        
+                                            
+                                            I have approved the plan</p>
+      <div class="hero__badges">
+        <span class="chip"><i></i> No login required</span>
+        <span class="chip"><i></i> Works on every device</span>
+        <span class="chip"><i></i> 100% free forever</span>
+      </div>
+
+      <!-- ========================= GENERATOR CARD ======================= -->
+      <section class="glass gen" id="generator" aria-labelledby="genTitle">
+        <h2 id="genTitle" class="sr-only">WhatsApp link generator</h2>
+        <form id="genForm" novalidate>
+          <div class="field">
+            <div class="field__label">
+              <label for="phone">Phone Number</label>
+              <span class="hint">Digits only — spaces and symbols are removed</span>
+            </div>
+            <div class="control" id="phoneControl">
+              <label class="sr-only" for="countryCode">Country code</label>
+              <select id="countryCode" required>
+                <option value="+92" selected>🇵🇰 +92</option>
+                <option value="+1">🇺🇸 +1</option>
+                <option value="+44">🇬🇧 +44</option>
+                <option value="+91">🇮🇳 +91</option>
+                <option value="+971">🇦🇪 +971</option>
+                <option value="+966">🇸🇦 +966</option>
+                <option value="+61">🇦🇺 +61</option>
+                <option value="+49">🇩🇪 +49</option>
+                <option value="+33">🇫🇷 +33</option>
+                <option value="+90">🇹🇷 +90</option>
+                <option value="+880">🇧🇩 +880</option>
+                <option value="+60">🇲🇾 +60</option>
+                <option value="+62">🇮🇩 +62</option>
+                <option value="+27">🇿🇦 +27</option>
+                <option value="+234">🇳🇬 +234</option>
+                <option value="+55">🇧🇷 +55</option>
+              </select>
+              <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national"
+                     placeholder="3001234567" aria-describedby="phoneError" required />
+            </div>
+            <p class="error" id="phoneError" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="message">Message (Optional)</label>
+              <span class="hint" id="counter">0 / 1000</span>
+            </div>
+            <div class="control">
+              <textarea id="message" name="message" maxlength="1000"
+                        placeholder="Hello! I found your number from your website."></textarea>
+            </div>
+          </div>
+
+          <div class="preview" aria-live="polite">
+            <strong>Live preview</strong>
+            <code id="previewLink">https://wa.me/92…</code>
+          </div>
+
+          <button class="btn btn--primary btn--block" id="generateBtn" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13Z"/></svg>
+            Generate WhatsApp Link
+          </button>
+        </form>
+
+        <!-- Skeleton loading state -->
+        <div class="skeleton" id="skeleton" aria-hidden="true">
+          <div class="skeleton__bar"></div>
+          <div class="skeleton__bar"></div>
+          <div class="skeleton__bar"></div>
+        </div>
+
+        <!-- Generated output -->
+        <div class="output" id="output" aria-live="polite">
+          <div class="output__title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg>
+            Generated Link
+          </div>
+          <div class="output__link">
+            <label class="sr-only" for="generatedLink">Generated WhatsApp link</label>
+            <input id="generatedLink" type="text" readonly value="" />
+          </div>
+          <div class="output__actions">
+            <button class="btn btn--primary btn--block" id="copyBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M15 5H7a2 2 0 0 0-2 2v8"/></svg>
+              Copy
+            </button>
+            <button class="btn btn--ghost btn--block" id="openBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-8 8M18 14v4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>
+              Open
+            </button>
+            <button class="btn btn--ghost btn--block" id="shareBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+              Share
+            </button>
+            <button class="btn btn--ghost btn--block" id="againBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 2.5 5.8"/><path d="M4 20v-5h5"/></svg>
+              Again
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================ HISTORY ============================= -->
+    <section class="section section--soft" id="history" aria-labelledby="historyTitle">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <span class="eyebrow">Your Library</span>
+          <h2 id="historyTitle">Recent generated links</h2>
+          <p class="lead">Stored only in your browser. Search, favorite or clear them any time.</p>
+        </div>
+
+        <div class="history__bar reveal">
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+            <label class="sr-only" for="historySearch">Search history</label>
+            <input id="historySearch" type="search" placeholder="Search by number or link… (press /)" />
+          </div>
+          <button class="btn btn--ghost btn--sm" id="clearHistory" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M9 7V5h6v2M7 7l1 12h8l1-12"/></svg>
+            Clear History
+          </button>
+        </div>
+
+        <div class="history__list" id="historyList"></div>
+
+        <div class="empty" id="historyEmpty">
+          <div class="empty__art">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-4.2-7.6L21 5"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>
+          </div>
+          <h3>Nothing here yet</h3>
+          <p id="emptyText">Your generated links will appear here, stored privately in this browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ FEATURES =========================== -->
+    <section class="section" id="features" aria-labelledby="featuresTitle">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <span class="eyebrow">Features</span>
+          <h2 id="featuresTitle">Everything you need, nothing you don't</h2>
+          <p class="lead">A focused toolkit built for speed, privacy and a genuinely premium feel.</p>
+        </div>
+
+        <div class="grid">
+          <article class="feature reveal">
+            <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13Z"/></svg></div>
+            <h3>Lightning Fast</h3><p>Links build as you type — zero waiting, zero page reloads.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17v.01"/></svg></div>
+            <h3>100% Free</h3><p>No trials, no credits, no hidden limits on how many links you make.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 11V8a4 4 0 0 0-8 0v3"/><rect x="5" y="11" width="14" height="9" rx="3"/></svg></div>
+            <h3>No Login Required</h3><p>Open the page and generate. We never ask who you are.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="3"/><path d="M11 18h2"/></svg></div>
+            <h3>Works on Mobile</h3><p>Mobile-first layout with large tap targets and native sharing.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg></div>
+            <h3>Works on Desktop</h3><p>Keyboard shortcuts and a roomy layout for power users.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>Secure &amp; Private</h3><p>Everything runs in your browser. Numbers never leave your device.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M15 5H7a2 2 0 0 0-2 2v8"/></svg></div>
+            <h3>Instant Copy</h3><p>One tap copies the link with a satisfying confirmation toast.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></div>
+            <h3>Instant Share</h3><p>Native share sheet where supported, clipboard fallback everywhere else.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="section section--soft" id="faq" aria-labelledby="faqTitle">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2 id="faqTitle">Frequently asked questions</h2>
+        </div>
+
+        <div class="faq">
+          <div class="acc reveal">
+            <button class="acc__btn" type="button" aria-expanded="false">What is a WhatsApp chat link?
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="acc__panel"><p>A wa.me link opens a WhatsApp conversation with a specific number — no need for anyone to save your contact first. Add a message and it appears pre-typed in the chat box.</p></div>
+          </div>
+          <div class="acc reveal">
+            <button class="acc__btn" type="button" aria-expanded="false">Do I need to include the country code?
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="acc__panel"><p>Yes. WhatsApp requires the full international number. Pick your country code in the selector and enter the local number without the leading zero — we strip it automatically.</p></div>
+          </div>
+          <div class="acc reveal">
+            <button class="acc__btn" type="button" aria-expanded="false">Is the pre-filled message required?
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="acc__panel"><p>No. Leave it blank and the generated link is a clean <code>https://wa.me/NUMBER</code>. With a message, it is URL-encoded and appended as <code>?text=</code>.</p></div>
+          </div>
+          <div class="acc reveal">
+            <button class="acc__btn" type="button" aria-expanded="false">Are my numbers stored on a server?
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="acc__panel"><p>Never. The tool is fully client-side. History and favorites live in your browser's local storage and can be wiped with the Clear History button.</p></div>
+          </div>
+          <div class="acc reveal">
+            <button class="acc__btn" type="button" aria-expanded="false">Any keyboard shortcuts?
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="acc__panel"><p>Ctrl / Cmd + K focuses the phone field, Ctrl / Cmd + Enter generates the link, <code>/</code> jumps to history search, and Escape closes the mobile menu.</p></div>
+          </div>
+          <div class="acc reveal">
+            <button class="acc__btn" type="button" aria-expanded="false">Does it work for WhatsApp Business?
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="acc__panel"><p>Yes. wa.me links open whichever WhatsApp app is installed, including WhatsApp Business, on mobile and desktop.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CONTACT ============================ -->
+    <section class="section" id="contact" aria-labelledby="contactTitle">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <span class="eyebrow">Contact</span>
+          <h2 id="contactTitle">Built and maintained by ZHH</h2>
+        </div>
+
+        <div class="glass contact reveal">
+          <div class="avatar">ZH</div>
+          <h3>Zeeshan Haider</h3>
+          <p class="lead">Product designer &amp; frontend developer behind the ZHH toolkit. Feedback and feature ideas are always welcome.</p>
+          <div class="contact__meta">
+            <div><span>Developer</span><b>Zeeshan Haider</b></div>
+            <div><span>Brand</span><b>ZHH</b></div>
+            <div><span>Product</span><b>WhatsApp Chat Link Generator</b></div>
+            <div><span>Support</span><b>support@zhh.example</b></div>
+          </div>
+          <a class="btn btn--primary btn--block" href="mailto:support@zhh.example">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+            Send a message
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================= -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div>
+          <a class="logo" href="#home">
+            <span class="logo__mark">ZHH</span>
+            <span class="logo__text">WhatsApp Links<small>by Zeeshan Haider</small></span>
+          </a>
+          <p>A premium, privacy-first utility for creating WhatsApp chat links in seconds.</p>
+          <div class="social">
+            <a href="#contact" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 9h3V6h-3a4 4 0 0 0-4 4v2H7v3h2v6h3v-6h2.5l.5-3H12v-2a1 1 0 0 1 1-1Z"/></svg></a>
+            <a href="#contact" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h4l4 5.5L16.5 4H20l-6 8 6.5 8h-4L12 14l-4.5 6H4l7-9Z"/></svg></a>
+            <a href="#contact" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.4"/><path d="M17 7.5v.01"/></svg></a>
+            <a href="#contact" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9H4v11h2.5Zm-1.2-1.3A1.4 1.4 0 1 0 5.3 5a1.4 1.4 0 0 0 0 2.7ZM20 20h-2.5v-5.6c0-1.4-.5-2.2-1.7-2.2-1 0-1.6.7-1.8 1.4-.1.2-.1.6-.1.9V20H9.4V9h2.5v1.6c.5-.8 1.4-1.8 3.2-1.8 2.3 0 3.9 1.5 3.9 4.7Z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <div class="footer__links">
+            <a href="#generator">Generator</a>
+            <a href="#features">Features</a>
+            <a href="#history">Recent links</a>
+          </div>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <div class="footer__links">
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+            <a href="mailto:support@zhh.example">Email us</a>
+          </div>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <div class="footer__links">
+            <a href="#faq">Privacy Policy</a>
+            <a href="#faq">Terms</a>
+            <a href="#faq">Disclaimer</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; <span id="year">2026</span> ZHH. All Rights Reserved.</span>
+        <span>Designed &amp; developed by Zeeshan Haider</span>
+        <button id="downloadZip" class="btn btn--ghost btn--sm" style="margin-left: auto;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;margin-right:6px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Source (ZIP)
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== FLOATING ACTIONS ======================== -->
+  <div class="fab-stack">
+    <button class="fab fab--top" id="toTop" type="button" aria-label="Scroll to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+    </button>
+    <button class="fab" id="fabGenerate" type="button" aria-label="Jump to generator">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13Z"/></svg>
+    </button>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="./script.js" defer></script>
+</body>
+</html>

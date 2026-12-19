@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ZHH Toolkit Maker — Build your own Toolkit</title>
+<meta name="description" content="ZHH Toolkit Maker: Build a premium toolkit website without coding. By Z-H-H." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/toolkit-maker.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/toolkit-maker.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/toolkit-maker.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<!-- 3D ANIMATED LOADER -->
+<div id="loader" class="loader-wrap">
+  <div class="loader-3d">
+    <div class="cube">
+      <div class="face front"></div>
+      <div class="face back"></div>
+      <div class="face right"></div>
+      <div class="face left"></div>
+      <div class="face top"></div>
+      <div class="face bottom"></div>
+    </div>
+  </div>
+  <div class="loader-brand">Z-H-H</div>
+  <div class="loader-sub">ZHH TOOLKIT MAKER</div>
+  <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="progress-text" id="progressText">Initializing... 0%</div>
+</div>
+
+<!-- LOGIN / SIGNUP -->
+<div id="authScreen" class="auth-screen hidden">
+  <div class="auth-card glass">
+    <div class="auth-logo">
+      <div class="logo-orb"></div>
+      <h1>ZHH Toolkit Maker</h1>
+      <p>Build your premium toolkit website — no code.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="login">Login</button>
+      <button class="tab-btn" data-tab="signup">Sign Up</button>
+    </div>
+
+    <form id="signupForm" class="auth-form hidden">
+      <label>Gmail Address</label>
+      <input type="email" id="signupEmail" placeholder="yourname@gmail.com" required pattern=".+@gmail\.com$" title="Please use a valid Gmail address" />
+      <label>Set Password</label>
+      <input type="password" id="signupPassword" placeholder="Min 6 characters" minlength="6" required />
+      <label>Confirm Password</label>
+      <input type="password" id="signupConfirm" placeholder="Re-enter password" minlength="6" required />
+      <button type="submit" class="btn btn-primary"><i class="fas fa-user-plus"></i> Create Account</button>
+      <div class="auth-msg" id="signupMsg"></div>
+    </form>
+
+    <form id="loginForm" class="auth-form">
+      <label>Gmail Address</label>
+      <input type="email" id="loginEmail" placeholder="yourname@gmail.com" required pattern=".+@gmail\.com$" />
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="Your password" required />
+      <button type="submit" class="btn btn-primary"><i class="fas fa-right-to-bracket"></i> Login</button>
+      <div class="auth-msg" id="loginMsg"></div>
+    </form>
+
+    <div class="auth-footer">
+      <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener" class="wa-link">
+        <i class="fab fa-whatsapp"></i> Join Z-H-H WhatsApp Channel
+      </a>
+      <p class="dev-credit">Developed by <strong>Zeeshan Haider</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel" class="admin-wrap hidden">
+  <header class="admin-header glass">
+    <div class="brand">
+      <div class="logo-orb small"></div>
+      <div>
+        <h2>ZHH Toolkit Maker</h2>
+        <span class="user-tag" id="userTag"></span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener" class="btn btn-ghost">
+        <i class="fab fa-whatsapp"></i> WhatsApp
+      </a>
+      <button id="logoutBtn" class="btn btn-ghost"><i class="fas fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section class="panel glass">
+      <h3><i class="fas fa-sliders"></i> Toolkit Settings</h3>
+      <div class="grid-2">
+        <div>
+          <label>Brand Name</label>
+          <input type="text" id="brandName" placeholder="ZHH TOOLKIT (default)" />
+        </div>
+        <div>
+          <label>Developer Name</label>
+          <input type="text" id="devName" placeholder="Zeeshan Haider (default)" />
+        </div>
+        <div class="full">
+          <label>WhatsApp Channel Link <small>(leave empty to hide button)</small></label>
+          <input type="url" id="waLink" placeholder="https://whatsapp.com/channel/..." />
+        </div>
+        <div class="full">
+          <label>Description</label>
+          <textarea id="description" rows="3" placeholder="A premium collection of free online tools..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel glass">
+      <div class="panel-head">
+        <h3><i class="fas fa-toolbox"></i> Tool Cards</h3>
+        <button id="addToolBtn" class="btn btn-accent"><i class="fas fa-plus"></i> Add Tool</button>
+      </div>
+      <div id="toolsList" class="tools-list"></div>
+    </section>
+
+    <section class="panel glass actions-panel">
+      <button id="previewBtn" class="btn btn-primary"><i class="fas fa-eye"></i> Preview Website</button>
+      <button id="downloadBtn" class="btn btn-success"><i class="fas fa-download"></i> Download ZIP</button>
+      <button id="resetBtn" class="btn btn-ghost"><i class="fas fa-rotate-left"></i> Reset Defaults</button>
+    </section>
+
+    <footer class="admin-footer">
+      <p>© <span id="year"></span> <strong>Z-H-H</strong> · Crafted by <strong>Zeeshan Haider</strong></p>
+    </footer>
+  </main>
+</div>
+
+<!-- PREVIEW MODAL -->
+<div id="previewModal" class="modal hidden">
+  <div class="modal-inner">
+    <div class="modal-bar">
+      <span><i class="fas fa-globe"></i> Preview</span>
+      <button id="closePreview" class="btn btn-ghost"><i class="fas fa-xmark"></i></button>
+    </div>
+    <iframe id="previewFrame" sandbox="allow-scripts allow-same-origin"></iframe>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

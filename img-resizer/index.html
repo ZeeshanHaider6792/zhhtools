@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ZHH Image Resizer Pro — by Zeeshan Haider</title>
+<meta name="description" content="Fast, free, fully client-side image resizer & cropper with social media presets. Built by Zeeshan Haider (ZHH)." />
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg1:#0f172a; --bg2:#1e1b4b; --bg3:#312e81;
+    --accent:#6366f1; --accent2:#8b5cf6; --accent3:#ec4899;
+    --text:#f8fafc; --muted:#cbd5e1; --soft:#94a3b8;
+    --glass:rgba(255,255,255,0.08);
+    --glass-border:rgba(255,255,255,0.15);
+    --radius:18px;
+  }
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(139,92,246,.35), transparent 60%),
+      radial-gradient(1000px 500px at 110% 10%, rgba(236,72,153,.25), transparent 60%),
+      radial-gradient(900px 600px at 50% 120%, rgba(99,102,241,.3), transparent 60%),
+      linear-gradient(135deg,var(--bg1),var(--bg2) 60%,var(--bg3));
+    min-height:100vh;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  header.nav{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:14px 16px;max-width:1280px;margin:0 auto;flex-wrap:wrap;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px;min-width:0}
+  .logo .mark{
+    width:38px;height:38px;border-radius:10px;flex-shrink:0;
+    background:linear-gradient(135deg,var(--accent),var(--accent3));
+    display:grid;place-items:center;font-size:16px;color:#fff;
+    box-shadow:0 8px 24px rgba(99,102,241,.45);
+  }
+  .logo small{display:block;color:var(--soft);font-weight:500;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+  .nav a.wa{
+    text-decoration:none;color:var(--text);font-size:12.5px;font-weight:600;
+    padding:8px 12px;border-radius:999px;white-space:nowrap;
+    background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.35);
+  }
+  main{max-width:1280px;margin:0 auto;padding:0 16px 60px}
+  .hero{text-align:center;padding:20px 0 22px}
+  .hero h1{
+    font-size:clamp(24px,5vw,46px);font-weight:800;letter-spacing:-.5px;
+    background:linear-gradient(90deg,#fff,#c7d2fe 50%,#fbcfe8);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{color:var(--muted);margin-top:8px;font-size:14px;padding:0 4px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width: 960px){.grid{grid-template-columns:1fr;gap:16px}}
+  .card{
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    border-radius:var(--radius);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    padding:18px;
+    box-shadow:0 10px 40px rgba(0,0,0,.25);
+  }
+  @media (min-width:600px){.card{padding:22px}}
+  .card h2{font-size:14px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);margin-bottom:14px;font-weight:700}
+
+  /* DROPZONE — fixed UI bug: label was clickable but file input was display:none which on iOS can be flaky. Use opacity:0 absolute. */
+  .upload-wrap{position:relative}
+  .dropzone{
+    position:relative;display:block;
+    border:2px dashed rgba(255,255,255,.25);
+    border-radius:14px;padding:28px 16px;text-align:center;cursor:pointer;
+    transition:all .2s ease;background:rgba(255,255,255,.03);
+  }
+  .dropzone:hover,.dropzone.drag{border-color:var(--accent2);background:rgba(139,92,246,.12)}
+  .dropzone .ic{font-size:32px;margin-bottom:6px;line-height:1}
+  .dropzone strong{display:block;margin-bottom:4px;font-size:15px}
+  .dropzone span{color:var(--soft);font-size:12.5px}
+  .dropzone input[type=file]{
+    position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;
+    font-size:0; /* iOS fix */
+  }
+
+  /* CROP PREVIEW */
+  .crop-stage{
+    margin-top:14px;border-radius:14px;overflow:hidden;position:relative;
+    background:repeating-conic-gradient(#1f2937 0% 25%,#111827 0% 50%) 50% / 18px 18px;
+    width:100%;aspect-ratio:1/1;max-height:60vh;
+    touch-action:none;user-select:none;-webkit-user-select:none;
+  }
+  .crop-stage .empty{
+    position:absolute;inset:0;display:grid;place-items:center;color:#64748b;font-size:13px;text-align:center;padding:20px;
+  }
+  .crop-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+  .crop-stage canvas:active{cursor:grabbing}
+  .crop-hint{margin-top:8px;font-size:11.5px;color:var(--soft);text-align:center}
+  .zoom-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .zoom-row input[type=range]{flex:1;accent-color:var(--accent2)}
+  .zoom-row button{
+    padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.06);color:var(--text);font-size:12px;cursor:pointer;font-family:inherit
+  }
+
+  .meta{display:flex;justify-content:space-between;color:var(--soft);font-size:12px;margin-top:10px;gap:10px;flex-wrap:wrap}
+  .meta span b{color:var(--text);font-weight:600}
+
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .field{flex:1;min-width:120px}
+  .field label{display:block;font-size:11.5px;color:var(--soft);margin-bottom:6px;letter-spacing:.4px;text-transform:uppercase;font-weight:600}
+  .field input{
+    width:100%;padding:11px 12px;border-radius:10px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    color:var(--text);font-size:14px;outline:none;
+  }
+  .field input:focus{border-color:var(--accent2)}
+
+  .presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}
+  .preset{
+    text-align:left;cursor:pointer;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+    color:var(--text);padding:9px 11px;border-radius:10px;font-size:12px;
+    transition:all .15s;font-family:inherit;
+  }
+  .preset:hover{background:rgba(139,92,246,.18);border-color:var(--accent2)}
+  .preset.active{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent}
+  .preset b{display:block;font-weight:700;margin-bottom:2px;font-size:12.5px}
+  .preset span{color:var(--soft);font-size:11px}
+  .preset.active span{color:rgba(255,255,255,.85)}
+
+  .group{margin-top:16px}
+  .group h3{font-size:11.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--soft);margin-bottom:8px;font-weight:700}
+
+  .actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .btn{
+    flex:1;min-width:130px;padding:13px 16px;border-radius:12px;border:0;cursor:pointer;
+    font-size:14px;font-weight:700;font-family:inherit;
+  }
+  .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 10px 28px rgba(99,102,241,.45)}
+  .btn.secondary{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+
+  .format-row{display:flex;gap:8px;margin-top:6px}
+  .format-row button{
+    flex:1;padding:9px;border-radius:8px;border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.04);color:var(--text);cursor:pointer;font-size:12.5px;font-family:inherit
+  }
+  .format-row button.active{background:linear-gradient(135deg,var(--accent),var(--accent3));border-color:transparent}
+
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+    background:#0f172a;border:1px solid var(--glass-border);color:#fff;
+    padding:11px 18px;border-radius:999px;font-size:13px;font-weight:600;
+    opacity:0;transition:.25s;z-index:50;box-shadow:0 12px 40px rgba(0,0,0,.4);
+    max-width:90vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  footer{
+    text-align:center;padding:24px 16px;color:var(--soft);font-size:13px;
+    border-top:1px solid rgba(255,255,255,.08);margin-top:30px
+  }
+  footer a{color:#a5b4fc;text-decoration:none;font-weight:600}
+  footer .brand{color:#fff;font-weight:700}
+</style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/img-resizer.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/img-resizer.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/img-resizer.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<header class="nav">
+  <div class="logo">
+    <div class="mark">Z</div>
+    <div>ZHH<small>Image Resizer Pro</small></div>
+  </div>
+  <a class="wa" href="https://whatsapp.com/channel/0029" target="_blank" rel="noopener">💬 WhatsApp</a>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Crop & Resize Images Instantly</h1>
+    <p>Pick a size, drag to position, zoom to fit — download. 100% private, runs in your browser.</p>
+  </section>
+
+  <section class="grid">
+    <!-- LEFT: Upload + Crop -->
+    <div class="card">
+      <h2>Upload & Crop</h2>
+      <div class="upload-wrap">
+        <label class="dropzone" id="dropzone">
+          <div class="ic">📁</div>
+          <strong>Tap or drop image here</strong>
+          <span>JPG, PNG, WEBP</span>
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" />
+        </label>
+      </div>
+
+      <div class="crop-stage" id="cropStage">
+        <div class="empty" id="emptyState">Upload an image to start cropping</div>
+        <canvas id="cropCanvas" style="display:none"></canvas>
+      </div>
+      <div class="crop-hint">✋ Drag to reposition · pinch or use zoom slider</div>
+
+      <div class="zoom-row">
+        <button id="zoomFit">Fit</button>
+        <input type="range" id="zoomSlider" min="1" max="4" step="0.01" value="1" />
+        <button id="zoomReset">Reset</button>
+      </div>
+
+      <div class="meta">
+        <span>Original: <b id="origDim">—</b></span>
+        <span>Output: <b id="outDim">—</b></span>
+      </div>
+    </div>
+
+    <!-- RIGHT: Controls -->
+    <div class="card">
+      <h2>Output Size</h2>
+
+      <div class="group">
+        <h3>Custom Size (px)</h3>
+        <div class="row">
+          <div class="field">
+            <label>Width</label>
+            <input type="number" id="widthInput" min="1" placeholder="1080" />
+          </div>
+          <div class="field">
+            <label>Height</label>
+            <input type="number" id="heightInput" min="1" placeholder="1080" />
+          </div>
+        </div>
+      </div>
+
+      <div class="group"><h3>Instagram</h3><div class="presets" data-group="instagram"></div></div>
+      <div class="group"><h3>Facebook</h3><div class="presets" data-group="facebook"></div></div>
+      <div class="group"><h3>Twitter / X</h3><div class="presets" data-group="twitter"></div></div>
+      <div class="group"><h3>YouTube</h3><div class="presets" data-group="youtube"></div></div>
+      <div class="group"><h3>LinkedIn</h3><div class="presets" data-group="linkedin"></div></div>
+      <div class="group"><h3>Common Ratios</h3><div class="presets" data-group="ratios"></div></div>
+
+      <div class="group">
+        <h3>Download Format</h3>
+        <div class="format-row">
+          <button data-fmt="png" class="active">PNG</button>
+          <button data-fmt="jpeg">JPG</button>
+          <button data-fmt="webp">WEBP</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn secondary" id="resetBtn">Reset</button>
+        <button class="btn primary" id="downloadBtn" disabled>⬇ Download</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Built with ❤️ by <span class="brand">Zeeshan Haider</span> · <span class="brand">ZHH</span> ·
+  <a href="https://whatsapp.com/channel/0029" target="_blank" rel="noopener">Join WhatsApp Channel</a>
+</footer>
+
+<div class="toast" id="toast">Done!</div>
+
+<script>
+const PRESETS = {
+  instagram:[{name:"Square 1:1",w:1080,h:1080},{name:"Portrait 4:5",w:1080,h:1350},{name:"Story 9:16",w:1080,h:1920}],
+  facebook:[{name:"Post",w:1200,h:630},{name:"Story",w:1080,h:1920},{name:"Cover",w:820,h:312}],
+  twitter:[{name:"Post",w:1600,h:900},{name:"Header",w:1500,h:500}],
+  youtube:[{name:"Thumbnail",w:1280,h:720},{name:"Banner",w:2560,h:1440}],
+  linkedin:[{name:"Post",w:1200,h:1200},{name:"Banner",w:1584,h:396}],
+  ratios:[{name:"1:1",w:1000,h:1000},{name:"16:9",w:1600,h:900},{name:"4:3",w:1200,h:900},{name:"3:4",w:900,h:1200},{name:"9:16",w:900,h:1600},{name:"2:3",w:1000,h:1500}],
+};
+
+const $ = s => document.querySelector(s);
+const state = {
+  img:null, origW:0, origH:0,
+  outW:1080, outH:1080,
+  scale:1, baseScale:1, // baseScale = cover-fit scale at zoom=1
+  offX:0, offY:0, // image position (top-left) in stage px
+  format:"png",
+};
+
+const stage = $("#cropStage");
+const canvas = $("#cropCanvas");
+const ctx = canvas.getContext("2d");
+const empty = $("#emptyState");
+const widthInput = $("#widthInput");
+const heightInput = $("#heightInput");
+const zoomSlider = $("#zoomSlider");
+
+// Build presets
+document.querySelectorAll(".presets").forEach(c=>{
+  PRESETS[c.dataset.group].forEach(p=>{
+    const b=document.createElement("button");
+    b.className="preset";
+    b.innerHTML=`<b>${p.name}</b><span>${p.w}×${p.h}</span>`;
+    b.addEventListener("click",()=>{
+      document.querySelectorAll(".preset.active").forEach(x=>x.classList.remove("active"));
+      b.classList.add("active");
+      setOutputSize(p.w,p.h);
+    });
+    c.appendChild(b);
+  });
+});
+
+function setOutputSize(w,h){
+  state.outW=w; state.outH=h;
+  widthInput.value=w; heightInput.value=h;
+  updateStageAspect();
+  if(state.img){ fitCover(); draw(); }
+  $("#outDim").textContent=`${w} × ${h}`;
+}
+
+function updateStageAspect(){
+  stage.style.aspectRatio = `${state.outW} / ${state.outH}`;
+}
+
+widthInput.addEventListener("input",()=>{
+  const v=parseInt(widthInput.value)||0; if(v>0){ state.outW=v; updateStageAspect(); if(state.img){fitCover();draw();} }
+});
+heightInput.addEventListener("input",()=>{
+  const v=parseInt(heightInput.value)||0; if(v>0){ state.outH=v; updateStageAspect(); if(state.img){fitCover();draw();} }
+});
+
+// Upload
+const dropzone = $("#dropzone");
+const fileInput = $("#fileInput");
+["dragover","dragenter"].forEach(e=>dropzone.addEventListener(e,ev=>{ev.preventDefault();dropzone.classList.add("drag");}));
+["dragleave","drop"].forEach(e=>dropzone.addEventListener(e,ev=>{ev.preventDefault();dropzone.classList.remove("drag");}));
+dropzone.addEventListener("drop",ev=>{ const f=ev.dataTransfer.files?.[0]; if(f) loadFile(f); });
+fileInput.addEventListener("change",e=>{ const f=e.target.files?.[0]; if(f) loadFile(f); });
+
+function loadFile(file){
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type)){ showToast("Unsupported file type"); return; }
+  const r=new FileReader();
+  r.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      state.img=img; state.origW=img.naturalWidth; state.origH=img.naturalHeight;
+      $("#origDim").textContent=`${state.origW} × ${state.origH}`;
+      empty.style.display="none";
+      canvas.style.display="block";
+      $("#downloadBtn").disabled=false;
+      if(!widthInput.value) setOutputSize(state.origW,state.origH);
+      else { updateStageAspect(); fitCover(); draw(); }
+    };
+    img.src=e.target.result;
+  };
+  r.readAsDataURL(file);
+}
+
+// Cover-fit: scale image so it fully covers stage; center it
+function fitCover(){
+  const rect = stage.getBoundingClientRect();
+  const sW = rect.width, sH = rect.height;
+  canvas.width = sW; canvas.height = sH;
+  state.baseScale = Math.max(sW/state.origW, sH/state.origH);
+  state.scale = 1;
+  zoomSlider.value = 1;
+  const drawW = state.origW * state.baseScale * state.scale;
+  const drawH = state.origH * state.baseScale * state.scale;
+  state.offX = (sW - drawW)/2;
+  state.offY = (sH - drawH)/2;
+}
+
+function clampOffset(){
+  const sW=canvas.width, sH=canvas.height;
+  const dW=state.origW*state.baseScale*state.scale;
+  const dH=state.origH*state.baseScale*state.scale;
+  // keep image covering stage
+  if(dW>=sW){ state.offX = Math.min(0, Math.max(sW-dW, state.offX)); } else { state.offX=(sW-dW)/2; }
+  if(dH>=sH){ state.offY = Math.min(0, Math.max(sH-dH, state.offY)); } else { state.offY=(sH-dH)/2; }
+}
+
+function draw(){
+  if(!state.img) return;
+  clampOffset();
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const dW=state.origW*state.baseScale*state.scale;
+  const dH=state.origH*state.baseScale*state.scale;
+  ctx.drawImage(state.img, state.offX, state.offY, dW, dH);
+}
+
+// Drag
+let dragging=false, lastX=0, lastY=0, pinchDist=0, pinchStartScale=1;
+canvas.addEventListener("pointerdown",e=>{ dragging=true; lastX=e.clientX; lastY=e.clientY; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener("pointermove",e=>{
+  if(!dragging) return;
+  state.offX += e.clientX-lastX; state.offY += e.clientY-lastY;
+  lastX=e.clientX; lastY=e.clientY;
+  draw();
+});
+canvas.addEventListener("pointerup",e=>{ dragging=false; });
+canvas.addEventListener("pointercancel",()=>{ dragging=false; });
+
+// Pinch zoom (basic)
+let pointers=new Map();
+canvas.addEventListener("pointerdown",e=>pointers.set(e.pointerId,e));
+canvas.addEventListener("pointermove",e=>{
+  if(!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId,e);
+  if(pointers.size===2){
+    dragging=false;
+    const [a,b]=[...pointers.values()];
+    const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+    if(!pinchDist){ pinchDist=d; pinchStartScale=state.scale; }
+    else { const ns=Math.min(4,Math.max(1,pinchStartScale*(d/pinchDist))); state.scale=ns; zoomSlider.value=ns; draw(); }
+  }
+});
+["pointerup","pointercancel"].forEach(ev=>canvas.addEventListener(ev,e=>{ pointers.delete(e.pointerId); if(pointers.size<2) pinchDist=0; }));
+
+// Wheel zoom (desktop)
+canvas.addEventListener("wheel",e=>{
+  if(!state.img) return;
+  e.preventDefault();
+  const delta = e.deltaY<0 ? 1.06 : 0.94;
+  state.scale = Math.min(4, Math.max(1, state.scale*delta));
+  zoomSlider.value = state.scale;
+  draw();
+},{passive:false});
+
+zoomSlider.addEventListener("input",()=>{ state.scale=parseFloat(zoomSlider.value); draw(); });
+$("#zoomFit").addEventListener("click",()=>{ if(state.img){ fitCover(); draw(); }});
+$("#zoomReset").addEventListener("click",()=>{ state.scale=1; zoomSlider.value=1; if(state.img){ fitCover(); draw(); }});
+
+// Re-fit on resize
+let resizeT;
+window.addEventListener("resize",()=>{ clearTimeout(resizeT); resizeT=setTimeout(()=>{ if(state.img){
+  // preserve scale, recompute canvas size
+  const rect=stage.getBoundingClientRect();
+  const oldW=canvas.width, oldH=canvas.height;
+  canvas.width=rect.width; canvas.height=rect.height;
+  state.baseScale = Math.max(rect.width/state.origW, rect.height/state.origH);
+  // re-center proportionally
+  state.offX *= rect.width/(oldW||rect.width);
+  state.offY *= rect.height/(oldH||rect.height);
+  draw();
+}},120); });
+
+// Format
+document.querySelectorAll(".format-row button").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll(".format-row button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active"); state.format=b.dataset.fmt;
+  });
+});
+
+// Download — render cropped region at full output resolution
+$("#downloadBtn").addEventListener("click",()=>{
+  if(!state.img) return;
+  // Map stage coords -> source image coords
+  const sW=canvas.width, sH=canvas.height;
+  const totalScale = state.baseScale*state.scale; // image px -> stage px
+  // visible portion of source = (0,0)-(sW,sH) of stage corresponds to source rect:
+  const srcX = -state.offX/totalScale;
+  const srcY = -state.offY/totalScale;
+  const srcW = sW/totalScale;
+  const srcH = sH/totalScale;
+
+  const out=document.createElement("canvas");
+  out.width=state.outW; out.height=state.outH;
+  const octx=out.getContext("2d");
+  octx.imageSmoothingEnabled=true; octx.imageSmoothingQuality="high";
+  if(state.format==="jpeg"){ octx.fillStyle="#fff"; octx.fillRect(0,0,state.outW,state.outH); }
+  octx.drawImage(state.img, srcX, srcY, srcW, srcH, 0, 0, state.outW, state.outH);
+
+  const mime = state.format==="jpeg"?"image/jpeg":state.format==="webp"?"image/webp":"image/png";
+  const q = state.format==="png"?undefined:0.92;
+  out.toBlob(blob=>{
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url; a.download=`zhh-${state.outW}x${state.outH}.${state.format==="jpeg"?"jpg":state.format}`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    showToast("Image downloaded!");
+  },mime,q);
+});
+
+// Reset
+$("#resetBtn").addEventListener("click",()=>{
+  state.img=null; state.origW=state.origH=0;
+  $("#origDim").textContent="—"; $("#outDim").textContent="—";
+  $("#downloadBtn").disabled=true;
+  canvas.style.display="none"; empty.style.display="grid";
+  fileInput.value=""; widthInput.value=""; heightInput.value="";
+  document.querySelectorAll(".preset.active").forEach(b=>b.classList.remove("active"));
+});
+
+let tT;
+function showToast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(tT); tT=setTimeout(()=>t.classList.remove("show"),1800); }
+
+// Default output size
+setOutputSize(1080,1080);
+</script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZHH Social Downloader - Fast &amp; Free</title>
+    
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+    
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        /* CSS Custom Properties & Themes */
+        :root {
+            --bg-color: #f4f7f9; --card-bg: #ffffff; --text-color: #1a1a1a; --text-muted-color: #6c757d;
+            --input-bg: #e9ecef; --input-border: #ced4da; --input-focus-glow: rgba(0, 123, 255, 0.25);
+            --shadow-color: rgba(0, 0, 0, 0.08); --primary-accent-start: #8a2be2; --primary-accent-end: #00bfff;
+            --neon-glow-color: transparent; --neon-text-shadow: none;
+        }
+        [data-theme="dark"] {
+            --bg-color: #0F0F17; --card-bg: #1a1a24; --text-color: #e0e0e0; --text-muted-color: #888899;
+            --input-bg: #2a2a3a; --input-border: #2c2c3a; --input-focus-glow: rgba(138, 43, 226, 0.4);
+            --shadow-color: rgba(0, 0, 0, 0.2);
+        }
+        [data-theme="cyber"] {
+            --bg-color: #000000; --card-bg: #0a0a0a; --text-color: #ffffff; --text-muted-color: #a0a0ff;
+            --input-bg: #101010; --input-border: #00ffff; --input-focus-glow: rgba(0, 255, 255, 0.5);
+            --shadow-color: rgba(0, 255, 255, 0.1); --primary-accent-start: #ff00ff; --primary-accent-end: #00ffff;
+            --neon-glow-color: #00ffff; --neon-text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 15px #ff00ff;
+        }
+
+        /* Base Styles */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-color); transition: background-color 0.3s ease, color 0.3s ease; line-height: 1.6; }
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+        .hidden { display: none !important; }
+
+        /* Header */
+        .header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 2rem; }
+        .logo { width: 50px; height: 50px; border-radius: 50%; box-shadow: 0 4px 15px var(--shadow-color); transition: transform 0.3s ease; }
+        .logo:hover { transform: scale(1.1); }
+        .theme-switcher { display: flex; gap: 0.5rem; background-color: var(--card-bg); padding: 0.25rem; border-radius: 20px; box-shadow: 0 2px 8px var(--shadow-color); }
+        .theme-switcher button { border: none; background-color: transparent; color: var(--text-muted-color); cursor: pointer; padding: 0.25rem 0.5rem; border-radius: 15px; transition: all 0.3s ease; font-size: 1rem; }
+        .theme-switcher button.active { background: linear-gradient(45deg, var(--primary-accent-start), var(--primary-accent-end)); color: white; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+
+        /* Hero Section */
+        .hero { text-align: center; margin-bottom: 2.5rem; }
+        .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; margin-bottom: 0.5rem; }
+        .supported-platforms { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 0.75rem; font-size: clamp(0.9rem, 2vw, 1.1rem); color: var(--text-muted-color); margin-bottom: 1.5rem; }
+        .supported-platforms strong { color: var(--text-color); }
+        
+        .platform-icons-showcase {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            color: var(--text-muted-color);
+        }
+        
+        .download-form { position: relative; }
+        .url-input { width: 100%; padding: 1rem 1.5rem; font-size: 1rem; border: 1px solid var(--input-border); border-radius: 16px; background-color: var(--input-bg); color: var(--text-color); transition: all 0.3s ease; box-shadow: 0 4px 15px var(--shadow-color); }
+        .url-input:focus { outline: none; border-color: var(--primary-accent-start); box-shadow: 0 0 0 4px var(--input-focus-glow), 0 4px 15px var(--shadow-color); }
+        .download-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; padding: 1rem 2.5rem; font-size: 1.2rem; font-weight: 700; color: white; background: linear-gradient(45deg, var(--primary-accent-start), var(--primary-accent-end)); border: none; border-radius: 50px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--primary-accent-start) 50%, var(--primary-accent-end) 50%); }
+        .download-button:hover:not(:disabled) { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 25px -8px color-mix(in srgb, var(--primary-accent-start) 50%, var(--primary-accent-end) 50%); }
+        .download-button:disabled { opacity: 0.6; cursor: not-allowed; }
+        .download-button .spinner { width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .recent-toggle-wrapper { margin-top: 1.5rem; text-align: center; }
+        #toggle-recents-btn {
+            background-color: transparent; border: 1px solid var(--input-border); color: var(--text-muted-color);
+            padding: 0.6rem 1.2rem; border-radius: 50px; cursor: pointer; transition: all 0.3s ease;
+            font-weight: 500; display: inline-flex; align-items: center; gap: 0.5rem;
+        }
+        #toggle-recents-btn:hover { background-color: var(--input-bg); color: var(--text-color); }
+
+        /* Results & Preview Card */
+        .results-section { margin-top: 3rem; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .preview-card { background-color: var(--card-bg); border-radius: 16px; padding: 1.5rem; box-shadow: 0 8px 30px var(--shadow-color); }
+        .preview-header { display: flex; gap: 1rem; align-items: center; padding-bottom: 1.5rem; border-bottom: 1px solid var(--input-border); margin-bottom: 1rem; }
+        .preview-thumbnail { width: 90px; height: 90px; object-fit: cover; border-radius: 12px; flex-shrink: 0; }
+        .preview-info { min-width: 0; }
+        .preview-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; line-height: 1.3; overflow-wrap: break-word; }
+        .preview-meta { color: var(--text-muted-color); font-size: 0.9rem; }
+        .media-item { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid var(--input-border); }
+        .media-item:last-child { border-bottom: none; }
+        .media-quality { font-weight: 500; display: flex; align-items: center; gap: 0.5rem; }
+        .format-download-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; font-size: 0.9rem; font-weight: 500; color: var(--primary-accent-start); background-color: transparent; border: 1px solid var(--primary-accent-start); border-radius: 8px; cursor: pointer; transition: all 0.3s ease; }
+        .format-download-btn:hover { background-color: var(--primary-accent-start); color: white; }
+        .progress-indicator { position: relative; font-size: 0.85rem; color: var(--text-muted-color); width: 100px; text-align: right; }
+
+        .hashtags-container { margin-top: 1rem; }
+        .hashtags-container label { font-weight: 600; color: var(--text-color); display: block; margin-bottom: 0.5rem; }
+        .hashtags-area {
+            width: 100%; height: 100px; padding: 0.75rem; border-radius: 8px; background-color: var(--input-bg);
+            border: 1px solid var(--input-border); color: var(--text-muted-color); font-family: inherit;
+            resize: vertical; font-size: 0.9rem;
+        }
+
+        /* Recent Downloads */
+        .recent-downloads-section { margin-top: 1.5rem; }
+        .recent-downloads-grid { display: grid; gap: 1rem; }
+        .recent-card { background-color: var(--card-bg); border-radius: 12px; padding: 0.75rem; box-shadow: 0 4px 15px var(--shadow-color); display: flex; align-items: center; gap: 1rem; transition: transform 0.2s ease-out; cursor: pointer; }
+        .recent-card:hover { transform: translateY(-3px); }
+        .recent-thumbnail { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+        .recent-info { flex-grow: 1; overflow: hidden; }
+        .recent-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.9rem; font-weight: 500; }
+        .re-download-icon { font-size: 1.2rem; color: var(--text-muted-color); transition: color 0.2s ease; }
+        .recent-card:hover .re-download-icon { color: var(--primary-accent-end); }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted-color);
+            font-size: 0.9rem;
+        }
+        .footer a {
+            color: var(--primary-accent-end);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Pop-up Styles */
+        .popup-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6);
+            display: flex; justify-content: center; align-items: center; z-index: 1000;
+            opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .popup-overlay:not(.hidden) { opacity: 1; visibility: visible; }
+        .popup-box {
+            background-color: var(--card-bg); padding: 2rem; border-radius: 16px;
+            box-shadow: 0 10px 40px var(--shadow-color); text-align: center; max-width: 400px;
+            width: 90%; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+        }
+        .popup-overlay:not(.hidden) .popup-box { transform: scale(1); }
+        .popup-box h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .popup-box p { color: var(--text-muted-color); margin-bottom: 1.5rem; }
+        .popup-icon {
+            font-size: 2rem; font-weight: bold; margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--primary-accent-start), var(--primary-accent-end));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .popup-actions { display: flex; gap: 1rem; justify-content: center; }
+        .popup-btn-primary, .popup-btn-secondary {
+            padding: 0.75rem 1.5rem; border-radius: 50px; border: none; cursor: pointer;
+            font-weight: 600; transition: all 0.3s ease; text-decoration: none; display: inline-block;
+        }
+        .popup-btn-primary {
+            background: linear-gradient(45deg, var(--primary-accent-start), var(--primary-accent-end)); color: white;
+            box-shadow: 0 4px 15px -5px color-mix(in srgb, var(--primary-accent-start) 50%, var(--primary-accent-end) 50%);
+        }
+        .popup-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--primary-accent-start) 50%, var(--primary-accent-end) 50%);
+        }
+        .popup-btn-secondary { background-color: var(--input-bg); color: var(--text-color); }
+        .popup-btn-secondary:hover { background-color: color-mix(in srgb, var(--input-bg) 80%, #000 20%); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { padding: 1.5rem 1rem; }
+            .url-input { padding: 0.9rem 1rem; }
+            .platform-icons-showcase { font-size: 1.5rem; gap: 1rem; }
+            .preview-thumbnail { width: 70px; height: 70px; }
+            .preview-title { font-size: 1.1rem; }
+        }
+    </style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/social-downloader.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/social-downloader.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/social-downloader.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+    <header class="header container">
+        <img src="https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/6278d317-b115-4e33-91db-5d1d8561fb4d.png" alt="Logo" class="logo">
+        <div class="theme-switcher">
+            <button id="theme-light" title="Light Theme"><i class="bi bi-sun-fill"></i></button>
+            <button id="theme-dark" title="Dark Theme" class="active"><i class="bi bi-moon-stars-fill"></i></button>
+            <button id="theme-cyber" title="Cyber Theme"><i class="bi bi-motherboard-fill"></i></button>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="hero">
+            <h1>Download from Any Social Media</h1>
+            <div class="supported-platforms">
+                <span><strong>TikTok</strong></span><span><strong>YouTube</strong></span><span><strong>Instagram</strong></span><span><strong>Facebook</strong></span><span><strong>Twitter</strong></span><span>More</span>
+            </div>
+            
+            <div class="platform-icons-showcase">
+                <i class="bi bi-tiktok"></i><i class="bi bi-youtube"></i><i class="bi bi-instagram"></i><i class="bi bi-facebook"></i><i class="bi bi-twitter-x"></i>
+            </div>
+
+            <form id="download-form" class="download-form">
+                <input type="url" id="media-url" class="url-input" placeholder="Paste video or audio link here..." required="">
+                <button type="submit" id="main-download-btn" class="download-button">
+                    <i class="bi bi-cloud-arrow-down-fill"></i><span class="btn-text">Download</span>
+                </button>
+            </form>
+
+            <div id="recent-toggle-wrapper" class="recent-toggle-wrapper hidden">
+                <button id="toggle-recents-btn"><i class="bi bi-arrow-repeat"></i> Recent Downloads</button>
+            </div>
+        </section>
+
+        
+        <section id="results-section" class="results-section hidden"></section>
+
+        
+        <section id="recent-downloads-section" class="recent-downloads-section hidden"></section>
+    </main>
+
+    <footer class="footer container">
+        <p>
+            Join our WhatsApp Channel for updates: 
+            <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener noreferrer">
+                ZHH
+            </a>
+        </p>
+    </footer>
+
+    
+    <div id="whatsapp-popup-overlay" class="popup-overlay">
+        <div id="whatsapp-popup" class="popup-box">
+            <h2>Join Our Community!</h2>
+            <p>Stay updated with the latest features and news by joining our official WhatsApp Channel.</p>
+            <div class="popup-icon">ZHH</div>
+            <div class="popup-actions">
+                <button id="close-popup-btn" class="popup-btn-secondary">Maybe Later</button>
+                <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener noreferrer" id="join-popup-btn" class="popup-btn-primary">Join Now</a>
+            </div>
+        </div>
+    </div>
+    
+    
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('download-form');
+        const urlInput = document.getElementById('media-url');
+        const mainDownloadBtn = document.getElementById('main-download-btn');
+        const resultsSection = document.getElementById('results-section');
+        const recentToggleWrapper = document.getElementById('recent-toggle-wrapper');
+        const toggleRecentsBtn = document.getElementById('toggle-recents-btn');
+        const recentDownloadsSection = document.getElementById('recent-downloads-section');
+        const themeButtons = { light: document.getElementById('theme-light'), dark: document.getElementById('theme-dark'), cyber: document.getElementById('theme-cyber') };
+        
+        const API_BASE_URL = 'https://fak-media-downloaders.jokerkeep057.workers.dev/dl/?url=';
+        const PROXY_URL = 'https://fak.jokerkeep057.workers.dev/dl/?url=';
+        let currentMediaData = null;
+
+        // Theme Switcher
+        const applyTheme = (theme) => {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('downloader_theme', theme);
+            Object.values(themeButtons).forEach(btn => btn.classList.remove('active'));
+            if (themeButtons[theme]) themeButtons[theme].classList.add('active');
+        };
+        themeButtons.light.addEventListener('click', () => applyTheme('light'));
+        themeButtons.dark.addEventListener('click', () => applyTheme('dark'));
+        themeButtons.cyber.addEventListener('click', () => applyTheme('cyber'));
+        applyTheme(localStorage.getItem('downloader_theme') || 'dark');
+
+        // Form Submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const url = urlInput.value.trim();
+            if (!url) { alert('Please paste a URL.'); return; }
+
+            setLoadingState(true);
+            resultsSection.classList.add('hidden');
+            resultsSection.innerHTML = '';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}${encodeURIComponent(url)}`);
+                if (!response.ok) throw new Error(`API Error: ${response.statusText}`);
+                const data = await response.json();
+                if (data.statusCode !== 200 || !data.medias || data.medias.length === 0) throw new Error(data.message || 'No downloadable media found.');
+                currentMediaData = data;
+                displayResults(data);
+            } catch (error) {
+                displayError(error.message);
+            } finally {
+                setLoadingState(false);
+            }
+        });
+
+        const setLoadingState = (isLoading) => {
+            mainDownloadBtn.disabled = isLoading;
+            mainDownloadBtn.querySelector('.btn-text').innerHTML = isLoading ? '<span class="spinner"></span>' : 'Download';
+        };
+
+        const displayError = (message) => {
+            resultsSection.innerHTML = `<div class="preview-card" style="justify-content:center; text-align:center; color: #ff5c5c;"><p><strong><i class="bi bi-exclamation-triangle-fill"></i> Error:</strong> ${message}</p></div>`;
+            resultsSection.classList.remove('hidden');
+        };
+        
+        const displayResults = (data) => {
+            const { title, thumbnail, duration, medias } = data;
+            const durationStr = duration ? new Date(duration * 1000).toISOString().substr(11, 8) : 'N/A';
+            
+            const hashtagRegex = /#(\w+)/g;
+            const hashtags = title.match(hashtagRegex);
+            const cleanTitle = title.replace(hashtagRegex, '').replace(/\s+/g, ' ').trim();
+            
+            let hashtagHTML = '';
+            if (hashtags && hashtags.length > 0) {
+                hashtagHTML = `
+                    <div class="hashtags-container">
+                        <label for="hashtags">Detected Hashtags</label>
+                        <textarea id="hashtags" class="hashtags-area" readonly onclick="this.select()">${hashtags.join(' ')}</textarea>
+                    </div>
+                `;
+            }
+
+            medias.sort((a, b) => (a.data_size || 0) < (b.data_size || 0) ? 1 : -1)
+                  .sort((a,b) => (a.type || 'z') > (b.type || 'z') ? 1 : -1);
+
+            let formatsHTML = medias.map((media, index) => {
+                const quality = media.label || media.quality || 'Standard';
+                const type = media.type || 'video';
+                const ext = media.ext || media.extension || 'mp4';
+                const icon = type === 'video' ? 'bi-camera-video-fill' : 'bi-music-note';
+                return `<div class="media-item">
+                    <span class="media-quality"><i class="bi ${icon}"></i> ${quality} (${ext.toUpperCase()})</span>
+                    <div id="progress-container-${index}"><button class="format-download-btn" data-index="${index}"><i class="bi bi-download"></i> Download</button></div>
+                </div>`;
+            }).join('');
+            
+            const placeholderIcon = `<div class='preview-thumbnail' style='display:flex; align-items:center; justify-content:center; background-color:var(--input-bg);'><i class='bi bi-image-alt' style='font-size: 2.5rem; color: var(--text-muted-color);'></i></div>`;
+            const thumbnailHTML = thumbnail 
+                ? `<img src="${thumbnail}" alt="Media Thumbnail" class="preview-thumbnail" onerror="this.outerHTML = \`${placeholderIcon}\`">` 
+                : placeholderIcon;
+
+            const resultsHTML = `
+                <div class="preview-card">
+                    <div class="preview-header">
+                        ${thumbnailHTML}
+                        <div class="preview-info">
+                            <h3 class="preview-title">${cleanTitle}</h3>
+                            <div class="preview-meta"><i class="bi bi-clock-fill"></i> Duration: ${durationStr}</div>
+                        </div>
+                    </div>
+                    ${hashtagHTML}
+                    <div class="media-formats">${formatsHTML}</div>
+                </div>`;
+            resultsSection.innerHTML = resultsHTML;
+            resultsSection.classList.remove('hidden');
+        };
+
+        // Client-Side Download
+        resultsSection.addEventListener('click', (e) => {
+            const button = e.target.closest('.format-download-btn');
+            if (button) {
+                const index = parseInt(button.dataset.index, 10);
+                const media = currentMediaData.medias[index];
+                const ext = media.ext || media.extension || 'mp4';
+                const cleanTitle = currentMediaData.title.replace(/#(\w+)/g, '').trim();
+                const filename = `${cleanTitle.replace(/[<>:"/\\|?*]/g, '_').slice(0, 60)}.${ext}`;
+                downloadFile(media.url, filename, index);
+                
+                const recentItem = { title: cleanTitle, thumbnail: currentMediaData.thumbnail, downloadUrl: media.url, filename: filename };
+                saveToRecents(recentItem);
+            }
+        });
+
+        async function downloadFile(url, filename, progressId) {
+            const progressContainer = progressId !== null ? document.getElementById(`progress-container-${progressId}`) : null;
+            if(progressContainer) progressContainer.innerHTML = `<div class="progress-indicator">Starting...</div>`;
+            
+            try {
+                const proxiedUrl = `${PROXY_URL}${encodeURIComponent(url)}`;
+                const response = await fetch(proxiedUrl);
+                
+                if (!response.ok) throw new Error(`Network response was not ok`);
+                
+                const contentLength = response.headers.get('content-length');
+                const total = parseInt(contentLength, 10);
+                let loaded = 0;
+                
+                const reader = response.body.getReader();
+                const chunks = [];
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    chunks.push(value);
+                    loaded += value.length;
+                    if (total && progressContainer) {
+                        const percent = Math.round((loaded / total) * 100);
+                        progressContainer.innerHTML = `<div class="progress-indicator">${percent}%</div>`;
+                    }
+                }
+                
+                if(progressContainer) progressContainer.innerHTML = `<div class="progress-indicator">Saving...</div>`;
+                
+                const blob = new Blob(chunks);
+                const a = document.createElement('a');
+                a.style.display = 'none'; a.href = URL.createObjectURL(blob); a.download = filename;
+                document.body.appendChild(a); a.click(); URL.revokeObjectURL(a.href); document.body.removeChild(a);
+
+                if (progressContainer) setTimeout(() => {
+                    progressContainer.innerHTML = `<button class="format-download-btn" data-index="${progressId}"><i class="bi bi-check-circle-fill"></i> Done</button>`;
+                }, 1000);
+            } catch (error) {
+                console.error('Download failed:', error);
+                if (progressContainer) {
+                    progressContainer.innerHTML = `<div class="progress-indicator" style="color:red">Failed</div>`;
+                    setTimeout(() => { progressContainer.innerHTML = `<button class="format-download-btn" data-index="${progressId}"><i class="bi bi-download"></i> Retry</button>`; }, 2000);
+                }
+            }
+        }
+
+        // Recent Downloads Logic
+        const MAX_RECENTS = 5;
+
+        const loadRecents = () => {
+            const recents = JSON.parse(localStorage.getItem('recent_downloads')) || [];
+            if (recents.length > 0) {
+                recentDownloadsSection.innerHTML = `<div class="recent-downloads-grid">${recents.map(createRecentCardHTML).join('')}</div>`;
+                recentToggleWrapper.classList.remove('hidden');
+            } else {
+                recentToggleWrapper.classList.add('hidden');
+                recentDownloadsSection.classList.add('hidden');
+            }
+        };
+
+        const saveToRecents = (newItem) => {
+            let recents = JSON.parse(localStorage.getItem('recent_downloads')) || [];
+            recents = recents.filter(item => item.downloadUrl !== newItem.downloadUrl);
+            recents.unshift(newItem); 
+            if (recents.length > MAX_RECENTS) recents = recents.slice(0, MAX_RECENTS);
+            localStorage.setItem('recent_downloads', JSON.stringify(recents));
+            loadRecents();
+        };
+        
+        const createRecentCardHTML = (item) => {
+            const itemData = JSON.stringify({ url: item.downloadUrl, filename: item.filename }).replace(/"/g, '&quot;');
+            
+            const placeholderIcon = `<div class='recent-thumbnail' style='display:flex; align-items:center; justify-content:center; background-color:var(--input-bg);'><i class='bi bi-image-alt' style='font-size: 1.5rem; color: var(--text-muted-color);'></i></div>`;
+            const thumbnailHTML = item.thumbnail 
+                ? `<img src="${item.thumbnail}" alt="Thumbnail" class="recent-thumbnail" onerror="this.outerHTML = \`${placeholderIcon}\`">`
+                : placeholderIcon;
+
+            return `<div class="recent-card" data-item='${itemData}' title="Re-download: ${item.title}">
+                ${thumbnailHTML}
+                <div class="recent-info"><div class="recent-title">${item.title}</div></div>
+                <i class="bi bi-download re-download-icon"></i>
+            </div>`;
+        };
+        
+        toggleRecentsBtn.addEventListener('click', () => {
+            recentDownloadsSection.classList.toggle('hidden');
+        });
+
+        recentDownloadsSection.addEventListener('click', (e) => {
+            const card = e.target.closest('.recent-card');
+            if (card) {
+                const icon = card.querySelector('.re-download-icon');
+                const originalIconClass = icon.className;
+                icon.className = 'spinner re-download-icon';
+                const itemData = JSON.parse(card.dataset.item);
+                downloadFile(itemData.url, itemData.filename, null).finally(() => {
+                    setTimeout(() => { icon.className = originalIconClass; }, 1000);
+                });
+            }
+        });
+        
+        loadRecents();
+
+        // --- NEW: WhatsApp Pop-up Logic ---
+        const popupOverlay = document.getElementById('whatsapp-popup-overlay');
+        const closePopupBtn = document.getElementById('close-popup-btn');
+        const joinPopupBtn = document.getElementById('join-popup-btn');
+
+        const showPopup = () => {
+            if (localStorage.getItem('whatsappPopupShown') !== 'true') {
+                popupOverlay.classList.remove('hidden');
+            }
+        };
+
+        const hidePopup = () => {
+            popupOverlay.classList.add('hidden');
+            localStorage.setItem('whatsappPopupShown', 'true');
+        };
+
+        closePopupBtn.addEventListener('click', hidePopup);
+        joinPopupBtn.addEventListener('click', hidePopup);
+
+        // Show popup after a short delay to not be intrusive
+        setTimeout(showPopup, 1500);
+    });
+    </script>
+</body></html>

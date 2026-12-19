@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ZHH Toolkit Maker</title>
+<meta name="description" content="Build your own toolkit website without coding — by Zeeshan Haider." />
+<link rel="stylesheet" href="styles.css" />
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/toolkit-maker-v2.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/toolkit-maker-v2.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/toolkit-maker-v2.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<!-- Premium Loader -->
+<div id="loader" class="loader-wrap">
+  <div class="loader-card">
+    <div class="orbit">
+      <div class="orbit-ring"></div>
+      <div class="orbit-ring r2"></div>
+      <div class="orbit-ring r3"></div>
+      <div class="core">Z</div>
+    </div>
+    <div class="loader-text">ZHH TOOLKIT</div>
+    <div class="loader-bar"><span></span></div>
+  </div>
+</div>
+
+<!-- Auth -->
+<section id="auth" class="auth hidden">
+  <div class="auth-card">
+    <div class="brand-mini">⚡ ZHH TOOLKIT MAKER</div>
+    <h1 id="authTitle">Welcome back</h1>
+    <p class="muted">Sign in with your Gmail to start building.</p>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="login">Login</button>
+      <button class="tab" data-tab="signup">Sign Up</button>
+    </div>
+
+    <form id="authForm" class="form">
+      <label>Gmail</label>
+      <input type="email" id="email" placeholder="you@gmail.com" required />
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Min 6 characters" minlength="6" required />
+      <button type="submit" class="btn primary" id="authBtn">Login</button>
+      <div class="msg" id="authMsg"></div>
+    </form>
+  </div>
+</section>
+
+<!-- Admin Panel -->
+<section id="admin" class="admin hidden">
+  <header class="topbar">
+    <div class="brand">⚡ ZHH Toolkit Maker</div>
+    <div class="top-actions">
+      <button class="btn ghost" id="previewBtn">👁 Preview</button>
+      <button class="btn yellow" id="downloadBtn">⬇ Download Site</button>
+      <button class="btn ghost" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>Site Settings</h2>
+      <label>Brand Name</label>
+      <input id="brandName" placeholder="ZHH TOOLKIT" />
+      <label>Owner / Tagline</label>
+      <input id="ownerName" placeholder="Zeeshan Haider" />
+      <label>Hero Subtitle</label>
+      <input id="tagline" placeholder="Your all-in-one toolkit" />
+
+      <hr />
+
+      <h2>Add Tool</h2>
+      <label>Tool Name</label>
+      <input id="toolName" placeholder="e.g. Quran" />
+      <label>Tool Link (URL)</label>
+      <input id="toolUrl" placeholder="https://..." />
+      <label>Icon (emoji)</label>
+      <input id="toolIcon" placeholder="📘" maxlength="4" />
+      <label>Short Description</label>
+      <input id="toolDesc" placeholder="Read the Holy Quran" />
+      <button class="btn primary" id="addToolBtn">+ Add Tool</button>
+
+      <hr />
+      <h2>Your Tools</h2>
+      <div id="toolList" class="tool-list"></div>
+    </aside>
+
+    <main class="preview">
+      <div class="preview-head">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="preview-url" id="previewUrl">your-toolkit.pages.dev</span>
+      </div>
+      <iframe id="previewFrame" title="Live preview"></iframe>
+    </main>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Samurai Blade Deflect — ZHH Typing Studio</title>
+  <link rel="stylesheet" href="../../shared/theme.css" />
+</head>
+<body>
+  <script src="../../shared/sound.js"></script>
+  <script src="../../shared/words.js"></script>
+  <script src="../../shared/game-engine.js"></script>
+  <script>
+    ZHH_GAME_ENGINE.mountSurvivalGame({
+      slug: "samurai-deflect",
+      title: "Samurai Blade Deflect",
+      unit: " pts",
+      unitLabel: "PARRIES",
+      soundType: "slash",
+      intactLabel: "STANCE FIRM",
+      damagedLabel: "GUARD CRACKED!",
+      damageCallout: "ARMOR CRACKED — STAGGERED ONE-KNEE STANCE!",
+      defeatCallout: "BLADE SHATTERED!",
+      defeatTitle: "Defeated Under The Moon",
+      defeatSub: "An arrow slipped past your katana guard.",
+      createScene(ctx, state) {
+        let slashTimer = 0;
+        let slashDir = 1;
+        let stanceRecoil = 0;
+        let defeatFall = 0;
+        let bladeFlyX = 0;
+        let bladeFlyY = 0;
+        let bladeFlyRot = 0;
+
+        let projectiles = [];
+        let slicedHalves = [];
+        let sparks = [];
+        let petals = [];
+
+        for (let i = 0; i < 36; i++) {
+          petals.push({
+            x: Math.random(),
+            y: Math.random(),
+            r: 3 + Math.random() * 4,
+            vx: -18 - Math.random() * 28,
+            vy: 14 + Math.random() * 22,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 3.2
+          });
+        }
+
+        function spawnProjectile() {
+          const isShuriken = Math.random() > 0.65;
+          projectiles.push({
+            x: state.width + 40,
+            y: state.height * (0.34 + Math.random() * 0.28),
+            vx: -(240 + Math.random() * 160),
+            vy: (Math.random() - 0.5) * 28,
+            type: isShuriken ? "shuriken" : "arrow",
+            rot: 0
+          });
+        }
+
+        function emitParrySparks(x, y, count, color = "#38bdf8") {
+          for (let i = 0; i < count; i++) {
+            const a = Math.random() * Math.PI * 2;
+            const sp = 90 + Math.random() * 260;
+            sparks.push({
+              x, y,
+              vx: Math.cos(a) * sp,
+              vy: Math.sin(a) * sp,
+              life: 0.3 + Math.random() * 0.35,
+              maxLife: 0.65,
+              color: Math.random() > 0.35 ? color : "#fde047"
+            });
+          }
+        }
+
+        let projCooldown = 0.5;
+
+        return {
+          reset() {
+            slashTimer = 0;
+            slashDir = 1;
+            stanceRecoil = 0;
+            defeatFall = 0;
+            bladeFlyX = 0;
+            bladeFlyY = 0;
+            bladeFlyRot = 0;
+            projectiles = [];
+            slicedHalves = [];
+            sparks = [];
+            projCooldown = 0.4;
+          },
+
+          onCorrect({ damaged }) {
+            slashTimer = 1;
+            slashDir *= -1;
+            stanceRecoil = damaged ? 0.8 : 0.45;
+
+            const sx = state.width * 0.32 + 56;
+            const sy = state.height * 0.62 - (damaged ? 18 : 34);
+
+            // Slice nearest incoming projectile or create sliced arrow halves directly at strike zone
+            let target = null;
+            let bestDist = Infinity;
+            for (let i = 0; i < projectiles.length; i++) {
+              const d = Math.abs(projectiles[i].x - sx);
+              if (d < bestDist) { bestDist = d; target = i; }
+            }
+            const hitX = target !== null && bestDist < 240 ? projectiles[target].x : sx + 12;
+            const hitY = target !== null && bestDist < 240 ? projectiles[target].y : sy;
+            if (target !== null && bestDist < 240) {
+              projectiles.splice(target, 1);
+            }
+
+            // Spawn two flying sliced projectile pieces
+            slicedHalves.push(
+              { x: hitX, y: hitY, vx: 90, vy: -190, rot: -0.4, vrot: -8, life: 0.7 },
+              { x: hitX, y: hitY, vx: 130, vy: 110, rot: 0.3, vrot: 9, life: 0.7 }
+            );
+            emitParrySparks(hitX, hitY, state.comboFire ? 20 : 12, state.comboFire ? "#fb923c" : "#38bdf8");
+          },
+
+          onDamage() {
+            stanceRecoil = 2.2;
+            const sx = state.width * 0.32;
+            const sy = state.height * 0.62 - 36;
+            emitParrySparks(sx + 8, sy, 28, "#f43f5e");
+          },
+
+          onDefeat() {
+            const sx = state.width * 0.32;
+            const sy = state.height * 0.62 - 20;
+            emitParrySparks(sx + 10, sy, 42, "#fb7185");
+          },
+
+          update(dt) {
+            slashTimer = Math.max(0, slashTimer - dt * 5.2);
+            stanceRecoil = Math.max(0, stanceRecoil - dt * 4.5);
+
+            if (state.status === "playing" || state.status === "damaged") {
+              projCooldown -= dt;
+              if (projCooldown <= 0 && projectiles.length < 5) {
+                spawnProjectile();
+                projCooldown = 0.55 + Math.random() * 0.45;
+              }
+            }
+
+            const sx = state.width * 0.32;
+            for (let i = projectiles.length - 1; i >= 0; i--) {
+              const p = projectiles[i];
+              p.x += p.vx * dt;
+              p.y += p.vy * dt;
+              p.rot += 12 * dt;
+              // Slow-mo dramatic approach near samurai
+              if (p.x < sx + 120 && p.x > sx + 45 && state.status !== "defeated") {
+                p.vx *= Math.pow(0.25, dt);
+              }
+              if (p.x < -60) projectiles.splice(i, 1);
+            }
+
+            for (let i = slicedHalves.length - 1; i >= 0; i--) {
+              const s = slicedHalves[i];
+              s.vy += 580 * dt;
+              s.x += s.vx * dt;
+              s.y += s.vy * dt;
+              s.rot += s.vrot * dt;
+              s.life -= dt;
+              if (s.life <= 0) slicedHalves.splice(i, 1);
+            }
+
+            for (let i = sparks.length - 1; i >= 0; i--) {
+              const s = sparks[i];
+              s.x += s.vx * dt;
+              s.y += s.vy * dt;
+              s.life -= dt;
+              if (s.life <= 0) sparks.splice(i, 1);
+            }
+
+            for (const p of petals) {
+              p.x += (p.vx * dt) / Math.max(400, state.width);
+              p.y += (p.vy * dt) / Math.max(300, state.height);
+              p.rot += p.vrot * dt;
+              if (p.x < -0.05) p.x = 1.05;
+              if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
+            }
+
+            if (state.status === "defeated") {
+              defeatFall = Math.min(1, defeatFall + dt * 2.1);
+              bladeFlyX -= 90 * dt;
+              bladeFlyY += (-260 + state.defeatElapsed * 620) * dt;
+              bladeFlyRot -= 9.5 * dt;
+            }
+          },
+
+          render(ctx, W, H) {
+            // 1. Crimson Moonlit Indigo Sky
+            const sky = ctx.createLinearGradient(0, 0, 0, H);
+            sky.addColorStop(0, "#0b0c1d");
+            sky.addColorStop(0.55, "#231433");
+            sky.addColorStop(1, "#3b1734");
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, W, H);
+
+            // Huge luminous moon
+            const moonR = Math.min(W, H) * 0.24;
+            const moonX = W * 0.68;
+            const moonY = H * 0.32;
+            const moonGlow = ctx.createRadialGradient(moonX, moonY, moonR * 0.5, moonX, moonY, moonR * 2.1);
+            moonGlow.addColorStop(0, state.status === "damaged" ? "rgba(244, 63, 94, 0.35)" : "rgba(254, 215, 170, 0.32)");
+            moonGlow.addColorStop(1, "rgba(254, 215, 170, 0)");
+            ctx.fillStyle = moonGlow;
+            ctx.fillRect(0, 0, W, H);
+
+            ctx.fillStyle = state.status === "damaged" ? "#fecdd3" : "#fef3c7";
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Distant Torii Gate Silhouette
+            const floorY = H * 0.74;
+            ctx.fillStyle = "rgba(15, 10, 26, 0.65)";
+            const tx = W * 0.68;
+            ctx.fillRect(tx - 54, floorY - 120, 10, 120);
+            ctx.fillRect(tx + 44, floorY - 120, 10, 120);
+            ctx.fillRect(tx - 74, floorY - 126, 148, 12);
+            ctx.fillRect(tx - 64, floorY - 100, 128, 8);
+
+            // Swaying Bamboo Silhouettes
+            ctx.strokeStyle = "rgba(12, 9, 22, 0.72)";
+            for (let i = 0; i < 8; i++) {
+              const bx = W * (0.06 + i * 0.13);
+              const sway = Math.sin(state.time * 1.4 + i) * 10;
+              ctx.lineWidth = 4 + (i % 3) * 2;
+              ctx.beginPath();
+              ctx.moveTo(bx, floorY);
+              ctx.quadraticCurveTo(bx + sway * 0.5, H * 0.4, bx + sway, -10);
+              ctx.stroke();
+            }
+
+            // Dojo Stone Courtyard Floor
+            const flGrad = ctx.createLinearGradient(0, floorY, 0, H);
+            flGrad.addColorStop(0, "#191529");
+            flGrad.addColorStop(1, "#0b0914");
+            ctx.fillStyle = flGrad;
+            ctx.fillRect(0, floorY, W, H - floorY);
+            ctx.strokeStyle = "rgba(244, 63, 94, 0.28)";
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(0, floorY); ctx.lineTo(W, floorY); ctx.stroke();
+
+            // 2. Articulated Samurai
+            const sx = W * 0.32 - stanceRecoil * 10;
+            const sy = floorY;
+            const isDamaged = state.status === "damaged";
+            const isDefeated = state.status === "defeated";
+
+            ctx.save();
+            ctx.translate(sx, sy);
+            if (isDefeated) {
+              ctx.rotate(-defeatFall * 1.38);
+              ctx.translate(-defeatFall * 18, defeatFall * 12);
+            }
+
+            const kneeDrop = isDamaged ? 20 : 0;
+            const tremble = isDamaged ? Math.sin(state.time * 38) * 1.6 : 0;
+            ctx.translate(tremble, kneeDrop);
+
+            // Flowing Haori Cape
+            ctx.fillStyle = state.comboFire ? "#ea580c" : "#be123c";
+            ctx.beginPath();
+            ctx.moveTo(-8, -68);
+            ctx.quadraticCurveTo(-44 - Math.sin(state.time * 6) * 10, -40, -52, -6 - kneeDrop * 0.5);
+            ctx.lineTo(-10, -14 - kneeDrop * 0.5);
+            ctx.closePath();
+            ctx.fill();
+
+            // Legs (Wide battle stance vs One-Knee staggered stance!)
+            ctx.strokeStyle = "#1e1b2e";
+            ctx.lineWidth = 10;
+            ctx.lineCap = "round";
+            if (isDamaged) {
+              // Dropped to one knee
+              ctx.beginPath();
+              ctx.moveTo(-4, -34); ctx.lineTo(-22, -20); ctx.lineTo(-34, -20);
+              ctx.moveTo(6, -34);  ctx.lineTo(24, -36);  ctx.lineTo(26, -20);
+              ctx.stroke();
+            } else {
+              ctx.beginPath();
+              ctx.moveTo(-4, -36); ctx.lineTo(-24, -2);
+              ctx.moveTo(6, -36);  ctx.lineTo(26, -2);
+              ctx.stroke();
+            }
+
+            // Armored Torso
+            ctx.fillStyle = "#1f2937";
+            ctx.beginPath();
+            ctx.roundRect(-14, -72, 28, 38, 8);
+            ctx.fill();
+            // Crimson armor chest plates
+            ctx.fillStyle = isDamaged ? "#991b1b" : "#e11d48";
+            ctx.fillRect(-13, -64, 26, 7);
+            ctx.fillRect(-13, -53, 26, 7);
+
+            // Conical Straw/Iron Kasa Hat + Head
+            ctx.fillStyle = "#fde68a";
+            ctx.beginPath(); ctx.arc(2, -82, 9, 0, Math.PI * 2); ctx.fill();
+            // Iconic Ronin Kasa Hat
+            ctx.fillStyle = "#0f172a";
+            ctx.beginPath();
+            ctx.moveTo(-30, -84);
+            ctx.quadraticCurveTo(2, -104, 34, -84);
+            ctx.quadraticCurveTo(2, -88, -30, -84);
+            ctx.fill();
+            ctx.strokeStyle = "#f43f5e";
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+
+            // Katana Blade (unless shattered/flying away on defeat)
+            if (!isDefeated) {
+              const bladeAng = slashTimer > 0
+                ? (slashDir > 0 ? -1.1 + (1 - slashTimer) * 2.2 : 1.1 - (1 - slashTimer) * 2.2)
+                : (isDamaged ? 0.35 + Math.sin(state.time * 22) * 0.08 : -0.38);
+
+              ctx.save();
+              ctx.translate(12, -54);
+              ctx.rotate(bladeAng);
+              // Hilt
+              ctx.strokeStyle = "#f59e0b";
+              ctx.lineWidth = 5;
+              ctx.beginPath(); ctx.moveTo(-12, 0); ctx.lineTo(4, 0); ctx.stroke();
+              // Gleaming Curved Steel Blade
+              ctx.strokeStyle = "#f8fafc";
+              ctx.shadowColor = state.comboFire ? "#fb923c" : "#38bdf8";
+              ctx.shadowBlur = 12;
+              ctx.lineWidth = 3.5;
+              ctx.beginPath();
+              ctx.moveTo(4, 0);
+              ctx.quadraticCurveTo(44, -6, 78, -2);
+              ctx.stroke();
+              ctx.shadowBlur = 0;
+              ctx.restore();
+            }
+
+            // Crescent Glowing Katana Slash Arc
+            if (slashTimer > 0.05) {
+              ctx.save();
+              ctx.translate(22, -52);
+              ctx.strokeStyle = state.comboFire
+                ? `rgba(251, 146, 60, ${slashTimer})`
+                : `rgba(56, 189, 248, ${slashTimer})`;
+              ctx.lineWidth = 10 * slashTimer;
+              ctx.shadowColor = state.comboFire ? "#fb923c" : "#38bdf8";
+              ctx.shadowBlur = 22;
+              ctx.beginPath();
+              if (slashDir > 0) {
+                ctx.arc(0, 0, 74, -1.25, 0.85);
+              } else {
+                ctx.arc(0, 0, 74, -0.85, 1.25);
+              }
+              ctx.stroke();
+              ctx.shadowBlur = 0;
+              ctx.restore();
+            }
+
+            ctx.restore();
+
+            // Flying spinning katana on defeat
+            if (isDefeated) {
+              ctx.save();
+              ctx.translate(sx + 18 + bladeFlyX, sy - 60 + bladeFlyY);
+              ctx.rotate(bladeFlyRot);
+              ctx.strokeStyle = "#e2e8f0";
+              ctx.lineWidth = 3.5;
+              ctx.beginPath(); ctx.moveTo(-34, 0); ctx.lineTo(38, -2); ctx.stroke();
+              ctx.restore();
+            }
+
+            // 3. Incoming Arrows & Shurikens
+            for (const p of projectiles) {
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              if (p.type === "arrow") {
+                ctx.strokeStyle = "#e2e8f0";
+                ctx.lineWidth = 2.6;
+                ctx.beginPath(); ctx.moveTo(-18, 0); ctx.lineTo(24, 0); ctx.stroke();
+                ctx.fillStyle = "#f43f5e";
+                ctx.beginPath(); ctx.moveTo(-24, 0); ctx.lineTo(-14, -5); ctx.lineTo(-14, 5); ctx.closePath(); ctx.fill();
+                // Glowing motion tail
+                ctx.strokeStyle = "rgba(244, 63, 94, 0.55)";
+                ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(24, 0); ctx.lineTo(54, 0); ctx.stroke();
+              } else {
+                ctx.rotate(p.rot);
+                ctx.fillStyle = "#cbd5e1";
+                for (let k = 0; k < 4; k++) {
+                  ctx.rotate(Math.PI / 2);
+                  ctx.beginPath(); ctx.moveTo(0, -12); ctx.lineTo(4, -3); ctx.lineTo(0, 0); ctx.lineTo(-4, -3); ctx.closePath(); ctx.fill();
+                }
+              }
+              ctx.restore();
+            }
+
+            // Sliced Arrow Halves
+            for (const s of slicedHalves) {
+              ctx.save();
+              ctx.globalAlpha = Math.max(0, s.life / 0.7);
+              ctx.translate(s.x, s.y);
+              ctx.rotate(s.rot);
+              ctx.strokeStyle = "#f8fafc";
+              ctx.lineWidth = 2.5;
+              ctx.beginPath(); ctx.moveTo(-12, 0); ctx.lineTo(12, 0); ctx.stroke();
+              ctx.restore();
+            }
+
+            // Sparks
+            for (const s of sparks) {
+              ctx.strokeStyle = s.color;
+              ctx.lineWidth = 2.5;
+              ctx.globalAlpha = Math.max(0, s.life / s.maxLife);
+              ctx.beginPath();
+              ctx.moveTo(s.x, s.y);
+              ctx.lineTo(s.x - s.vx * 0.03, s.y - s.vy * 0.03);
+              ctx.stroke();
+            }
+            ctx.globalAlpha = 1;
+
+            // Drifting Cherry Blossom Petals
+            for (const p of petals) {
+              ctx.save();
+              ctx.translate(p.x * W, p.y * H);
+              ctx.rotate(p.rot);
+              ctx.fillStyle = "rgba(251, 182, 206, 0.78)";
+              ctx.beginPath();
+              ctx.ellipse(0, 0, p.r, p.r * 0.52, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+          }
+        };
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZHH Channels - Live TV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <style>
+        /* Define Variables for Consistency */
+        :root {
+            --primary-red: #ff0a16;
+            --dark-bg: #0d1117;
+            --dark-surface: #161b22;
+            --dark-surface-hover: #1f2730;
+            --dark-border: #30363d;
+            --text-color-light: #f0f6fc;
+            --text-color-dark: #24292e;
+            --whatsapp-green: #25D366;
+            --accent-blue: #007bff;
+            /* New Gradient for theme */
+            --red-gradient: linear-gradient(135deg, #ff0a16 0%, #a8070e 100%);
+        }
+
+        /* Base Styles and Dark Theme */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background: var(--dark-bg);
+            color: var(--text-color-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Light Theme */
+        body.light-theme {
+            background: #f6f8fa;
+            color: var(--text-color-dark);
+        }
+
+        /* Adjust colors for Light Theme - General surfaces & border radius */
+        body.light-theme .search-bar, body.light-theme .video-container, body.light-theme .channel-item, body.light-theme .speed-control-group {
+            background-color: #ffffff;
+            color: var(--text-color-dark);
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            border-radius: 12px; /* Consistent rounding */
+        }
+        
+        body.light-theme .search-bar {
+            border-radius: 30px;
+        }
+
+        body.light-theme .control-btn, body.light-theme .speed-adjust-btn {
+            background-color: #f0f0f0;
+            color: var(--text-color-dark);
+            border: 1px solid #ccc;
+            border-radius: 10px; /* Consistent rounding */
+        }
+        body.light-theme .control-btn:hover, body.light-theme .speed-adjust-btn:hover {
+             background-color: #e0e0e0;
+        }
+
+        body.light-theme .channel-item:hover {
+            background-color: #f9f9f9;
+        }
+        
+        body.light-theme .channel-item.active {
+            border-color: var(--primary-red);
+            background-color: #ffe8e8; /* Light red/pink background for active state */
+        }
+        
+        body.light-theme .modal-content {
+            background-color: #ffffff;
+            color: var(--text-color-dark);
+            border: 1px solid #ddd;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* --- MODERN SIMPLE HEADER --- */
+        .main-header-section {
+            padding: 20px 0 10px 0;
+            text-align: center;
+        }
+
+        .logo-image {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            margin-bottom: 5px;
+        }
+        .subtitle-line {
+            font-size: 16px;
+            color: #99aab5;
+            margin-top: 0;
+            font-weight: 500;
+        }
+        body.light-theme .subtitle-line {
+            color: #555;
+        }
+
+        /* --- VIDEO PLAYER & CONTAINER --- */
+        .video-container {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: var(--dark-surface);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        #video-player {
+            width: 100%;
+            height: 100%;
+            display: none;
+            /* Ensure video content covers the player area by default */
+            object-fit: cover; 
+            transition: object-fit 0.3s;
+        }
+        
+        /* FULLSCREEN FIX: Change object-fit to contain when in fullscreen */
+        .video-container:fullscreen #video-player,
+        .video-container:-webkit-full-screen #video-player {
+            object-fit: contain !important; /* Forces the video to fit entirely */
+            background-color: black; /* Fills the background of the contained video */
+        }
+
+        /* Fit The Video Player Image Is Fit To Whole Screen Of Video Player Thumbnail. */
+        .tv-placeholder {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .tv-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.9;
+        }
+
+        /* --- SEARCH BAR & WATCH LIVE NOW BUTTON --- */
+        .search-container {
+            margin-bottom: 15px;
+            padding: 0 5px;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 30px;
+            background-color: var(--dark-surface);
+            color: var(--text-color-light);
+            font-size: 17px;
+            box-sizing: border-box;
+            outline: none;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.2s;
+        }
+        .search-bar:focus {
+            box-shadow: 0 0 0 3px var(--primary-red);
+        }
+
+        /* WATCH LIVE NOW BUTTON STYLING (Curved corners, Red Gradient) */
+        .watch-live-btn {
+            width: 100%;
+            background: var(--red-gradient); /* Apply Gradient */
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px; /* Highly curved corners */
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(255, 10, 22, 0.4);
+            transition: transform 0.1s, box-shadow 0.2s, opacity 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .watch-live-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 10, 22, 0.6);
+        }
+        .watch-live-btn:active {
+             transform: translateY(0);
+        }
+
+        /* --- PLAYER CONTROLS --- */
+        .player-controls, .extra-player-options {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 10px;
+            padding: 0 5px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            background-color: var(--dark-surface);
+            color: var(--text-color-light);
+            border: none;
+            padding: 12px 18px;
+            border-radius: 10px; /* Rounded theme */
+            font-weight: 600;
+            cursor: pointer;
+            flex-grow: 1;
+            transition: background-color 0.2s, transform 0.1s;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .control-btn:hover {
+            background-color: var(--dark-surface-hover);
+            transform: translateY(-1px);
+        }
+        
+        /* Speed Control Group (Replaced Seek bar with buttons) */
+        .speed-control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--dark-surface);
+            padding: 10px 15px; /* Adjusted padding */
+            border-radius: 10px; /* Rounded theme */
+            font-size: 15px;
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .speed-adjust-btn {
+            background: var(--red-gradient); /* Use gradient for speed buttons */
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%; /* Circular buttons */
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 5px rgba(255, 10, 22, 0.3);
+        }
+        .light-theme .speed-adjust-btn {
+            background: var(--red-gradient);
+            color: white;
+            border: none;
+        }
+
+        .speed-adjust-btn:hover {
+            opacity: 0.85;
+            transform: scale(1.05);
+        }
+        
+        .divider-line {
+            width: 100%;
+            height: 1px;
+            background-color: var(--dark-border);
+            margin: 25px 0;
+        }
+        
+        /* --- CHANNEL LIST SECTIONS --- */
+        .section-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            padding: 0 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-red);
+        }
+
+        /* Adjusting grid for 3 channels per line on wider screens (over 600px) */
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+            padding-bottom: 50px;
+        }
+        
+        @media (min-width: 600px) {
+            .channels-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .channel-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: var(--dark-surface); /* Solid for dark theme */
+            padding: 15px;
+            border-radius: 15px; /* More rounded corners */
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s, border-color 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            border: 3px solid transparent;
+        }
+        
+        .light-theme .channel-item {
+             background: #ffffff;
+        }
+
+        .channel-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            background-color: var(--dark-surface-hover);
+        }
+
+        .channel-item.active {
+            border: 3px solid var(--primary-red);
+            box-shadow: 0 0 20px rgba(255, 10, 22, 0.6);
+            background: var(--dark-border); /* Slightly darker active background */
+        }
+        
+        .light-theme .channel-item.active {
+            background-color: #ffe8e8; 
+        }
+        
+        .channel-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 15px;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 1px solid var(--dark-border);
+            transition: border-color 0.2s;
+        }
+        .light-theme .channel-img {
+            border: 1px solid #ddd;
+        }
+
+        .channel-name {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.3;
+            word-break: break-word;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            border-top: 1px solid var(--dark-border);
+            margin-top: 20px;
+            color: #777;
+        }
+        .light-theme footer {
+             border-top: 1px solid #ddd;
+             color: #555;
+        }
+        footer a {
+            color: var(--primary-red);
+        }
+
+        /* --- MODERN ANIMATED MODAL/POPUP STYLES --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--dark-surface);
+            color: var(--text-color-light);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 90%;
+            width: 450px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(255, 10, 22, 0.4);
+            border: 2px solid var(--primary-red);
+            transform: scale(0.8) translateY(-50px);
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 0.4s ease-in-out;
+        }
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .modal-content h2 {
+            color: var(--primary-red);
+            margin-top: 0;
+            font-size: 28px;
+            font-weight: 800;
+            animation: pulse 1s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        .modal-content p {
+            font-size: 17px;
+            margin: 20px 0 35px 0;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .modal-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .modal-btn {
+            padding: 16px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.2s, opacity 0.2s, transform 0.1s, box-shadow 0.2s;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp-green);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.6);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1da851;
+            transform: translateY(-2px);
+        }
+
+        .btn-continue {
+            background-color: #444; /* Disabled color */
+            color: #ccc;
+            pointer-events: none;
+            opacity: 0.6;
+            border-radius: 10px; /* Consistent rounding */
+        }
+
+        .btn-continue.enabled {
+            background-color: var(--accent-blue);
+            color: white;
+            pointer-events: auto;
+            opacity: 1;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.5);
+        }
+
+        .btn-continue.enabled:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        /* Toast Notification Styling */
+        .toast {
+            visibility: hidden;
+            min-width: 250px;
+            margin-left: -125px;
+            background-color: var(--primary-red);
+            color: #fff;
+            text-align: center;
+            border-radius: 10px;
+            padding: 16px;
+            position: fixed;
+            z-index: 10000;
+            left: 50%;
+            bottom: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+        .toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+
+    </style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/live-tv.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/live-tv.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/live-tv.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+    <div class="container">
+        <div class="main-header-section">
+            <img src="https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/ab693582-d2c7-4b0b-9c19-06bebb22d2fc.png" alt="ZHH Channels Logo" class="logo-image">
+            <p class="subtitle-line">Watch All Pakistani Live Channels Free.</p>
+        </div>
+
+        <div class="search-container">
+            <input type="text" class="search-bar" placeholder="Search Channels: ARY News, Geo Ent., Ten Sports, etc." id="search-input">
+            <button class="watch-live-btn" id="watch-live-btn"><i class="fas fa-satellite-dish"></i> Watch Live Now</button>
+        </div>
+
+        <div class="video-container">
+            <div class="tv-placeholder">
+                <img src="https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/ab693582-d2c7-4b0b-9c19-06bebb22d2fc.png" alt="TV Placeholder">
+            </div>
+            <video id="video-player" poster="https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/ab693582-d2c7-4b0b-9c19-06bebb22d2fc.png"></video>
+        </div>
+
+        <div class="player-controls">
+            <button class="control-btn" onclick="seek(-10)"><i class="fas fa-undo"></i> 10s Rewind</button>
+            <button class="control-btn" id="play-pause-btn" onclick="playPause()"><i class="fas fa-play"></i> Play</button>
+            <button class="control-btn" onclick="seek(30)">30s Forward <i class="fas fa-redo"></i></button>
+        </div>
+        
+        <div class="extra-player-options">
+            <div class="speed-control-group">
+                <button class="speed-adjust-btn" onclick="adjustSpeed(-0.1)">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <span>Speed: <span id="currentSpeed">1.0x</span></span>
+                <button class="speed-adjust-btn" onclick="adjustSpeed(0.1)">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            <button class="control-btn" onclick="toggleFullScreen()"><i class="fas fa-expand"></i> Fullscreen</button>
+            <button class="control-btn theme-toggle" id="theme-toggle" title="Toggle light/dark mode">
+                <i class="fas fa-sun"></i> Dark/Light Mode
+            </button>
+        </div>
+
+        <div class="divider-line"></div>
+        
+        <h2 class="section-title" id="most-popular-title"><i class="fas fa-gem"></i> Most Popular Channels</h2>
+        <div class="channels-grid" id="popular-channels-grid">
+            </div>
+
+        <div class="divider-line"></div>
+
+        <h2 class="section-title" id="channelsListTitle"><i class="fas fa-list-alt"></i> All Channels List</h2>
+        <div class="channels-grid" id="channels-grid">
+            </div>
+    </div>
+    
+    <div id="toast" class="toast"></div>
+
+    <footer>
+        <p>Developed with <i class="fas fa-heart" style="color:var(--primary-red);"></i> by <a href="" target="_blank" style="color:var(--primary-red); text-decoration: none; font-weight: 600;">ZEESHAN HAIDER</a></p>
+        <p>&copy; 2025 ZHH Channels - All rights reserved.</p>
+    </footer>
+
+    <div id="ctaModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Give Us 2 Minutes!</h2>
+            <p>This Website Is Totally Free. Dear User Please Click On Join Channel Button And After Joining Comeback Again And Click On Continue Watching Button To Enjoy Your Live TV In Free!</p>
+            <div class="modal-buttons">
+                <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" id="joinChannelBtn" class="modal-btn btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> Join Channel
+                </a>
+                <button id="continueWatchingBtn" class="modal-btn btn-continue" disabled>
+                    <i class="fas fa-check-circle"></i> Continue Watching
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const allChannels = [
+              {name: "Al Quran Kareem", streamUrl: "https://m.live.net.sa:1935/live/quran/playlist.m3u8", imageUrl:
+"https://i.postimg.cc/cCVycSkh/IMG-20260413-140632-792.jpg", category: "religious"},
+            {name: "Asia Cup 2025", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/ASIACUP2025-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1757616264615.webp?id=36", category: "sports"},
+            {name: "Asia Cup 2025 HD", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/ASIACUP2025-HD-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1757616106493.webp?id=31", category: "sports"},
+            {name: "PTV News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/PTVNews-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1750321733810.webp?id=85", category: "news"},
+            {name: "ARY News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/ARYnews-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1707716722.webp?id=18", category: "news"},
+            {name: "Geo News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/geoNews-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1707716880.webp?id=55", category: "news"},
+            {name: "PTV Home", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/PTVHome-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1750321508757.webp?id=100", category: "entertainment"},
+            {name: "Geo Entertainment", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/GeoEntertainment-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/geo-entertainment-live.webp?id=69", category: "entertainment"},
+            {name: "Samaa TV", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/samaaTV-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1707716978.webp?id=65", category: "news"},
+            {name: "Eurosport", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/Eurosport-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1686912440.webp?id=74", category: "sports"},
+            {name: "CGTN HD", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/CgtnHD-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1749124537756.webp?id=64", category: "international"},
+            {name: "PTV World", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/PTVWorld-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1750322206306.webp?id=93", category: "news"},
+            {name: "CGTN Documentary HD", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/CgtnDocumentary-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1749124896077.webp?id=50", category: "international"},
+            {name: "Discovery HD", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/DiscoveryHD-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1749016873746.webp?id=59", category: "international"},
+            {name: "Green Entertainment", streamUrl: "https://cdn02khi.tamashaweb.com:8087/jazzauth/Green_Entertainment-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1702552123.webp?id=21", category: "entertainment"},
+            {name: "Hum News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/humnews-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1707716909.webp?id=87", category: "news"},
+            {name: "Hum TV", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/humTV-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/HUM-TV-Poster.webp?id=68", category: "entertainment"},
+            {name: "Inplus Pakistan", streamUrl: "https://cdn02khi.tamashaweb.com:8087/jazzauth/Inplus-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/TMSH-1720441413986.webp?id=16", category: "entertainment"},
+            {name: "BOL Entertainment", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/BolEntertainment-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/bol-entertainment-live.webp?id=34", category: "entertainment"},
+            {name: "PTV National", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/PTVNational-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1750322364767.webp?id=98", category: "entertainment"},
+            {name: "Express News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/expressnews-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1707716853.webp?id=38", category: "news"},
+            {name: "Ten Sports", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/Tensports-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/ten-sports-hd-poster.webp?id=41", category: "sports"},
+            {name: "Hum Masala", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/hummasala-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/HUM-Masala-Poster.webp?id=58", category: "entertainment"},
+            {name: "AAJ News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/AajNews-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/aaj-news-live.webp?id=77", category: "news"},
+            {name: "Al Jazeera", streamUrl: "https://cdn02khi.tamashaweb.com:8087/jazzauth/AL-Jazeera-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1706163791.webp?id=95", category: "international"},
+            {name: "ARY Zindagi", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/ARYzindagi-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/ary-zindagi-live-poster.webp?id=81", category: "entertainment"},
+            {name: "Express Entertainment", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/ExpressEntertainment-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/express-entertainment-live.webp?id=99", category: "entertainment"},
+            {name: "Hum Sitaray", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/HumSitaray-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/HUM-Sitaray-poster.webp?id=34", category: "entertainment"},
+            {name: "CNN", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/Livecnn-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/cnn-news-live.webp?id=49", category: "international"},
+            {name: "NEO News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/NeoNews-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1707716936.webp?id=27", category: "news"},
+            {name: "Set Entertainment", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/SetEntertainment-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1730720760949.webp?id=10", category: "entertainment"},
+            {name: "Cartoon Network", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/cartoonnetwork-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/cartoon-network-live.webp?id=53", category: "entertainment"},
+            {name: "BOL News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/BolNews-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1707716778.webp?id=35", category: "news"},
+            {name: "Minimax", streamUrl: "https://cdn02khi.tamashaweb.com:8087/jazzauth/Minimax-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1702633459.webp?id=61", category: "entertainment"},
+            {name: "Aan TV", streamUrl: "https://cdn02khi.tamashaweb.com:8087/jazzauth/AAN-TV-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1681977574.webp?id=91", category: "entertainment"},
+            {name: "TV One", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/TVOne-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/tv-one-live.webp?id=84", category: "entertainment"},
+            {name: "ARUJ", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/AroojTV-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/aruj-live.webp?id=13", category: "entertainment"},
+            {name: "Suno News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/Suno_News-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1709545345.webp?id=85", category: "news"},
+            {name: "GTV News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/GTVNews-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/gtv-new.webp?id=50", category: "news"},
+            {name: "Sab TV Pakistan", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/SabTV-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1686044497.webp?id=87", category: "entertainment"},
+            {name: "ABN News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/ABNnews-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1686912075.webp?id=56", category: "news"},
+            {name: "Madani Channel", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/Madni-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/madani-channel-live.webp?id=54", category: "regional"},
+            {name: "GNN", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/GNN-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/gnn-live.webp?id=66", category: "news"},
+            {name: "FILMAX", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/Filmax-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/filmax-live.webp?id=41", category: "entertainment"},
+            {name: "Kashish", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/KashishTV-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/kashish-live.webp?id=12", category: "entertainment"},
+            {name: "PTV Bolan", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/PTVBolan-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1750322525937.webp?id=63", category: "regional"},
+            {name: "Sindh TV", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/sindhTV-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/sindh-tv-live.webp?id=66", category: "regional"},
+            {name: "City 21 News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/city21-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/TMSH-1719490354428.webp?id=35", category: "news"},
+            {name: "Baby TV", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/BabyTV-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/baby-tv-live.webp?id=10", category: "entertainment"},
+            {name: "365 TV", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/365News-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1745518924900.webp?id=38", category: "news"},
+            {name: "Movie One", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/MovieOne-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/movie-one-live.webp?id=53", category: "entertainment"},
+            {name: "Aur Life HD", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/AurLife-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1745518763307.webp?id=83", category: "entertainment"},
+            {name: "A PLUS", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/Aplus-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/a-plus-live.webp?id=18", category: "entertainment"},
+            {name: "LTN Family", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/LTNFamily-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/ltn-family-live.webp?id=97", category: "entertainment"},
+            {name: "KTN News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/ktnNews-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/ktn-news-live.webp?id=72", category: "news"},
+            {name: "24 NEWS HD", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/24News-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/channel-24-live.webp?id=47", category: "news"},
+            {name: "Such TV", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/SachTV/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/such-tv-live.webp?id=21", category: "news"},
+            {name: "Discover Pakistan", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/DiscoveryPakistan-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/discover-pakistan-live-poster.webp?id=21", category: "entertainment"},
+            {name: "Roze News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/RozNews-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/roze-news-live.webp?id=91", category: "news"},
+            {name: "Play TV", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/play-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/play-tv-live.webp?id=51", category: "entertainment"},
+            {name: "AAJ Entertainment", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/AajEntertainment-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/aaj-entertainment-live.webp?id=90", category: "entertainment"},
+            {name: "Animal Planet", streamUrl: "https://cdn02khi.tamashaweb.com:8087/jazzauth/AnimalPlanet-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/TMSH-1719302841450.webp?id=22", category: "international"},
+            {name: "Lahore Rang", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/LahoreRung-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/lahore-rang-poster.webp?id=69", category: "regional"},
+            {name: "News One", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/NewsOne-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/pester/news-one-live.webp?id=13", category: "news"},
+            {name: "Mehran TV", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/MehranTV-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/mehran-tv-poster.webp?id=25", category: "regional"},
+            {name: "Public News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/PublicTV-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/public-news-live.webp?id=14", category: "news"},
+            {name: "A1TV", streamUrl: "https://cdn23lhr.tamashaweb.com:8087/jazzauth/A1TV-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/a1-tv-live.webp?id=43", category: "entertainment"},
+            {name: "AVT Khyber TV", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/AVTkhyberTV-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1685537734.webp?id=96", category: "regional"},
+            {name: "Channel 5", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/Channel5-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/TMSH-1723464324782.webp?id=57", category: "entertainment"},
+            {name: "CITY 42", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/city42(vnw)-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/city-42-live.webp?id=26", category: "regional"},
+            {name: "Metro 1 News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/Metro1News-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/metro-1-news-live.webp?id=12", category: "news"},
+            {name: "Sindh TV News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/SindhNews-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/sindh-tv-news-live.webp?id=75", category: "regional"},
+            {name: "Time News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/TimeNews-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/time-news-live.webp?id=83", category: "news"},
+            {name: "Rohi", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/RohiTV-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/rohi-live.webp?id=97", category: "regional"},
+            {name: "Khyber News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/KhyberNews-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1685537412.webp?id=63", category: "regional"},
+            {name: "K21 News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/K21-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/k21-news-live.webp?id=73", category: "news"},
+            {name: "Saudi Quran Makkah TV HD", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/Saudimakkah(nw)-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/saudi-quran-makkah-tv-hd-live.webp?id=67", category: "international"},
+            {name: "Saudi Sunnah Madinah TV HD", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/SaudiSunnah(NW)-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/saudi-sunnah-madinah-tv-hd-live.webp?id=64", category: "international"},
+            {name: "Waseb", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/waseeb-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/waseb-live.webp?id=47", category: "entertainment"},
+            {name: "City 41", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/city41News-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/city41-live.webp?id=19", category: "regional"},
+            {name: "Mashriq TV", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/mashriqtv-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/mashriq-tv-live.webp?id=48", category: "entertainment"},
+            {name: "DW English", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/DWNews-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/dw-english-live.webp?id=31", category: "international"},
+            {name: "Kohenoor TV", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/KohinoorTV-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/kohenoor-tv-live.webp?id=87", category: "entertainment"},
+            {name: "8XM", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/8xm-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/8xm-live.webp?id=14", category: "entertainment"},
+            {name: "KTN Entertainment", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/ktnEntertainment-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/ktn-entertainment-live.webp?id=100", category: "entertainment"},
+            {name: "Apna Channel", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/Apna-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/apna-tv-live.webp?id=31", category: "entertainment"},
+            {name: "Abb Takk News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/abbtak-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/abb-takk-news-live.webp?id=10", category: "news"},
+            {name: "Jalwa TV", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/jalwa-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/jalwa-tv-live.webp?id=16", category: "entertainment"},
+            {name: "SEE TV", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/seeTV-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/see-tv-live.webp?id=27", category: "entertainment"},
+            {name: "Champion TV", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/championtv-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/champion-tv-live.webp?id=69", category: "entertainment"},
+            {name: "Kay2 TV", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/Kay2-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1685535127.webp?id=38", category: "entertainment"},
+            {name: "Pashto 1", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/Pashto1-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/poster/pashto1-live.webp?id=35", category: "regional"},
+            {name: "Aik News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/PNN-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/AIKNEWS.webp?id=73", category: "news"},
+            {name: "Dawn News", streamUrl: "https://cdn07isb.tamashaweb.com:8087/jazzauth/DawnNews-abr/playlist.m3u8", imageUrl: "https://canvas.tamashaweb.com/jazzlive/uploads/channels/1707716817.webp?id=39", category: "news"},
+           {name: "Goldmines Movies", streamUrl: "https://cdn-2.pishow.tv/live/1461/master.m3u8", imageUrl:
+"https://i.postimg.cc/Y9fWHD7X/Screenshot_20260413_123547.jpg", category: "entertainment"},
+          {name: "Shemaro Movies", streamUrl: "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00864-shemarooenterta-shemabollywood-ono/playlist.m3u8", imageUrl: "https://i.postimg.cc/9QdV16B2/Screenshot-20260413-123816.jpg", category: "entertainment"},
+         {name: "Goldmines Movies 2", streamUrl: "https://cdn-2.pishow.tv/live/1459/master.m3u8", imageUrl:
+"https://i.postimg.cc/Y9fWHD7X/Screenshot_20260413_123547.jpg", category: "entertainment"},
+        {name: "Goldmines Movies 3", streamUrl: "https://cdn-2.pishow.tv/live/1460/master.m3u8", imageUrl:
+"https://i.postimg.cc/Y9fWHD7X/Screenshot_20260413_123547.jpg", category: "entertainment"},
+       {name: "B4U Movies", streamUrl: "https://cdn-2.pishow.tv/live/227/master.m3u8", imageUrl:
+"https://i.postimg.cc/X76hjQ5t/images-(16).png", category: "entertainment"},
+        ];
+
+        // Requested Popular Channels
+        const popularChannelNames = [
+        "Al Quran Kareem", "Geo News", "Geo Entertainment", "Hum TV", "Green Entertainment", "PTV Home",
+            "Cartoon Network", "Hum Sitaray", "Hum Masala", "ARY Zindagi"
+        ];
+        
+        // Filter channels into popular and regular lists
+        const popularChannels = allChannels.filter(channel => popularChannelNames.includes(channel.name));
+        const regularChannels = allChannels.filter(channel => !popularChannelNames.includes(channel.name));
+
+        const videoPlayer = document.getElementById('video-player');
+        const channelsGrid = document.getElementById('channels-grid');
+        const popularChannelsGrid = document.getElementById('popular-channels-grid');
+        const searchInput = document.getElementById('search-input');
+        const themeToggle = document.getElementById('theme-toggle');
+        const tvPlaceholder = document.querySelector('.tv-placeholder');
+        const playPauseBtn = document.getElementById('play-pause-btn');
+        const channelsListTitle = document.getElementById('channelsListTitle');
+        const popularChannelsTitle = document.getElementById('most-popular-title');
+        const currentSpeed = document.getElementById('currentSpeed');
+        const watchLiveBtn = document.getElementById('watch-live-btn');
+        const toast = document.getElementById('toast');
+
+        // Modal Elements
+        const modal = document.getElementById('ctaModal');
+        const joinChannelBtn = document.getElementById('joinChannelBtn');
+        const continueWatchingBtn = document.getElementById('continueWatchingBtn');
+
+        let hls = null;
+        let isPlaying = false;
+        let currentPlaybackRate = 1.0; // New variable to track current speed
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(function(){
+                toast.classList.remove('show');
+            }, 3000); // 3 seconds
+        }
+
+
+        // Function to update the play/pause button icon and text
+        function updatePlayPauseButton() {
+            if (videoPlayer.paused || videoPlayer.ended) {
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i> Play';
+                isPlaying = false;
+            } else {
+                playPauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+                isPlaying = true;
+            }
+        }
+
+        // Initialize the first channel
+        function initFirstChannel() {
+            // No channel active initially, just display the placeholder
+            videoPlayer.style.display = 'none';
+            tvPlaceholder.style.display = 'flex';
+            updatePlayPauseButton();
+            currentSpeed.textContent = currentPlaybackRate.toFixed(1) + 'x'; // Initialize speed display
+        }
+
+        // Change channel function
+        function changeChannel(channel, event) {
+            tvPlaceholder.style.display = 'none';
+            videoPlayer.style.display = 'block';
+
+            if (hls) {
+                hls.destroy();
+                hls = null;
+            }
+
+            if (Hls.isSupported()) {
+                hls = new Hls();
+                hls.loadSource(channel.streamUrl);
+                hls.attachMedia(videoPlayer);
+                hls.on(Hls.Events.MANIFEST_PARSED, function() {
+                    videoPlayer.playbackRate = currentPlaybackRate; // Apply current speed
+                    videoPlayer.play();
+                    updatePlayPauseButton();
+                });
+                hls.on(Hls.Events.ERROR, function (event, data) {
+                    if (data.fatal) {
+                        console.error('HLS Fatal Error:', data.details);
+                        if (videoPlayer.canPlayType('application/vnd.apple.mpegurl')) {
+                            videoPlayer.src = channel.streamUrl;
+                            videoPlayer.addEventListener('loadedmetadata', function() {
+                                videoPlayer.playbackRate = currentPlaybackRate;
+                                videoPlayer.play();
+                                updatePlayPauseButton();
+                            });
+                        }
+                    }
+                });
+            } else if (videoPlayer.canPlayType('application/vnd.apple.mpegurl')) {
+                videoPlayer.src = channel.streamUrl;
+                videoPlayer.addEventListener('loadedmetadata', function() {
+                    videoPlayer.playbackRate = currentPlaybackRate;
+                    videoPlayer.play();
+                    updatePlayPauseButton();
+                });
+            } else {
+                alert('Your browser does not support HLS streaming.');
+            }
+
+            // Update active channel UI (remove from all, add to current)
+            document.querySelectorAll('.channel-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            }
+
+            // AUTOMATICALLY SCROLL TO VIDEO CONTAINER
+            document.querySelector('.video-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Create channel elements
+        function createChannelElements(channels, container) {
+            container.innerHTML = '';
+            channels.forEach(channel => {
+                const channelElement = document.createElement('div');
+                channelElement.className = 'channel-item';
+                channelElement.setAttribute('data-channel-name', channel.name);
+                channelElement.innerHTML = `
+                    <img src="${channel.imageUrl}" alt="${channel.name}" class="channel-img" onerror="this.src='https://via.placeholder.com/100/24292e/f0f6fc?text=${channel.name.substring(0, 4)}'">
+                    <div class="channel-name">${channel.name}</div>
+                `;
+                channelElement.addEventListener('click', (event) => changeChannel(channel, event));
+                container.appendChild(channelElement);
+            });
+        }
+
+        // Search functionality
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            document.querySelectorAll('.channel-item').forEach(item => {
+                const channelName = item.querySelector('.channel-name').textContent.toLowerCase();
+                if (channelName.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // Player control functions (unchanged)
+        function playPause() {
+            if (videoPlayer.paused) {
+                if (videoPlayer.src) {
+                    videoPlayer.play();
+                } else {
+                    alert('Please select a channel first.');
+                    scrollToPopularChannels();
+                }
+            } else {
+                videoPlayer.pause();
+            }
+            updatePlayPauseButton();
+        }
+
+        function seek(seconds) {
+            videoPlayer.currentTime += seconds;
+        }
+
+        // Fullscreen function fix
+        function toggleFullScreen() {
+            const container = document.querySelector('.video-container');
+            if (document.fullscreenElement || document.webkitFullscreenElement) {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) { /* Safari */
+                    document.webkitExitFullscreen();
+                }
+            } else {
+                // Request fullscreen on the video container element
+                if (container.requestFullscreen) {
+                    container.requestFullscreen();
+                } else if (container.webkitRequestFullscreen) { /* Safari */
+                    container.webkitRequestFullscreen();
+                }
+            }
+        }
+
+        // Scroll to popular channels function
+        function scrollToPopularChannels() {
+            popularChannelsTitle.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast("Select A Channel To Watch Live");
+        }
+        
+        // Watch Live Now Button functionality
+        watchLiveBtn.addEventListener('click', scrollToPopularChannels);
+
+        // Theme toggle functionality
+        themeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('light-theme');
+            if (document.body.classList.contains('light-theme')) {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i> Light Mode';
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i> Dark Mode';
+            }
+        });
+
+        // Speed Adjustment Logic (Replaced seek bar)
+        function adjustSpeed(delta) {
+            const newSpeed = currentPlaybackRate + delta;
+            
+            // Constrain speed between 0.5x and 2.0x
+            if (newSpeed >= 0.5 && newSpeed <= 2.0) {
+                currentPlaybackRate = parseFloat(newSpeed.toFixed(1));
+                currentSpeed.textContent = currentPlaybackRate.toFixed(1) + 'x';
+                if (videoPlayer.src) {
+                    videoPlayer.playbackRate = currentPlaybackRate;
+                }
+            } else if (newSpeed < 0.5) {
+                currentPlaybackRate = 0.5;
+                currentSpeed.textContent = currentPlaybackRate.toFixed(1) + 'x';
+            } else if (newSpeed > 2.0) {
+                currentPlaybackRate = 2.0;
+                currentSpeed.textContent = currentPlaybackRate.toFixed(1) + 'x';
+            }
+        }
+
+        // --- NEW MODAL LOGIC IMPLEMENTATION ---
+        const popupDelay = 5 * 60 * 1000; // 5 minutes in milliseconds
+
+        setTimeout(() => {
+            if (!sessionStorage.getItem('ftgm_channel_followed')) {
+                modal.classList.add('active');
+            }
+        }, popupDelay);
+
+        joinChannelBtn.addEventListener('click', () => {
+            continueWatchingBtn.classList.add('enabled');
+            continueWatchingBtn.disabled = false;
+        });
+
+        continueWatchingBtn.addEventListener('click', () => {
+            if (continueWatchingBtn.classList.contains('enabled')) {
+                modal.classList.remove('active');
+                sessionStorage.setItem('ftgm_channel_followed', 'true');
+            }
+        });
+
+        // Initialize the page
+        window.addEventListener('load', function() {
+            createChannelElements(popularChannels, popularChannelsGrid);
+            createChannelElements(regularChannels, channelsGrid);
+            initFirstChannel();
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i> Dark Mode'; // Initial button state
+            videoPlayer.addEventListener('play', updatePlayPauseButton);
+            videoPlayer.addEventListener('pause', updatePlayPauseButton);
+        });
+    </script>
+</body>
+</html>

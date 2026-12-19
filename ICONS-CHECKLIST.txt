@@ -1,0 +1,91 @@
+ZHH Toolyt-watchtl-id>.png).
+Any missing icon automatically falls back to its existing URL or clean stylized initials.
+
+Total Tools: 121
+Already in /icons/: downora.png, pixelforge.png, soniclab.png, pwa-192.png, pwa-512.png
+Remaining PNG filenames you can add anytime (118):
+
+- icons/bas
+- icons/co
+-
+-
+- icon
+- icons/h
+- icons/ht
+- icons
+- icons/
+- icons/i
+- icons/
+- icons/i
+- icons/
+- icons/
+- icons/
+- icons/
+- icon
+- i
+
+- icons/
+- icons/al
+- icons/m
+- icons/
+- icons/
+- icons/n
+- icons/sp
+- icons
+- ic
+- icons/
+- icons/
+- icons/q
+- icons/im
+- icons/sr
+- icons/
+- icons
+- icons/ti
+- icons/
+- icons/t
+- icons/tr
+- icons/typi
+- icons/u
+- icons/u
+- icons/
+- icons
+- icons/u
+- icons/us
+- icons/vide
+- icons/
+- icons
+- icons/ht
+- icons
+- icons/we
+- icons/
+- icons
+- icons/w
+- icons/yt-
+- icons/
+- icons/yt
+- icons/yt-
+- icons/al
+- icons/
+- icons/bil
+- icons/c
+- icons/cli
+- icons/da
+- icons/d
+- icons/f
+- icons/li
+- icons/lo
+- icons/mail
+- icons/me
+- icons/moc
+- icons/num
+- icons/promptc
+- icons/q
+- icons/r
+- icons/s
+- icons/sp
+- icons/st
+- icons/
+- icons/vo
+- icons/writep
+- icons/
+- icons/zipper.png

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ZHH IP Intelligence — Free IP Lookup, VPN & Proxy Detection</title>
+<meta name="description" content="ZHH IP Intelligence by Zeeshan Haider — free IP lookup tool with country, city, ISP, VPN, proxy, hosting detection, timezone, threat score and live map preview." />
+<meta name="author" content="Zeeshan Haider (Z-H-H)" />
+<meta property="og:title" content="ZHH IP Intelligence" />
+<meta property="og:description" content="Free premium IP intelligence: VPN, proxy, hosting, geo, ISP, threat score." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/ip-intelligence.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/ip-intelligence.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/ip-intelligence.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<!-- 3D Loading Animation -->
+<div id="loader" class="loader">
+  <div class="loader-3d">
+    <div class="cube">
+      <div class="face front">Z</div>
+      <div class="face back">H</div>
+      <div class="face right">H</div>
+      <div class="face left">Z</div>
+      <div class="face top">H</div>
+      <div class="face bottom">H</div>
+    </div>
+    <div class="loader-text">ZHH IP Intelligence</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+</div>
+
+<!-- Animated Gradient Background -->
+<div class="bg-aurora">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="grid-overlay"></div>
+</div>
+
+<!-- Header -->
+<header class="navbar">
+  <div class="brand">
+    <div class="brand-logo">ZHH</div>
+    <div class="brand-text">
+      <h1>ZHH IP Intelligence</h1>
+      <span>by Zeeshan Haider</span>
+    </div>
+  </div>
+  <nav class="nav-links">
+    <a href="#tool">Tool</a>
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+    <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener" class="join-btn">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607z"/></svg>
+      Join WhatsApp
+    </a>
+  </nav>
+</header>
+
+<!-- Hero / Tool -->
+<section id="tool" class="hero">
+  <div class="hero-inner">
+    <div class="badge-pill">⚡ Free • Real-time • No signup</div>
+    <h2 class="hero-title">
+      Decode any <span class="grad-text">IP Address</span><br/>in seconds.
+    </h2>
+    <p class="hero-sub">Country, city, ISP, VPN, proxy, hosting, threat score, timezone & map preview — all in one premium intelligence dashboard.</p>
+
+    <div class="search-card">
+      <div class="search-row">
+        <input id="ipInput" type="text" placeholder="Enter IP address (e.g. 8.8.8.8)" autocomplete="off" />
+        <button id="lookupBtn" class="btn-primary">Lookup</button>
+        <button id="myIpBtn" class="btn-ghost">Use My IP</button>
+      </div>
+      <div id="errorMsg" class="error-msg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Results -->
+<section id="results" class="results hidden">
+  <div class="results-grid">
+    <div class="card card-main">
+      <div class="card-head">
+        <h3>IP Overview</h3>
+        <span class="status-dot" id="statusDot"></span>
+      </div>
+      <div class="ip-display">
+        <div class="ip-value" id="ipValue">—</div>
+        <div class="ip-meta" id="ipMeta">—</div>
+      </div>
+      <div class="kv-grid">
+        <div class="kv"><span>Country</span><b id="kCountry">—</b></div>
+        <div class="kv"><span>Region</span><b id="kRegion">—</b></div>
+        <div class="kv"><span>City</span><b id="kCity">—</b></div>
+        <div class="kv"><span>Postal</span><b id="kZip">—</b></div>
+        <div class="kv"><span>Timezone</span><b id="kTz">—</b></div>
+        <div class="kv"><span>Local Time</span><b id="kTime">—</b></div>
+        <div class="kv"><span>Currency</span><b id="kCurrency">—</b></div>
+        <div class="kv"><span>Continent</span><b id="kContinent">—</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Network</h3>
+      <div class="kv-grid">
+        <div class="kv"><span>ISP</span><b id="kIsp">—</b></div>
+        <div class="kv"><span>Organization</span><b id="kOrg">—</b></div>
+        <div class="kv"><span>AS Number</span><b id="kAs">—</b></div>
+        <div class="kv"><span>Reverse DNS</span><b id="kReverse">—</b></div>
+        <div class="kv"><span>Mobile</span><b id="kMobile">—</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Threat & Privacy</h3>
+      <div class="threat-meter">
+        <div class="threat-bar"><div id="threatFill" class="threat-fill"></div></div>
+        <div class="threat-label"><span>Threat Score</span><b id="threatScore">0/100</b></div>
+      </div>
+      <div class="flags">
+        <div class="flag" id="fVpn">VPN</div>
+        <div class="flag" id="fProxy">Proxy</div>
+        <div class="flag" id="fHosting">Hosting</div>
+        <div class="flag" id="fTor">Tor</div>
+        <div class="flag" id="fMobile2">Mobile</div>
+      </div>
+    </div>
+
+    <div class="card card-map">
+      <h3>Approximate Location</h3>
+      <div class="coords"><span id="kCoords">—</span></div>
+      <div class="map-wrap">
+        <iframe id="mapFrame" src="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <a id="openMapsLink" href="#" target="_blank" rel="noopener" class="btn-link">Open in Google Maps →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features" class="features">
+  <h2 class="section-title">Premium Features</h2>
+  <div class="feature-grid">
+    <div class="feature"><div class="fi">🌍</div><h4>Geo Lookup</h4><p>Country, region, city, postal, continent.</p></div>
+    <div class="feature"><div class="fi">🛰️</div><h4>ISP & ASN</h4><p>Provider, organization & AS number.</p></div>
+    <div class="feature"><div class="fi">🛡️</div><h4>VPN Detection</h4><p>Smart heuristics for VPNs & anonymizers.</p></div>
+    <div class="feature"><div class="fi">🕵️</div><h4>Proxy Detection</h4><p>Detects open & data-center proxies.</p></div>
+    <div class="feature"><div class="fi">☁️</div><h4>Hosting Provider</h4><p>Identifies cloud & data-center IPs.</p></div>
+    <div class="feature"><div class="fi">⏱️</div><h4>Timezone & Local Time</h4><p>Real-time timezone resolution.</p></div>
+    <div class="feature"><div class="fi">🗺️</div><h4>Live Map Preview</h4><p>Embedded map with coordinates.</p></div>
+    <div class="feature"><div class="fi">⚠️</div><h4>Threat Score</h4><p>Risk rating from 0–100.</p></div>
+    <div class="feature"><div class="fi">📡</div><h4>Mobile Network</h4><p>Detects cellular carrier IPs.</p></div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="about">
+  <div class="about-card">
+    <div class="about-logo">ZHH</div>
+    <div>
+      <h3>About the Developer</h3>
+      <p>Built by <b>Zeeshan Haider</b> under the <b>Z-H-H</b> brand. ZHH IP Intelligence is a free professional-grade IP lookup tool designed with a premium 3D UI, cinematic gradients, and real-time intelligence APIs.</p>
+      <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener" class="btn-primary small">Join WhatsApp Channel</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© <span id="year"></span> ZHH IP Intelligence • Crafted by <b>Zeeshan Haider</b> (Z-H-H)</p>
+</footer>
+
+<!-- WhatsApp Popup -->
+<div id="waPopup" class="wa-popup">
+  <button class="wa-close" id="waClose">×</button>
+  <div class="wa-icon">
+    <svg viewBox="0 0 24 24" width="34" height="34" fill="#25D366"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg>
+  </div>
+  <div class="wa-text">
+    <strong>Join Z-H-H on WhatsApp!</strong>
+    <span>Get updates, tools & tips from Zeeshan Haider.</span>
+  </div>
+  <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener" class="wa-btn">Join Now</a>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

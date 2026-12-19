@@ -1,0 +1,2902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ZHH PixelForge — Free Online Image Compressor, Converter &amp; Resizer | ZHH Tools</title>
+  <meta name="description" content="Compress, convert (WebP, PNG, JPG), resize, color-grade, and watermark images 100% locally in your browser with ZHH PixelForge. Fast, mobile-friendly, and completely private." />
+  <meta name="keywords" content="image compressor, free online image optimizer, png to webp converter, jpg to webp, bulk image resizer, add watermark to image online, client side image converter, strip exif metadata, mobile image compressor, zhh tools, pixelforge" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="ZHH Tools" />
+  <meta name="theme-color" content="#faf7f2" />
+  <link rel="canonical" href="https://zhhtools.pages.dev/pixelforge" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZHH Tools" />
+  <meta property="og:title" content="ZHH PixelForge — Free Online Image Compressor, Converter &amp; Resizer" />
+  <meta property="og:description" content="Optimize, resize, convert to WebP/PNG/JPG, apply studio filters, and watermark images 100% privately on mobile or desktop." />
+  <meta property="og:url" content="https://zhhtools.pages.dev/pixelforge" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZHH PixelForge — Free Online Image Optimizer &amp; Converter" />
+  <meta name="twitter:description" content="Fast, 100% private client-side image compression, format conversion, resizing, filters, and watermarking by ZHH Tools." />
+
+  <!-- Structured Data: WebApplication + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "ZHH PixelForge",
+        "url": "https://zhhtools.pages.dev/pixelforge",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "browserRequirements": "Requires HTML5 Canvas and JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free client-side image compressor, format converter (WebP, JPEG, PNG), smart resizer, color enhancer, and watermark studio running 100% privately on mobile and desktop browsers.",
+        "featureList": [
+          "Real-time touch-ready split-screen before and after comparison slider",
+          "Client-side image compression with live savings meter",
+          "Convert images between WebP, JPEG, and PNG formats",
+          "Smart aspect-ratio resizer with social media presets and rotate/flip",
+          "Studio color adjustments and filter presets",
+          "Custom text watermark with 9-point placement and diagonal tiled mode",
+          "Batch image queue processing and Base64 Data URI export",
+          "Automatic EXIF and GPS metadata removal for privacy"
+        ],
+        "creator": {
+          "@type": "Organization",
+          "name": "ZHH Tools",
+          "url": "https://zhhtools.pages.dev"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my images uploaded to any server when using ZHH PixelForge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ZHH PixelForge processes every image 100% locally inside your browser using HTML5 Canvas. Your photos never leave your phone or computer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which image formats can I convert and export?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can import PNG, JPEG, WebP, GIF, BMP, or SVG images and export them as high-efficiency WebP, universal JPEG, lossless PNG, or a Base64 Data URI."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ZHH PixelForge remove EXIF and GPS metadata from photos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Re-encoding images through the browser canvas automatically strips hidden EXIF camera details and GPS location coordinates."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I compress and resize multiple images at once on mobile?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Select multiple photos from your phone gallery or desktop folder, tune your settings once, and export individual files or the entire queue."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-canvas: #faf7f2;
+      --bg-dot: #e7dfd3;
+      --surface: #ffffff;
+      --surface-warm: #f4efe6;
+      --ink: #18181b;
+      --ink-soft: #52525b;
+      --ink-muted: #71717a;
+      --accent: #ff5a1f;
+      --accent-dark: #c23b0a;
+      --amber: #f59e0b;
+      --mint: #10b981;
+      --mint-dark: #047857;
+      --mint-soft: #dcfce7;
+      --border: 2px solid #18181b;
+      --shadow-card: 0 6px 0 #18181b, 0 14px 28px -12px rgba(24, 24, 27, 0.16);
+      --shadow-sm: 0 4px 0 #18181b;
+      --shadow-xs: 0 3px 0 #18181b;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(var(--bg-dot) 1.3px, transparent 1.3px);
+      background-size: 22px 22px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+      padding-bottom: 84px; /* Space for mobile thumb dock */
+    }
+
+    @media (min-width: 960px) {
+      body {
+        padding-bottom: 36px;
+      }
+    }
+
+    /* ==================== UNIQUE 3D PIXEL-CUBE LOADER ==================== */
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      transition: opacity 0.4s var(--smooth), visibility 0.4s ease;
+    }
+
+    .loader-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cube-scene {
+      width: 68px;
+      height: 68px;
+      perspective: 260px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .cube-ring {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 2.5px dashed var(--accent);
+      animation: spinRing 4s linear infinite;
+    }
+
+    .cube-3d {
+      width: 40px;
+      height: 40px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: spinCube 1.5s var(--smooth) infinite;
+    }
+
+    .cube-face {
+      position: absolute;
+      inset: 0;
+      border: 2px solid var(--ink);
+      border-radius: 7px;
+      background: var(--accent);
+    }
+
+    .cube-face.f1 { transform: translateZ(20px); background: #ff5a1f; }
+    .cube-face.f2 { transform: rotateY(180deg) translateZ(20px); background: #f59e0b; }
+    .cube-face.f3 { transform: rotateY(90deg) translateZ(20px); background: #10b981; }
+    .cube-face.f4 { transform: rotateY(-90deg) translateZ(20px); background: #ffffff; }
+    .cube-face.f5 { transform: rotateX(90deg) translateZ(20px); background: #fde68a; }
+    .cube-face.f6 { transform: rotateX(-90deg) translateZ(20px); background: #18181b; }
+
+    .loader-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow-xs);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    @keyframes spinCube {
+      0% { transform: rotateX(-24deg) rotateY(0deg) scale(1); }
+      50% { transform: rotateX(156deg) rotateY(180deg) scale(1.1); }
+      100% { transform: rotateX(336deg) rotateY(360deg) scale(1); }
+    }
+
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==================== UNIQUE 3D KINETIC NOTIFICATIONS ==================== */
+    .notify-stack {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: min(350px, calc(100vw - 24px));
+      pointer-events: none;
+    }
+
+    @media (min-width: 680px) {
+      .notify-stack {
+        left: auto;
+        right: 20px;
+        transform: none;
+      }
+    }
+
+    .notify-card {
+      pointer-events: auto;
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: var(--border);
+      border-radius: 15px;
+      box-shadow: 0 5px 0 var(--ink), 0 16px 26px -10px rgba(24, 24, 27, 0.25);
+      padding: 12px 14px 15px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      animation: notifyPopIn 0.42s var(--bounce) forwards;
+    }
+
+    .notify-card.leaving {
+      animation: notifyPopOut 0.28s var(--smooth) forwards;
+    }
+
+    .notify-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .notify-card.accent .notify-icon {
+      background: #ffedd5;
+      color: var(--accent-dark);
+    }
+
+    .notify-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .notify-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .notify-sub {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .notify-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: var(--accent);
+      transform-origin: left;
+      animation: shrinkBar 2.7s linear forwards;
+    }
+
+    .notify-card.mint .notify-progress {
+      background: var(--mint);
+    }
+
+    @keyframes notifyPopIn {
+      0% { opacity: 0; transform: translateY(-22px) scale(0.9); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes notifyPopOut {
+      to { opacity: 0; transform: translateY(-14px) scale(0.94); }
+    }
+
+    @keyframes shrinkBar {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    /* ==================== PAGE LAYOUT (MOBILE-FIRST) ==================== */
+    .shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 12px 24px;
+    }
+
+    @media (min-width: 640px) {
+      .shell {
+        padding: 18px 20px 36px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .shell {
+        padding: 24px 28px 48px;
+      }
+    }
+
+    /* Hard 3D Card */
+    .card-3d {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      animation: cardRise 0.55s var(--smooth) both;
+    }
+
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Compact Mobile-First Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 1.02rem;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-cube {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: var(--border);
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 0 var(--ink);
+      transition: transform 0.25s var(--bounce), box-shadow 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .brand:hover .brand-cube {
+      transform: translateY(-2px) rotate(-6deg);
+      box-shadow: 0 5px 0 var(--ink);
+    }
+
+    .brand-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--surface-warm);
+      border: 1.5px solid var(--ink);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-item {
+      display: none;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      transition: background 0.2s ease, transform 0.2s var(--bounce);
+    }
+
+    .nav-item:hover {
+      background: var(--surface-warm);
+      transform: translateY(-1px);
+    }
+
+    @media (min-width: 720px) {
+      .nav-item {
+        display: inline-block;
+      }
+    }
+
+    .local-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--mint-dark);
+      background: var(--mint-soft);
+      border: 1.5px solid var(--ink);
+      box-shadow: 0 2px 0 var(--ink);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+      animation: livePulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    /* Compact Punchy Hero */
+    .hero {
+      margin-bottom: 16px;
+      padding: 4px 2px;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.48rem, 4.8vw, 2.35rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      max-width: 560px;
+      font-weight: 500;
+    }
+
+    .hero-quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-quick-tags {
+        margin-top: 0;
+        justify-content: flex-end;
+      }
+    }
+
+    .tag-3d {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      box-shadow: 0 2px 0 var(--ink);
+      white-space: nowrap;
+    }
+
+    /* ==================== STUDIO GRID (MOBILE-FIRST) ==================== */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .studio-grid {
+        grid-template-columns: minmax(0, 1.35fr) minmax(355px, 0.92fr);
+        gap: 22px;
+      }
+    }
+
+    .panel {
+      padding: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .panel {
+        padding: 20px;
+      }
+    }
+
+    /* Tactile Hard-3D Mechanical Buttons */
+    .btn-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 15px;
+      border-radius: 13px;
+      border: var(--border);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s var(--bounce), box-shadow 0.14s ease, background 0.2s ease;
+    }
+
+    .btn-3d:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--ink);
+    }
+
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: #ff4807;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: var(--ink);
+    }
+
+    .btn-ivory {
+      background: var(--surface-warm);
+      color: var(--ink);
+    }
+
+    .btn-ivory:hover {
+      background: #fff;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 11px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-sm:hover {
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    /* Upload Dropzone */
+    .dropzone {
+      border: 2px dashed var(--ink);
+      background: var(--surface-warm);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.25s var(--bounce), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    @media (min-width: 560px) {
+      .dropzone {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 13px 16px;
+      }
+    }
+
+    .dropzone:hover,
+    .dropzone.drag-over {
+      background: #fff7ed;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .drop-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .drop-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: var(--border);
+      background: var(--amber);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 0 var(--ink);
+      flex-shrink: 0;
+    }
+
+    .drop-title {
+      font-size: 0.9rem;
+      font-weight: 850;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .drop-sub {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .drop-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .drop-btns {
+        display: flex;
+        flex-shrink: 0;
+      }
+    }
+
+    /* Live Stats + Animated Savings Bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+    }
+
+    .stat-tile {
+      background: var(--surface-warm);
+      border: 1.8px solid var(--ink);
+      border-radius: 13px;
+      padding: 9px 10px;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .stat-k {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .stat-v {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--ink);
+      margin-top: 1px;
+    }
+
+    .stat-v.pop {
+      animation: statPop 0.36s var(--bounce);
+    }
+
+    @keyframes statPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    .savings-meter {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-warm);
+      border: 1.8px solid var(--ink);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .savings-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--mint), #34d399);
+      transition: width 0.55s var(--bounce);
+    }
+
+    /* Split Before / After Stage */
+    .compare-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 220px;
+      max-height: 460px;
+      border-radius: 18px;
+      overflow: hidden;
+      background:
+        repeating-conic-gradient(#e7e1d7 0% 25%, #f8f5ef 0% 50%) 50% / 18px 18px;
+      border: var(--border);
+      box-shadow: inset 0 2px 8px rgba(24, 24, 27, 0.1), 0 4px 0 var(--ink);
+      touch-action: none;
+      user-select: none;
+    }
+
+    @media (min-width: 640px) {
+      .compare-stage {
+        aspect-ratio: 16 / 10;
+      }
+    }
+
+    .stage-processing {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.85);
+      z-index: 9;
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.25s var(--bounce);
+    }
+
+    .stage-processing.active {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .mini-spin {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      background: var(--amber);
+      animation: spinMini 0.65s linear infinite;
+    }
+
+    @keyframes spinMini {
+      to { transform: rotate(360deg); }
+    }
+
+    .stage-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .stage-layer img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      pointer-events: none;
+      display: block;
+    }
+
+    .before-layer {
+      clip-path: inset(0 50% 0 0);
+      z-index: 2;
+    }
+
+    .after-layer {
+      z-index: 1;
+    }
+
+    .stage-tag {
+      position: absolute;
+      top: 10px;
+      z-index: 5;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      box-shadow: 0 2px 0 var(--ink);
+      pointer-events: none;
+    }
+
+    .stage-tag.left {
+      left: 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .stage-tag.right {
+      right: 10px;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .split-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: var(--ink);
+      z-index: 6;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .split-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--amber);
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      cursor: ew-resize;
+      z-index: 7;
+      transition: transform 0.2s var(--bounce);
+    }
+
+    .compare-stage:active .split-knob,
+    .split-knob:hover {
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    .stage-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Batch Queue */
+    .queue-wrap {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 2px dashed #d6cfc2;
+    }
+
+    .queue-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .queue-heading {
+      font-size: 0.86rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .count-badge {
+      font-size: 0.75rem;
+      font-weight: 900;
+      background: var(--ink);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .queue-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 2px 2px 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .q-card {
+      flex: 0 0 132px;
+      background: var(--surface-warm);
+      border: 2px solid var(--ink);
+      border-radius: 13px;
+      padding: 7px;
+      box-shadow: 0 3px 0 var(--ink);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s var(--bounce), background 0.2s ease;
+    }
+
+    .q-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .q-card.active {
+      background: #fff7ed;
+      border-color: var(--accent);
+      box-shadow: 0 4px 0 var(--accent);
+    }
+
+    .q-thumb {
+      width: 100%;
+      height: 62px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1.5px solid var(--ink);
+      display: block;
+      margin-bottom: 5px;
+      background: #e5e7eb;
+    }
+
+    .q-name {
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .q-meta {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2px;
+    }
+
+    .q-del {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .q-del:hover {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    /* ==================== CONTROLS PANEL ==================== */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      border: 2px solid var(--ink);
+      background: var(--surface-warm);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 850;
+      border-radius: 12px;
+      padding: 8px 4px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--ink);
+      transition: transform 0.16s var(--bounce), box-shadow 0.16s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: #fff;
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .tab-pane {
+      display: none;
+      animation: paneFlip 0.3s var(--bounce) both;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes paneFlip {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .ctrl-block {
+      margin-bottom: 15px;
+    }
+
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .ctrl-label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .ctrl-val {
+      font-size: 0.76rem;
+      font-weight: 850;
+      background: var(--surface-warm);
+      border: 1.5px solid var(--ink);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* Format Selector */
+    .fmt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .fmt-btn {
+      border: 2px solid var(--ink);
+      background: var(--surface-warm);
+      border-radius: 13px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 3px 0 var(--ink);
+      transition: transform 0.15s var(--bounce), box-shadow 0.15s ease, background 0.2s ease;
+    }
+
+    .fmt-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .fmt-btn.active {
+      background: var(--amber);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    .fmt-title {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .fmt-sub {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    /* Hard-3D Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--surface-warm);
+      border: 2px solid var(--ink);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      transition: transform 0.18s var(--bounce);
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip-3d {
+      min-height: 36px;
+      border: 1.8px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 2.5px 0 var(--ink);
+      transition: transform 0.14s var(--bounce), background 0.18s ease, color 0.18s ease;
+    }
+
+    .chip-3d:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .chip-3d.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .dims-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .field-3d {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 750;
+      box-shadow: 0 3px 0 var(--ink);
+      outline: none;
+    }
+
+    .field-3d:focus {
+      background: #fffbeb;
+      border-color: var(--accent);
+    }
+
+    .lock-3d {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: var(--surface-warm);
+      color: var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .lock-3d.locked {
+      background: var(--amber);
+    }
+
+    /* Toggle Switch */
+    .toggle-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 2px solid var(--ink);
+      background: var(--surface-warm);
+      margin-bottom: 14px;
+    }
+
+    .switch {
+      position: relative;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #d4d4d8;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      transition: background 0.22s ease;
+    }
+
+    .switch-track::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--ink);
+      transition: transform 0.28s var(--bounce);
+    }
+
+    .switch input:checked + .switch-track {
+      background: var(--mint);
+    }
+
+    .switch input:checked + .switch-track::before {
+      transform: translateX(22px);
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input[type="color"] {
+      width: 46px;
+      height: 44px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      background: #fff;
+      padding: 3px;
+      box-shadow: 0 3px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    /* Desktop Export Footer */
+    .export-area {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 2px dashed #d6cfc2;
+      display: grid;
+      gap: 10px;
+    }
+
+    .export-sub-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* ==================== MOBILE THUMB DOCK ==================== */
+    .mobile-dock {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      z-index: 50;
+      background: var(--surface);
+      border: var(--border);
+      border-radius: 18px;
+      box-shadow: 0 5px 0 var(--ink), 0 14px 28px rgba(24, 24, 27, 0.24);
+      padding: 8px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 960px) {
+      .mobile-dock {
+        display: none;
+      }
+    }
+
+    /* ==================== SEO SECTIONS ==================== */
+    .seo-card {
+      margin-top: 24px;
+      padding: 20px 16px;
+    }
+
+    @media (min-width: 768px) {
+      .seo-card {
+        margin-top: 30px;
+        padding: 28px 30px;
+      }
+    }
+
+    .seo-card h2 {
+      margin: 0 0 6px;
+      font-size: clamp(1.22rem, 3vw, 1.65rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+    }
+
+    .seo-lead {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    .feat-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .feat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .feat-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .feat-box {
+      background: var(--surface-warm);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 0 var(--ink);
+      transition: transform 0.2s var(--bounce);
+    }
+
+    .feat-box:hover {
+      transform: translateY(-3px);
+    }
+
+    .feat-box h3 {
+      margin: 0 0 5px;
+      font-size: 0.98rem;
+      font-weight: 850;
+    }
+
+    .feat-box p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+
+    .faq-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border: 2px solid var(--ink);
+      border-radius: 15px;
+      background: var(--surface-warm);
+      box-shadow: 0 3px 0 var(--ink);
+      overflow: hidden;
+    }
+
+    .faq-item.open {
+      background: #fff;
+    }
+
+    .faq-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink);
+      text-align: left;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .faq-arrow {
+      transition: transform 0.28s var(--bounce);
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-ans {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s var(--smooth);
+    }
+
+    .faq-ans p {
+      margin: 0;
+      padding: 0 16px 14px;
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+    }
+
+    .site-footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .site-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+  </style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/pixelforge.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/pixelforge.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/pixelforge.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <!-- Unique 3D Pixel-Cube Shutter Loader -->
+  <div id="loaderOverlay" class="loader-overlay" aria-live="polite">
+    <div class="cube-scene" aria-hidden="true">
+      <div class="cube-ring"></div>
+      <div class="cube-3d">
+        <div class="cube-face f1"></div>
+        <div class="cube-face f2"></div>
+        <div class="cube-face f3"></div>
+        <div class="cube-face f4"></div>
+        <div class="cube-face f5"></div>
+        <div class="cube-face f6"></div>
+      </div>
+    </div>
+    <div id="loaderLabel" class="loader-label">Warming Up PixelForge</div>
+  </div>
+
+  <!-- Unique 3D Kinetic Notification Stack -->
+  <div id="notifyStack" class="notify-stack" aria-live="polite"></div>
+
+  <div class="shell">
+    <header class="card-3d topbar">
+      <a href="#studio" class="brand" aria-label="ZHH PixelForge Home">
+        <span class="brand-cube" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+            <circle cx="9" cy="9" r="2"></circle>
+            <path d="M21 15l-4.5-4.5a2 2 0 0 0-2.8 0L6 18"></path>
+          </svg>
+        </span>
+        <span>PixelForge</span>
+        <span class="brand-pill">ZHH</span>
+      </a>
+
+      <nav class="nav-group" aria-label="Primary navigation">
+        <a href="#studio" class="nav-item">Studio</a>
+        <a href="#features" class="nav-item">Features</a>
+        <a href="#faq" class="nav-item">FAQ</a>
+        <span class="local-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          100% Local
+        </span>
+      </nav>
+    </header>
+
+    <main id="studio">
+      <section class="hero">
+        <div>
+          <h1>Tactile <span>Image Optimizer</span> &amp; Converter</h1>
+          <p>Compress, convert to WebP/JPG/PNG, resize, color-grade, and watermark photos right on your phone or desktop — zero uploads.</p>
+        </div>
+        <div class="hero-quick-tags">
+          <span class="tag-3d">WebP • JPG • PNG</span>
+          <span class="tag-3d">EXIF Stripper</span>
+          <span class="tag-3d">Batch Queue</span>
+        </div>
+      </section>
+
+      <section class="studio-grid" aria-label="Image Optimization Studio">
+        <!-- Left Column: Preview, Upload, Stats, Queue -->
+        <div class="card-3d panel">
+          <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Upload images by tapping or dragging files">
+            <input id="fileInput" type="file" accept="image/*" multiple class="sr-only" />
+            <div class="drop-left">
+              <div class="drop-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <div>
+                <div class="drop-title">Drop or tap to add images</div>
+                <div class="drop-sub">PNG, JPG, WebP, GIF, SVG • Batch supported</div>
+              </div>
+            </div>
+            <div class="drop-btns">
+              <button type="button" id="browseBtn" class="btn-3d btn-accent btn-sm">Add Photos</button>
+              <button type="button" id="sampleBtn" class="btn-3d btn-ivory btn-sm">Demo Sample</button>
+            </div>
+          </div>
+
+          <div class="stats-grid" aria-live="polite">
+            <div class="stat-tile">
+              <div class="stat-k">Original</div>
+              <div id="statOrig" class="stat-v">—</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-k">Optimized</div>
+              <div id="statOpt" class="stat-v">—</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-k">Saved</div>
+              <div id="statSaved" class="stat-v">—</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-k">Dimensions</div>
+              <div id="statDims" class="stat-v">—</div>
+            </div>
+          </div>
+
+          <div class="savings-meter" aria-label="Compression savings meter">
+            <div id="savingsFill" class="savings-fill"></div>
+          </div>
+
+          <div id="compareStage" class="compare-stage" aria-label="Before and after interactive image slider">
+            <div id="stageProcessing" class="stage-processing">
+              <span class="mini-spin" aria-hidden="true"></span>
+              Encoding...
+            </div>
+            <span class="stage-tag left">Original</span>
+            <span id="afterTag" class="stage-tag right">Optimized</span>
+
+            <div class="stage-layer after-layer">
+              <img id="afterImg" alt="Optimized image output preview" />
+            </div>
+            <div id="beforeLayer" class="stage-layer before-layer">
+              <img id="beforeImg" alt="Original uploaded image preview" />
+            </div>
+
+            <div id="splitLine" class="split-line" aria-hidden="true"></div>
+            <div id="splitKnob" class="split-knob" role="slider" aria-label="Before and after comparison handle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="8 6 2 12 8 18"></polyline>
+                <polyline points="16 6 22 12 16 18"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <div class="stage-actions">
+            <div class="chip-group">
+              <button type="button" id="split50Btn" class="chip-3d">50/50 Split</button>
+              <button type="button" id="toggleOrigBtn" class="chip-3d">Toggle Original</button>
+            </div>
+            <button type="button" id="resetBtn" class="btn-3d btn-ivory btn-sm">Reset All</button>
+          </div>
+
+          <div class="queue-wrap">
+            <div class="queue-top">
+              <div class="queue-heading">
+                <span>Batch Queue</span>
+                <span id="queueCount" class="count-badge">0</span>
+              </div>
+              <button type="button" id="downloadAllBtn" class="btn-3d btn-amber btn-sm">Download All</button>
+            </div>
+            <div id="queueStrip" class="queue-strip" aria-label="Image batch queue"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Controls -->
+        <aside class="card-3d panel" aria-label="Optimization Controls">
+          <div class="tabs-bar" role="tablist" aria-label="Editing categories">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="optimize">Optimize</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="resize">Resize</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="filters">Filters</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="watermark">Mark</button>
+          </div>
+
+          <!-- Optimize Tab -->
+          <div id="pane-optimize" class="tab-pane active" role="tabpanel">
+            <div class="ctrl-block">
+              <div class="ctrl-row">
+                <span class="ctrl-label">Output Format</span>
+                <span id="mimeBadge" class="ctrl-val">image/webp</span>
+              </div>
+              <div class="fmt-grid">
+                <button type="button" class="fmt-btn active" data-fmt="image/webp">
+                  <span class="fmt-title">WebP</span>
+                  <span class="fmt-sub">Smallest</span>
+                </button>
+                <button type="button" class="fmt-btn" data-fmt="image/jpeg">
+                  <span class="fmt-title">JPEG</span>
+                  <span class="fmt-sub">Classic</span>
+                </button>
+                <button type="button" class="fmt-btn" data-fmt="image/png">
+                  <span class="fmt-title">PNG</span>
+                  <span class="fmt-sub">Lossless</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="ctrl-block" id="qualityBlock">
+              <div class="ctrl-row">
+                <label for="qualityRange" class="ctrl-label">Compression Quality</label>
+                <span id="qualityVal" class="ctrl-val">82%</span>
+              </div>
+              <input id="qualityRange" type="range" min="10" max="100" value="82" />
+            </div>
+
+            <div class="ctrl-block">
+              <div class="ctrl-row"><span class="ctrl-label">Quick Presets</span></div>
+              <div class="chip-group">
+                <button type="button" class="chip-3d q-preset" data-q="92">Crisp 92%</button>
+                <button type="button" class="chip-3d q-preset active" data-q="82">Balanced 82%</button>
+                <button type="button" class="chip-3d q-preset" data-q="65">Light 65%</button>
+                <button type="button" class="chip-3d q-preset" data-q="45">Tiny 45%</button>
+              </div>
+            </div>
+
+            <div class="toggle-box">
+              <div>
+                <div class="ctrl-label">Strip EXIF &amp; GPS Data</div>
+                <div class="drop-sub">Removes hidden camera &amp; location tags</div>
+              </div>
+              <label class="switch">
+                <input id="exifToggle" type="checkbox" checked />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+
+            <div class="ctrl-block" id="jpegMatteBlock" style="display: none;">
+              <div class="ctrl-row">
+                <label for="jpegBg" class="ctrl-label">JPEG Matte Color</label>
+                <span id="jpegBgVal" class="ctrl-val">#ffffff</span>
+              </div>
+              <div class="color-row">
+                <input id="jpegBg" type="color" value="#ffffff" />
+                <span class="drop-sub">Replaces transparent pixels</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resize Tab -->
+          <div id="pane-resize" class="tab-pane" role="tabpanel">
+            <div class="ctrl-block">
+              <div class="ctrl-row">
+                <span class="ctrl-label">Dimensions (px)</span>
+                <span id="scaleBadge" class="ctrl-val">100%</span>
+              </div>
+              <div class="dims-row">
+                <div>
+                  <label for="wInput" class="drop-sub">Width</label>
+                  <input id="wInput" type="number" min="16" max="8000" class="field-3d" />
+                </div>
+                <button type="button" id="lockBtn" class="lock-3d locked" title="Lock aspect ratio" aria-pressed="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </button>
+                <div>
+                  <label for="hInput" class="drop-sub">Height</label>
+                  <input id="hInput" type="number" min="16" max="8000" class="field-3d" />
+                </div>
+              </div>
+            </div>
+
+            <div class="ctrl-block">
+              <div class="ctrl-row">
+                <label for="scaleRange" class="ctrl-label">Scale Slider</label>
+                <span id="scaleVal" class="ctrl-val">100%</span>
+              </div>
+              <input id="scaleRange" type="range" min="10" max="200" value="100" />
+            </div>
+
+            <div class="ctrl-block">
+              <div class="ctrl-row"><span class="ctrl-label">Social &amp; Web Sizes</span></div>
+              <div class="chip-group">
+                <button type="button" class="chip-3d sz-preset" data-preset="orig">Original</button>
+                <button type="button" class="chip-3d sz-preset" data-w="1920" data-h="1080">1080p HD</button>
+                <button type="button" class="chip-3d sz-preset" data-w="1280" data-h="720">YouTube</button>
+                <button type="button" class="chip-3d sz-preset" data-w="1200" data-h="630">OG Card</button>
+                <button type="button" class="chip-3d sz-preset" data-w="1080" data-h="1080">Square 1:1</button>
+                <button type="button" class="chip-3d sz-preset" data-w="512" data-h="512">Icon 512</button>
+              </div>
+            </div>
+
+            <div class="ctrl-block">
+              <div class="ctrl-row"><span class="ctrl-label">Rotate &amp; Flip</span></div>
+              <div class="chip-group">
+                <button type="button" id="rotL" class="chip-3d">Rotate -90°</button>
+                <button type="button" id="rotR" class="chip-3d">Rotate +90°</button>
+                <button type="button" id="flipH" class="chip-3d">Flip H</button>
+                <button type="button" id="flipV" class="chip-3d">Flip V</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filters Tab -->
+          <div id="pane-filters" class="tab-pane" role="tabpanel">
+            <div class="ctrl-block">
+              <div class="ctrl-row"><span class="ctrl-label">Studio Looks</span></div>
+              <div class="chip-group">
+                <button type="button" class="chip-3d look-btn active" data-look="none">Natural</button>
+                <button type="button" class="chip-3d look-btn" data-look="crisp">Crisp</button>
+                <button type="button" class="chip-3d look-btn" data-look="vivid">Vivid</button>
+                <button type="button" class="chip-3d look-btn" data-look="warm">Warm</button>
+                <button type="button" class="chip-3d look-btn" data-look="noir">Noir B&amp;W</button>
+              </div>
+            </div>
+
+            <div class="ctrl-block">
+              <div class="ctrl-row">
+                <label for="brightRange" class="ctrl-label">Brightness</label>
+                <span id="brightVal" class="ctrl-val">100%</span>
+              </div>
+              <input id="brightRange" type="range" min="40" max="170" value="100" />
+            </div>
+
+            <div class="ctrl-block">
+              <div class="ctrl-row">
+                <label for="contrastRange" class="ctrl-label">Contrast</label>
+                <span id="contrastVal" class="ctrl-val">100%</span>
+              </div>
+              <input id="contrastRange" type="range" min="40" max="180" value="100" />
+            </div>
+
+            <div class="ctrl-block">
+              <div class="ctrl-row">
+                <label for="satRange" class="ctrl-label">Saturation</label>
+                <span id="satVal" class="ctrl-val">100%</span>
+              </div>
+              <input id="satRange" type="range" min="0" max="200" value="100" />
+            </div>
+
+            <div class="ctrl-block">
+              <div class="ctrl-row">
+                <label for="blurRange" class="ctrl-label">Soft Blur</label>
+                <span id="blurVal" class="ctrl-val">0 px</span>
+              </div>
+              <input id="blurRange" type="range" min="0" max="12" step="0.5" value="0" />
+            </div>
+          </div>
+
+          <!-- Watermark Tab -->
+          <div id="pane-watermark" class="tab-pane" role="tabpanel">
+            <div class="toggle-box">
+              <div>
+                <div class="ctrl-label">Enable Text Watermark</div>
+                <div class="drop-sub">Stamp your brand across exported photos</div>
+              </div>
+              <label class="switch">
+                <input id="wmToggle" type="checkbox" />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+
+            <div class="ctrl-block">
+              <label for="wmText" class="ctrl-label" style="display:block;margin-bottom:6px;">Watermark Text</label>
+              <input id="wmText" type="text" class="field-3d" value="zhhtools.pages.dev" placeholder="Your brand name" />
+            </div>
+
+            <div class="ctrl-block">
+              <div class="ctrl-row">
+                <label for="wmOpacity" class="ctrl-label">Opacity</label>
+                <span id="wmOpacityVal" class="ctrl-val">60%</span>
+              </div>
+              <input id="wmOpacity" type="range" min="10" max="100" value="60" />
+            </div>
+
+            <div class="ctrl-block">
+              <div class="ctrl-row">
+                <label for="wmSize" class="ctrl-label">Font Size</label>
+                <span id="wmSizeVal" class="ctrl-val">38 px</span>
+              </div>
+              <input id="wmSize" type="range" min="14" max="120" value="38" />
+            </div>
+
+            <div class="ctrl-block">
+              <label for="wmPos" class="ctrl-label" style="display:block;margin-bottom:6px;">Placement</label>
+              <select id="wmPos" class="field-3d">
+                <option value="bottom-right">Bottom Right</option>
+                <option value="bottom-left">Bottom Left</option>
+                <option value="top-right">Top Right</option>
+                <option value="top-left">Top Left</option>
+                <option value="center">Center</option>
+                <option value="tiled">Diagonal Tiled Pattern</option>
+              </select>
+            </div>
+
+            <div class="ctrl-block">
+              <div class="ctrl-row">
+                <label for="wmColor" class="ctrl-label">Text Color</label>
+                <span id="wmColorVal" class="ctrl-val">#ffffff</span>
+              </div>
+              <div class="color-row">
+                <input id="wmColor" type="color" value="#ffffff" />
+                <span class="drop-sub">Auto contrast shadow applied</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="export-area">
+            <button type="button" id="downloadBtn" class="btn-3d btn-accent">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download Optimized Image
+            </button>
+            <div class="export-sub-row">
+              <button type="button" id="copyB64Btn" class="btn-3d btn-ivory btn-sm">Copy Base64</button>
+              <button type="button" id="copyImgBtn" class="btn-3d btn-ivory btn-sm">Copy Image</button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- SEO Crawlable Features -->
+      <section id="features" class="card-3d seo-card">
+        <h2>Why Optimize Images with ZHH PixelForge?</h2>
+        <p class="seo-lead">Built for creators, bloggers, and developers who want lightning-fast image compression and format conversion on both mobile and desktop.</p>
+        <div class="feat-grid">
+          <article class="feat-box">
+            <h3>100% Client-Side Privacy</h3>
+            <p>Every image is compressed and resized inside your device browser via HTML5 Canvas. Zero photos are uploaded to external servers.</p>
+          </article>
+          <article class="feat-box">
+            <h3>Next-Gen WebP, JPG &amp; PNG</h3>
+            <p>Convert heavy PNG screenshots and photos into lightweight WebP assets to boost website speed and Core Web Vitals.</p>
+          </article>
+          <article class="feat-box">
+            <h3>Touch-Ready Split Comparison</h3>
+            <p>Slide effortlessly with a finger or mouse across the preview stage to inspect visual sharpness and live byte savings.</p>
+          </article>
+          <article class="feat-box">
+            <h3>Smart Resizer &amp; Presets</h3>
+            <p>Resize accurately with locked aspect ratios or apply instant presets for 1080p HD, YouTube thumbnails, Open Graph cards, and Instagram.</p>
+          </article>
+          <article class="feat-box">
+            <h3>Brand Watermark Studio</h3>
+            <p>Protect your photography with custom corner, centered, or diagonal tiled watermarks with full opacity and color controls.</p>
+          </article>
+          <article class="feat-box">
+            <h3>Batch Queue &amp; Base64 Export</h3>
+            <p>Queue multiple photos at once, download the entire optimized batch, or copy a ready-to-embed Base64 Data URI in one tap.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SEO Crawlable FAQ -->
+      <section id="faq" class="card-3d seo-card">
+        <h2>Frequently Asked Questions</h2>
+        <p class="seo-lead">Quick answers about client-side image optimization, WebP conversion, and EXIF privacy.</p>
+        <div class="faq-stack">
+          <article class="faq-item open">
+            <button type="button" class="faq-btn" aria-expanded="true">
+              <span>Are my photos uploaded to a server?</span>
+              <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-ans" style="max-height: 220px;">
+              <p>No. ZHH PixelForge runs entirely inside your web browser using local HTML5 Canvas processing. Your files stay on your phone or computer at all times.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Which format gives the smallest web file size?</span>
+              <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-ans">
+              <p>WebP usually cuts file size by 25% to 75% compared to standard JPEG and PNG files while keeping crisp details and transparency support.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Does PixelForge strip EXIF camera and GPS data?</span>
+              <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-ans">
+              <p>Yes. Re-encoding your photos on the browser canvas automatically strips embedded EXIF camera tags and GPS location coordinates before export.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Can I compress multiple images at once on mobile?</span>
+              <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-ans">
+              <p>Yes. Tap "Add Photos" to pick multiple images from your gallery, inspect any item from the Batch Queue, and tap "Download All" to export every optimized file.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      Crafted for <a href="https://zhhtools.pages.dev" rel="noopener">ZHH Tools</a> • ZHH PixelForge runs 100% locally in your browser.
+    </footer>
+  </div>
+
+  <!-- Sticky Mobile Thumb Action Dock -->
+  <div class="mobile-dock" aria-label="Quick mobile actions">
+    <button type="button" id="mobileUploadBtn" class="btn-3d btn-ivory btn-sm">Add</button>
+    <button type="button" id="mobileDownloadBtn" class="btn-3d btn-accent btn-sm">Download Optimized</button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const state = {
+        items: [],
+        activeId: null,
+        format: 'image/webp',
+        quality: 0.82,
+        jpegBg: '#ffffff',
+        stripExif: true,
+        width: 1440,
+        height: 900,
+        lockRatio: true,
+        rotation: 0,
+        flipH: false,
+        flipV: false,
+        brightness: 100,
+        contrast: 100,
+        saturation: 100,
+        blur: 0,
+        wmEnabled: false,
+        wmText: 'zhhtools.pages.dev',
+        wmOpacity: 0.6,
+        wmSize: 38,
+        wmPos: 'bottom-right',
+        wmColor: '#ffffff',
+        splitPct: 50,
+        showOrigOnly: false,
+        outBlob: null,
+        outUrl: null,
+        outDataUrl: ''
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const el = {
+        loaderOverlay: $('loaderOverlay'),
+        loaderLabel: $('loaderLabel'),
+        notifyStack: $('notifyStack'),
+        dropzone: $('dropzone'),
+        fileInput: $('fileInput'),
+        browseBtn: $('browseBtn'),
+        sampleBtn: $('sampleBtn'),
+        statOrig: $('statOrig'),
+        statOpt: $('statOpt'),
+        statSaved: $('statSaved'),
+        statDims: $('statDims'),
+        savingsFill: $('savingsFill'),
+        compareStage: $('compareStage'),
+        stageProcessing: $('stageProcessing'),
+        beforeLayer: $('beforeLayer'),
+        beforeImg: $('beforeImg'),
+        afterImg: $('afterImg'),
+        afterTag: $('afterTag'),
+        splitLine: $('splitLine'),
+        splitKnob: $('splitKnob'),
+        split50Btn: $('split50Btn'),
+        toggleOrigBtn: $('toggleOrigBtn'),
+        resetBtn: $('resetBtn'),
+        queueCount: $('queueCount'),
+        queueStrip: $('queueStrip'),
+        downloadAllBtn: $('downloadAllBtn'),
+        mimeBadge: $('mimeBadge'),
+        qualityBlock: $('qualityBlock'),
+        qualityRange: $('qualityRange'),
+        qualityVal: $('qualityVal'),
+        exifToggle: $('exifToggle'),
+        jpegMatteBlock: $('jpegMatteBlock'),
+        jpegBg: $('jpegBg'),
+        jpegBgVal: $('jpegBgVal'),
+        wInput: $('wInput'),
+        hInput: $('hInput'),
+        lockBtn: $('lockBtn'),
+        scaleRange: $('scaleRange'),
+        scaleVal: $('scaleVal'),
+        scaleBadge: $('scaleBadge'),
+        rotL: $('rotL'),
+        rotR: $('rotR'),
+        flipH: $('flipH'),
+        flipV: $('flipV'),
+        brightRange: $('brightRange'),
+        brightVal: $('brightVal'),
+        contrastRange: $('contrastRange'),
+        contrastVal: $('contrastVal'),
+        satRange: $('satRange'),
+        satVal: $('satVal'),
+        blurRange: $('blurRange'),
+        blurVal: $('blurVal'),
+        wmToggle: $('wmToggle'),
+        wmText: $('wmText'),
+        wmOpacity: $('wmOpacity'),
+        wmOpacityVal: $('wmOpacityVal'),
+        wmSize: $('wmSize'),
+        wmSizeVal: $('wmSizeVal'),
+        wmPos: $('wmPos'),
+        wmColor: $('wmColor'),
+        wmColorVal: $('wmColorVal'),
+        downloadBtn: $('downloadBtn'),
+        copyB64Btn: $('copyB64Btn'),
+        copyImgBtn: $('copyImgBtn'),
+        mobileUploadBtn: $('mobileUploadBtn'),
+        mobileDownloadBtn: $('mobileDownloadBtn')
+      };
+
+      let nextId = 1;
+      let renderTimer = null;
+
+      /* Unique 3D Kinetic Notification Card */
+      function notify(title, subtitle, tone) {
+        const card = document.createElement('div');
+        card.className = 'notify-card ' + (tone === 'accent' ? 'accent' : 'mint');
+        card.innerHTML = `
+          <div class="notify-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+              ${tone === 'accent'
+                ? '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>'
+                : '<polyline points="20 6 9 17 4 12"></polyline>'}
+            </svg>
+          </div>
+          <div class="notify-text">
+            <div class="notify-title">${title}</div>
+            ${subtitle ? `<div class="notify-sub">${subtitle}</div>` : ''}
+          </div>
+          <div class="notify-progress"></div>
+        `;
+        el.notifyStack.appendChild(card);
+        while (el.notifyStack.children.length > 3) {
+          el.notifyStack.firstChild.remove();
+        }
+        setTimeout(() => {
+          card.classList.add('leaving');
+          setTimeout(() => card.remove(), 300);
+        }, 2700);
+      }
+
+      function showLoader(label) {
+        el.loaderLabel.textContent = label || 'Processing...';
+        el.loaderOverlay.classList.remove('hidden');
+      }
+
+      function hideLoader() {
+        el.loaderOverlay.classList.add('hidden');
+      }
+
+      function formatBytes(b) {
+        if (!b || b <= 0) return '0 B';
+        const u = ['B', 'KB', 'MB', 'GB'];
+        const i = Math.min(Math.floor(Math.log(b) / Math.log(1024)), u.length - 1);
+        const v = b / Math.pow(1024, i);
+        return (v >= 100 ? v.toFixed(0) : v.toFixed(1)) + ' ' + u[i];
+      }
+
+      function extOf(mime) {
+        if (mime === 'image/webp') return 'webp';
+        if (mime === 'image/jpeg') return 'jpg';
+        return 'png';
+      }
+
+      function activeItem() {
+        return state.items.find((x) => x.id === state.activeId) || null;
+      }
+
+      /* Rich Warm-Palette Sample Canvas */
+      function loadSample(isInitial) {
+        const c = document.createElement('canvas');
+        c.width = 1440;
+        c.height = 960;
+        const ctx = c.getContext('2d');
+
+        // Sunset desert-studio gradient
+        const g = ctx.createLinearGradient(0, 0, 1440, 960);
+        g.addColorStop(0, '#fff7ed');
+        g.addColorStop(0.4, '#fdba74');
+        g.addColorStop(0.75, '#f97316');
+        g.addColorStop(1, '#7c2d12');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 1440, 960);
+
+        // Radiant sun
+        const sun = ctx.createRadialGradient(1080, 260, 24, 1080, 260, 260);
+        sun.addColorStop(0, '#ffffff');
+        sun.addColorStop(0.4, 'rgba(254, 240, 138, 0.85)');
+        sun.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        ctx.fillStyle = sun;
+        ctx.beginPath();
+        ctx.arc(1080, 260, 260, 0, Math.PI * 2);
+        ctx.fill();
+
+        const dune = (pts, color) => {
+          ctx.beginPath();
+          ctx.moveTo(0, 960);
+          pts.forEach(([x, y]) => ctx.lineTo(x, y));
+          ctx.lineTo(1440, 960);
+          ctx.closePath();
+          ctx.fillStyle = color;
+          ctx.fill();
+        };
+        dune([[0, 620], [260, 500], [580, 590], [920, 440], [1240, 540], [1440, 490]], 'rgba(194, 65, 12, 0.55)');
+        dune([[0, 730], [340, 620], [720, 720], [1080, 590], [1440, 680]], 'rgba(24, 24, 27, 0.78)');
+
+        // Crisp 3D badge for compression sharpness inspection
+        ctx.fillStyle = '#18181b';
+        ctx.beginPath();
+        ctx.roundRect(108, 128, 470, 195, 24);
+        ctx.fill();
+        ctx.fillStyle = '#faf7f2';
+        ctx.strokeStyle = '#18181b';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.roundRect(100, 120, 470, 195, 24);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#18181b';
+        ctx.font = '900 44px Inter, sans-serif';
+        ctx.fillText('ZHH PixelForge', 136, 196);
+        ctx.fillStyle = '#ff5a1f';
+        ctx.font = '800 24px Inter, sans-serif';
+        ctx.fillText('1440 × 960 HD Demo Photo', 136, 244);
+        ctx.fillStyle = '#52525b';
+        ctx.font = '700 20px Inter, sans-serif';
+        ctx.fillText('Slide to inspect live compression', 136, 282);
+
+        c.toBlob((blob) => {
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const img = new Image();
+          img.onload = () => {
+            const item = {
+              id: nextId++,
+              name: 'sunset-studio-demo.png',
+              origBytes: blob.size,
+              origW: img.naturalWidth,
+              origH: img.naturalHeight,
+              origUrl: url,
+              imgEl: img,
+              optBytes: null
+            };
+            state.items.unshift(item);
+            selectItem(item.id);
+            setTimeout(hideLoader, isInitial ? 520 : 180);
+            if (!isInitial) notify('Demo Sample Loaded', 'Ready to test compression & filters', 'accent');
+          };
+          img.src = url;
+        }, 'image/png');
+      }
+
+      function addFiles(list) {
+        const files = Array.from(list || []).filter((f) => f.type.startsWith('image/'));
+        if (!files.length) {
+          notify('Invalid File', 'Please pick PNG, JPG, WebP, GIF, or SVG images', 'accent');
+          return;
+        }
+        showLoader(`Loading ${files.length} Image${files.length > 1 ? 's' : ''}`);
+        let done = 0;
+        let firstId = null;
+
+        files.forEach((file) => {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            const item = {
+              id: nextId++,
+              name: file.name,
+              origBytes: file.size,
+              origW: img.naturalWidth,
+              origH: img.naturalHeight,
+              origUrl: url,
+              imgEl: img,
+              optBytes: null
+            };
+            state.items.push(item);
+            if (firstId === null) firstId = item.id;
+            done++;
+            if (done === files.length) {
+              selectItem(firstId);
+              setTimeout(hideLoader, 240);
+              notify('Images Ready', `Added ${done} photo${done > 1 ? 's' : ''} to your queue`, 'mint');
+            }
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            done++;
+            if (done === files.length) hideLoader();
+          };
+          img.src = url;
+        });
+      }
+
+      function selectItem(id) {
+        const item = state.items.find((x) => x.id === id);
+        if (!item) return;
+        state.activeId = item.id;
+        state.width = item.origW;
+        state.height = item.origH;
+        state.rotation = 0;
+        state.flipH = false;
+        state.flipV = false;
+
+        el.wInput.value = state.width;
+        el.hInput.value = state.height;
+        el.scaleRange.value = 100;
+        el.scaleVal.textContent = '100%';
+        el.scaleBadge.textContent = '100%';
+        el.beforeImg.src = item.origUrl;
+        el.statOrig.textContent = formatBytes(item.origBytes);
+
+        renderQueue();
+        scheduleRender();
+      }
+
+      function removeItem(id) {
+        const idx = state.items.findIndex((x) => x.id === id);
+        if (idx === -1) return;
+        const [removed] = state.items.splice(idx, 1);
+        URL.revokeObjectURL(removed.origUrl);
+        if (!state.items.length) {
+          loadSample(false);
+          return;
+        }
+        if (state.activeId === id) {
+          selectItem(state.items[Math.max(0, idx - 1)].id);
+        } else {
+          renderQueue();
+        }
+      }
+
+      function renderQueue() {
+        el.queueCount.textContent = String(state.items.length);
+        el.queueStrip.innerHTML = '';
+        state.items.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'q-card' + (item.id === state.activeId ? ' active' : '');
+          card.dataset.id = String(item.id);
+          card.innerHTML = `
+            <button type="button" class="q-del" aria-label="Remove ${item.name}" data-del="${item.id}">×</button>
+            <img class="q-thumb" src="${item.origUrl}" alt="${item.name}" />
+            <div class="q-name" title="${item.name}">${item.name}</div>
+            <div class="q-meta">
+              <span>${formatBytes(item.origBytes)}</span>
+              <span>${item.optBytes ? formatBytes(item.optBytes) : 'Ready'}</span>
+            </div>
+          `;
+          el.queueStrip.appendChild(card);
+        });
+      }
+
+      function drawCanvas(item, targetW, targetH) {
+        const rot = ((state.rotation % 360) + 360) % 360;
+        const swap = rot === 90 || rot === 270;
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(16, Math.round(swap ? targetH : targetW));
+        canvas.height = Math.max(16, Math.round(swap ? targetW : targetH));
+        const ctx = canvas.getContext('2d');
+
+        if (state.format === 'image/jpeg') {
+          ctx.fillStyle = state.jpegBg;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        ctx.save();
+        ctx.filter = `brightness(${state.brightness}%) contrast(${state.contrast}%) saturate(${state.saturation}%) blur(${state.blur}px)`;
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.rotate((rot * Math.PI) / 180);
+        ctx.scale(state.flipH ? -1 : 1, state.flipV ? -1 : 1);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(item.imgEl, -targetW / 2, -targetH / 2, targetW, targetH);
+        ctx.restore();
+
+        if (state.wmEnabled && state.wmText.trim()) {
+          ctx.save();
+          const txt = state.wmText.trim();
+          const sz = Math.max(12, Math.round(state.wmSize * (canvas.width / 1000)));
+          ctx.font = `900 ${sz}px Inter, sans-serif`;
+          ctx.globalAlpha = state.wmOpacity;
+          ctx.fillStyle = state.wmColor;
+          ctx.shadowColor = 'rgba(24, 24, 27, 0.55)';
+          ctx.shadowBlur = Math.max(4, sz * 0.2);
+          ctx.shadowOffsetY = 2;
+
+          const pad = Math.max(18, Math.round(canvas.width * 0.03));
+          if (state.wmPos === 'tiled') {
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const sx = Math.max(ctx.measureText(txt).width + 90, 220);
+            const sy = Math.max(sz * 3.5, 140);
+            ctx.translate(canvas.width / 2, canvas.height / 2);
+            ctx.rotate((-26 * Math.PI) / 180);
+            const diag = Math.hypot(canvas.width, canvas.height);
+            for (let y = -diag / 2; y <= diag / 2; y += sy) {
+              for (let x = -diag / 2; x <= diag / 2; x += sx) {
+                ctx.fillText(txt, x, y);
+              }
+            }
+          } else {
+            let x = canvas.width - pad;
+            let y = canvas.height - pad;
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'bottom';
+            if (state.wmPos === 'bottom-left') { x = pad; ctx.textAlign = 'left'; }
+            else if (state.wmPos === 'top-right') { y = pad; ctx.textBaseline = 'top'; }
+            else if (state.wmPos === 'top-left') { x = pad; y = pad; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; }
+            else if (state.wmPos === 'center') { x = canvas.width / 2; y = canvas.height / 2; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; }
+            ctx.fillText(txt, x, y);
+          }
+          ctx.restore();
+        }
+        return canvas;
+      }
+
+      function scheduleRender() {
+        el.stageProcessing.classList.add('active');
+        clearTimeout(renderTimer);
+        renderTimer = setTimeout(renderNow, 35);
+      }
+
+      function renderNow() {
+        const item = activeItem();
+        if (!item) return;
+
+        const canvas = drawCanvas(item, state.width, state.height);
+        const q = state.format === 'image/png' ? undefined : state.quality;
+
+        canvas.toBlob((blob) => {
+          el.stageProcessing.classList.remove('active');
+          if (!blob) return;
+          if (state.outUrl) URL.revokeObjectURL(state.outUrl);
+          state.outBlob = blob;
+          state.outUrl = URL.createObjectURL(blob);
+          state.outDataUrl = canvas.toDataURL(state.format, q);
+
+          item.optBytes = blob.size;
+          el.afterImg.src = state.outUrl;
+          el.statOpt.textContent = formatBytes(blob.size);
+          el.statDims.textContent = `${canvas.width}×${canvas.height}`;
+          el.afterTag.textContent = `${extOf(state.format).toUpperCase()} • ${formatBytes(blob.size)}`;
+
+          const savedPct = item.origBytes > 0 ? ((item.origBytes - blob.size) / item.origBytes) * 100 : 0;
+          el.statSaved.classList.remove('pop');
+          void el.statSaved.offsetWidth;
+          if (savedPct >= 0) {
+            el.statSaved.textContent = `-${savedPct.toFixed(1)}%`;
+            el.statSaved.style.color = '#047857';
+            el.savingsFill.style.width = Math.min(100, Math.max(4, savedPct)) + '%';
+            el.savingsFill.style.background = 'linear-gradient(90deg, #10b981, #34d399)';
+          } else {
+            el.statSaved.textContent = `+${Math.abs(savedPct).toFixed(1)}%`;
+            el.statSaved.style.color = '#c23b0a';
+            el.savingsFill.style.width = '14%';
+            el.savingsFill.style.background = '#f59e0b';
+          }
+          el.statSaved.classList.add('pop');
+          renderQueue();
+        }, state.format, q);
+      }
+
+      /* Split Comparison Slider (Touch + Mouse + Keyboard) */
+      function setSplit(pct) {
+        const c = Math.max(0, Math.min(100, pct));
+        state.splitPct = c;
+        el.beforeLayer.style.clipPath = `inset(0 ${100 - c}% 0 0)`;
+        el.splitLine.style.left = c + '%';
+        el.splitKnob.style.left = c + '%';
+        el.splitKnob.setAttribute('aria-valuenow', String(Math.round(c)));
+      }
+
+      let dragging = false;
+      function moveSplit(clientX) {
+        const r = el.compareStage.getBoundingClientRect();
+        if (!r.width) return;
+        setSplit(((clientX - r.left) / r.width) * 100);
+      }
+
+      el.compareStage.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        el.compareStage.setPointerCapture(e.pointerId);
+        moveSplit(e.clientX);
+      });
+      el.compareStage.addEventListener('pointermove', (e) => { if (dragging) moveSplit(e.clientX); });
+      el.compareStage.addEventListener('pointerup', () => { dragging = false; });
+      el.compareStage.addEventListener('pointercancel', () => { dragging = false; });
+
+      el.splitKnob.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); setSplit(state.splitPct - 5); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); setSplit(state.splitPct + 5); }
+      });
+
+      /* Tabs */
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', String(on));
+          });
+          document.querySelectorAll('.tab-pane').forEach((p) => {
+            p.classList.toggle('active', p.id === `pane-${target}`);
+          });
+        });
+      });
+
+      /* Format & Quality */
+      document.querySelectorAll('.fmt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.format = btn.dataset.fmt;
+          document.querySelectorAll('.fmt-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          el.mimeBadge.textContent = state.format;
+          const isPng = state.format === 'image/png';
+          el.qualityBlock.style.opacity = isPng ? '0.45' : '1';
+          el.qualityRange.disabled = isPng;
+          el.jpegMatteBlock.style.display = state.format === 'image/jpeg' ? 'block' : 'none';
+          scheduleRender();
+        });
+      });
+
+      el.qualityRange.addEventListener('input', () => {
+        const v = Number(el.qualityRange.value);
+        state.quality = v / 100;
+        el.qualityVal.textContent = v + '%';
+        document.querySelectorAll('.q-preset').forEach((b) => b.classList.toggle('active', Number(b.dataset.q) === v));
+        scheduleRender();
+      });
+
+      document.querySelectorAll('.q-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = Number(btn.dataset.q);
+          el.qualityRange.value = v;
+          state.quality = v / 100;
+          el.qualityVal.textContent = v + '%';
+          document.querySelectorAll('.q-preset').forEach((b) => b.classList.toggle('active', b === btn));
+          scheduleRender();
+        });
+      });
+
+      el.exifToggle.addEventListener('change', () => {
+        state.stripExif = el.exifToggle.checked;
+        notify('Privacy Updated', state.stripExif ? 'EXIF & GPS tags stripped on export' : 'Standard canvas export active', 'mint');
+      });
+
+      el.jpegBg.addEventListener('input', () => {
+        state.jpegBg = el.jpegBg.value;
+        el.jpegBgVal.textContent = state.jpegBg;
+        scheduleRender();
+      });
+
+      /* Resize & Transform */
+      function syncScale() {
+        const item = activeItem();
+        if (!item || !item.origW) return;
+        const pct = Math.round((state.width / item.origW) * 100);
+        el.scaleVal.textContent = pct + '%';
+        el.scaleBadge.textContent = pct + '%';
+        el.scaleRange.value = Math.max(10, Math.min(200, pct));
+      }
+
+      el.lockBtn.addEventListener('click', () => {
+        state.lockRatio = !state.lockRatio;
+        el.lockBtn.classList.toggle('locked', state.lockRatio);
+        el.lockBtn.setAttribute('aria-pressed', String(state.lockRatio));
+      });
+
+      el.wInput.addEventListener('input', () => {
+        const item = activeItem();
+        const w = Math.max(16, Math.min(8000, Number(el.wInput.value) || 16));
+        state.width = w;
+        if (state.lockRatio && item && item.origW) {
+          state.height = Math.max(16, Math.round((w / item.origW) * item.origH));
+          el.hInput.value = state.height;
+        }
+        syncScale();
+        scheduleRender();
+      });
+
+      el.hInput.addEventListener('input', () => {
+        const item = activeItem();
+        const h = Math.max(16, Math.min(8000, Number(el.hInput.value) || 16));
+        state.height = h;
+        if (state.lockRatio && item && item.origH) {
+          state.width = Math.max(16, Math.round((h / item.origH) * item.origW));
+          el.wInput.value = state.width;
+        }
+        syncScale();
+        scheduleRender();
+      });
+
+      el.scaleRange.addEventListener('input', () => {
+        const item = activeItem();
+        if (!item) return;
+        const pct = Number(el.scaleRange.value);
+        state.width = Math.max(16, Math.round((item.origW * pct) / 100));
+        state.height = Math.max(16, Math.round((item.origH * pct) / 100));
+        el.wInput.value = state.width;
+        el.hInput.value = state.height;
+        el.scaleVal.textContent = pct + '%';
+        el.scaleBadge.textContent = pct + '%';
+        scheduleRender();
+      });
+
+      document.querySelectorAll('.sz-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = activeItem();
+          if (!item) return;
+          if (btn.dataset.preset === 'orig') {
+            state.width = item.origW;
+            state.height = item.origH;
+          } else {
+            state.width = Number(btn.dataset.w);
+            state.height = Number(btn.dataset.h);
+          }
+          el.wInput.value = state.width;
+          el.hInput.value = state.height;
+          syncScale();
+          scheduleRender();
+          notify('Canvas Resized', `${state.width} × ${state.height} px applied`, 'accent');
+        });
+      });
+
+      el.rotL.addEventListener('click', () => { state.rotation -= 90; scheduleRender(); });
+      el.rotR.addEventListener('click', () => { state.rotation += 90; scheduleRender(); });
+      el.flipH.addEventListener('click', () => { state.flipH = !state.flipH; scheduleRender(); });
+      el.flipV.addEventListener('click', () => { state.flipV = !state.flipV; scheduleRender(); });
+
+      /* Filters */
+      function syncFilters() {
+        el.brightRange.value = state.brightness;
+        el.brightVal.textContent = state.brightness + '%';
+        el.contrastRange.value = state.contrast;
+        el.contrastVal.textContent = state.contrast + '%';
+        el.satRange.value = state.saturation;
+        el.satVal.textContent = state.saturation + '%';
+        el.blurRange.value = state.blur;
+        el.blurVal.textContent = state.blur + ' px';
+      }
+
+      document.querySelectorAll('.look-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.look;
+          document.querySelectorAll('.look-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          if (k === 'none') { state.brightness = 100; state.contrast = 100; state.saturation = 100; state.blur = 0; }
+          if (k === 'crisp') { state.brightness = 104; state.contrast = 115; state.saturation = 108; state.blur = 0; }
+          if (k === 'vivid') { state.brightness = 106; state.contrast = 118; state.saturation = 144; state.blur = 0; }
+          if (k === 'warm') { state.brightness = 105; state.contrast = 108; state.saturation = 124; state.blur = 0; }
+          if (k === 'noir') { state.brightness = 102; state.contrast = 130; state.saturation = 0; state.blur = 0; }
+          syncFilters();
+          scheduleRender();
+        });
+      });
+
+      el.brightRange.addEventListener('input', () => { state.brightness = Number(el.brightRange.value); syncFilters(); scheduleRender(); });
+      el.contrastRange.addEventListener('input', () => { state.contrast = Number(el.contrastRange.value); syncFilters(); scheduleRender(); });
+      el.satRange.addEventListener('input', () => { state.saturation = Number(el.satRange.value); syncFilters(); scheduleRender(); });
+      el.blurRange.addEventListener('input', () => { state.blur = Number(el.blurRange.value); syncFilters(); scheduleRender(); });
+
+      /* Watermark */
+      el.wmToggle.addEventListener('change', () => { state.wmEnabled = el.wmToggle.checked; scheduleRender(); });
+      el.wmText.addEventListener('input', () => { state.wmText = el.wmText.value; if (state.wmEnabled) scheduleRender(); });
+      el.wmOpacity.addEventListener('input', () => {
+        state.wmOpacity = Number(el.wmOpacity.value) / 100;
+        el.wmOpacityVal.textContent = el.wmOpacity.value + '%';
+        if (state.wmEnabled) scheduleRender();
+      });
+      el.wmSize.addEventListener('input', () => {
+        state.wmSize = Number(el.wmSize.value);
+        el.wmSizeVal.textContent = state.wmSize + ' px';
+        if (state.wmEnabled) scheduleRender();
+      });
+      el.wmPos.addEventListener('change', () => { state.wmPos = el.wmPos.value; if (state.wmEnabled) scheduleRender(); });
+      el.wmColor.addEventListener('input', () => {
+        state.wmColor = el.wmColor.value;
+        el.wmColorVal.textContent = state.wmColor;
+        if (state.wmEnabled) scheduleRender();
+      });
+
+      /* Upload & Dropzone */
+      el.browseBtn.addEventListener('click', (e) => { e.stopPropagation(); el.fileInput.click(); });
+      el.mobileUploadBtn.addEventListener('click', () => el.fileInput.click());
+      el.sampleBtn.addEventListener('click', (e) => { e.stopPropagation(); loadSample(false); });
+      el.dropzone.addEventListener('click', () => el.fileInput.click());
+      el.dropzone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.fileInput.click(); }
+      });
+
+      el.fileInput.addEventListener('change', () => {
+        if (el.fileInput.files.length) addFiles(el.fileInput.files);
+        el.fileInput.value = '';
+      });
+
+      ['dragenter', 'dragover'].forEach((ev) => {
+        el.dropzone.addEventListener(ev, (e) => { e.preventDefault(); el.dropzone.classList.add('drag-over'); });
+      });
+      ['dragleave', 'drop'].forEach((ev) => {
+        el.dropzone.addEventListener(ev, (e) => { e.preventDefault(); el.dropzone.classList.remove('drag-over'); });
+      });
+      el.dropzone.addEventListener('drop', (e) => {
+        if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+      });
+
+      /* Queue Delegation */
+      el.queueStrip.addEventListener('click', (e) => {
+        const del = e.target.closest('[data-del]');
+        if (del) { e.stopPropagation(); removeItem(Number(del.dataset.del)); return; }
+        const card = e.target.closest('.q-card');
+        if (card) selectItem(Number(card.dataset.id));
+      });
+
+      /* Stage Buttons */
+      el.split50Btn.addEventListener('click', () => setSplit(50));
+      el.toggleOrigBtn.addEventListener('click', () => {
+        state.showOrigOnly = !state.showOrigOnly;
+        setSplit(state.showOrigOnly ? 100 : 50);
+      });
+
+      function resetAll() {
+        const item = activeItem();
+        state.quality = 0.82;
+        el.qualityRange.value = 82;
+        el.qualityVal.textContent = '82%';
+        state.rotation = 0;
+        state.flipH = false;
+        state.flipV = false;
+        state.brightness = 100;
+        state.contrast = 100;
+        state.saturation = 100;
+        state.blur = 0;
+        state.wmEnabled = false;
+        el.wmToggle.checked = false;
+        syncFilters();
+        if (item) {
+          state.width = item.origW;
+          state.height = item.origH;
+          el.wInput.value = state.width;
+          el.hInput.value = state.height;
+          syncScale();
+        }
+        setSplit(50);
+        scheduleRender();
+        notify('Studio Reset', 'All settings restored to defaults', 'accent');
+      }
+      el.resetBtn.addEventListener('click', resetAll);
+
+      /* Downloads & Clipboard */
+      function saveBlob(blob, origName) {
+        const ext = extOf(state.format);
+        const filename = origName.replace(/\.[^.]+$/, '') + `-optimized.${ext}`;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function downloadCurrent() {
+        const item = activeItem();
+        if (!item || !state.outBlob) return;
+        saveBlob(state.outBlob, item.name);
+        notify('Download Started', `${extOf(state.format).toUpperCase()} • ${formatBytes(state.outBlob.size)}`, 'mint');
+      }
+
+      el.downloadBtn.addEventListener('click', downloadCurrent);
+      el.mobileDownloadBtn.addEventListener('click', downloadCurrent);
+
+      el.downloadAllBtn.addEventListener('click', () => {
+        if (!state.items.length) return;
+        const q = state.format === 'image/png' ? undefined : state.quality;
+        state.items.forEach((item, idx) => {
+          setTimeout(() => {
+            const ratio = state.items.length === 1 ? state.width / item.origW : Number(el.scaleRange.value) / 100;
+            const w = Math.max(16, Math.round(item.origW * ratio));
+            const h = Math.max(16, Math.round(item.origH * ratio));
+            const c = drawCanvas(item, w, h);
+            c.toBlob((blob) => { if (blob) saveBlob(blob, item.name); }, state.format, q);
+          }, idx * 220);
+        });
+        notify('Batch Export', `Downloading ${state.items.length} optimized image${state.items.length > 1 ? 's' : ''}`, 'mint');
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        ta.remove();
+      }
+
+      el.copyB64Btn.addEventListener('click', async () => {
+        if (!state.outDataUrl) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(state.outDataUrl);
+          } else {
+            fallbackCopy(state.outDataUrl);
+          }
+          notify('Base64 Copied', 'Data URI is ready to paste in HTML/CSS', 'mint');
+        } catch (_) {
+          fallbackCopy(state.outDataUrl);
+          notify('Base64 Copied', 'Data URI copied to clipboard', 'mint');
+        }
+      });
+
+      el.copyImgBtn.addEventListener('click', () => {
+        const item = activeItem();
+        if (!item) return;
+        if (navigator.clipboard && window.ClipboardItem) {
+          const c = drawCanvas(item, state.width, state.height);
+          c.toBlob(async (pngBlob) => {
+            if (!pngBlob) return;
+            try {
+              await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
+              notify('Image Copied', 'Paste directly into any chat or editor', 'mint');
+            } catch (_) {
+              notify('Use Download', 'Browser restricted direct clipboard image write', 'accent');
+            }
+          }, 'image/png');
+        } else {
+          notify('Use Download', 'Clipboard image write not supported here', 'accent');
+        }
+      });
+
+      /* FAQ Accordion */
+      document.querySelectorAll('.faq-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const ans = item.querySelector('.faq-ans');
+          const open = item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(open));
+          ans.style.maxHeight = open ? ans.scrollHeight + 'px' : '0px';
+        });
+      });
+
+      /* Keyboard Shortcuts */
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.code === 'Space') { e.preventDefault(); el.toggleOrigBtn.click(); }
+        else if (e.key.toLowerCase() === 'r' && !e.metaKey && !e.ctrlKey) { e.preventDefault(); resetAll(); }
+        else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') { e.preventDefault(); downloadCurrent(); }
+      });
+
+      setSplit(50);
+      loadSample(true);
+    })();
+  </script>
+</body>
+</html>

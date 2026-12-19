@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZHH API Inspector | ZHH Tools</title>
+  <meta name="description" content="Premium client-side API inspector by ZHH Tools. Inspect public or authorized endpoints safely." />
+  <meta name="author" content="Zeeshan Haider" />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-elevated: #161a22;
+      --bg-card: #1c212b;
+      --border: #2a3140;
+      --border-focus: #3b82f6;
+      --text: #e8eaed;
+      --text-muted: #9aa3b2;
+      --text-dim: #6b7280;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --info: #06b6d4;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.35);
+      --font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
+      --transition: 0.2s ease;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f6f9;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --border-focus: #3b82f6;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --text-dim: #94a3b8;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .app {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: white;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+    }
+
+    .brand-text h1 {
+      font-size: 1.35rem;
+      margin-bottom: 2px;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button:hover, .btn:hover {
+      background: var(--border);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+      padding: 10px 20px;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-elevated);
+      color: var(--text);
+    }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 8px;
+    }
+
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      transition: border-color var(--transition);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title span.badge {
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .url-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .method-select {
+      min-width: 110px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0 12px;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239aa3b2' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+    }
+
+    .method-select:focus {
+      border-color: var(--border-focus);
+    }
+
+    .url-input-wrap {
+      flex: 1;
+      position: relative;
+    }
+
+    .url-input {
+      width: 100%;
+      height: 46px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      padding: 0 44px 0 14px;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .url-input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .url-input.error {
+      border-color: var(--error);
+    }
+
+    .url-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .url-clear:hover {
+      color: var(--text);
+      background: var(--border);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+
+    .tab {
+      padding: 10px 16px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.85rem;
+      border-radius: 0;
+      white-space: nowrap;
+    }
+
+    .tab:hover {
+      color: var(--text);
+      background: transparent;
+    }
+
+    .tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kv-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 36px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .kv-row input {
+      height: 38px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      padding: 0 12px;
+      outline: none;
+    }
+
+    .kv-row input:focus {
+      border-color: var(--border-focus);
+    }
+
+    .kv-remove {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      color: var(--text-dim);
+    }
+
+    .kv-remove:hover {
+      color: var(--error);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .add-kv {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: transparent;
+      border: 1px dashed var(--border);
+      width: 100%;
+      padding: 8px;
+    }
+
+    .add-kv:hover {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .editor-toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    textarea.editor {
+      width: 100%;
+      min-height: 160px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      padding: 14px;
+      outline: none;
+      resize: vertical;
+      line-height: 1.55;
+      transition: border-color var(--transition);
+    }
+
+    textarea.editor:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    }
+
+    .response-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-label {
+      color: var(--text-muted);
+    }
+
+    .status-badge {
+      font-family: var(--mono);
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    .status-2xx { background: rgba(34, 197, 94, 0.15); color: var(--success); }
+    .status-3xx { background: rgba(6, 182, 212, 0.15); color: var(--info); }
+    .status-4xx { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+    .status-5xx { background: rgba(239, 68, 68, 0.15); color: var(--error); }
+    .status-err { background: rgba(239, 68, 68, 0.15); color: var(--error); }
+
+    .response-body-wrap {
+      position: relative;
+    }
+
+    .response-body {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      max-height: 420px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text);
+    }
+
+    .response-body.empty {
+      color: var(--text-dim);
+      font-style: italic;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .detail-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .detail-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      word-break: break-all;
+    }
+
+    .generator-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .gen-tab {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .gen-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    .gen-output {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      max-height: 280px;
+      overflow: auto;
+      white-space: pre-wrap;
+      position: relative;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color var(--transition);
+      font-size: 0.82rem;
+    }
+
+    .history-item:hover {
+      border-color: var(--accent);
+    }
+
+    .history-method {
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 0.75rem;
+      min-width: 52px;
+      color: var(--accent);
+    }
+
+    .history-url {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: var(--mono);
+      color: var(--text-muted);
+    }
+
+    .history-time {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    .privacy {
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .privacy strong {
+      color: var(--text);
+    }
+
+    .loading-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 100;
+      place-items: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .loading-overlay.active {
+      display: grid;
+    }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      margin-top: 16px;
+      color: white;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      box-shadow: var(--shadow);
+      animation: slideIn 0.25s ease;
+      max-width: 320px;
+    }
+
+    .toast.success { border-left: 3px solid var(--success); }
+    .toast.error { border-left: 3px solid var(--error); }
+    .toast.info { border-left: 3px solid var(--info); }
+
+    @keyframes slideIn {
+      from { transform: translateX(40px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 720px) {
+      .url-row {
+        flex-direction: column;
+      }
+      .method-select {
+        width: 100%;
+        height: 42px;
+      }
+      .kv-row {
+        grid-template-columns: 1fr;
+      }
+      .kv-remove {
+        width: 100%;
+      }
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+      .app {
+        padding: 16px 14px 40px;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-dim);
+    }
+  </style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/api-inspecter.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/api-inspecter.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/api-inspecter.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">ZHH</div>
+        <div class="brand-text">
+          <h1>ZHH API Inspector</h1>
+          <p>ZHH Tools · by Zeeshan Haider</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button class="btn-ghost" id="clearAllBtn" title="Clear everything">Clear All</button>
+      </div>
+    </header>
+
+    <div class="privacy">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <div>
+        <strong>Privacy:</strong> Requests are sent directly from your browser to the endpoint you provide. ZHH Tools does not collect your API data. Sensitive headers (Authorization, API keys, tokens) are never stored in history.
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">Request</div>
+      </div>
+
+      <div class="url-row">
+        <select class="method-select" id="methodSelect" aria-label="HTTP method">
+          <option value="GET">GET</option>
+          <option value="POST">POST</option>
+          <option value="PUT">PUT</option>
+          <option value="PATCH">PATCH</option>
+          <option value="DELETE">DELETE</option>
+          <option value="HEAD">HEAD</option>
+        </select>
+        <div class="url-input-wrap">
+          <input type="url" class="url-input" id="urlInput" placeholder="https://api.example.com/endpoint" spellcheck="false" autocomplete="off" />
+          <button class="url-clear" id="urlClear" title="Clear URL" aria-label="Clear URL">×</button>
+        </div>
+        <button class="btn-primary" id="inspectBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          Inspect API
+        </button>
+      </div>
+
+      <div class="tabs" style="margin-top:20px" role="tablist">
+        <button class="tab active" data-tab="params" role="tab">Query Params</button>
+        <button class="tab" data-tab="headers" role="tab">Headers</button>
+        <button class="tab" data-tab="body" role="tab">Body</button>
+      </div>
+
+      <div class="tab-panel active" id="panel-params">
+        <div class="kv-list" id="paramsList"></div>
+        <button class="add-kv" id="addParam">+ Add Parameter</button>
+      </div>
+
+      <div class="tab-panel" id="panel-headers">
+        <div class="kv-list" id="headersList"></div>
+        <button class="add-kv" id="addHeader">+ Add Header</button>
+      </div>
+
+      <div class="tab-panel" id="panel-body">
+        <div class="editor-toolbar">
+          <button class="btn" id="formatJsonBtn" title="Format as JSON">Format JSON</button>
+          <button class="btn" id="clearBodyBtn">Clear Body</button>
+        </div>
+        <textarea class="editor" id="bodyEditor" placeholder='{"key": "value"}' spellcheck="false"></textarea>
+      </div>
+    </section>
+
+    <section class="card" id="responseCard">
+      <div class="card-header">
+        <div class="card-title">
+          Response
+          <span class="badge" id="responseFormatBadge">—</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn" id="copyResponseBtn" title="Copy response">Copy</button>
+          <button class="btn" id="downloadResponseBtn" title="Download response">Download</button>
+          <button class="btn" id="formatResponseBtn" title="Pretty-print JSON">Format</button>
+        </div>
+      </div>
+
+      <div class="response-meta" id="responseMeta">
+        <div class="meta-item">
+          <span class="meta-label">Status</span>
+          <span class="status-badge status-err" id="statusBadge">—</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Time</span>
+          <span id="responseTime">—</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Size</span>
+          <span id="responseSize">—</span>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-rtab="body" role="tab">Body</button>
+        <button class="tab" data-rtab="headers" role="tab">Headers</button>
+        <button class="tab" data-rtab="raw" role="tab">Raw</button>
+      </div>
+
+      <div class="tab-panel active" id="rpanel-body">
+        <div class="response-body empty" id="responseBody">Send a request to inspect the response.</div>
+      </div>
+      <div class="tab-panel" id="rpanel-headers">
+        <div class="response-body empty" id="responseHeaders">No headers yet.</div>
+      </div>
+      <div class="tab-panel" id="rpanel-raw">
+        <div class="response-body empty" id="responseRaw">No raw data yet.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">API Details</div>
+        <button class="btn" id="copyEndpointBtn">Copy Endpoint</button>
+      </div>
+      <div class="details-grid" id="detailsGrid">
+        <div class="detail-item">
+          <div class="detail-label">Endpoint</div>
+          <div class="detail-value" id="detailEndpoint">—</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Method</div>
+          <div class="detail-value" id="detailMethod">—</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Content-Type</div>
+          <div class="detail-value" id="detailContentType">—</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Status</div>
+          <div class="detail-value" id="detailStatus">—</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Format</div>
+          <div class="detail-value" id="detailFormat">—</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Response Time</div>
+          <div class="detail-value" id="detailTime">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">Request Generator</div>
+        <button class="btn" id="copyGenBtn">Copy Code</button>
+      </div>
+      <div class="generator-tabs">
+        <button class="gen-tab active" data-gen="fetch">JavaScript fetch()</button>
+        <button class="gen-tab" data-gen="curl">cURL</button>
+        <button class="gen-tab" data-gen="json">JSON Config</button>
+      </div>
+      <div class="gen-output" id="genOutput">Configure a request and click Inspect API, or generate from current settings.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">Request History</div>
+        <button class="btn" id="clearHistoryBtn">Clear History</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="empty-state">No requests yet. History is stored locally in your browser.</div>
+      </div>
+    </section>
+
+    <footer>
+      ZHH API Inspector · ZHH Tools · Developed by Zeeshan Haider<br />
+      Client-side only · Compatible with Cloudflare Pages
+    </footer>
+  </div>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div style="text-align:center">
+      <div class="spinner"></div>
+      <div class="loading-text">Inspecting API…</div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const state = {
+        lastResponse: null,
+        lastRawBody: '',
+        lastHeaders: {},
+        lastStatus: null,
+        lastTime: null,
+        lastSize: null,
+        lastUrl: '',
+        lastMethod: 'GET',
+        genMode: 'fetch'
+      };
+
+      const SENSITIVE_HEADERS = new Set([
+        'authorization', 'proxy-authorization', 'x-api-key', 'api-key',
+        'x-auth-token', 'cookie', 'set-cookie', 'x-access-token',
+        'access-token', 'token', 'secret', 'password'
+      ]);
+
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => document.querySelectorAll(sel);
+
+      const urlInput = $('#urlInput');
+      const methodSelect = $('#methodSelect');
+      const inspectBtn = $('#inspectBtn');
+      const bodyEditor = $('#bodyEditor');
+      const loadingOverlay = $('#loadingOverlay');
+      const responseBody = $('#responseBody');
+      const responseHeaders = $('#responseHeaders');
+      const responseRaw = $('#responseRaw');
+      const statusBadge = $('#statusBadge');
+      const responseTime = $('#responseTime');
+      const responseSize = $('#responseSize');
+      const responseFormatBadge = $('#responseFormatBadge');
+      const genOutput = $('#genOutput');
+      const historyList = $('#historyList');
+
+      function initTheme() {
+        const saved = localStorage.getItem('zhh-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
+        updateThemeIcon(theme);
+      }
+
+      function updateThemeIcon(theme) {
+        const icon = $('#themeIcon');
+        if (theme === 'light') {
+          icon.innerHTML = '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+        } else {
+          icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+        }
+      }
+
+      $('#themeToggle').addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('zhh-theme', next);
+        updateThemeIcon(next);
+      });
+
+      $$('.tab[data-tab]').forEach(tab => {
+        tab.addEventListener('click', () => {
+          $$('.tab[data-tab]').forEach(t => t.classList.remove('active'));
+          $$('.tab-panel').forEach(p => {
+            if (p.id.startsWith('panel-')) p.classList.remove('active');
+          });
+          tab.classList.add('active');
+          $('#panel-' + tab.dataset.tab).classList.add('active');
+        });
+      });
+
+      $$('.tab[data-rtab]').forEach(tab => {
+        tab.addEventListener('click', () => {
+          $$('.tab[data-rtab]').forEach(t => t.classList.remove('active'));
+          $$('#rpanel-body, #rpanel-headers, #rpanel-raw').forEach(p => p.classList.remove('active'));
+          tab.classList.add('active');
+          $('#rpanel-' + tab.dataset.rtab).classList.add('active');
+        });
+      });
+
+      function createKvRow(container, key = '', value = '') {
+        const row = document.createElement('div');
+        row.className = 'kv-row';
+        row.innerHTML = `
+          <input type="text" placeholder="Key" value="${escapeAttr(key)}" class="kv-key" />
+          <input type="text" placeholder="Value" value="${escapeAttr(value)}" class="kv-value" />
+          <button class="kv-remove" title="Remove" aria-label="Remove">×</button>
+        `;
+        row.querySelector('.kv-remove').addEventListener('click', () => row.remove());
+        container.appendChild(row);
+      }
+
+      function escapeAttr(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function getKvPairs(container) {
+        const pairs = {};
+        container.querySelectorAll('.kv-row').forEach(row => {
+          const k = row.querySelector('.kv-key').value.trim();
+          const v = row.querySelector('.kv-value').value;
+          if (k) pairs[k] = v;
+        });
+        return pairs;
+      }
+
+      $('#addParam').addEventListener('click', () => createKvRow($('#paramsList')));
+      $('#addHeader').addEventListener('click', () => createKvRow($('#headersList')));
+
+      createKvRow($('#paramsList'));
+      createKvRow($('#headersList'));
+
+      $('#urlClear').addEventListener('click', () => {
+        urlInput.value = '';
+        urlInput.classList.remove('error');
+        urlInput.focus();
+      });
+
+      function isValidUrl(str) {
+        try {
+          const u = new URL(str);
+          return u.protocol === 'http:' || u.protocol === 'https:';
+        } catch {
+          return false;
+        }
+      }
+
+      function buildUrlWithParams(base, params) {
+        try {
+          const u = new URL(base);
+          Object.entries(params).forEach(([k, v]) => {
+            if (k) u.searchParams.set(k, v);
+          });
+          return u.toString();
+        } catch {
+          return base;
+        }
+      }
+
+      $('#formatJsonBtn').addEventListener('click', () => {
+        try {
+          const parsed = JSON.parse(bodyEditor.value);
+          bodyEditor.value = JSON.stringify(parsed, null, 2);
+          toast('JSON formatted', 'success');
+        } catch {
+          toast('Invalid JSON — cannot format', 'error');
+        }
+      });
+
+      $('#clearBodyBtn').addEventListener('click', () => {
+        bodyEditor.value = '';
+      });
+
+      inspectBtn.addEventListener('click', sendRequest);
+      urlInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') sendRequest();
+      });
+
+      async function sendRequest() {
+        const rawUrl = urlInput.value.trim();
+        urlInput.classList.remove('error');
+
+        if (!rawUrl) {
+          urlInput.classList.add('error');
+          toast('Please enter a URL', 'error');
+          return;
+        }
+
+        if (!isValidUrl(rawUrl)) {
+          urlInput.classList.add('error');
+          toast('Invalid URL. Use http:// or https://', 'error');
+          return;
+        }
+
+        const method = methodSelect.value;
+        const params = getKvPairs($('#paramsList'));
+        const headers = getKvPairs($('#headersList'));
+        const body = bodyEditor.value.trim();
+
+        const finalUrl = buildUrlWithParams(rawUrl, params);
+
+        const opts = {
+          method,
+          headers: { ...headers },
+        };
+
+        if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(method) && body) {
+          opts.body = body;
+          if (!Object.keys(headers).some(h => h.toLowerCase() === 'content-type')) {
+            try {
+              JSON.parse(body);
+              opts.headers['Content-Type'] = 'application/json';
+            } catch {
+              // leave as-is
+            }
+          }
+        }
+
+        if (method === 'GET' || method === 'HEAD') {
+          delete opts.body;
+        }
+
+        showLoading(true);
+        const start = performance.now();
+
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 30000);
+          opts.signal = controller.signal;
+
+          const res = await fetch(finalUrl, opts);
+          clearTimeout(timeoutId);
+
+          const elapsed = Math.round(performance.now() - start);
+          const contentType = res.headers.get('content-type') || '';
+          let rawText = '';
+          let size = 0;
+
+          if (method !== 'HEAD') {
+            const buf = await res.arrayBuffer();
+            size = buf.byteLength;
+            rawText = new TextDecoder().decode(buf);
+          }
+
+          const respHeaders = {};
+          res.headers.forEach((v, k) => { respHeaders[k] = v; });
+
+          let format = 'text';
+          let prettyBody = rawText;
+          if (contentType.includes('application/json') || looksLikeJson(rawText)) {
+            format = 'json';
+            try {
+              prettyBody = JSON.stringify(JSON.parse(rawText), null, 2);
+            } catch {
+              prettyBody = rawText;
+            }
+          } else if (contentType.includes('xml') || contentType.includes('html')) {
+            format = contentType.includes('html') ? 'html' : 'xml';
+          }
+
+          state.lastResponse = prettyBody;
+          state.lastRawBody = rawText;
+          state.lastHeaders = respHeaders;
+          state.lastStatus = res.status;
+          state.lastTime = elapsed;
+          state.lastSize = size;
+          state.lastUrl = finalUrl;
+          state.lastMethod = method;
+
+          renderResponse(res.status, elapsed, size, format, prettyBody, respHeaders, rawText);
+          updateDetails(finalUrl, method, contentType, res.status, format, elapsed);
+          updateGenerator();
+          saveHistory(method, finalUrl, res.status, elapsed);
+
+        } catch (err) {
+          const elapsed = Math.round(performance.now() - start);
+          handleError(err, finalUrl, method, elapsed);
+        } finally {
+          showLoading(false);
+        }
+      }
+
+      function looksLikeJson(str) {
+        const t = str.trim();
+        return (t.startsWith('{') && t.endsWith('}')) || (t.startsWith('[') && t.endsWith(']'));
+      }
+
+      function renderResponse(status, time, size, format, body, headers, raw) {
+        let cls = 'status-err';
+        if (status >= 200 && status < 300) cls = 'status-2xx';
+        else if (status >= 300 && status < 400) cls = 'status-3xx';
+        else if (status >= 400 && status < 500) cls = 'status-4xx';
+        else if (status >= 500) cls = 'status-5xx';
+
+        statusBadge.className = 'status-badge ' + cls;
+        statusBadge.textContent = status + ' ' + (statusText(status) || '');
+
+        responseTime.textContent = time + ' ms';
+        responseSize.textContent = formatBytes(size);
+        responseFormatBadge.textContent = format.toUpperCase();
+
+        responseBody.classList.remove('empty');
+        responseBody.textContent = body || '(empty body)';
+
+        const headerLines = Object.entries(headers)
+          .map(([k, v]) => k + ': ' + v)
+          .join('\n') || '(no headers)';
+        responseHeaders.classList.remove('empty');
+        responseHeaders.textContent = headerLines;
+
+        responseRaw.classList.remove('empty');
+        responseRaw.textContent = raw || '(empty)';
+      }
+
+      function statusText(code) {
+        const map = {
+          200: 'OK', 201: 'Created', 204: 'No Content',
+          301: 'Moved Permanently', 302: 'Found', 304: 'Not Modified',
+          400: 'Bad Request', 401: 'Unauthorized', 403: 'Forbidden',
+          404: 'Not Found', 405: 'Method Not Allowed', 429: 'Too Many Requests',
+          500: 'Internal Server Error', 502: 'Bad Gateway', 503: 'Service Unavailable'
+        };
+        return map[code] || '';
+      }
+
+      function formatBytes(bytes) {
+        if (bytes === 0) return '0 B';
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / 1048576).toFixed(2) + ' MB';
+      }
+
+      function updateDetails(url, method, contentType, status, format, time) {
+        $('#detailEndpoint').textContent = url;
+        $('#detailMethod').textContent = method;
+        $('#detailContentType').textContent = contentType || '—';
+        $('#detailStatus').textContent = status;
+        $('#detailFormat').textContent = format;
+        $('#detailTime').textContent = time + ' ms';
+      }
+
+      function handleError(err, url, method, elapsed) {
+        let title = 'Request failed';
+        let message = err.message || String(err);
+
+        if (err.name === 'AbortError') {
+          title = 'Timeout';
+          message = 'The request took longer than 30 seconds and was aborted.';
+        } else if (message.includes('Failed to fetch') || message.includes('NetworkError') || message.includes('Load failed')) {
+          title = 'Network / CORS Error';
+          message = `The browser blocked this request. Common causes:
+• CORS policy: the target server does not allow requests from this origin.
+• Mixed content (HTTPS page → HTTP endpoint).
+• Network offline or DNS failure.
+• The endpoint is not publicly reachable from the browser.
+
+This tool runs entirely in your browser. It cannot bypass CORS or inspect private traffic. Use a server-side proxy or browser extension only if you are authorized to test the API.`;
+        } else if (message.includes('Invalid URL')) {
+          title = 'Invalid URL';
+        }
+
+        statusBadge.className = 'status-badge status-err';
+        statusBadge.textContent = 'Error';
+        responseTime.textContent = elapsed + ' ms';
+        responseSize.textContent = '—';
+        responseFormatBadge.textContent = 'ERROR';
+
+        responseBody.classList.remove('empty');
+        responseBody.textContent = title + '\n\n' + message;
+
+        responseHeaders.classList.add('empty');
+        responseHeaders.textContent = 'No headers';
+        responseRaw.classList.add('empty');
+        responseRaw.textContent = 'No data';
+
+        updateDetails(url, method, '—', 'Error', '—', elapsed);
+        state.lastResponse = title + '\n\n' + message;
+        state.lastRawBody = '';
+        state.lastHeaders = {};
+        state.lastStatus = null;
+        state.lastTime = elapsed;
+        state.lastUrl = url;
+        state.lastMethod = method;
+
+        toast(title, 'error');
+      }
+
+      $$('.gen-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          $$('.gen-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          state.genMode = tab.dataset.gen;
+          updateGenerator();
+        });
+      });
+
+      function updateGenerator() {
+        const method = methodSelect.value;
+        const rawUrl = urlInput.value.trim() || 'https://api.example.com/endpoint';
+        const params = getKvPairs($('#paramsList'));
+        const headers = getKvPairs($('#headersList'));
+        const body = bodyEditor.value.trim();
+        const url = buildUrlWithParams(rawUrl, params);
+
+        let code = '';
+
+        if (state.genMode === 'fetch') {
+          const hStr = Object.keys(headers).length
+            ? ',\n  headers: ' + JSON.stringify(headers, null, 2).replace(/\n/g, '\n  ')
+            : '';
+          let bodyStr = '';
+          if (body && !['GET', 'HEAD'].includes(method)) {
+            bodyStr = ',\n  body: ' + (looksLikeJson(body) ? body : JSON.stringify(body));
+          }
+          code = `fetch("${url}", {
+  method: "${method}"${hStr}${bodyStr}
+})
+  .then(res => res.text())
+  .then(data => console.log(data))
+  .catch(err => console.error(err));`;
+        } else if (state.genMode === 'curl') {
+          let lines = [`curl -X ${method} "${url}"`];
+          Object.entries(headers).forEach(([k, v]) => {
+            lines.push(`  -H "${k}: ${v}"`);
+          });
+          if (body && !['GET', 'HEAD'].includes(method)) {
+            const escaped = body.replace(/'/g, "'\\''");
+            lines.push(`  -d '${escaped}'`);
+          }
+          code = lines.join(' \\\n');
+        } else {
+          const cfg = {
+            method,
+            url,
+            headers: Object.keys(headers).length ? headers : undefined,
+            body: body && !['GET', 'HEAD'].includes(method) ? (looksLikeJson(body) ? JSON.parse(body) : body) : undefined
+          };
+          Object.keys(cfg).forEach(k => cfg[k] === undefined && delete cfg[k]);
+          code = JSON.stringify(cfg, null, 2);
+        }
+
+        genOutput.textContent = code;
+      }
+
+      [urlInput, methodSelect, bodyEditor].forEach(el => {
+        el.addEventListener('input', updateGenerator);
+        el.addEventListener('change', updateGenerator);
+      });
+      document.addEventListener('input', (e) => {
+        if (e.target.classList.contains('kv-key') || e.target.classList.contains('kv-value')) {
+          updateGenerator();
+        }
+      });
+
+      $('#copyResponseBtn').addEventListener('click', () => {
+        if (!state.lastResponse) {
+          toast('Nothing to copy', 'info');
+          return;
+        }
+        navigator.clipboard.writeText(state.lastResponse).then(() => toast('Response copied', 'success'));
+      });
+
+      $('#downloadResponseBtn').addEventListener('click', () => {
+        if (!state.lastRawBody && !state.lastResponse) {
+          toast('Nothing to download', 'info');
+          return;
+        }
+        const content = state.lastRawBody || state.lastResponse;
+        const blob = new Blob([content], { type: 'text/plain' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `zhh-api-response-${Date.now()}.txt`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        toast('Downloaded', 'success');
+      });
+
+      $('#formatResponseBtn').addEventListener('click', () => {
+        if (!state.lastRawBody) {
+          toast('No response body', 'info');
+          return;
+        }
+        try {
+          const pretty = JSON.stringify(JSON.parse(state.lastRawBody), null, 2);
+          responseBody.textContent = pretty;
+          state.lastResponse = pretty;
+          toast('Formatted', 'success');
+        } catch {
+          toast('Response is not valid JSON', 'error');
+        }
+      });
+
+      $('#copyEndpointBtn').addEventListener('click', () => {
+        const url = state.lastUrl || urlInput.value.trim();
+        if (!url) {
+          toast('No endpoint', 'info');
+          return;
+        }
+        navigator.clipboard.writeText(url).then(() => toast('Endpoint copied', 'success'));
+      });
+
+      $('#copyGenBtn').addEventListener('click', () => {
+        const text = genOutput.textContent;
+        if (!text || text.startsWith('Configure')) {
+          toast('Nothing to copy', 'info');
+          return;
+        }
+        navigator.clipboard.writeText(text).then(() => toast('Code copied', 'success'));
+      });
+
+      const HISTORY_KEY = 'zhh-api-history';
+      const MAX_HISTORY = 20;
+
+      function saveHistory(method, url, status, time) {
+        let list = [];
+        try {
+          list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+        } catch { list = []; }
+
+        list.unshift({
+          method,
+          url,
+          status: status || null,
+          time,
+          ts: Date.now()
+        });
+
+        list = list.slice(0, MAX_HISTORY);
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+        renderHistory();
+      }
+
+      function renderHistory() {
+        let list = [];
+        try {
+          list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+        } catch { list = []; }
+
+        if (!list.length) {
+          historyList.innerHTML = '<div class="empty-state">No requests yet. History is stored locally in your browser.</div>';
+          return;
+        }
+
+        historyList.innerHTML = list.map((item, idx) => {
+          const timeStr = new Date(item.ts).toLocaleString();
+          return `
+            <div class="history-item" data-idx="${idx}">
+              <span class="history-method">${escapeHtml(item.method)}</span>
+              <span class="history-url" title="${escapeAttr(item.url)}">${escapeHtml(item.url)}</span>
+              <span class="history-time">${item.status || '—'} · ${item.time}ms · ${timeStr}</span>
+            </div>`;
+        }).join('');
+
+        historyList.querySelectorAll('.history-item').forEach(el => {
+          el.addEventListener('click', () => {
+            const item = list[parseInt(el.dataset.idx, 10)];
+            if (!item) return;
+            urlInput.value = item.url;
+            methodSelect.value = item.method;
+            updateGenerator();
+            toast('Loaded from history', 'info');
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      $('#clearHistoryBtn').addEventListener('click', () => {
+        localStorage.removeItem(HISTORY_KEY);
+        renderHistory();
+        toast('History cleared', 'success');
+      });
+
+      $('#clearAllBtn').addEventListener('click', () => {
+        urlInput.value = '';
+        methodSelect.value = 'GET';
+        bodyEditor.value = '';
+        $('#paramsList').innerHTML = '';
+        $('#headersList').innerHTML = '';
+        createKvRow($('#paramsList'));
+        createKvRow($('#headersList'));
+
+        responseBody.classList.add('empty');
+        responseBody.textContent = 'Send a request to inspect the response.';
+        responseHeaders.classList.add('empty');
+        responseHeaders.textContent = 'No headers yet.';
+        responseRaw.classList.add('empty');
+        responseRaw.textContent = 'No raw data yet.';
+        statusBadge.className = 'status-badge status-err';
+        statusBadge.textContent = '—';
+        responseTime.textContent = '—';
+        responseSize.textContent = '—';
+        responseFormatBadge.textContent = '—';
+
+        ['detailEndpoint','detailMethod','detailContentType','detailStatus','detailFormat','detailTime']
+          .forEach(id => $('#' + id).textContent = '—');
+
+        state.lastResponse = null;
+        state.lastRawBody = '';
+        updateGenerator();
+        toast('Cleared', 'success');
+      });
+
+      function showLoading(show) {
+        loadingOverlay.classList.toggle('active', show);
+        inspectBtn.disabled = show;
+      }
+
+      function toast(msg, type = 'info') {
+        const el = document.createElement('div');
+        el.className = 'toast ' + type;
+        el.textContent = msg;
+        $('#toastContainer').appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.3s';
+          setTimeout(() => el.remove(), 300);
+        }, 2800);
+      }
+
+      initTheme();
+      renderHistory();
+      updateGenerator();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ZHH Tools - Simple and fast Base64 Encrypter">
+  <title>ZHH Tools | Base64 Encrypter</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/base64-encrypter.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/base64-encrypter.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/base64-encrypter.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <header>
+    <h1>ZHH Tools</h1>
+    <p class="subtitle">Base64 Encrypter</p>
+  </header>
+
+  <main>
+    <section class="tool">
+      <label for="inputText">Enter text to encrypt</label>
+      <textarea id="inputText" placeholder="Type or paste your text here..." rows="8" aria-label="Text to encrypt"></textarea>
+      <div class="meta">
+        <span id="charCount">0 characters</span>
+      </div>
+
+      <div class="actions">
+        <button id="encryptBtn" type="button">Encrypt to Base64</button>
+        <button id="clearBtn" type="button" class="secondary">Clear</button>
+      </div>
+
+      <label for="outputText">Result</label>
+      <textarea id="outputText" placeholder="Base64 result will appear here..." rows="6" readonly aria-label="Base64 result"></textarea>
+
+      <div class="actions">
+        <button id="copyBtn" type="button" class="secondary" disabled>Copy Result</button>
+      </div>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Developed by Zeeshan Haider (Dev)</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

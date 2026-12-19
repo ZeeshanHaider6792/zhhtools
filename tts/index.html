@@ -1,0 +1,1005 @@
+<!DOCTYPE html><html lang="en"><head>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZHH Tools | AI Voice Generator</title>
+    
+   
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+  
+    
+ 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+   
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+
+    
+
+    <style>
+        body {
+            background-color: #000000;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(0,0%,10%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(0,0%,15%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(0,0%,10%,1) 0, transparent 50%);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar - Monochromatic */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6b7280; }
+
+        /* Range Slider - Monochromatic */
+        input[type=range] { -webkit-appearance: none; background: transparent; }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px; width: 16px;
+            border-radius: 50%;
+            background: #ffffff;
+            cursor: pointer;
+            margin-top: -6px; 
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%; height: 4px;
+            cursor: pointer; background: #374151; border-radius: 2px;
+        }
+
+        /* Loaders - Monochromatic */
+        .loader {
+            border: 3px solid #e2e8f0;
+            border-radius: 50%;
+            border-top: 3px solid #ffffff;
+            width: 20px; height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Card Selection - Monochromatic */
+        .lang-card.active {
+            border-color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+            transform: scale(1.02);
+        }
+        
+        /* Scrollable Containers */
+        #languageGrid {
+            max-height: 250px; 
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+        #historyContainer {
+            max-height: 180px; 
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Outfit, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width: 640px){.container{max-width:640px}}@media (min-width: 768px){.container{max-width:768px}}@media (min-width: 1024px){.container{max-width:1024px}}@media (min-width: 1280px){.container{max-width:1280px}}@media (min-width: 1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-y-0{top:0px;bottom:0px}.bottom-3{bottom:0.75rem}.right-0{right:0px}.right-10{right:2.5rem}.right-4{right:1rem}.top-0{top:0px}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.ml-auto{margin-left:auto}.mt-1{margin-top:0.25rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1{height:0.25rem}.h-10{height:2.5rem}.h-16{height:4rem}.h-8{height:2rem}.h-full{height:100%}.h-20{height:5rem}.min-h-screen{min-height:100vh}.min-h-\[400px\]{min-height:400px}.w-10{width:2.5rem}.w-16{width:4rem}.w-full{width:100%}.w-20{width:5rem}.min-w-0{min-width:0px}.max-w-7xl{max-width:80rem}.flex-shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.-translate-x-full{--tw-translate-x:-100%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-skew-x-12{--tw-skew-x:-12deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize-none{resize:none}.appearance-none{-webkit-appearance:none;appearance:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.whitespace-normal{white-space:normal}.break-words{overflow-wrap:break-word}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0 / var(--tw-border-opacity, 1))}.border-green-500\/50{border-color:rgb(34 197 94 / 0.5)}.border-red-500\/50{border-color:rgb(239 68 68 / 0.5)}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-white\/30{border-color:rgb(255 255 255 / 0.3)}.border-white\/5{border-color:rgb(255 255 255 / 0.05)}.border-zinc-700{--tw-border-opacity:1;border-color:rgb(63 63 70 / var(--tw-border-opacity, 1))}.border-t-transparent{border-top-color:transparent}.bg-black\/40{background-color:rgb(0 0 0 / 0.4)}.bg-black\/70{background-color:rgb(0 0 0 / 0.7)}.bg-dark{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-dark\/80{background-color:rgb(0 0 0 / 0.8)}.bg-green-500\/10{background-color:rgb(34 197 94 / 0.1)}.bg-green-600{--tw-bg-opacity:1;background-color:rgb(22 163 74 / var(--tw-bg-opacity, 1))}.bg-red-500\/10{background-color:rgb(239 68 68 / 0.1)}.bg-surfaceLight{--tw-bg-opacity:1;background-color:rgb(23 23 23 / var(--tw-bg-opacity, 1))}.bg-surfaceLight\/50{background-color:rgb(23 23 23 / 0.5)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-dark\/50{background-color:rgb(0 0 0 / 0.5)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-gray-600{--tw-gradient-from:#4b5563 var(--tw-gradient-from-position);--tw-gradient-to:rgb(75 85 99 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-white{--tw-gradient-from:#fff var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 255 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-gray-400{--tw-gradient-to:#9ca3af var(--tw-gradient-to-position)}.to-zinc-600{--tw-gradient-to:#52525b var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.object-cover{object-fit:cover}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-light{font-weight:300}.font-normal{font-weight:400}.font-semibold{font-weight:600}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-wider{letter-spacing:0.05em}.text-black{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128 / var(--tw-text-opacity, 1))}.text-green-500{--tw-text-opacity:1;color:rgb(34 197 94 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.placeholder-gray-600::placeholder{--tw-placeholder-opacity:1;color:rgb(75 85 99 / var(--tw-placeholder-opacity, 1))}.opacity-70{opacity:0.7}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-green-500\/20{--tw-shadow-color:rgb(34 197 94 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-white\/10{--tw-shadow-color:rgb(255 255 255 / 0.1);--tw-shadow:var(--tw-shadow-colored)}.shadow-white\/20{--tw-shadow-color:rgb(255 255 255 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-1000{transition-duration:1000ms}.duration-300{transition-duration:300ms}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-white\/30:hover{border-color:rgb(255 255 255 / 0.3)}.hover\:border-white\/50:hover{border-color:rgb(255 255 255 / 0.5)}.hover\:bg-gray-200:hover{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.hover\:bg-green-500:hover{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/10:hover{background-color:rgb(255 255 255 / 0.1)}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:text-green-400:hover{--tw-text-opacity:1;color:rgb(74 222 128 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:opacity-100:hover{opacity:1}.hover\:shadow-white\/30:hover{--tw-shadow-color:rgb(255 255 255 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.focus\:border-white:focus{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.focus\:ring-white:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(255 255 255 / var(--tw-ring-opacity, 1))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-50:disabled{opacity:0.5}.group:hover .group-hover\:translate-x-full{--tw-translate-x:100%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width: 768px){.md\:inline{display:inline}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:p-6{padding:1.5rem}.md\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.md\:text-left{text-align:left}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/tts.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/tts.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/tts.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="min-h-screen flex flex-col">
+
+    
+    <nav class="border-b border-white/10 backdrop-blur-md sticky top-0 z-50 bg-dark/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-black font-bold shadow-lg shadow-white/20">
+                        ZHH
+                    </div>
+                    <span class="font-extrabold text-lg md:text-xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">
+                        ZHH TOOLS
+                    </span>
+                </div>
+                
+                
+                <div>
+                    <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" class="flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white px-4 py-2 rounded-full text-sm font-bold transition-all shadow-lg shadow-green-500/20 hover:scale-105">
+                        <i class="bi bi-whatsapp"></i>
+                        <span class="hidden md:inline">Join Channel</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    
+    <main class="flex-grow container mx-auto px-4 py-6 md:py-10">
+        
+        
+        <div class="text-center mb-10 space-y-4">
+            <h1 class="text-3xl md:text-5xl font-bold text-white mb-2">Advanced AI Voice Generator</h1>
+            <p class="text-gray-400">Developed by <span class="text-white font-semibold">Zeeshan Haider</span></p>
+            
+            
+            <div class="flex flex-wrap justify-center gap-4 mt-6">
+                
+                <a href="https://zhhtools.pages.dev/" target="_blank" class="group relative inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-gray-600 to-zinc-600 rounded-xl text-white font-semibold shadow-lg shadow-white/20 transition-all hover:scale-105 hover:shadow-white/30 overflow-hidden">
+                    <div class="absolute inset-0 bg-white/20 group-hover:translate-x-full duration-1000 transition-transform -skew-x-12 -translate-x-full"></div>
+                    <i class="bi bi-mic-fill"></i> Access All Freemium Tools
+                </a>
+
+                
+                <a href="https://wa.me/923035999126?text=Hello%20ZHH%20Official" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-surfaceLight border border-white/10 text-gray-300 rounded-xl font-semibold hover:bg-white/10 transition-all hover:border-white/30">
+                    <i class="bi bi-whatsapp"></i> Contact Support
+                </a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            
+            <div class="lg:col-span-5 space-y-6">
+                
+                
+                <div class="bg-surfaceLight/50 border border-zinc-700 rounded-2xl p-5 backdrop-blur-sm">
+                    <h2 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                        <i class="bi bi-translate text-white"></i> Select Language
+                        <span id="localeCount" class="text-xs font-normal text-gray-500 ml-auto">(79 Locales)</span>
+                    </h2>
+                    
+                    
+                    <div id="languageGrid">
+                        <div class="flex flex-wrap gap-3" id="languageContainer"><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="af-ZA">
+                    <div class="text-3xl">🇿🇦</div> 
+                    <span class="text-xs font-bold text-white leading-tight">af-ZA</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="am-ET">
+                    <div class="text-3xl">🇪🇹</div> 
+                    <span class="text-xs font-bold text-white leading-tight">am-ET</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="as-IN">
+                    <div class="text-3xl">🇮🇳</div> 
+                    <span class="text-xs font-bold text-white leading-tight">as-IN</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="az-AZ">
+                    <div class="text-3xl">🇦🇿</div> 
+                    <span class="text-xs font-bold text-white leading-tight">az-AZ</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="bg-BG">
+                    <div class="text-3xl">🇧🇬</div> 
+                    <span class="text-xs font-bold text-white leading-tight">bg-BG</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="bn-BD">
+                    <div class="text-3xl">🇧🇩</div> 
+                    <span class="text-xs font-bold text-white leading-tight">bn-BD</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="bs-BA">
+                    <div class="text-3xl">🇧🇦</div> 
+                    <span class="text-xs font-bold text-white leading-tight">bs-BA</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="ca-ES">
+                    <div class="text-3xl">🇪🇸</div> 
+                    <span class="text-xs font-bold text-white leading-tight">ca-ES</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="cs-CZ">
+                    <div class="text-3xl">🇨🇿</div> 
+                    <span class="text-xs font-bold text-white leading-tight">cs-CZ</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="cy-GB">
+                    <div class="text-3xl">🇬🇧</div> 
+                    <span class="text-xs font-bold text-white leading-tight">cy-GB</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="da-DK">
+                    <div class="text-3xl">🇩🇰</div> 
+                    <span class="text-xs font-bold text-white leading-tight">da-DK</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="el-GR">
+                    <div class="text-3xl">🇬🇷</div> 
+                    <span class="text-xs font-bold text-white leading-tight">el-GR</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="en-AU">
+                    <div class="text-3xl">🇦🇺</div> 
+                    <span class="text-xs font-bold text-white leading-tight">en-AU</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="en-CA">
+                    <div class="text-3xl">🇨🇦</div> 
+                    <span class="text-xs font-bold text-white leading-tight">en-CA</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="en-IN">
+                    <div class="text-3xl">🇮🇳</div> 
+                    <span class="text-xs font-bold text-white leading-tight">en-IN</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="es-ES">
+                    <div class="text-3xl">🇪🇸</div> 
+                    <span class="text-xs font-bold text-white leading-tight">es-ES</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="et-EE">
+                    <div class="text-3xl">🇪🇪</div> 
+                    <span class="text-xs font-bold text-white leading-tight">et-EE</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="eu-ES">
+                    <div class="text-3xl">🇪🇸</div> 
+                    <span class="text-xs font-bold text-white leading-tight">eu-ES</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="fa-IR">
+                    <div class="text-3xl">🇮🇷</div> 
+                    <span class="text-xs font-bold text-white leading-tight">fa-IR</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="fi-FI">
+                    <div class="text-3xl">🇫🇮</div> 
+                    <span class="text-xs font-bold text-white leading-tight">fi-FI</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="ga-IE">
+                    <div class="text-3xl">🇮🇪</div> 
+                    <span class="text-xs font-bold text-white leading-tight">ga-IE</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="gl-ES">
+                    <div class="text-3xl">🇪🇸</div> 
+                    <span class="text-xs font-bold text-white leading-tight">gl-ES</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="gu-IN">
+                    <div class="text-3xl">🇮🇳</div> 
+                    <span class="text-xs font-bold text-white leading-tight">gu-IN</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="he-IL">
+                    <div class="text-3xl">🇮🇱</div> 
+                    <span class="text-xs font-bold text-white leading-tight">he-IL</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="hr-HR">
+                    <div class="text-3xl">🇭🇷</div> 
+                    <span class="text-xs font-bold text-white leading-tight">hr-HR</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="hu-HU">
+                    <div class="text-3xl">🇭🇺</div> 
+                    <span class="text-xs font-bold text-white leading-tight">hu-HU</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="hy-AM">
+                    <div class="text-3xl">🇦🇲</div> 
+                    <span class="text-xs font-bold text-white leading-tight">hy-AM</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="id-ID">
+                    <div class="text-3xl">🇮🇩</div> 
+                    <span class="text-xs font-bold text-white leading-tight">id-ID</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="is-IS">
+                    <div class="text-3xl">🇮🇸</div> 
+                    <span class="text-xs font-bold text-white leading-tight">is-IS</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="jv-ID">
+                    <div class="text-3xl">🇮🇩</div> 
+                    <span class="text-xs font-bold text-white leading-tight">jv-ID</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="kk-KZ">
+                    <div class="text-3xl">🇰🇿</div> 
+                    <span class="text-xs font-bold text-white leading-tight">kk-KZ</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="km-KH">
+                    <div class="text-3xl">🇰🇭</div> 
+                    <span class="text-xs font-bold text-white leading-tight">km-KH</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="kn-IN">
+                    <div class="text-3xl">🇮🇳</div> 
+                    <span class="text-xs font-bold text-white leading-tight">kn-IN</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="lo-LA">
+                    <div class="text-3xl">🇱🇦</div> 
+                    <span class="text-xs font-bold text-white leading-tight">lo-LA</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="lt-LT">
+                    <div class="text-3xl">🇱🇹</div> 
+                    <span class="text-xs font-bold text-white leading-tight">lt-LT</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="lv-LV">
+                    <div class="text-3xl">🇱🇻</div> 
+                    <span class="text-xs font-bold text-white leading-tight">lv-LV</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="mk-MK">
+                    <div class="text-3xl">🇲🇰</div> 
+                    <span class="text-xs font-bold text-white leading-tight">mk-MK</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="ml-IN">
+                    <div class="text-3xl">🇮🇳</div> 
+                    <span class="text-xs font-bold text-white leading-tight">ml-IN</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="mn-MN">
+                    <div class="text-3xl">🇲🇳</div> 
+                    <span class="text-xs font-bold text-white leading-tight">mn-MN</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="mr-IN">
+                    <div class="text-3xl">🇮🇳</div> 
+                    <span class="text-xs font-bold text-white leading-tight">mr-IN</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="mt-MT">
+                    <div class="text-3xl">🇲🇹</div> 
+                    <span class="text-xs font-bold text-white leading-tight">mt-MT</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="my-MM">
+                    <div class="text-3xl">🇲🇲</div> 
+                    <span class="text-xs font-bold text-white leading-tight">my-MM</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="nb-NO">
+                    <div class="text-3xl">🇳🇴</div> 
+                    <span class="text-xs font-bold text-white leading-tight">nb-NO</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="ne-NP">
+                    <div class="text-3xl">🇳🇵</div> 
+                    <span class="text-xs font-bold text-white leading-tight">ne-NP</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="nl-NL">
+                    <div class="text-3xl">🇳🇱</div> 
+                    <span class="text-xs font-bold text-white leading-tight">nl-NL</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="or-IN">
+                    <div class="text-3xl">🇮🇳</div> 
+                    <span class="text-xs font-bold text-white leading-tight">or-IN</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="pa-IN">
+                    <div class="text-3xl">🇮🇳</div> 
+                    <span class="text-xs font-bold text-white leading-tight">pa-IN</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="pl-PL">
+                    <div class="text-3xl">🇵🇱</div> 
+                    <span class="text-xs font-bold text-white leading-tight">pl-PL</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="ps-AF">
+                    <div class="text-3xl">🇦🇫</div> 
+                    <span class="text-xs font-bold text-white leading-tight">ps-AF</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="ro-RO">
+                    <div class="text-3xl">🇷🇴</div> 
+                    <span class="text-xs font-bold text-white leading-tight">ro-RO</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="si-LK">
+                    <div class="text-3xl">🇱🇰</div> 
+                    <span class="text-xs font-bold text-white leading-tight">si-LK</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="sk-SK">
+                    <div class="text-3xl">🇸🇰</div> 
+                    <span class="text-xs font-bold text-white leading-tight">sk-SK</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="sl-SI">
+                    <div class="text-3xl">🇸🇮</div> 
+                    <span class="text-xs font-bold text-white leading-tight">sl-SI</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="so-SO">
+                    <div class="text-3xl">🇸🇴</div> 
+                    <span class="text-xs font-bold text-white leading-tight">so-SO</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="sq-AL">
+                    <div class="text-3xl">🇦🇱</div> 
+                    <span class="text-xs font-bold text-white leading-tight">sq-AL</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="sr-RS">
+                    <div class="text-3xl">🇷🇸</div> 
+                    <span class="text-xs font-bold text-white leading-tight">sr-RS</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="su-ID">
+                    <div class="text-3xl">🇮🇩</div> 
+                    <span class="text-xs font-bold text-white leading-tight">su-ID</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="sv-SE">
+                    <div class="text-3xl">🇸🇪</div> 
+                    <span class="text-xs font-bold text-white leading-tight">sv-SE</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="sw-KE">
+                    <div class="text-3xl">🇰🇪</div> 
+                    <span class="text-xs font-bold text-white leading-tight">sw-KE</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="ta-IN">
+                    <div class="text-3xl">🇮🇳</div> 
+                    <span class="text-xs font-bold text-white leading-tight">ta-IN</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="te-IN">
+                    <div class="text-3xl">🇮🇳</div> 
+                    <span class="text-xs font-bold text-white leading-tight">te-IN</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="th-TH">
+                    <div class="text-3xl">🇹🇭</div> 
+                    <span class="text-xs font-bold text-white leading-tight">th-TH</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="tr-TR">
+                    <div class="text-3xl">🇹🇷</div> 
+                    <span class="text-xs font-bold text-white leading-tight">tr-TR</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="uk-UA">
+                    <div class="text-3xl">🇺🇦</div> 
+                    <span class="text-xs font-bold text-white leading-tight">uk-UA</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="uz-UZ">
+                    <div class="text-3xl">🇺🇿</div> 
+                    <span class="text-xs font-bold text-white leading-tight">uz-UZ</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="vi-VN">
+                    <div class="text-3xl">🇻🇳</div> 
+                    <span class="text-xs font-bold text-white leading-tight">vi-VN</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="zu-ZA">
+                    <div class="text-3xl">🇿🇦</div> 
+                    <span class="text-xs font-bold text-white leading-tight">zu-ZA</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0 active" data-lang="en-US">
+                    <div class="text-3xl">🇺🇸</div> 
+                    <span class="text-xs font-bold text-white leading-tight">en-US</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="ur-PK">
+                    <div class="text-3xl">🇵🇰</div> 
+                    <span class="text-xs font-bold text-white leading-tight">ur-PK</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="en-GB">
+                    <div class="text-3xl">🇬🇧</div> 
+                    <span class="text-xs font-bold text-white leading-tight">en-GB</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="hi-IN">
+                    <div class="text-3xl">🇮🇳</div> 
+                    <span class="text-xs font-bold text-white leading-tight">hi-IN</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="ar-SA">
+                    <div class="text-3xl">🇸🇦</div> 
+                    <span class="text-xs font-bold text-white leading-tight">ar-SA</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="zh-CN">
+                    <div class="text-3xl">🇨🇳</div> 
+                    <span class="text-xs font-bold text-white leading-tight">zh-CN</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="de-DE">
+                    <div class="text-3xl">🇩🇪</div> 
+                    <span class="text-xs font-bold text-white leading-tight">de-DE</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="fr-FR">
+                    <div class="text-3xl">🇫🇷</div> 
+                    <span class="text-xs font-bold text-white leading-tight">fr-FR</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="it-IT">
+                    <div class="text-3xl">🇮🇹</div> 
+                    <span class="text-xs font-bold text-white leading-tight">it-IT</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="pt-BR">
+                    <div class="text-3xl">🇧🇷</div> 
+                    <span class="text-xs font-bold text-white leading-tight">pt-BR</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="ja-JP">
+                    <div class="text-3xl">🇯🇵</div> 
+                    <span class="text-xs font-bold text-white leading-tight">ja-JP</span>
+                </div><div class="lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0" data-lang="ko-KR">
+                    <div class="text-3xl">🇰🇷</div> 
+                    <span class="text-xs font-bold text-white leading-tight">ko-KR</span>
+                </div></div>
+                    </div>
+                </div>
+
+                
+                <div class="bg-surfaceLight/50 border border-zinc-700 rounded-2xl p-5 backdrop-blur-sm">
+                    <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="bi bi-person-lines-fill text-white"></i> Select Voice
+                    </h2>
+                    
+                    <div class="flex items-start gap-4 mb-3">
+                        
+                        <img id="voiceAvatar" alt="Voice Avatar" class="w-16 h-16 rounded-xl border border-white/30 object-cover flex-shrink-0" src="https://all-voices.faizankhichi.me/avatars/voice-avatars/en-US/en-US-AmberNeural.png">
+
+                        <div class="relative flex-grow min-w-0">
+                            <select id="voiceSelect" class="w-full bg-dark border border-zinc-700 text-white text-sm rounded-lg focus:ring-white focus:border-white block p-3 appearance-none disabled:opacity-50 disabled:cursor-not-allowed"><option value="en-US-AmberNeural">Female | Amber</option><option value="en-US-AnaNeural">Female | Ana</option><option value="en-US-AndrewNeural">Male | Andrew</option><option value="en-US-AriaNeural">Female | Aria</option><option value="en-US-AshleyNeural">Female | Ashley</option><option value="en-US-AvaNeural">Female | Ava</option><option value="en-US-BlueNeural">Neutral | Blue</option><option value="en-US-BrandonNeural">Male | Brandon</option><option value="en-US-BrianNeural">Male | Brian</option><option value="en-US-ChristopherNeural">Male | Christopher</option><option value="en-US-CoraNeural">Female | Cora</option><option value="en-US-DavisNeural">Male | Davis</option><option value="en-US-ElizabethNeural">Female | Elizabeth</option><option value="en-US-EmmaNeural">Female | Emma</option><option value="en-US-EricNeural">Male | Eric</option><option value="en-US-GuyNeural">Male | Guy</option><option value="en-US-JacobNeural">Male | Jacob</option><option value="en-US-JaneNeural">Female | Jane</option><option value="en-US-JasonNeural">Male | Jason</option><option value="en-US-JennyNeural">Female | Jenny</option><option value="en-US-KaiNeural">Male | Kai</option><option value="en-US-LunaNeural">Female | Luna</option><option value="en-US-MichelleNeural">Female | Michelle</option><option value="en-US-MonicaNeural">Female | Monica</option><option value="en-US-NancyNeural">Female | Nancy</option><option value="en-US-RogerNeural">Male | Roger</option><option value="en-US-SaraNeural">Female | Sara</option><option value="en-US-SteffanNeural">Male | Steffan</option><option value="en-US-TonyNeural">Male | Tony</option></select>
+                            <div id="voiceLoader" class="absolute inset-y-0 right-10 flex items-center hidden">
+                                <div class="loader"></div>
+                            </div>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-400">
+                                <i class="bi bi-chevron-down text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p id="voiceCount" class="text-xs text-gray-500 mt-2 text-right">29 voices available</p>
+                    
+                    
+                    <div id="voicePreviewArea" class="mt-4 bg-black/40 p-3 rounded-lg border border-white/10">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-white font-bold">Preview Sample:</span>
+                            <button id="playPreviewBtn" class="flex items-center gap-1 text-sm text-white bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full transition">
+                                <i class="bi bi-play-circle text-lg"></i> Play
+                            </button>
+                        </div>
+                        <audio id="voiceSamplePlayer" class="w-full h-1" src="https://all-voices.faizankhichi.me/samples/voice-samples/en-US/en-US-AmberNeural.mp3"></audio>
+                        <p id="voiceDetails" class="text-xs text-gray-400 mt-2 whitespace-normal break-words">ID: en-US-AmberNeural | Type: Neural | Tags: female, neural, en, us, audiobook, narration, whimsical, upbeat, light-hearted</p>
+                    </div>
+                </div>
+
+                
+                <div class="bg-surfaceLight/50 border border-zinc-700 rounded-2xl p-5 backdrop-blur-sm">
+                    <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="bi bi-sliders2 text-white"></i> Tuning
+                    </h2>
+                    
+                    <div id="tuningControls" class="grid grid-cols-3 gap-4">
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Speed: <span id="speedValue" class="text-white">1.0</span></label>
+                            <input type="range" id="speed" min="0.5" max="2" step="0.1" value="1">
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Pitch: <span id="pitchValue" class="text-white">1.0</span></label>
+                            <input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1">
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Vol: <span id="volumeValue" class="text-white">1.0</span></label>
+                            <input type="range" id="volume" min="0.1" max="1.5" step="0.1" value="1">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="lg:col-span-7 flex flex-col gap-6">
+                
+                
+                <div class="bg-surfaceLight/50 border border-zinc-700 rounded-2xl shadow-2xl flex-grow flex flex-col relative group min-h-[400px]">
+                    <textarea id="textInput" class="w-full h-full bg-transparent text-white p-6 text-lg outline-none resize-none placeholder-gray-600 font-light leading-relaxed" placeholder="Type or paste your text here... 
+(Powered by ZHH Tools)"></textarea>
+                    
+                    <div class="absolute bottom-3 right-4 text-xs font-mono text-gray-500 bg-black/70 px-2 py-1 rounded border border-white/10">
+                        <span id="charCount">0</span> chars
+                    </div>
+                </div>
+
+                
+                <div class="bg-surfaceLight border border-zinc-700 rounded-2xl p-4 md:p-6 shadow-2xl">
+                    
+                    
+                    <div id="successBox" class="hidden mb-4 bg-green-500/10 border border-green-500/50 rounded-lg p-4 transition-opacity duration-300">
+                        <div class="flex items-start gap-3">
+                            <i class="bi bi-check-circle-fill text-green-500 mt-1"></i>
+                            <div class="flex-grow">
+                                <h3 class="text-green-400 font-bold text-sm">Audio Generated Successfully</h3>
+                                <p id="successText" class="text-gray-300 text-sm mt-1">Your file is ready for playback/download.</p>
+                            </div>
+                            <button id="dismissSuccess" class="text-gray-400 hover:text-white transition opacity-70 hover:opacity-100 text-lg leading-none">×</button>
+                        </div>
+                    </div>
+                    
+                    
+                    <div id="errorBox" class="hidden mb-4 bg-red-500/10 border border-red-500/50 rounded-lg p-4 transition-opacity duration-300">
+                        <div class="flex items-start gap-3">
+                            <i class="bi bi-exclamation-triangle-fill text-red-500 mt-1"></i>
+                            <div class="flex-grow">
+                                <h3 class="text-red-400 font-bold text-sm">Operation Error</h3>
+                                <p id="errorText" class="text-gray-300 text-sm mt-1">An issue occurred during processing.</p>
+                            </div>
+                            <button id="dismissError" class="text-gray-400 hover:text-white transition opacity-70 hover:opacity-100 text-lg leading-none">×</button>
+                        </div>
+                    </div>
+
+                    
+                    <div id="playerContainer" class="hidden mb-4 bg-black/40 rounded-xl p-3 border border-white/20">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-white flex-shrink-0">
+                                <i class="bi bi-music-note-beamed"></i>
+                            </div>
+                            <audio id="audioPlayer" controls="" class="w-full h-8 flex-grow"></audio>
+                            <button id="downloadBtn" title="Download Audio" class="text-gray-400 hover:text-white transition flex-shrink-0 px-2">
+                                <i class="bi bi-download text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    
+                    <button id="generateBtn" class="w-full bg-white hover:bg-gray-200 text-black font-bold py-4 px-8 rounded-xl shadow-lg shadow-white/10 transition transform active:scale-[0.99] flex items-center justify-center gap-3 text-lg">
+                        <span id="btnText">Generate Audio</span>
+                        <i id="btnIcon" class="bi bi-soundwave"></i>
+                        <div id="btnLoader" class="loader border-black border-t-transparent hidden"></div>
+                    </button>
+                    
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="mt-10 bg-surfaceLight/50 border border-zinc-700 rounded-2xl p-5 backdrop-blur-sm">
+            <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                <i class="bi bi-clock-history text-white"></i> Voice History (Last 10)
+            </h2>
+            <div id="historyContainer">
+                <div class="text-gray-500 text-sm text-center p-4" id="historyPlaceholder">No recent generations recorded.</div>
+                <div id="historyList" class="space-y-3"></div>
+            </div>
+        </div>
+
+    </main>
+
+    
+    <footer class="border-t border-white/5 py-8 bg-dark mt-auto">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-center md:text-left">
+                <p class="text-white font-bold text-lg">ZHH TOOLS</p>
+                <p class="text-gray-500 text-sm">Free Unlimited Neural Text-to-Speech</p>
+            </div>
+            
+            <div class="flex gap-4">
+                <a href="https://wa.me/923035999126?text=Hello%20ZHH%20Official" target="_blank" title="Contact Developer via WhatsApp" class="text-gray-400 hover:text-green-400 transition"><i class="bi bi-whatsapp text-xl"></i></a>
+                <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" title="Join Official Channel" class="text-gray-400 hover:text-white transition"><i class="bi bi-broadcast text-xl"></i></a>
+            </div>
+
+            <div class="text-gray-600 text-xs">
+                Dev: Zeeshan Haider
+            </div>
+        </div>
+    </footer>
+
+    
+    
+
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: '#ffffff', 
+                        dark: '#000000',
+                        surface: '#0a0a0a',
+                        surfaceLight: '#171717'
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+<script>
+        const API_BASE_VOICES = "https://all-voices.faizankhichi.me";
+        const API_BASE_TTS = "https://f-tts.fak-official.workers.dev";
+        
+        const els = {
+            langContainer: document.getElementById('languageContainer'),
+            localeCount: document.getElementById('localeCount'),
+            voice: document.getElementById('voiceSelect'),
+            voiceLoader: document.getElementById('voiceLoader'),
+            voiceCount: document.getElementById('voiceCount'),
+            input: document.getElementById('textInput'),
+            speed: document.getElementById('speed'),
+            pitch: document.getElementById('pitch'),
+            volume: document.getElementById('volume'),
+            speedVal: document.getElementById('speedValue'),
+            pitchVal: document.getElementById('pitchValue'),
+            volumeVal: document.getElementById('volumeVal'),
+            generateBtn: document.getElementById('generateBtn'),
+            downloadBtn: document.getElementById('downloadBtn'),
+            audio: document.getElementById('audioPlayer'),
+            playerContainer: document.getElementById('playerContainer'),
+            successBox: document.getElementById('successBox'),
+            successText: document.getElementById('successText'),
+            dismissSuccess: document.getElementById('dismissSuccess'),
+            errorBox: document.getElementById('errorBox'),
+            errorText: document.getElementById('errorText'),
+            dismissError: document.getElementById('dismissError'),
+            btnText: document.getElementById('btnText'),
+            btnIcon: document.getElementById('btnIcon'),
+            btnLoader: document.getElementById('btnLoader'),
+            charCount: document.getElementById('charCount'),
+            voiceAvatar: document.getElementById('voiceAvatar'),
+            voicePreviewArea: document.getElementById('voicePreviewArea'),
+            playPreviewBtn: document.getElementById('playPreviewBtn'),
+            voiceSamplePlayer: document.getElementById('voiceSamplePlayer'),
+            voiceDetails: document.getElementById('voiceDetails'),
+            tuningControls: document.getElementById('tuningControls'),
+            historyPlaceholder: document.getElementById('historyPlaceholder'),
+            historyList: document.getElementById('historyList')
+        };
+
+        let availableLocales = []; 
+        let currentLang = 'en-US';
+        let currentVoicesList = []; 
+        const HISTORY_LIMIT = 10;
+
+        function init() {
+            // Event Listeners
+            els.generateBtn.addEventListener('click', generateAudio);
+            els.voice.addEventListener('change', updateVoiceDetails);
+            els.playPreviewBtn.addEventListener('click', playVoiceSample);
+            els.dismissSuccess.addEventListener('click', () => els.successBox.classList.add('hidden'));
+            els.dismissError.addEventListener('click', () => els.errorBox.classList.add('hidden'));
+            
+            // Tuning input listeners
+            ['speed', 'pitch', 'volume'].forEach(type => {
+                els[type].addEventListener('input', (e) => els[`${type}Val`].textContent = e.target.value);
+            });
+
+            // Input listeners
+            els.input.addEventListener('input', handleTextInput);
+            
+            // Responsive CSS for Tuning Controls
+            handleResponsiveTuning();
+            window.addEventListener('resize', handleResponsiveTuning);
+
+            loadHistory();
+            fetchAllLocales();
+        }
+        
+        function handleResponsiveTuning() {
+            if (window.innerWidth < 768) {
+                els.tuningControls.className = 'grid grid-cols-2 gap-4';
+            } else {
+                els.tuningControls.className = 'grid grid-cols-3 gap-4';
+            }
+        }
+
+        function handleTextInput(e) {
+            els.charCount.textContent = e.target.value.length;
+            if (e.target.value.length > 4900) {
+                 els.charCount.parentElement.classList.add('text-red-400');
+            } else {
+                 els.charCount.parentElement.classList.remove('text-red-400');
+            }
+        }
+
+        async function fetchAllLocales() {
+            showMessage('Loading supported languages...', els.localeCount, 'text-gray-500', true);
+            try {
+                const response = await fetch(`${API_BASE_VOICES}/locales`);
+                if (!response.ok) throw new Error('Failed to fetch locales from API.');
+                
+                availableLocales = await response.json(); 
+
+                renderLanguageCards(); 
+
+                if (availableLocales.includes('en-US')) {
+                    selectLanguage('en-US', true); 
+                } else if (availableLocales.length > 0) {
+                    selectLanguage(availableLocales[0], true);
+                }
+                
+            } catch (error) {
+                console.error("Error fetching locales:", error);
+                showDignifiedAlert(`Interface Error`, `Could not load language list. Interface may be limited.`, false);
+                els.langContainer.innerHTML = `<div class="text-center p-4 text-red-500 border border-red-500 rounded-lg">Data retrieval error.</div>`;
+            }
+        }
+        
+        function renderLanguageCards() {
+            els.langContainer.innerHTML = '';
+            els.localeCount.textContent = `(${availableLocales.length} Locales)`;
+            
+            const featuredCodes = ['en-US', 'ur-PK', 'en-GB', 'hi-IN', 'ar-SA', 'zh-CN', 'de-DE', 'fr-FR', 'it-IT', 'pt-BR', 'ja-JP', 'ko-KR'];
+            const sortedLocales = availableLocales
+                .sort((a, b) => featuredCodes.indexOf(a) - featuredCodes.indexOf(b))
+                .filter(code => featuredCodes.includes(code) || featuredCodes.indexOf(code) === -1);
+
+            sortedLocales.forEach(locale => {
+                const div = document.createElement('div');
+                div.className = `lang-card cursor-pointer border border-zinc-700 rounded-xl p-3 transition-all hover:border-white/50 flex flex-col items-center justify-center gap-2 text-center bg-dark/50 w-20 h-20 flex-shrink-0`;
+                div.setAttribute('data-lang', locale);
+                div.onclick = () => selectLanguage(locale, true);
+                
+                const countryCode = locale.split('-').pop().toUpperCase(); 
+
+                div.innerHTML = `
+                    <div class="text-3xl">${getFlagEmoji(countryCode)}</div> 
+                    <span class="text-xs font-bold text-white leading-tight">${locale}</span>
+                `;
+                els.langContainer.appendChild(div);
+            });
+        }
+
+        function getFlagEmoji(countryCode) {
+            const codePoints = countryCode.split('').map(char => 127397 + char.charCodeAt(0));
+            if (codePoints.length === 2) {
+                return String.fromCodePoint(...codePoints);
+            }
+            return '🌐';
+        }
+
+
+        async function fetchVoices(langCode) {
+            els.voice.disabled = true;
+            els.voice.innerHTML = '<option>Loading voices...</option>';
+            els.voiceLoader.classList.remove('hidden');
+            els.voiceCount.textContent = 'Loading...';
+            els.voiceAvatar.classList.add('hidden');
+            els.voicePreviewArea.classList.add('hidden');
+            currentVoicesList = [];
+
+            try {
+                const response = await fetch(`${API_BASE_VOICES}/voices?locale=${langCode}`);
+                
+                if (!response.ok) throw new Error('API could not retrieve voice list.');
+                
+                const data = await response.json();
+                currentVoicesList = data; 
+
+                els.voice.innerHTML = '';
+                
+                if(data && data.length > 0) {
+                    data.sort((a, b) => a.name.localeCompare(b.name));
+
+                    data.forEach(v => {
+                        const opt = document.createElement('option');
+                        const displayName = v.name.replace(/Neural$/, '').trim();
+                        opt.value = v.voice_id || v.ShortName;
+                        opt.textContent = `${v.gender} | ${displayName}`; // Removed (provider)
+                        els.voice.appendChild(opt);
+                    });
+                    els.voice.disabled = false;
+                    els.voiceCount.textContent = `${data.length} voices available`;
+                    
+                    selectVoice(els.voice.value, data);
+
+                } else {
+                    els.voice.innerHTML = '<option>No voices found</option>';
+                    els.voiceCount.textContent = '0 voices available';
+                }
+            } catch (error) {
+                showDignifiedAlert('Voice Load Error', `Failed to load voices for ${langCode}.`, false);
+                els.voice.innerHTML = '<option>Error loading voices</option>';
+            } finally {
+                els.voiceLoader.classList.add('hidden');
+            }
+        }
+
+        function selectLanguage(code, isCard) {
+            currentLang = code;
+            
+            document.querySelectorAll('.lang-card').forEach(card => {
+                if(card.getAttribute('data-lang') === code) {
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                }
+            });
+
+            fetchVoices(code);
+        }
+        
+        function selectVoice(voiceId, allVoices) {
+            const voiceData = allVoices.find(v => (v.voice_id || v.ShortName) === voiceId);
+            
+            if (!voiceData) return;
+
+            // Update Avatar
+            if (voiceData.avatar_url) {
+                els.voiceAvatar.src = `${API_BASE_VOICES}${voiceData.avatar_url}`;
+                els.voiceAvatar.classList.remove('hidden');
+            } else {
+                els.voiceAvatar.src = ''; 
+                els.voiceAvatar.classList.add('hidden'); 
+            }
+
+            // Update Sample Preview URL and Details
+            if (voiceData.sample_url) {
+                els.voicePreviewArea.classList.remove('hidden');
+                els.voiceSamplePlayer.src = `${API_BASE_VOICES}${voiceData.sample_url}`;
+                
+                // Display detailed info (All specs required)
+                const details = `ID: ${voiceData.voice_id} | Type: ${voiceData.voice_type} | Tags: ${voiceData.tags.join(', ')}`;
+                els.voiceDetails.textContent = details;
+            } else {
+                els.voicePreviewArea.classList.add('hidden');
+            }
+        }
+        
+        function updateVoiceDetails() {
+            const voiceId = els.voice.value;
+            selectVoice(voiceId, currentVoicesList);
+        }
+
+        function playVoiceSample() {
+            const player = els.voiceSamplePlayer;
+            if (player.src && player.src !== 'data:audio/wav;base64,') {
+                player.play().catch(e => showDignifiedAlert('Playback Issue', 'Audio playback failed. Browser security restriction or connectivity issue.', false));
+            } else {
+                showDignifiedAlert('Preview Unavailable', 'This voice does not have a sample URL configured.', false);
+            }
+        }
+
+        async function generateAudio() {
+            const text = els.input.value.trim();
+            
+            if (!text) {
+                els.input.focus();
+                showDignifiedAlert('Input Required', 'Please enter text in the generation area.', false);
+                return;
+            }
+            if (!els.voice.value) {
+                showDignifiedAlert('Voice Not Selected', 'Please select a language and a voice before generating.', false);
+                return;
+            }
+
+            setLoading(true);
+            els.successBox.classList.add('hidden');
+            els.errorBox.classList.add('hidden');
+            els.playerContainer.classList.add('hidden');
+
+            try {
+                const payload = {
+                    input: text,
+                    voice: els.voice.value,
+                    speed: parseFloat(els.speed.value),
+                    pitch: parseFloat(els.pitch.value),
+                    volume: parseFloat(els.volume.value)
+                };
+
+                const response = await fetch(`${API_BASE_TTS}/api/tts`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.text();
+                    throw new Error(`Server status ${response.status}: ${errorData.substring(0, 100)}`);
+                }
+
+                const blob = await response.blob();
+                const audioUrl = URL.createObjectURL(blob);
+
+                els.audio.src = audioUrl;
+                els.audio.play();
+                els.playerContainer.classList.remove('hidden');
+                
+                els.downloadBtn.onclick = () => {
+                    const a = document.createElement('a');
+                    a.href = audioUrl;
+                    a.download = `ZHH_TTS_${currentLang}_${els.voice.value.split('-').pop()}_${Date.now()}.mp3`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                };
+                
+                showDignifiedAlert('Generation Complete', 'Your audio file is now available for playback and download.', true);
+                addToHistory(payload, audioUrl);
+
+            } catch (error) {
+                showDignifiedAlert('Generation Failure', `Audio processing error: ${error.message}`, false);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        function setLoading(isLoading) {
+            if(isLoading) {
+                els.generateBtn.disabled = true;
+                els.btnText.textContent = "Processing...";
+                els.btnIcon.classList.add('hidden');
+                els.btnLoader.classList.remove('hidden');
+                els.generateBtn.classList.add('opacity-75', 'cursor-not-allowed');
+            } else {
+                els.generateBtn.disabled = false;
+                els.btnText.textContent = "Generate Audio";
+                els.btnIcon.classList.remove('hidden');
+                els.btnLoader.classList.add('hidden');
+                els.generateBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+            }
+        }
+
+        function showDignifiedAlert(title, message, isSuccess) {
+            els.successBox.classList.add('hidden');
+            els.errorBox.classList.add('hidden');
+
+            if (isSuccess) {
+                els.successText.textContent = message;
+                els.successBox.classList.remove('hidden');
+            } else {
+                els.errorText.textContent = message;
+                els.errorBox.classList.remove('hidden');
+            }
+            setTimeout(() => {
+                if (isSuccess) els.successBox.classList.add('hidden');
+                else els.errorBox.classList.add('hidden');
+            }, 7000);
+        }
+        
+        function showMessage(text, targetElement, colorClass, isLoading) {
+            targetElement.textContent = text;
+        }
+        
+        // --- HISTORY LOGIC ---
+        function loadHistory() {
+            const history = JSON.parse(localStorage.getItem('fakVoiceHistory')) || [];
+            renderHistory(history);
+        }
+
+        function addToHistory(payload, audioUrl) {
+            const historyItem = {
+                timestamp: new Date().toISOString(),
+                voice: payload.voice,
+                textSnippet: payload.input.substring(0, 30).replace(/\n/g, ' ') + (payload.input.length > 30 ? '...' : ''),
+                audioUrl: audioUrl,
+                speed: payload.speed,
+                pitch: payload.pitch,
+                volume: payload.volume
+            };
+
+            let history = JSON.parse(localStorage.getItem('fakVoiceHistory')) || [];
+            history.unshift(historyItem); // Add to the start
+            history = history.slice(0, HISTORY_LIMIT); // Keep only the latest N
+            
+            localStorage.setItem('fakVoiceHistory', JSON.stringify(history));
+            renderHistory(history);
+        }
+        
+        function renderHistory(history) {
+            els.historyList.innerHTML = '';
+            if (history.length === 0) {
+                els.historyPlaceholder.classList.remove('hidden');
+                return;
+            }
+            els.historyPlaceholder.classList.add('hidden');
+
+            history.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'flex items-center justify-between bg-dark/50 border border-white/10 p-3 rounded-lg hover:bg-dark/70 transition';
+                
+                // Format time
+                const time = new Date(item.timestamp).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+
+                div.innerHTML = `
+                    <div class="min-w-0 flex-grow mr-4">
+                        <p class="text-sm text-white truncate font-semibold">${item.textSnippet}</p>
+                        <p class="text-xs text-gray-400 mt-1">
+                            Voice: ${item.voice} | T: ${time}
+                        </p>
+                    </div>
+                    <div class="flex gap-2 flex-shrink-0">
+                        <button data-url="${item.audioUrl}" class="historyPlay text-white bg-white/10 hover:bg-white/20 p-2 rounded-full transition" title="Replay">
+                            <i class="bi bi-play-fill text-lg"></i>
+                        </button>
+                        <button data-url="${item.audioUrl}" class="historyDownload text-gray-400 hover:text-white p-2 rounded-full transition" title="Download">
+                            <i class="bi bi-download text-lg"></i>
+                        </button>
+                    </div>
+                `;
+                els.historyList.appendChild(div);
+            });
+            
+            // Add event listeners to history buttons
+            els.historyList.querySelectorAll('.historyPlay').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const url = e.currentTarget.getAttribute('data-url');
+                    els.audio.src = url;
+                    els.audio.play();
+                    els.playerContainer.classList.remove('hidden');
+                    showDignifiedAlert('Playback', 'Replaying from history.', true);
+                });
+            });
+            els.historyList.querySelectorAll('.historyDownload').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const url = e.currentTarget.getAttribute('data-url');
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `FAK_History_${item.voice.split(' ')[1]}_${Date.now()}.mp3`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                });
+            });
+        }
+
+        // Run
+        init();
+    </script>
+<script defer="" src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;8d94ea1d617e4e40a584867065bfd8dd&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+</body></html>

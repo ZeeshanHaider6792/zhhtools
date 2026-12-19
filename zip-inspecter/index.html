@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ZHH ZIP INSPECTOR — ZHH Tools</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-deep: #05060a;
+  --bg: #080a10;
+  --surface: rgba(16, 19, 30, 0.65);
+  --surface-2: rgba(22, 26, 40, 0.75);
+  --border: rgba(255,255,255,0.06);
+  --border-hover: rgba(255,255,255,0.12);
+  --text: #f0f2f8;
+  --text-secondary: #9aa3b8;
+  --text-muted: #6b7389;
+  --accent: #6d8cff;
+  --accent-soft: rgba(109,140,255,0.15);
+  --accent-glow: rgba(109,140,255,0.35);
+  --purple: #a78bfa;
+  --purple-soft: rgba(167,139,250,0.12);
+  --success: #34d399;
+  --success-soft: rgba(52,211,153,0.12);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251,191,36,0.12);
+  --danger: #f87171;
+  --danger-soft: rgba(248,113,113,0.12);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-xs: 8px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg-deep);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== ANIMATED BACKGROUND ========== */
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse 120% 80% at 50% -20%, #12162a 0%, var(--bg-deep) 55%);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.4;
+  will-change: transform;
+}
+.orb-1 {
+  width: 520px; height: 520px;
+  background: radial-gradient(circle, #3b5bdb 0%, transparent 70%);
+  top: -180px; left: -140px;
+  animation: orbFloat1 28s ease-in-out infinite;
+}
+.orb-2 {
+  width: 440px; height: 440px;
+  background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+  bottom: -160px; right: -120px;
+  animation: orbFloat2 32s ease-in-out infinite;
+}
+.orb-3 {
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, #0ea5e9 0%, transparent 70%);
+  top: 45%; left: 55%;
+  opacity: 0.22;
+  animation: orbFloat3 24s ease-in-out infinite;
+}
+
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(60px, 40px) scale(1.08); }
+  66% { transform: translate(-30px, 70px) scale(0.94); }
+}
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40% { transform: translate(-50px, -40px) scale(1.06); }
+  70% { transform: translate(40px, -20px) scale(0.96); }
+}
+@keyframes orbFloat3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-70px, 50px) scale(1.12); }
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 10%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 10%, transparent 75%);
+}
+
+.particles { position: absolute; inset: 0; }
+.particle {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: rgba(255,255,255,0.45);
+  border-radius: 50%;
+  animation: particleRise linear infinite;
+}
+@keyframes particleRise {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  15% { opacity: 0.55; }
+  85% { opacity: 0.3; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+/* ========== LOADER ========== */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: var(--bg-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), visibility 0.7s;
+}
+#loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-mark {
+  width: 80px;
+  height: 80px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #6d8cff 0%, #8b5cf6 50%, #a78bfa 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  color: #fff;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.12) inset,
+    0 12px 40px rgba(109,140,255,0.4),
+    0 0 80px rgba(139,92,246,0.25);
+  animation: loaderPulse 2.2s ease-in-out infinite;
+  margin-bottom: 28px;
+  position: relative;
+}
+.loader-mark::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 28px;
+  border: 1px solid rgba(109,140,255,0.25);
+  animation: loaderRing 2.2s ease-in-out infinite;
+}
+@keyframes loaderPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 1px rgba(255,255,255,0.12) inset, 0 12px 40px rgba(109,140,255,0.35), 0 0 60px rgba(139,92,246,0.2); }
+  50% { transform: scale(1.05); box-shadow: 0 0 0 1px rgba(255,255,255,0.18) inset, 0 16px 50px rgba(109,140,255,0.5), 0 0 100px rgba(139,92,246,0.35); }
+}
+@keyframes loaderRing {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.08); }
+}
+
+.loader-title {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+  background: linear-gradient(180deg, #fff 0%, #c5cbe0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.loader-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 36px;
+}
+.loader-track {
+  width: 200px;
+  height: 3px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.loader-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--purple));
+  border-radius: 4px;
+  animation: loaderFill 1.5s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+@keyframes loaderFill { to { width: 100%; } }
+
+/* ========== APP SHELL ========== */
+#app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+#app.visible {
+  display: flex;
+  opacity: 1;
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  background: rgba(5,6,10,0.72);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #6d8cff, #8b5cf6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 13px;
+  color: #fff;
+  letter-spacing: -0.02em;
+  box-shadow: 0 4px 16px rgba(109,140,255,0.35);
+  flex-shrink: 0;
+}
+.brand-info h1 {
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.brand-info p {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+.privacy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.7rem;
+  font-weight: 550;
+  color: var(--success);
+  background: var(--success-soft);
+  border: 1px solid rgba(52,211,153,0.22);
+  padding: 6px 14px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+.privacy-pill svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 520;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.22,1,0.36,1);
+  white-space: nowrap;
+  user-select: none;
+}
+.btn:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+}
+.btn:active { transform: translateY(0); }
+.btn svg { width: 15px; height: 15px; flex-shrink: 0; opacity: 0.9; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #6d8cff 0%, #7c6af0 100%);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(109,140,255,0.3);
+}
+.btn-primary:hover {
+  box-shadow: 0 6px 28px rgba(109,140,255,0.45);
+  background: linear-gradient(135deg, #7a97ff 0%, #8b7af5 100%);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+}
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.06);
+  border-color: transparent;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 28px 28px 48px;
+}
+
+/* ========== UPLOAD VIEW ========== */
+.upload-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 140px);
+  animation: fadeInUp 0.6s cubic-bezier(0.22,1,0.36,1);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+.drop-zone {
+  width: 100%;
+  max-width: 540px;
+  border: 1.5px dashed rgba(255,255,255,0.1);
+  border-radius: 28px;
+  background: var(--surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 56px 40px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.22,1,0.36,1);
+  position: relative;
+  overflow: hidden;
+}
+.drop-zone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(109,140,255,0.08), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.drop-zone:hover, .drop-zone.drag-over {
+  border-color: rgba(109,140,255,0.45);
+  background: rgba(109,140,255,0.04);
+  transform: scale(1.018);
+  box-shadow: 0 0 0 1px rgba(109,140,255,0.15), 0 20px 60px rgba(109,140,255,0.12);
+}
+.drop-zone:hover::before, .drop-zone.drag-over::before { opacity: 1; }
+
+.drop-icon-wrap {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(109,140,255,0.15), rgba(167,139,250,0.12));
+  border: 1px solid rgba(109,140,255,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+}
+.drop-zone:hover .drop-icon-wrap { transform: translateY(-4px); }
+.drop-icon-wrap svg {
+  width: 36px;
+  height: 36px;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.drop-zone h2 {
+  font-size: 1.3rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  margin-bottom: 8px;
+}
+.drop-zone .sub {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+.drop-zone .divider {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 16px 0 20px;
+  letter-spacing: 0.04em;
+}
+
+.upload-hint {
+  margin-top: 28px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  max-width: 380px;
+  line-height: 1.55;
+}
+
+/* ========== DASHBOARD ========== */
+.dashboard {
+  display: none;
+  animation: fadeInUp 0.5s cubic-bezier(0.22,1,0.36,1);
+}
+.dashboard.active { display: block; }
+
+.dash-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.archive-meta .label {
+  font-size: 0.7rem;
+  font-weight: 550;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 4px;
+}
+.archive-meta .name {
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 16px;
+  min-width: 240px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.search-field:focus-within {
+  border-color: rgba(109,140,255,0.4);
+  box-shadow: 0 0 0 3px rgba(109,140,255,0.1);
+}
+.search-field svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--text-muted);
+  flex-shrink: 0;
+}
+.search-field input {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  width: 100%;
+}
+.search-field input::placeholder { color: var(--text-muted); }
+
+/* Stats */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+@media (max-width: 1100px) { .stats-row { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  backdrop-filter: blur(16px);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), border-color 0.25s, box-shadow 0.25s;
+}
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--purple));
+  opacity: 0.6;
+}
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow);
+}
+.stat-card .lbl {
+  font-size: 0.68rem;
+  font-weight: 550;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+.stat-card .val {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+/* Three-column panels */
+.panels {
+  display: grid;
+  grid-template-columns: 270px 1fr 300px;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+@media (max-width: 1100px) {
+  .panels { grid-template-columns: 1fr; }
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  max-height: 480px;
+  overflow: hidden;
+}
+.panel-head {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  flex-shrink: 0;
+}
+.panel-head .count {
+  font-weight: 450;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.panel-body {
+  flex: 1;
+  overflow: auto;
+  padding: 8px;
+}
+
+/* Tree */
+.tree-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s;
+  user-select: none;
+  color: var(--text);
+}
+.tree-row:hover { background: rgba(255,255,255,0.04); }
+.tree-row.active { background: var(--accent-soft); color: var(--accent); }
+.tree-row .chev {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.5;
+  transition: transform 0.2s;
+}
+.tree-row.open .chev { transform: rotate(90deg); }
+.tree-kids { display: none; padding-left: 14px; }
+.tree-row.open + .tree-kids { display: block; }
+
+/* File table */
+.file-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+.file-table th {
+  text-align: left;
+  padding: 9px 12px;
+  color: var(--text-muted);
+  font-weight: 550;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+  position: sticky;
+  top: 0;
+  background: rgba(16,19,30,0.95);
+  backdrop-filter: blur(8px);
+}
+.file-table th:hover { color: var(--text-secondary); }
+.file-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.025);
+  white-space: nowrap;
+}
+.file-table tr {
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.file-table tr:hover { background: rgba(255,255,255,0.03); }
+.file-table tr.selected { background: var(--accent-soft); }
+.file-table .fname {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.file-table .fname svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+/* Details */
+.detail-grid { padding: 4px 6px; }
+.d-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 0.78rem;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.d-row .k { color: var(--text-muted); flex-shrink: 0; }
+.d-row .v {
+  font-weight: 500;
+  text-align: right;
+  word-break: break-all;
+  max-width: 62%;
+}
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 0 2px;
+}
+.detail-actions .btn { padding: 7px 12px; font-size: 0.75rem; }
+
+.preview-box {
+  margin-top: 14px;
+  background: rgba(0,0,0,0.28);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0,0,0,0.2);
+}
+.preview-bar .meta {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+.code-view {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.55;
+  padding: 12px;
+  overflow: auto;
+  max-height: 220px;
+  white-space: pre;
+  color: #c4ccde;
+}
+.ln {
+  color: #3d465c;
+  display: inline-block;
+  width: 2.4em;
+  text-align: right;
+  margin-right: 14px;
+  user-select: none;
+}
+.img-view {
+  text-align: center;
+  padding: 18px;
+}
+.img-view img {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.img-view .meta {
+  margin-top: 10px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Sections */
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 14px;
+  backdrop-filter: blur(16px);
+}
+.section-title {
+  font-size: 0.92rem;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Type bars */
+.type-list { display: flex; flex-direction: column; gap: 11px; }
+.type-item {
+  display: grid;
+  grid-template-columns: 100px 1fr 72px;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.78rem;
+}
+.type-item .bar-bg {
+  height: 7px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.type-item .bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--purple));
+  transition: width 0.9s cubic-bezier(0.22,1,0.36,1);
+}
+.type-item .sz { text-align: right; color: var(--text-muted); }
+
+/* Compression */
+.prog-block { margin-bottom: 14px; }
+.prog-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  margin-bottom: 6px;
+}
+.prog-head .r { color: var(--text-secondary); font-weight: 550; }
+.prog-track {
+  height: 6px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--purple));
+  transition: width 0.8s cubic-bezier(0.22,1,0.36,1);
+}
+.comp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 16px;
+  font-size: 0.8rem;
+}
+.comp-grid .k { color: var(--text-muted); font-size: 0.72rem; margin-bottom: 3px; }
+.comp-grid .v { font-weight: 580; }
+
+/* Security */
+.sec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-weight: 620;
+  font-size: 0.88rem;
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+}
+.sec-badge.safe { background: var(--success-soft); color: var(--success); border: 1px solid rgba(52,211,153,0.25); }
+.sec-badge.review { background: var(--warning-soft); color: var(--warning); border: 1px solid rgba(251,191,36,0.25); }
+.sec-badge.danger { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(248,113,113,0.25); }
+
+.sec-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+  line-height: 1.45;
+}
+.sec-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(0,0,0,0.22);
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+.sec-item .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.sec-note {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 14px;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+/* Structure */
+.struct-view {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  white-space: pre;
+  overflow: auto;
+  max-height: 300px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+}
+
+/* Empty / placeholder */
+.empty {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Toast */
+#toasts {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  background: rgba(16,19,30,0.92);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  padding: 13px 20px;
+  border-radius: 13px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+  animation: toastIn 0.35s cubic-bezier(0.22,1,0.36,1);
+  pointer-events: auto;
+  max-width: 320px;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Modal */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 8500;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.modal-bg.open { display: flex; }
+.modal-box {
+  background: #0e111a;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 32px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 28px 80px rgba(0,0,0,0.55);
+  animation: fadeInUp 0.35s cubic-bezier(0.22,1,0.36,1);
+}
+.modal-box h3 {
+  font-size: 1.1rem;
+  font-weight: 650;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+.modal-box p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 22px;
+}
+
+/* Processing overlay */
+#processing {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  background: rgba(5,6,10,0.72);
+  backdrop-filter: blur(12px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+#processing.show { display: flex; }
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 2.5px solid rgba(255,255,255,0.08);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+  margin-bottom: 18px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+#processing .ptitle {
+  font-weight: 580;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+#processing .pstatus {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 22px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+  border-top: 1px solid var(--border);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.18); }
+
+/* Responsive refinements */
+@media (max-width: 700px) {
+  .header { padding: 0 14px; height: 58px; }
+  .main { padding: 16px 14px 36px; }
+  .brand-info h1 { font-size: 0.9rem; }
+  .privacy-pill .extra { display: none; }
+  .drop-zone { padding: 40px 24px; }
+  .stats-row { gap: 8px; }
+  .stat-card { padding: 14px 12px; }
+  .stat-card .val { font-size: 1.25rem; }
+  .panels { gap: 10px; }
+  .panel { max-height: 340px; }
+  .section { padding: 16px; }
+  #toasts { bottom: 16px; right: 16px; left: 16px; }
+}
+</style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/zip-inspecter.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/zip-inspecter.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/zip-inspecter.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg-scene">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="grid-overlay"></div>
+  <div class="particles" id="particles"></div>
+</div>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-mark">ZHH</div>
+  <div class="loader-title">ZHH ZIP INSPECTOR</div>
+  <div class="loader-sub">ZHH TOOLS · ZEESHAN HAIDER</div>
+  <div class="loader-track"><div class="loader-fill"></div></div>
+</div>
+
+<!-- Processing -->
+<div id="processing">
+  <div class="spinner"></div>
+  <div class="ptitle">Analyzing archive</div>
+  <div class="pstatus" id="proc-status">Reading structure…</div>
+</div>
+
+<!-- App -->
+<div id="app">
+  <header class="header">
+    <div class="brand">
+      <div class="brand-mark">ZHH</div>
+      <div class="brand-info">
+        <h1>ZHH ZIP INSPECTOR</h1>
+        <p>ZHH Tools · Zeeshan Haider</p>
+      </div>
+    </div>
+
+    <div class="privacy-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      LOCAL PROCESSING
+      <span class="extra">· Never uploaded</span>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn" id="btn-report" style="display:none" onclick="generateReport()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Report
+      </button>
+      <button class="btn btn-ghost" id="btn-clear" style="display:none" onclick="clearZip()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        Clear
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Upload -->
+    <div class="upload-view" id="upload-view">
+      <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+        <div class="drop-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <h2>Drop ZIP archive here</h2>
+        <p class="sub">Inspect any .zip file entirely in your browser</p>
+        <div class="divider">or</div>
+        <button class="btn btn-primary" type="button">Choose ZIP file</button>
+      </div>
+      <p class="upload-hint">Your archive is processed locally. Nothing leaves your device. No server. No upload.</p>
+      <input type="file" id="file-input" accept=".zip,application/zip,application/x-zip-compressed" hidden>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+      <div class="dash-top">
+        <div class="archive-meta">
+          <div class="label">Archive</div>
+          <div class="name" id="zip-name">—</div>
+        </div>
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="search-input" placeholder="Search files…" oninput="onSearch(this.value)">
+        </div>
+      </div>
+
+      <div class="stats-row" id="stats-row"></div>
+
+      <div class="panels">
+        <div class="panel">
+          <div class="panel-head">Folder Tree</div>
+          <div class="panel-body" id="folder-tree"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <span>Files</span>
+            <span class="count" id="file-count">0</span>
+          </div>
+          <div class="panel-body" style="padding:0">
+            <table class="file-table">
+              <thead>
+                <tr>
+                  <th onclick="sortBy('name')">Name</th>
+                  <th onclick="sortBy('size')">Size</th>
+                  <th onclick="sortBy('ratio')">Ratio</th>
+                  <th onclick="sortBy('type')">Type</th>
+                </tr>
+              </thead>
+              <tbody id="file-list"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">File Inspector</div>
+          <div class="panel-body" id="file-details">
+            <div class="empty">Select a file to inspect</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Type Distribution -->
+      <div class="section">
+        <div class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+          File Type Distribution
+        </div>
+        <div class="type-list" id="type-list"></div>
+      </div>
+
+      <!-- Compression -->
+      <div class="section">
+        <div class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Compression Analytics
+        </div>
+        <div id="comp-analytics"></div>
+      </div>
+
+      <!-- Security -->
+      <div class="section">
+        <div class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Security Heuristics
+        </div>
+        <div id="security-panel"></div>
+      </div>
+
+      <!-- Structure -->
+      <div class="section">
+        <div class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          Archive Structure
+        </div>
+        <div class="struct-view" id="struct-view"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">ZHH TOOLS · ZEESHAN HAIDER · Local ZIP Inspection · Heuristic analysis only</footer>
+</div>
+
+<div id="toasts"></div>
+
+<div class="modal-bg" id="error-modal">
+  <div class="modal-box">
+    <h3>Unable to process ZIP</h3>
+    <p id="error-msg">The selected file could not be read as a valid ZIP archive.</p>
+    <button class="btn btn-primary" onclick="closeError()">Dismiss</button>
+  </div>
+</div>
+
+<script>
+/* Particles */
+(function(){
+  const el = document.getElementById('particles');
+  for (let i = 0; i < 32; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDelay = (Math.random() * 20) + 's';
+    p.style.animationDuration = (16 + Math.random() * 14) + 's';
+    el.appendChild(p);
+  }
+})();
+
+/* Boot */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+    const app = document.getElementById('app');
+    app.classList.add('visible');
+  }, 1700);
+});
+
+/* State */
+let zipData = null;
+let entries = [];
+let sortKey = 'name';
+let sortAsc = true;
+let selected = null;
+
+const CAT = {
+  images: new Set(['png','jpg','jpeg','gif','webp','bmp','svg','ico','tiff','avif','heic']),
+  videos: new Set(['mp4','webm','mkv','avi','mov','wmv','flv','m4v']),
+  audio: new Set(['mp3','wav','ogg','flac','aac','m4a','wma']),
+  documents: new Set(['pdf','doc','docx','xls','xlsx','ppt','pptx','odt','rtf','txt','md','csv']),
+  archives: new Set(['zip','rar','7z','tar','gz','bz2','xz','iso']),
+  code: new Set(['js','ts','jsx','tsx','py','java','c','cpp','h','cs','go','rs','php','rb','swift','kt','html','css','scss','json','xml','yml','yaml','toml','sh','bash','sql','vue','svelte']),
+  fonts: new Set(['ttf','otf','woff','woff2','eot']),
+  executables: new Set(['exe','dll','so','dylib','bat','cmd','msi','apk','app','deb','rpm','bin','com','scr','vbs','ps1','jar'])
+};
+const SUS = new Set(['exe','bat','cmd','scr','vbs','ps1','msi','com','dll','apk','jar','hta','wsf']);
+
+function fmt(b) {
+  if (b === 0) return '0 B';
+  const u = ['B','KB','MB','GB','TB'];
+  const i = Math.floor(Math.log(Math.abs(b)) / Math.log(1024));
+  return (b / Math.pow(1024, i)).toFixed(i ? 1 : 0) + ' ' + u[i];
+}
+function extOf(n) {
+  const p = n.split('.');
+  return p.length > 1 ? p.pop().toLowerCase() : '';
+}
+function catOf(e) {
+  for (const [k, set] of Object.entries(CAT)) if (set.has(e)) return k;
+  return 'other';
+}
+function mimeOf(e) {
+  const m = {txt:'text/plain',json:'application/json',xml:'application/xml',html:'text/html',css:'text/css',js:'application/javascript',md:'text/markdown',csv:'text/csv',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',bmp:'image/bmp',pdf:'application/pdf'};
+  return m[e] || 'application/octet-stream';
+}
+function isText(e) {
+  return ['txt','json','xml','csv','md','html','htm','css','js','ts','jsx','tsx','svg','yml','yaml','toml','ini','log','sh','py','java','c','cpp','h','cs','go','rs','php','rb','sql','vue'].includes(e);
+}
+function isImg(e) { return CAT.images.has(e); }
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.getElementById('toasts').appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+/* Drop zone */
+const zone = document.getElementById('drop-zone');
+const input = document.getElementById('file-input');
+
+['dragenter','dragover'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.add('drag-over'); }));
+['dragleave','drop'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.remove('drag-over'); }));
+zone.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) loadZip(f); });
+input.addEventListener('change', () => { if (input.files[0]) loadZip(input.files[0]); });
+
+async function loadZip(file) {
+  const ok = file.name.toLowerCase().endsWith('.zip') || file.type.includes('zip');
+  if (!ok) { showError('Please select a valid .zip file.'); return; }
+
+  document.getElementById('processing').classList.add('show');
+  document.getElementById('proc-status').textContent = 'Reading structure…';
+
+  try {
+    const zip = await JSZip.loadAsync(file);
+    zipData = { zip, file, name: file.name, size: file.size };
+    entries = [];
+    const folders = new Set();
+    let uncomp = 0, comp = 0, empty = 0;
+    const nameCount = {};
+
+    for (const [path, entry] of Object.entries(zip.files)) {
+      if (entry.dir) {
+        const clean = path.replace(/\/$/, '');
+        if (clean) {
+          folders.add(clean);
+          const parts = clean.split('/');
+          for (let i = 1; i < parts.length; i++) folders.add(parts.slice(0, i).join('/'));
+        }
+        continue;
+      }
+      const parts = path.split('/');
+      const name = parts.pop();
+      const folder = parts.join('/');
+      if (folder) {
+        folders.add(folder);
+        for (let i = 1; i < parts.length; i++) folders.add(parts.slice(0, i).join('/'));
+      }
+      const u = entry._data ? (entry._data.uncompressedSize || 0) : 0;
+      const c = entry._data ? (entry._data.compressedSize || 0) : 0;
+      uncomp += u; comp += c;
+      if (u === 0) empty++;
+      nameCount[name] = (nameCount[name] || 0) + 1;
+      const ex = extOf(name);
+      const ratio = u > 0 ? (1 - c / u) * 100 : 0;
+      entries.push({
+        path, name, folder, ext: ex, dir: false,
+        uncompressed: u, compressed: c, ratio,
+        date: entry.date || null,
+        crc: entry._data ? entry._data.crc32 : null,
+        category: catOf(ex)
+      });
+    }
+
+    zipData.stats = {
+      files: entries.length,
+      folders: folders.size,
+      uncomp, comp,
+      archive: file.size,
+      empty,
+      ratio: uncomp > 0 ? (1 - comp / uncomp) * 100 : 0,
+      folderSet: folders,
+      dups: Object.entries(nameCount).filter(([,n]) => n > 1).map(([n]) => n)
+    };
+
+    document.getElementById('proc-status').textContent = 'Building dashboard…';
+    await new Promise(r => setTimeout(r, 180));
+    renderAll();
+    document.getElementById('upload-view').style.display = 'none';
+    document.getElementById('dashboard').classList.add('active');
+    document.getElementById('btn-report').style.display = '';
+    document.getElementById('btn-clear').style.display = '';
+    toast('Archive loaded');
+  } catch (err) {
+    console.error(err);
+    showError('Failed to read ZIP: ' + (err.message || 'File may be corrupted or password-protected.'));
+  } finally {
+    document.getElementById('processing').classList.remove('show');
+  }
+}
+
+function renderAll() {
+  const s = zipData.stats;
+  document.getElementById('zip-name').textContent = zipData.name;
+
+  const cards = [
+    { l: 'Files', v: s.files },
+    { l: 'Folders', v: s.folders },
+    { l: 'Archive Size', v: fmt(s.archive) },
+    { l: 'Unpacked Size', v: fmt(s.uncomp) },
+    { l: 'Compression', v: s.ratio.toFixed(1) + '%' },
+    { l: 'Empty Files', v: s.empty }
+  ];
+  document.getElementById('stats-row').innerHTML = cards.map(c =>
+    `<div class="stat-card"><div class="lbl">${c.l}</div><div class="val">${c.v}</div></div>`
+  ).join('');
+
+  buildTree();
+  renderList(entries);
+  renderTypes();
+  renderComp();
+  renderSecurity();
+  renderStruct();
+}
+
+function iconSvg(ex) {
+  let col = '#6b7389';
+  if (isImg(ex)) col = '#34d399';
+  else if (isText(ex)) col = '#6d8cff';
+  else if (CAT.executables.has(ex)) col = '#f87171';
+  else if (CAT.archives.has(ex)) col = '#fbbf24';
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
+}
+
+function buildTree() {
+  const root = {};
+  entries.forEach(e => {
+    const parts = e.path.split('/');
+    let n = root;
+    parts.forEach((p, i) => {
+      if (!n[p]) n[p] = { kids: {}, file: i === parts.length - 1, entry: i === parts.length - 1 ? e : null };
+      if (i < parts.length - 1) n = n[p].kids;
+    });
+  });
+  zipData.stats.folderSet.forEach(f => {
+    const parts = f.split('/');
+    let n = root;
+    parts.forEach(p => {
+      if (!n[p]) n[p] = { kids: {}, file: false };
+      n = n[p].kids;
+    });
+  });
+
+  function walk(node) {
+    let h = '';
+    const keys = Object.keys(node).sort((a, b) => {
+      const af = node[a].file, bf = node[b].file;
+      if (af !== bf) return af ? 1 : -1;
+      return a.localeCompare(b);
+    });
+    keys.forEach(k => {
+      const n = node[k];
+      if (n.file) {
+        h += `<div class="tree-row" onclick="selectFile('${n.entry.path.replace(/'/g,"\\'")}')">${iconSvg(n.entry.ext)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(k)}</span></div>`;
+      } else {
+        h += `<div class="tree-row" onclick="this.classList.toggle('open')">
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>${esc(k)}</span>
+        </div><div class="tree-kids">${walk(n.kids)}</div>`;
+      }
+    });
+    return h;
+  }
+  document.getElementById('folder-tree').innerHTML = walk(root) || '<div class="empty">Empty</div>';
+}
+
+function renderList(list) {
+  const sorted = [...list].sort((a, b) => {
+    let va, vb;
+    if (sortKey === 'name') { va = a.name.toLowerCase(); vb = b.name.toLowerCase(); }
+    else if (sortKey === 'type') { va = a.ext; vb = b.ext; }
+    else if (sortKey === 'size') { va = a.uncompressed; vb = b.uncompressed; }
+    else { va = a.ratio; vb = b.ratio; }
+    if (typeof va === 'string') return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+    return sortAsc ? va - vb : vb - va;
+  });
+  document.getElementById('file-count').textContent = sorted.length + ' items';
+  document.getElementById('file-list').innerHTML = sorted.map(e => `
+    <tr class="${selected && selected.path === e.path ? 'selected' : ''}" onclick="selectFile('${e.path.replace(/'/g,"\\'")}')">
+      <td><div class="fname">${iconSvg(e.ext)}<span>${esc(e.name)}</span></div></td>
+      <td>${fmt(e.uncompressed)}</td>
+      <td>${e.ratio.toFixed(0)}%</td>
+      <td>${e.ext || '—'}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="4"><div class="empty">No files</div></td></tr>';
+}
+
+function sortBy(k) {
+  if (sortKey === k) sortAsc = !sortAsc;
+  else { sortKey = k; sortAsc = true; }
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  renderList(q ? entries.filter(e => e.path.toLowerCase().includes(q) || e.name.toLowerCase().includes(q)) : entries);
+}
+
+function onSearch(q) {
+  q = q.trim().toLowerCase();
+  renderList(q ? entries.filter(e => e.path.toLowerCase().includes(q) || e.name.toLowerCase().includes(q)) : entries);
+}
+
+async function selectFile(path) {
+  const e = entries.find(x => x.path === path);
+  if (!e) return;
+  selected = e;
+  document.querySelectorAll('.file-table tr').forEach(tr => tr.classList.toggle('selected', tr.querySelector('.fname span')?.textContent === e.name));
+  // better selection via data
+  renderList(document.getElementById('search-input').value.trim() ?
+    entries.filter(x => x.path.toLowerCase().includes(document.getElementById('search-input').value.trim().toLowerCase())) : entries);
+
+  let h = `<div class="detail-grid">
+    <div class="d-row"><span class="k">Filename</span><span class="v">${esc(e.name)}</span></div>
+    <div class="d-row"><span class="k">Full path</span><span class="v">${esc(e.path)}</span></div>
+    <div class="d-row"><span class="k">Extension</span><span class="v">${e.ext || '—'}</span></div>
+    <div class="d-row"><span class="k">MIME</span><span class="v">${mimeOf(e.ext)}</span></div>
+    <div class="d-row"><span class="k">Compressed</span><span class="v">${fmt(e.compressed)}</span></div>
+    <div class="d-row"><span class="k">Uncompressed</span><span class="v">${fmt(e.uncompressed)}</span></div>
+    <div class="d-row"><span class="k">Ratio</span><span class="v">${e.ratio.toFixed(1)}%</span></div>
+    <div class="d-row"><span class="k">CRC32</span><span class="v">${e.crc != null ? (e.crc >>> 0).toString(16).toUpperCase() : '—'}</span></div>
+    <div class="d-row"><span class="k">Modified</span><span class="v">${e.date ? e.date.toLocaleString() : '—'}</span></div>
+    <div class="d-row"><span class="k">Folder</span><span class="v">${esc(e.folder || '/')}</span></div>
+  </div>
+  <div class="detail-actions">
+    <button class="btn" onclick="copyText('${e.name.replace(/'/g,"\\'")}')">Copy name</button>
+    <button class="btn" onclick="copyText('${e.path.replace(/'/g,"\\'")}')">Copy path</button>
+    <button class="btn" onclick="downloadFile('${e.path.replace(/'/g,"\\'")}')">Download</button>
+  </div>`;
+
+  if (isImg(e.ext) || (isText(e.ext) && e.uncompressed < 2 * 1024 * 1024)) {
+    try {
+      const blob = await zipData.zip.file(e.path).async('blob');
+      if (isImg(e.ext)) {
+        const url = URL.createObjectURL(blob);
+        h += `<div class="preview-box img-view">
+          <img src="${url}" alt="${esc(e.name)}" onload="document.getElementById('idim').textContent=this.naturalWidth+' × '+this.naturalHeight">
+          <div class="meta"><span id="idim">…</span> · ${fmt(e.uncompressed)} · ${e.ext.toUpperCase()}</div>
+        </div>`;
+      } else {
+        const text = await blob.text();
+        const lines = text.split('\n');
+        const prev = lines.slice(0, 350).map((l, i) => `<span class="ln">${i + 1}</span>${esc(l)}`).join('\n');
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        h += `<div class="preview-box">
+          <div class="preview-bar">
+            <button class="btn" style="padding:5px 10px;font-size:0.72rem" onclick="copyText(document.getElementById('raw-prev').textContent)">Copy</button>
+            <span class="meta">${lines.length} lines · ${words} words · ${text.length} chars</span>
+          </div>
+          <div class="code-view" id="raw-prev">${prev}${lines.length > 350 ? '\n…' : ''}</div>
+        </div>`;
+      }
+    } catch (_) {}
+  }
+  document.getElementById('file-details').innerHTML = h;
+}
+
+function copyText(t) {
+  navigator.clipboard.writeText(t).then(() => toast('Copied')).catch(() => toast('Copy failed'));
+}
+
+async function downloadFile(path) {
+  try {
+    const e = entries.find(x => x.path === path);
+    const blob = await zipData.zip.file(path).async('blob');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = e ? e.name : path.split('/').pop();
+    a.click();
+    toast('Download started');
+  } catch (_) { toast('Download failed'); }
+}
+
+function renderTypes() {
+  const counts = {}, sizes = {};
+  const labels = { images:'Images', videos:'Videos', audio:'Audio', documents:'Documents', archives:'Archives', code:'Code', fonts:'Fonts', executables:'Executables', other:'Other' };
+  entries.forEach(e => {
+    counts[e.category] = (counts[e.category] || 0) + 1;
+    sizes[e.category] = (sizes[e.category] || 0) + e.uncompressed;
+  });
+  const total = entries.length || 1;
+  document.getElementById('type-list').innerHTML = Object.keys(counts)
+    .filter(k => counts[k] > 0)
+    .sort((a, b) => counts[b] - counts[a])
+    .map(k => {
+      const pct = (counts[k] / total * 100).toFixed(1);
+      return `<div class="type-item">
+        <span>${labels[k] || k} (${counts[k]})</span>
+        <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <span class="sz">${fmt(sizes[k])}</span>
+      </div>`;
+    }).join('') || '<div class="empty">No data</div>';
+}
+
+function renderComp() {
+  const s = zipData.stats;
+  const sorted = [...entries].filter(e => e.uncompressed > 0).sort((a, b) => b.ratio - a.ratio);
+  const most = sorted[0], least = sorted[sorted.length - 1];
+  const largest = [...entries].sort((a, b) => b.uncompressed - a.uncompressed)[0];
+  const saved = s.uncomp - s.comp;
+
+  document.getElementById('comp-analytics').innerHTML = `
+    <div class="prog-block">
+      <div class="prog-head"><span>Compression ratio</span><span class="r">${s.ratio.toFixed(1)}%</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:${Math.min(100, s.ratio)}%"></div></div>
+    </div>
+    <div class="prog-block">
+      <div class="prog-head"><span>Space saved</span><span class="r">${fmt(saved)}</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:${s.uncomp ? Math.min(100, saved / s.uncomp * 100) : 0}%"></div></div>
+    </div>
+    <div class="comp-grid">
+      <div><div class="k">Compressed</div><div class="v">${fmt(s.comp)}</div></div>
+      <div><div class="k">Uncompressed</div><div class="v">${fmt(s.uncomp)}</div></div>
+      <div><div class="k">Most compressed</div><div class="v">${most ? esc(most.name) + ' · ' + most.ratio.toFixed(0) + '%' : '—'}</div></div>
+      <div><div class="k">Least compressed</div><div class="v">${least ? esc(least.name) + ' · ' + least.ratio.toFixed(0) + '%' : '—'}</div></div>
+      <div style="grid-column:1/-1"><div class="k">Largest file</div><div class="v">${largest ? esc(largest.name) + ' · ' + fmt(largest.uncompressed) : '—'}</div></div>
+    </div>`;
+}
+
+function renderSecurity() {
+  const issues = [];
+  entries.forEach(e => {
+    const parts = e.name.split('.');
+    if (parts.length >= 3) {
+      const last = parts[parts.length - 1].toLowerCase();
+      const prev = parts[parts.length - 2].toLowerCase();
+      if (SUS.has(last) && CAT.images.has(prev)) issues.push({ s: 'high', m: 'Double extension: ' + e.name });
+    }
+    if (SUS.has(e.ext)) issues.push({ s: ['exe','bat','cmd','scr'].includes(e.ext) ? 'high' : 'med', m: 'Executable / script: ' + e.name });
+    if (e.name.length > 180) issues.push({ s: 'med', m: 'Very long filename (' + e.name.length + ' chars)' });
+    if (e.path.includes('../') || e.path.includes('..\\')) issues.push({ s: 'high', m: 'Path traversal pattern: ' + e.path });
+    if (e.path.startsWith('/') || /^[A-Za-z]:\\/.test(e.path)) issues.push({ s: 'med', m: 'Absolute-looking path: ' + e.path });
+    if (e.uncompressed > 0 && e.compressed > 0 && e.ratio > 99.5 && e.uncompressed > 10 * 1024 * 1024)
+      issues.push({ s: 'high', m: 'Extreme compression on large file: ' + e.name });
+    if (e.uncompressed > 500 * 1024 * 1024) issues.push({ s: 'med', m: 'Very large file: ' + e.name + ' (' + fmt(e.uncompressed) + ')' });
+  });
+  if (zipData.stats.dups.length)
+    issues.push({ s: 'low', m: 'Duplicate filenames: ' + zipData.stats.dups.slice(0, 5).join(', ') + (zipData.stats.dups.length > 5 ? '…' : '') });
+  if (zipData.stats.uncomp > 2 * 1024 * 1024 * 1024 && zipData.stats.ratio > 95)
+    issues.push({ s: 'high', m: 'Potential archive-bomb indicators (huge unpacked size + extreme ratio)' });
+
+  const highs = issues.filter(i => i.s === 'high').length;
+  const meds = issues.filter(i => i.s === 'med').length;
+  let level = 'safe';
+  if (highs > 0) level = 'danger';
+  else if (meds > 0 || issues.length > 3) level = 'review';
+
+  const map = {
+    safe: { cls: 'safe', label: 'SAFE', desc: 'No strong heuristic red flags detected.' },
+    review: { cls: 'review', label: 'REVIEW', desc: 'Some items warrant manual review.' },
+    danger: { cls: 'danger', label: 'SUSPICIOUS', desc: 'Heuristic indicators suggest caution.' }
+  };
+  const st = map[level];
+  const colors = { high: 'var(--danger)', med: 'var(--warning)', low: 'var(--text-muted)' };
+
+  let h = `<div class="sec-badge ${st.cls}">${st.label}</div>
+    <p class="sec-desc">${st.desc}</p>`;
+  if (!issues.length) {
+    h += `<div class="sec-item"><div class="dot" style="background:var(--success)"></div><div>No notable heuristic issues found.</div></div>`;
+  } else {
+    issues.slice(0, 28).forEach(i => {
+      h += `<div class="sec-item"><div class="dot" style="background:${colors[i.s]}"></div><div>${esc(i.m)}</div></div>`;
+    });
+  }
+  h += `<p class="sec-note">This is a heuristic inspection, not antivirus protection. Do not rely on this tool alone to determine safety.</p>`;
+  document.getElementById('security-panel').innerHTML = h;
+}
+
+function renderStruct() {
+  const root = {};
+  function add(path, isDir) {
+    const parts = path.replace(/\/$/, '').split('/').filter(Boolean);
+    let n = root;
+    parts.forEach((p, i) => {
+      if (!n[p]) n[p] = {};
+      if (i < parts.length - 1 || isDir) n = n[p];
+    });
+  }
+  zipData.stats.folderSet.forEach(f => add(f, true));
+  entries.forEach(e => add(e.path, false));
+
+  function walk(node, prefix) {
+    const keys = Object.keys(node).sort((a, b) => {
+      const af = !Object.keys(node[a]).length, bf = !Object.keys(node[b]).length;
+      if (af !== bf) return af ? 1 : -1;
+      return a.localeCompare(b);
+    });
+    let out = '';
+    keys.forEach((k, i) => {
+      const last = i === keys.length - 1;
+      const branch = last ? '└── ' : '├── ';
+      const isFolder = Object.keys(node[k]).length > 0;
+      out += prefix + branch + (isFolder ? k + '/' : k) + '\n';
+      if (isFolder) out += walk(node[k], prefix + (last ? '    ' : '│   '));
+    });
+    return out;
+  }
+  document.getElementById('struct-view').textContent = 'ZIP\n' + (walk(root, '') || '(empty)');
+}
+
+function generateReport() {
+  if (!zipData) return;
+  const s = zipData.stats;
+  const lines = [
+    '════════════════════════════════════════════════',
+    '  ZHH ZIP INSPECTOR — INSPECTION REPORT',
+    '  ZHH Tools · Zeeshan Haider',
+    '════════════════════════════════════════════════',
+    '',
+    'ARCHIVE INFORMATION',
+    '-------------------',
+    `Filename          : ${zipData.name}`,
+    `Archive size      : ${fmt(s.archive)}`,
+    `Generated         : ${new Date().toISOString()}`,
+    '',
+    'FILE STATISTICS',
+    '---------------',
+    `Total files       : ${s.files}`,
+    `Total folders     : ${s.folders}`,
+    `Empty files       : ${s.empty}`,
+    '',
+    'COMPRESSION STATISTICS',
+    '----------------------',
+    `Compressed size   : ${fmt(s.comp)}`,
+    `Uncompressed size : ${fmt(s.uncomp)}`,
+    `Compression ratio : ${s.ratio.toFixed(2)}%`,
+    `Space saved       : ${fmt(s.uncomp - s.comp)}`,
+    '',
+    'FILE TYPE STATISTICS',
+    '--------------------'
+  ];
+  const cats = {};
+  entries.forEach(e => { cats[e.category] = (cats[e.category] || 0) + 1; });
+  Object.entries(cats).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => lines.push(`  ${k.padEnd(14)} : ${v}`));
+  lines.push('', 'LARGEST FILES', '-------------');
+  [...entries].sort((a, b) => b.uncompressed - a.uncompressed).slice(0, 15).forEach(e => {
+    lines.push(`  ${fmt(e.uncompressed).padStart(10)}  ${e.path}`);
+  });
+  lines.push('', 'SECURITY HEURISTICS', '-------------------');
+  lines.push('(See in-app Security panel for detailed findings)');
+  lines.push('Note: Heuristic inspection only — not antivirus.');
+  lines.push('', '════════════════════════════════════════════════');
+  lines.push('End of report — ZHH ZIP INSPECTOR');
+
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ZHH-ZIP-INSPECTION-REPORT.txt';
+  a.click();
+  toast('Report downloaded');
+}
+
+function clearZip() {
+  zipData = null;
+  entries = [];
+  selected = null;
+  document.getElementById('dashboard').classList.remove('active');
+  document.getElementById('upload-view').style.display = '';
+  document.getElementById('btn-report').style.display = 'none';
+  document.getElementById('btn-clear').style.display = 'none';
+  document.getElementById('file-input').value = '';
+  document.getElementById('search-input').value = '';
+  toast('Archive cleared');
+}
+
+function showError(msg) {
+  document.getElementById('error-msg').textContent = msg;
+  document.getElementById('error-modal').classList.add('open');
+}
+function closeError() {
+  document.getElementById('error-modal').classList.remove('open');
+}
+</script>
+</body>
+</html>
+```

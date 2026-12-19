@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Scrapper — ZHH</title>
+    <meta name="description" content="Extract, view, and download raw HTML source code from any public webpage instantly. Built by ZHH.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/html-scrapper.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/html-scrapper.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/html-scrapper.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="unselectable-ui">
+
+    <!-- Ambient Glowing Background Elements -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Main Application Wrapper -->
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-logo">
+                    <span class="logo-symbol">&lt;/&gt;</span>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-author">ZHH</span>
+                    <span class="brand-title">HTML SCRAPPER</span>
+                </div>
+            </div>
+
+            <div class="header-status">
+                <span class="status-indicator-dot" id="statusDot"></span>
+                <span class="status-label" id="statusLabel">READY</span>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <h1 class="hero-title">SCRAPE ANY PUBLIC HTML</h1>
+                <p class="hero-subtitle">Paste a public webpage URL and extract its HTML source instantly.</p>
+                
+                <!-- Search / Scrape Input Box -->
+                <div class="input-card glass-panel">
+                    <div class="input-wrapper">
+                        <div class="url-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </div>
+                        <input type="url" id="urlInput" placeholder="https://example.com" spellcheck="false" autocomplete="off">
+                        <button type="button" class="btn-clear-input" id="btnClearInput" title="Clear input" aria-label="Clear input">&times;</button>
+                    </div>
+                    
+                    <button type="button" id="btnScrape" class="btn-primary">
+                        <span class="btn-text">SCRAPE HTML</span>
+                        <span class="btn-spinner hidden"></span>
+                    </button>
+                </div>
+                
+                <!-- Error Panel -->
+                <div id="errorPanel" class="error-panel glass-panel hidden">
+                    <div class="error-icon">!</div>
+                    <div class="error-content">
+                        <h4 id="errorTitle">INVALID URL</h4>
+                        <p id="errorMessage">Please enter a valid public webpage URL.</p>
+                    </div>
+                    <button type="button" class="btn-close-error" id="btnCloseError">&times;</button>
+                </div>
+            </section>
+
+            <!-- Scraping Results Workspace -->
+            <section id="workspaceSection" class="workspace-section hidden">
+                <div class="workspace-card glass-panel">
+                    
+                    <!-- Toolbar -->
+                    <div class="workspace-toolbar">
+                        <div class="toolbar-left">
+                            <span class="toolbar-title-badge">HTML SOURCE</span>
+                            <div class="stats-group">
+                                <div class="stat-item">
+                                    <span class="stat-label">STATUS:</span>
+                                    <span class="stat-value val-success" id="statStatus">SUCCESS</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">LINES:</span>
+                                    <span class="stat-value" id="statLines">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">CHARACTERS:</span>
+                                    <span class="stat-value" id="statChars">0</span>
+                                </div>
+                                <div class="stat-item stat-time-item">
+                                    <span class="stat-label">FETCH TIME:</span>
+                                    <span class="stat-value" id="statTime">0ms</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="toolbar-right">
+                            <button type="button" id="btnCopy" class="btn-control" title="Copy to clipboard">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                <span>COPY CODE</span>
+                            </button>
+                            <button type="button" id="btnDownload" class="btn-control btn-accent" title="Download .html file">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                <span>DOWNLOAD HTML</span>
+                            </button>
+                            <button type="button" id="btnClear" class="btn-control btn-danger" title="Reset tool">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                <span>CLEAR</span>
+                            </button>
+                            <button type="button" id="btnScrapeAgain" class="btn-control btn-secondary" title="Scrape another URL">
+                                <span>SCRAPE AGAIN</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Code Viewer Container -->
+                    <div class="editor-container selectable-code" id="editorWorkspace">
+                        <div class="line-numbers" id="lineNumbers" aria-hidden="true">1</div>
+                        <div class="code-scroller" id="codeScroller">
+                            <pre class="code-output"><code id="codeViewer"></code></pre>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 ZHH &bull; HTML SCRAPPER</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

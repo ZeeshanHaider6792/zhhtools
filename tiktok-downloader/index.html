@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Z-H-H TikTok Downloader - Download TikTok Videos Without Watermark</title>
+  <meta name="description" content="Download TikTok videos in HD quality without watermark. Free, fast, and easy to use. By Zeeshan Haider." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/tiktok-downloader.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/tiktok-downloader.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/tiktok-downloader.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+
+  <!-- Header / Navbar -->
+  <header class="header">
+    <nav class="nav container">
+      <div class="logo">
+        <span class="logo-icon"><i class="fab fa-tiktok"></i></span>
+        <div class="logo-text">
+          <span class="logo-brand">Z-H-H</span>
+          <span class="logo-sub">Downloader</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+          <i class="fab fa-whatsapp"></i>
+          <span>Join Channel</span>
+        </a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#how-it-works" class="mobile-link">How It Works</a>
+      <a href="#features" class="mobile-link">Features</a>
+      <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener noreferrer" class="mobile-link whatsapp-mobile">
+        <i class="fab fa-whatsapp"></i> Join WhatsApp Channel
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-bolt"></i>
+        <span>Fast &amp; Free TikTok Downloader</span>
+      </div>
+      <h1 class="hero-title">
+        Download TikTok Videos
+        <span class="gradient-text">Without Watermark</span>
+      </h1>
+      <p class="hero-desc">
+        Download TikTok videos in HD quality, without watermarks, or extract audio — completely free. No registration needed.
+      </p>
+
+      <!-- Download Form -->
+      <div class="downloader-card" id="downloaderCard">
+        <div class="input-group">
+          <div class="input-icon">
+            <i class="fab fa-tiktok"></i>
+          </div>
+          <input
+            type="url"
+            id="urlInput"
+            class="url-input"
+            placeholder="Paste TikTok video link here..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button class="paste-btn" id="pasteBtn" title="Paste from clipboard">
+            <i class="fas fa-paste"></i>
+          </button>
+        </div>
+        <button class="download-btn" id="downloadBtn">
+          <i class="fas fa-search"></i>
+          <span>Get Download Links</span>
+        </button>
+
+        <!-- Loading State -->
+        <div class="loading-state" id="loadingState" style="display:none;">
+          <div class="loader-ring">
+            <div></div><div></div><div></div><div></div>
+          </div>
+          <p class="loading-text">Fetching video info...</p>
+        </div>
+
+        <!-- Error State -->
+        <div class="error-state" id="errorState" style="display:none;">
+          <div class="error-icon"><i class="fas fa-exclamation-triangle"></i></div>
+          <p class="error-msg" id="errorMsg">Something went wrong. Please try again.</p>
+        </div>
+
+        <!-- Result Section -->
+        <div class="result-section" id="resultSection" style="display:none;">
+          <div class="video-preview">
+            <div class="video-thumb-wrap">
+              <img src="" alt="Video thumbnail" id="videoThumb" class="video-thumb" />
+              <div class="play-overlay"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="video-meta">
+              <p class="video-title" id="videoTitle">Video Title</p>
+              <div class="video-stats">
+                <span id="videoAuthor"><i class="fas fa-user"></i> Author</span>
+                <span id="videoDuration"><i class="fas fa-clock"></i> Duration</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="download-options">
+            <h3 class="options-title">Choose Format</h3>
+            <div class="options-grid">
+              <!-- HD Video -->
+              <div class="option-card" id="hdCard">
+                <div class="option-icon hd">
+                  <i class="fas fa-film"></i>
+                </div>
+                <div class="option-info">
+                  <span class="option-label">HD Video</span>
+                  <span class="option-desc">Highest Quality</span>
+                </div>
+                <div class="option-badge hd-badge">HD</div>
+                <button class="option-btn" id="hdBtn" data-type="hd">
+                  <i class="fas fa-download"></i> Download
+                </button>
+              </div>
+
+              <!-- No Watermark -->
+              <div class="option-card" id="nowmCard">
+                <div class="option-icon nowm">
+                  <i class="fas fa-ban"></i>
+                </div>
+                <div class="option-info">
+                  <span class="option-label">No Watermark</span>
+                  <span class="option-desc">Clean &amp; Clear</span>
+                </div>
+                <div class="option-badge nowm-badge">Clean</div>
+                <button class="option-btn" id="nowmBtn" data-type="nowm">
+                  <i class="fas fa-download"></i> Download
+                </button>
+              </div>
+
+              <!-- Audio Only -->
+              <div class="option-card" id="audioCard">
+                <div class="option-icon audio">
+                  <i class="fas fa-music"></i>
+                </div>
+                <div class="option-info">
+                  <span class="option-label">Audio Only</span>
+                  <span class="option-desc">MP3 Format</span>
+                </div>
+                <div class="option-badge audio-badge">MP3</div>
+                <button class="option-btn" id="audioBtn" data-type="audio">
+                  <i class="fas fa-download"></i> Download
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button class="reset-btn" id="resetBtn">
+            <i class="fas fa-redo"></i> Download Another Video
+          </button>
+        </div>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="trust-badges">
+        <div class="trust-item">
+          <i class="fas fa-shield-alt"></i>
+          <span>No Registration</span>
+        </div>
+        <div class="trust-item">
+          <i class="fas fa-infinity"></i>
+          <span>Unlimited Downloads</span>
+        </div>
+        <div class="trust-item">
+          <i class="fas fa-lock"></i>
+          <span>100% Safe</span>
+        </div>
+        <div class="trust-item">
+          <i class="fas fa-tachometer-alt"></i>
+          <span>Super Fast</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Simple</span>
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-desc">Download any TikTok video in just 3 easy steps</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-icon"><i class="fas fa-copy"></i></div>
+          <h3>Copy Link</h3>
+          <p>Open TikTok, find the video you want, tap Share and copy the link.</p>
+        </div>
+        <div class="step-connector"><i class="fas fa-arrow-right"></i></div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-icon"><i class="fas fa-paste"></i></div>
+          <h3>Paste &amp; Search</h3>
+          <p>Paste the URL in the box above and click "Get Download Links".</p>
+        </div>
+        <div class="step-connector"><i class="fas fa-arrow-right"></i></div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-icon"><i class="fas fa-download"></i></div>
+          <h3>Download</h3>
+          <p>Choose your preferred format — HD, No Watermark, or Audio Only.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section features-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Features</span>
+        <h2 class="section-title">Why Choose Z-H-H?</h2>
+        <p class="section-desc">The most reliable TikTok downloader built for everyone</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-hd"></i></div>
+          <h3>HD Quality</h3>
+          <p>Download videos in the highest available resolution without any quality loss.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-eye-slash"></i></div>
+          <h3>No Watermark</h3>
+          <p>Get clean, watermark-free versions of all TikTok videos instantly.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-headphones"></i></div>
+          <h3>Audio Extraction</h3>
+          <p>Extract and download just the audio track from any TikTok video as MP3.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+          <h3>Lightning Fast</h3>
+          <p>Our servers process your request in seconds for instant downloads.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Mobile Friendly</h3>
+          <p>Fully optimized for smartphones — works perfectly on all devices.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-gift"></i></div>
+          <h3>Always Free</h3>
+          <p>No subscriptions, no limits. Download as many videos as you want.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WhatsApp CTA Section -->
+  <section class="whatsapp-cta-section">
+    <div class="container">
+      <div class="whatsapp-cta-card">
+        <div class="wa-icon-wrap">
+          <i class="fab fa-whatsapp"></i>
+        </div>
+        <div class="wa-content">
+          <h2>Join Our WhatsApp Channel</h2>
+          <p>Get updates, tips, and exclusive content directly on WhatsApp. Join the Z-H-H community today!</p>
+        </div>
+        <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener noreferrer" class="wa-join-btn">
+          <i class="fab fa-whatsapp"></i>
+          Join Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section faq-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Help</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Is Z-H-H downloader free to use?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes! Z-H-H is completely free. No sign-up, no payment, no limits — just paste and download.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Can I download private TikTok videos?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>No. We can only download public TikTok videos. Private videos are protected and cannot be accessed.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>What is the difference between HD and No Watermark?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>HD gives you the highest quality version. No Watermark gives you a clean version without the TikTok logo overlay. Both are without watermark by default on our platform.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Is it safe to use this website?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Absolutely. We don't store your data, don't require login, and all downloads are served directly from TikTok's CDN.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>What devices are supported?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Z-H-H works on all devices — smartphones (Android &amp; iOS), tablets, laptops, and desktop computers.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How do I get the TikTok video link?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Open TikTok, tap the Share button on any video, then select "Copy Link". Paste it here and you're good to go!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">
+            <span class="logo-icon"><i class="fab fa-tiktok"></i></span>
+            <div class="logo-text">
+              <span class="logo-brand">Z-H-H</span>
+              <span class="logo-sub">Downloader</span>
+            </div>
+          </div>
+          <p class="footer-tagline">The best TikTok video downloader — fast, free, and watermark-free.</p>
+          <a href="https://whatsapp.com/channel/0029Vb85ej2JZg49fu0y452n" target="_blank" rel="noopener noreferrer" class="footer-wa-btn">
+            <i class="fab fa-whatsapp"></i> Join WhatsApp Channel
+          </a>
+        </div>
+        <div class="footer-links-group">
+          <h4>Quick Links</h4>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#features">Features</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+        </div>
+        <div class="footer-links-group">
+          <h4>Formats</h4>
+          <a href="#">HD Video</a>
+          <a href="#">No Watermark</a>
+          <a href="#">Audio (MP3)</a>
+          <a href="#">TikTok Online</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          &copy; 2025 <strong>Z-H-H</strong>. Built with <i class="fas fa-heart" style="color:#ef4444;"></i> by
+          <strong>Zeeshan Haider</strong>
+        </p>
+        <p class="footer-disclaimer">
+          Z-H-H is not affiliated with TikTok. All trademarks belong to their respective owners.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Download Progress Toast -->
+  <div class="toast" id="toast">
+    <div class="toast-icon"><i class="fas fa-check-circle"></i></div>
+    <div class="toast-content">
+      <strong>Download Started</strong>
+      <span>Your video is downloading...</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

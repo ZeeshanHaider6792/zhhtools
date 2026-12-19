@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZHH Tools — AI Background Remover</title>
+
+    <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Space Grotesk', 'Inter', 'sans-serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        void: '#040407',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        body {
+            background-color: #040407;
+            color: #f4f4f8;
+            overflow-x: hidden;
+        }
+
+        /* Slow-moving Ambient Aurora Orbs */
+        .aurora-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(130px);
+            pointer-events: none;
+            z-index: 0;
+            will-change: transform;
+        }
+
+        @keyframes floatSlowA {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, 30px) scale(1.08); }
+        }
+
+        @keyframes floatSlowB {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-45px, -25px) scale(1.06); }
+        }
+
+        .orb-a {
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.24), transparent 70%);
+            top: -160px;
+            left: -140px;
+            animation: floatSlowA 18s ease-in-out infinite;
+        }
+
+        .orb-b {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.2), transparent 70%);
+            bottom: -180px;
+            right: -120px;
+            animation: floatSlowB 22s ease-in-out infinite;
+        }
+
+        .orb-c {
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.1), transparent 70%);
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: floatSlowA 26s ease-in-out infinite reverse;
+        }
+
+        /* 2026 Spatial Liquid Glass Surfaces */
+        .spatial-stage {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow:
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+                0 30px 80px -20px rgba(0, 0, 0, 0.85);
+        }
+
+        .spatial-pill {
+            background: rgba(12, 13, 22, 0.72);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.14),
+                0 14px 36px -8px rgba(0, 0, 0, 0.75);
+        }
+
+        .spatial-dock {
+            background: linear-gradient(180deg, rgba(20, 22, 34, 0.82) 0%, rgba(10, 11, 18, 0.88) 100%);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.16),
+                0 24px 60px -12px rgba(0, 0, 0, 0.85);
+        }
+
+        /* Dropzone Micro-interactions */
+        .dropzone-surface {
+            background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.05), transparent 65%);
+            border: 1px dashed rgba(255, 255, 255, 0.14);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .dropzone-surface:hover,
+        .dropzone-surface.drag-active {
+            border-color: rgba(56, 189, 248, 0.65);
+            background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12), rgba(168, 85, 247, 0.05) 70%);
+            box-shadow: inset 0 0 40px rgba(56, 189, 248, 0.08), 0 0 36px -12px rgba(56, 189, 248, 0.3);
+        }
+
+        /* Crisp Dark Transparency Checkerboard */
+        .checkerboard {
+            background-color: #0e1018;
+            background-image:
+                linear-gradient(45deg, #171a26 25%, transparent 25%),
+                linear-gradient(-45deg, #171a26 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #171a26 75%),
+                linear-gradient(-45deg, transparent 75%, #171a26 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+
+        /* Holographic Pulse on Processing Image */
+        @keyframes holoPulse {
+            0%, 100% { filter: brightness(0.62) saturate(1.1) contrast(1.04); }
+            50% { filter: brightness(0.76) saturate(1.25) contrast(1.08); }
+        }
+
+        .processing-pulse {
+            animation: holoPulse 2.4s ease-in-out infinite;
+        }
+
+        /* Shimmer Progress Bar */
+        @keyframes shimmerMove {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .shimmer-bar {
+            background: linear-gradient(90deg, #38bdf8 0%, #a855f7 35%, #fbbf24 55%, #38bdf8 100%);
+            background-size: 200% 100%;
+            animation: shimmerMove 2s linear infinite;
+        }
+
+        /* Compare Slider Divider & Handle */
+        .compare-divider {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, rgba(56, 189, 248, 0.9), rgba(255, 255, 255, 1), rgba(168, 85, 247, 0.9));
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
+            z-index: 30;
+            pointer-events: none;
+        }
+
+        .compare-handle {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 42px;
+            height: 42px;
+            border-radius: 9999px;
+            background: rgba(10, 12, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 0 22px rgba(56, 189, 248, 0.55), 0 8px 20px rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            cursor: ew-resize;
+            z-index: 35;
+        }
+
+        /* Studio Swatches */
+        .swatch {
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .swatch:hover {
+            transform: scale(1.12);
+        }
+        .swatch.active {
+            box-shadow: 0 0 0 2px #040407, 0 0 0 3.5px #38bdf8;
+            transform: scale(1.08);
+        }
+
+        /* Smooth Entrance */
+        @keyframes dockEnter {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-dock {
+            animation: dockEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes toastSlide {
+            from { opacity: 0; transform: translateY(-12px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .toast-in {
+            animation: toastSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Minimal Scrollbar */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #040407; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 999px; }
+    </style>
+
+  <!-- ZHH Tools Social Preview & Icon -->
+  <link rel="icon" type="image/png" href="/icons/bg-remover.png">
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/bg-remover.png">
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/bg-remover.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500/30 selection:text-white">
+
+    <!-- Ambient Aurora Background -->
+    <div class="aurora-orb orb-a"></div>
+    <div class="aurora-orb orb-b"></div>
+    <div class="aurora-orb orb-c"></div>
+
+    <!-- Glassmorphic Toast Container -->
+    <div id="toast-container" class="fixed top-20 right-4 z-[100] flex flex-col gap-2 max-w-xs w-[calc(100%-2rem)] pointer-events-none"></div>
+
+    <!-- Minimalist Top Navigation Bar (No WhatsApp, No Settings) -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-void/70 border-b border-white/[0.06]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Geometric ZHH Brand -->
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400/20 via-violet-500/25 to-amber-300/20 border border-white/15 flex items-center justify-center shadow-inner">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M5 6.5H19L8.5 17.5H19" stroke="url(#zhhGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="18.5" cy="6.5" r="1.7" fill="#38bdf8"/>
+                        <circle cx="5.5" cy="17.5" r="1.7" fill="#fbbf24"/>
+                        <defs>
+                            <linearGradient id="zhhGrad" x1="5" y1="6.5" x2="19" y2="17.5" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#38bdf8"/>
+                                <stop offset="0.55" stop-color="#a855f7"/>
+                                <stop offset="1" stop-color="#fbbf24"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white">ZHH Tools</span>
+                    <span class="hidden sm:inline text-xs text-zinc-500 font-medium">AI Background Remover</span>
+                </div>
+            </div>
+
+            <!-- Neural Engine Status Pill -->
+            <div id="engine-pill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] font-mono text-[11px] text-zinc-300">
+                <span id="engine-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+                <span id="engine-label">Neural Engine · Ready</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Full-Focus Central Glass Stage -->
+    <main class="relative z-10 flex-grow flex flex-col items-center justify-center px-4 sm:px-6 py-6 sm:py-10 w-full max-w-5xl mx-auto">
+
+        <!-- Stage Container -->
+        <section class="w-full spatial-stage rounded-[28px] p-3 sm:p-4 relative overflow-hidden">
+
+            <!-- 1. IDLE DROPZONE STATE -->
+            <div id="drop-zone" class="dropzone-surface rounded-[22px] min-h-[380px] sm:min-h-[460px] flex flex-col items-center justify-center p-8 text-center cursor-pointer group">
+                <input type="file" id="file-input" class="hidden" accept="image/png,image/jpeg,image/webp,image/*">
+
+                <div class="w-16 h-16 mb-6 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center group-hover:scale-105 group-hover:border-sky-400/40 transition-all duration-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+                    <i class="fa-solid fa-wand-magic-sparkles text-2xl bg-gradient-to-tr from-sky-400 via-violet-400 to-amber-300 bg-clip-text text-transparent"></i>
+                </div>
+
+                <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white mb-2.5">
+                    Drop an image to isolate
+                </h1>
+                <p class="text-sm sm:text-base text-zinc-400 max-w-md mb-7 leading-relaxed">
+                    Click to browse, drag & drop, or press
+                    <kbd class="font-mono text-xs px-2 py-0.5 rounded-md bg-white/[0.07] border border-white/15 text-zinc-200">Ctrl+V</kbd>
+                    to paste from clipboard.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] text-zinc-400">
+                    <span class="px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/[0.07]">PNG / JPG / WEBP</span>
+                    <span class="px-2.5 py-1 rounded-full bg-sky-400/10 border border-sky-400/20 text-sky-300">isnet_quint8 · Fast</span>
+                    <span class="px-2.5 py-1 rounded-full bg-violet-400/10 border border-violet-400/20 text-violet-300">100% On-Device</span>
+                </div>
+            </div>
+
+            <!-- 2. ACTIVE VIEWPORT STAGE (Processing + Reveal + Interactive Compare) -->
+            <div id="stage-viewport" class="hidden relative w-full h-[380px] sm:h-[500px] rounded-[22px] overflow-hidden bg-[#07080e] select-none touch-none">
+
+                <!-- Bottom Layer: Original Image -->
+                <div id="layer-original" class="absolute inset-0 flex items-center justify-center p-3 sm:p-5 bg-[#07080e]">
+                    <img id="img-original" src="" alt="Original" class="max-h-full max-w-full object-contain pointer-events-none select-none transition-all duration-500">
+                </div>
+
+                <!-- Top Layer: Cutout Result + Studio Background (Clipped during Reveal & Compare) -->
+                <div id="layer-cutout" class="hidden absolute inset-0 flex items-center justify-center p-3 sm:p-5 checkerboard" style="clip-path: inset(0 0 100% 0);">
+                    <img id="img-cutout" src="" alt="Cutout Result" class="max-h-full max-w-full object-contain pointer-events-none select-none">
+                </div>
+
+                <!-- 60fps Nano Particle & Holographic Laser Scan Canvas Overlay -->
+                <canvas id="fx-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+                <!-- Interactive Compare Slider Elements (Shown when Compare mode is active) -->
+                <div id="compare-ui" class="hidden">
+                    <span class="absolute top-3.5 left-3.5 z-25 px-2.5 py-1 rounded-lg font-mono text-[10px] uppercase tracking-wider bg-black/65 backdrop-blur-md border border-white/10 text-zinc-200 pointer-events-none">
+                        Original
+                    </span>
+                    <span class="absolute top-3.5 right-3.5 z-25 px-2.5 py-1 rounded-lg font-mono text-[10px] uppercase tracking-wider bg-sky-500/25 backdrop-blur-md border border-sky-400/30 text-sky-200 pointer-events-none">
+                        Isolated
+                    </span>
+                    <div id="compare-divider" class="compare-divider" style="left: 50%;"></div>
+                    <div id="compare-handle" class="compare-handle" style="left: 50%;">
+                        <i class="fa-solid fa-arrows-left-right text-xs"></i>
+                    </div>
+                </div>
+
+                <!-- Compact Floating Progress Pill (Shown during Processing) -->
+                <div id="progress-pill" class="hidden absolute bottom-5 left-1/2 -translate-x-1/2 z-30 spatial-pill rounded-2xl px-4 py-2.5 w-[calc(100%-2rem)] max-w-sm">
+                    <div class="flex items-center justify-between gap-3 mb-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping shrink-0"></span>
+                            <span id="progress-status" class="text-xs font-medium text-zinc-200 truncate">Scanning subject...</span>
+                        </div>
+                        <span id="progress-pct" class="font-mono text-xs font-semibold text-sky-300 shrink-0">0%</span>
+                    </div>
+                    <div class="w-full h-1 rounded-full bg-white/10 overflow-hidden">
+                        <div id="progress-fill" class="h-full rounded-full shimmer-bar transition-all duration-200" style="width: 6%;"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. FLOATING VISIONOS-STYLE STUDIO DOCK (Shown after Reveal completes) -->
+        <div id="studio-dock" class="hidden mt-5 w-full max-w-4xl spatial-dock rounded-2xl p-3 sm:p-3.5 animate-dock">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-3.5">
+
+                <!-- Left: Background Studio Swatches -->
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-500 mr-1 hidden sm:inline">Backdrop</span>
+
+                    <!-- Transparent -->
+                    <button type="button" data-bg-type="transparent" title="Transparent PNG"
+                        class="swatch active w-7 h-7 rounded-full checkerboard border border-white/25 cursor-pointer"></button>
+
+                    <!-- Pure White -->
+                    <button type="button" data-bg-type="solid" data-bg-val="#ffffff" title="Pure White"
+                        class="swatch w-7 h-7 rounded-full bg-white border border-white/25 cursor-pointer"></button>
+
+                    <!-- Pitch Black -->
+                    <button type="button" data-bg-type="solid" data-bg-val="#040407" title="Pitch Black"
+                        class="swatch w-7 h-7 rounded-full bg-[#040407] border border-white/25 cursor-pointer"></button>
+
+                    <!-- 3 Curated Futuristic Gradients -->
+                    <button type="button" data-bg-type="gradient"
+                        data-bg-val="linear-gradient(135deg, #0ea5e9 0%, #6366f1 50%, #a855f7 100%)"
+                        data-grad-stops="#0ea5e9,#6366f1,#a855f7" title="Cyber Aurora"
+                        class="swatch w-7 h-7 rounded-full border border-white/25 cursor-pointer"
+                        style="background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 50%, #a855f7 100%);"></button>
+
+                    <button type="button" data-bg-type="gradient"
+                        data-bg-val="linear-gradient(135deg, #f59e0b 0%, #ec4899 50%, #7c3aed 100%)"
+                        data-grad-stops="#f59e0b,#ec4899,#7c3aed" title="Solar Flare"
+                        class="swatch w-7 h-7 rounded-full border border-white/25 cursor-pointer"
+                        style="background: linear-gradient(135deg, #f59e0b 0%, #ec4899 50%, #7c3aed 100%);"></button>
+
+                    <button type="button" data-bg-type="gradient"
+                        data-bg-val="linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%)"
+                        data-grad-stops="#0f172a,#1e1b4b,#312e81" title="Obsidian Nebula"
+                        class="swatch w-7 h-7 rounded-full border border-white/25 cursor-pointer"
+                        style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);"></button>
+
+                    <!-- Custom Color Picker -->
+                    <label title="Custom Color" class="swatch relative w-7 h-7 rounded-full bg-gradient-to-tr from-sky-400 via-violet-400 to-amber-300 border border-white/30 flex items-center justify-center cursor-pointer overflow-hidden">
+                        <i class="fa-solid fa-eye-dropper text-[10px] text-white drop-shadow pointer-events-none"></i>
+                        <input id="custom-color-input" type="color" value="#38bdf8" class="opacity-0 absolute inset-0 w-full h-full cursor-pointer">
+                    </label>
+                </div>
+
+                <!-- Right: Studio Controls -->
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                    <!-- Compare Slider Toggle -->
+                    <button id="btn-compare" type="button"
+                        class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-zinc-200 transition-all flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-sliders text-sky-400"></i>
+                        <span>Compare</span>
+                    </button>
+
+                    <!-- Replay Reveal -->
+                    <button id="btn-replay" type="button" title="Replay Nano Scanning Reveal"
+                        class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-zinc-200 transition-all flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-sparkles text-amber-300"></i>
+                        <span>Replay Reveal</span>
+                    </button>
+
+                    <!-- Download HD PNG -->
+                    <button id="btn-download" type="button"
+                        class="px-4 py-2 rounded-xl text-xs font-display font-bold bg-gradient-to-r from-sky-500 via-violet-500 to-indigo-500 hover:brightness-110 text-white shadow-lg shadow-violet-950/60 transition-all flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Download HD PNG</span>
+                    </button>
+
+                    <!-- New Image -->
+                    <button id="btn-reset" type="button" title="Upload New Image"
+                        class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-zinc-400 hover:text-white transition-all flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>New</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Minimal Footer (No WhatsApp links) -->
+    <footer class="relative z-10 py-5 text-center border-t border-white/[0.05]">
+        <p class="text-xs text-zinc-500 tracking-wide">
+            Crafted by <span class="text-zinc-300 font-medium">Zeeshan Haider</span> · &copy; 2026 ZHH Tools
+        </p>
+    </footer>
+
+    <!-- Application Script -->
+    <script type="module">
+        // =====================================================================
+        // 1. DYNAMIC FAST AI ENGINE LOADER (@imgly/background-removal)
+        // =====================================================================
+        let removeBackgroundFn = null;
+
+        async function loadAiEngine() {
+            if (removeBackgroundFn) return removeBackgroundFn;
+            const urls = [
+                'https://esm.sh/@imgly/background-removal@1.5.5',
+                'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm'
+            ];
+            let lastErr = null;
+            for (const url of urls) {
+                try {
+                    const mod = await import(url);
+                    if (mod && typeof mod.removeBackground === 'function') {
+                        removeBackgroundFn = mod.removeBackground;
+                        return removeBackgroundFn;
+                    }
+                } catch (err) {
+                    lastErr = err;
+                }
+            }
+            throw lastErr || new Error('Failed to load Neural Engine.');
+        }
+
+        // =====================================================================
+        // 2. STATE & DOM REFERENCES
+        // =====================================================================
+        const state = {
+            phase: 'idle', // 'idle' | 'processing' | 'revealing' | 'done'
+            origUrl: null,
+            cutoutUrl: null,
+            compareActive: false,
+            comparePos: 50,
+            isDraggingCompare: false,
+            bgType: 'transparent',
+            bgVal: '',
+            gradStops: []
+        };
+
+        const dom = {
+            dropZone: document.getElementById('drop-zone'),
+            fileInput: document.getElementById('file-input'),
+            stageViewport: document.getElementById('stage-viewport'),
+            layerOriginal: document.getElementById('layer-original'),
+            layerCutout: document.getElementById('layer-cutout'),
+            imgOriginal: document.getElementById('img-original'),
+            imgCutout: document.getElementById('img-cutout'),
+            fxCanvas: document.getElementById('fx-canvas'),
+            progressPill: document.getElementById('progress-pill'),
+            progressStatus: document.getElementById('progress-status'),
+            progressPct: document.getElementById('progress-pct'),
+            progressFill: document.getElementById('progress-fill'),
+            studioDock: document.getElementById('studio-dock'),
+            compareUi: document.getElementById('compare-ui'),
+            compareDivider: document.getElementById('compare-divider'),
+            compareHandle: document.getElementById('compare-handle'),
+            btnCompare: document.getElementById('btn-compare'),
+            btnReplay: document.getElementById('btn-replay'),
+            btnDownload: document.getElementById('btn-download'),
+            btnReset: document.getElementById('btn-reset'),
+            swatches: document.querySelectorAll('.swatch[data-bg-type]'),
+            customColorInput: document.getElementById('custom-color-input'),
+            engineLabel: document.getElementById('engine-label'),
+            engineDot: document.getElementById('engine-dot'),
+            toastContainer: document.getElementById('toast-container')
+        };
+
+        // =====================================================================
+        // 3. GLASSMORPHIC TOAST NOTIFICATIONS
+        // =====================================================================
+        function showToast(message, type = 'info') {
+            const accents = {
+                info: 'border-sky-400/30 text-sky-100',
+                success: 'border-emerald-400/30 text-emerald-100',
+                error: 'border-rose-400/35 text-rose-100'
+            };
+            const icons = {
+                info: 'fa-sparkles text-sky-400',
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-triangle-exclamation text-rose-400'
+            };
+
+            const el = document.createElement('div');
+            el.className = `toast-in pointer-events-auto spatial-pill rounded-xl px-3.5 py-2.5 flex items-center gap-2.5 text-xs font-medium border ${accents[type] || accents.info}`;
+            el.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm shrink-0"></i><span>${message}</span>`;
+            dom.toastContainer.appendChild(el);
+
+            setTimeout(() => {
+                el.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-8px)';
+                setTimeout(() => el.remove(), 260);
+            }, 3400);
+        }
+
+        function setEngineBadge(text, colorClass = 'bg-emerald-400 shadow-[0_0_8px_#34d399]') {
+            dom.engineLabel.textContent = text;
+            dom.engineDot.className = `w-1.5 h-1.5 rounded-full ${colorClass}`;
+        }
+
+        // =====================================================================
+        // 4. NANO BANANA 3-STYLE 60FPS PARTICLE & LASER SCAN ENGINE
+        // =====================================================================
+        const fx = {
+            ctx: dom.fxCanvas.getContext('2d'),
+            width: 0,
+            height: 0,
+            dpr: Math.min(window.devicePixelRatio || 1, 2),
+            rafId: null,
+            mode: 'idle', // 'idle' | 'scan' | 'reveal' | 'fadeout'
+            particles: [],
+            scanY: 0,
+            scanDir: 1,
+            revealStart: 0,
+            revealDuration: 1400, // 1.4s cinematic ease-out wipe
+            onRevealComplete: null,
+            colors: ['#38bdf8', '#a855f7', '#fbbf24', '#ffffff']
+        };
+
+        function resizeFxCanvas() {
+            const rect = dom.stageViewport.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+            fx.width = rect.width;
+            fx.height = rect.height;
+            dom.fxCanvas.width = Math.floor(rect.width * fx.dpr);
+            dom.fxCanvas.height = Math.floor(rect.height * fx.dpr);
+            fx.ctx.setTransform(fx.dpr, 0, 0, fx.dpr, 0, 0);
+        }
+
+        window.addEventListener('resize', resizeFxCanvas);
+
+        function spawnParticle(x, y, burst = false) {
+            const color = fx.colors[Math.floor(Math.random() * fx.colors.length)];
+            fx.particles.push({
+                x,
+                y,
+                vx: (Math.random() - 0.5) * (burst ? 3.2 : 1.1),
+                vy: burst ? (Math.random() * -2.6 - 0.4) : (Math.random() - 0.5) * 1.2,
+                size: burst ? (Math.random() * 2.6 + 1.2) : (Math.random() * 2.2 + 0.8),
+                alpha: burst ? (Math.random() * 0.5 + 0.5) : (Math.random() * 0.55 + 0.25),
+                decay: burst ? (Math.random() * 0.02 + 0.015) : (Math.random() * 0.008 + 0.004),
+                color,
+                twinkle: Math.random() * Math.PI * 2
+            });
+        }
+
+        function drawLaserBeam(y, intensity = 1, downward = true) {
+            const ctx = fx.ctx;
+            const trailHeight = 76;
+
+            // Soft holographic trailing glow
+            const grad = downward
+                ? ctx.createLinearGradient(0, y - trailHeight, 0, y + 10)
+                : ctx.createLinearGradient(0, y + trailHeight, 0, y - 10);
+
+            grad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+            grad.addColorStop(0.55, `rgba(168, 85, 247, ${0.18 * intensity})`);
+            grad.addColorStop(0.88, `rgba(56, 189, 248, ${0.38 * intensity})`);
+            grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+            ctx.fillStyle = grad;
+            if (downward) {
+                ctx.fillRect(0, y - trailHeight, fx.width, trailHeight + 10);
+            } else {
+                ctx.fillRect(0, y - 10, fx.width, trailHeight + 10);
+            }
+
+            // Core luminous laser line
+            const lineGrad = ctx.createLinearGradient(0, y, fx.width, y);
+            lineGrad.addColorStop(0, 'rgba(56, 189, 248, 0.15)');
+            lineGrad.addColorStop(0.2, `rgba(56, 189, 248, ${0.95 * intensity})`);
+            lineGrad.addColorStop(0.5, `rgba(255, 255, 255, ${1 * intensity})`);
+            lineGrad.addColorStop(0.8, `rgba(168, 85, 247, ${0.95 * intensity})`);
+            lineGrad.addColorStop(1, 'rgba(251, 191, 36, 0.2)');
+
+            ctx.save();
+            ctx.shadowColor = '#38bdf8';
+            ctx.shadowBlur = 16 * intensity;
+            ctx.fillStyle = lineGrad;
+            ctx.fillRect(0, y - 1.25, fx.width, 2.5);
+            ctx.restore();
+        }
+
+        function updateAndDrawParticles(time) {
+            const ctx = fx.ctx;
+            for (let i = fx.particles.length - 1; i >= 0; i--) {
+                const p = fx.particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    fx.particles.splice(i, 1);
+                    continue;
+                }
+
+                const flicker = 0.7 + 0.3 * Math.sin(time * 0.012 + p.twinkle);
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha * flicker);
+                ctx.fillStyle = p.color;
+                ctx.shadowColor = p.color;
+                ctx.shadowBlur = 8;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function renderFxLoop(now) {
+            fx.ctx.clearRect(0, 0, fx.width, fx.height);
+
+            if (fx.mode === 'scan') {
+                // Continuous sweeping laser beam
+                const speed = Math.max(2.2, fx.height / 135);
+                fx.scanY += speed * fx.scanDir;
+                if (fx.scanY >= fx.height - 4) {
+                    fx.scanY = fx.height - 4;
+                    fx.scanDir = -1;
+                } else if (fx.scanY <= 4) {
+                    fx.scanY = 4;
+                    fx.scanDir = 1;
+                }
+
+                // Ambient swirling particles
+                if (fx.particles.length < 75 && Math.random() < 0.65) {
+                    spawnParticle(Math.random() * fx.width, Math.random() * fx.height, false);
+                }
+
+                // Micro-sparks bursting along the laser beam
+                for (let k = 0; k < 2; k++) {
+                    spawnParticle(Math.random() * fx.width, fx.scanY + (Math.random() - 0.5) * 6, true);
+                }
+
+                drawLaserBeam(fx.scanY, 0.95, fx.scanDir === 1);
+                updateAndDrawParticles(now);
+
+            } else if (fx.mode === 'reveal') {
+                const elapsed = now - fx.revealStart;
+                const rawT = Math.min(1, elapsed / fx.revealDuration);
+                // Cubic ease-out curve for cinematic sweep
+                const eased = 1 - Math.pow(1 - rawT, 3);
+                const percent = eased * 100;
+                const beamY = eased * fx.height;
+
+                // Sync cutout layer clip-path with the exact laser Y-position
+                dom.layerCutout.style.clipPath = `inset(0 0 ${100 - percent}% 0)`;
+
+                // Energetic particle burst along the moving reveal scanline
+                for (let k = 0; k < 5; k++) {
+                    spawnParticle(Math.random() * fx.width, beamY + (Math.random() - 0.5) * 8, true);
+                }
+
+                drawLaserBeam(beamY, 1.15 * (1 - rawT * 0.25), true);
+                updateAndDrawParticles(now);
+
+                if (rawT >= 1) {
+                    dom.layerCutout.style.clipPath = 'inset(0 0 0% 0)';
+                    fx.mode = 'fadeout';
+                    if (typeof fx.onRevealComplete === 'function') {
+                        const cb = fx.onRevealComplete;
+                        fx.onRevealComplete = null;
+                        cb();
+                    }
+                }
+
+            } else if (fx.mode === 'fadeout') {
+                updateAndDrawParticles(now);
+                if (fx.particles.length === 0) {
+                    stopFx();
+                    return;
+                }
+            }
+
+            if (fx.mode !== 'idle') {
+                fx.rafId = requestAnimationFrame(renderFxLoop);
+            }
+        }
+
+        function startScanFx() {
+            resizeFxCanvas();
+            fx.particles = [];
+            fx.scanY = 8;
+            fx.scanDir = 1;
+            fx.mode = 'scan';
+            if (!fx.rafId) {
+                fx.rafId = requestAnimationFrame(renderFxLoop);
+            }
+        }
+
+        function startRevealFx(onComplete) {
+            resizeFxCanvas();
+            fx.mode = 'reveal';
+            fx.revealStart = performance.now();
+            fx.onRevealComplete = onComplete;
+            dom.layerCutout.classList.remove('hidden');
+            dom.layerCutout.style.clipPath = 'inset(0 0 100% 0)';
+            if (!fx.rafId) {
+                fx.rafId = requestAnimationFrame(renderFxLoop);
+            }
+        }
+
+        function stopFx() {
+            fx.mode = 'idle';
+            if (fx.rafId) {
+                cancelAnimationFrame(fx.rafId);
+                fx.rafId = null;
+            }
+            fx.particles = [];
+            fx.ctx.clearRect(0, 0, fx.width, fx.height);
+        }
+
+        // =====================================================================
+        // 5. FAST IMAGE PRE-SCALING (Max 1600px for Rapid HD Inference)
+        // =====================================================================
+        function resizeImageIfNeeded(file, maxDim = 1600) {
+            return new Promise((resolve) => {
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => {
+                    const { naturalWidth: w, naturalHeight: h } = img;
+                    if (w <= maxDim && h <= maxDim) {
+                        URL.revokeObjectURL(url);
+                        resolve(file);
+                        return;
+                    }
+                    const scale = maxDim / Math.max(w, h);
+                    const nw = Math.round(w * scale);
+                    const nh = Math.round(h * scale);
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = nw;
+                    canvas.height = nh;
+                    const ctx = canvas.getContext('2d');
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.imageSmoothingQuality = 'high';
+                    ctx.drawImage(img, 0, 0, nw, nh);
+
+                    URL.revokeObjectURL(url);
+                    canvas.toBlob((blob) => {
+                        resolve(blob || file);
+                    }, 'image/png');
+                };
+                img.onerror = () => {
+                    URL.revokeObjectURL(url);
+                    resolve(file);
+                };
+                img.src = url;
+            });
+        }
+
+        // =====================================================================
+        // 6. CORE PROCESSING PIPELINE
+        // =====================================================================
+        function updateProgressUI(pct, label) {
+            const clamped = Math.max(4, Math.min(100, Math.round(pct)));
+            dom.progressPct.textContent = `${clamped}%`;
+            dom.progressFill.style.width = `${clamped}%`;
+            if (label) dom.progressStatus.textContent = label;
+        }
+
+        async function processFile(file) {
+            if (state.phase === 'processing' || state.phase === 'revealing') return;
+            if (!file || !file.type.startsWith('image/')) {
+                showToast('Please provide a valid image (PNG, JPG, WEBP).', 'error');
+                return;
+            }
+
+            revokeUrls();
+            state.phase = 'processing';
+            state.compareActive = false;
+            dom.compareUi.classList.add('hidden');
+            dom.studioDock.classList.add('hidden');
+
+            // Show stage with original image dimmed & pulsing
+            state.origUrl = URL.createObjectURL(file);
+            dom.imgOriginal.src = state.origUrl;
+            dom.imgOriginal.classList.add('processing-pulse');
+            dom.layerCutout.classList.add('hidden');
+            dom.dropZone.classList.add('hidden');
+            dom.stageViewport.classList.remove('hidden');
+            dom.progressPill.classList.remove('hidden');
+
+            updateProgressUI(8, 'Initializing Neural Engine...');
+            setEngineBadge('Neural Engine · Scanning', 'bg-sky-400 shadow-[0_0_8px_#38bdf8] animate-pulse');
+            startScanFx();
+
+            try {
+                // Step 1: Load fast ESM library & pre-scale oversized images in parallel
+                const [removeBg, preparedBlob] = await Promise.all([
+                    loadAiEngine(),
+                    resizeImageIfNeeded(file, 1600)
+                ]);
+
+                const progressHandler = (key, current, total) => {
+                    const ratio = total > 0 ? current / total : 0;
+                    if (key.includes('fetch') || key.includes('model')) {
+                        updateProgressUI(10 + ratio * 65, 'Loading isnet_quint8 model...');
+                    } else if (key.includes('compute') || key.includes('inference')) {
+                        updateProgressUI(75 + ratio * 23, 'Extracting foreground...');
+                    } else {
+                        updateProgressUI(15 + ratio * 80, 'Scanning subject...');
+                    }
+                };
+
+                // Step 2: Run fast quantized model with WebGPU -> CPU graceful fallback
+                let resultBlob;
+                const preferGpu = Boolean(navigator.gpu);
+
+                try {
+                    resultBlob = await removeBg(preparedBlob, {
+                        model: 'isnet_quint8',
+                        device: preferGpu ? 'gpu' : 'cpu',
+                        progress: progressHandler
+                    });
+                } catch (gpuErr) {
+                    if (preferGpu) {
+                        console.warn('WebGPU fallback to CPU:', gpuErr);
+                        updateProgressUI(78, 'Switching to CPU acceleration...');
+                        resultBlob = await removeBg(preparedBlob, {
+                            model: 'isnet_quint8',
+                            device: 'cpu',
+                            progress: progressHandler
+                        });
+                    } else {
+                        throw gpuErr;
+                    }
+                }
+
+                // Step 3: Prepare cutout & trigger Cinematic Nano Wipe Reveal
+                state.cutoutUrl = URL.createObjectURL(resultBlob);
+                await new Promise((res, rej) => {
+                    dom.imgCutout.onload = res;
+                    dom.imgCutout.onerror = rej;
+                    dom.imgCutout.src = state.cutoutUrl;
+                });
+
+                updateProgressUI(100, 'Revealing cutout...');
+                dom.imgOriginal.classList.remove('processing-pulse');
+                dom.progressPill.classList.add('hidden');
+
+                state.phase = 'revealing';
+                setEngineBadge('Neural Engine · Ready', 'bg-emerald-400 shadow-[0_0_8px_#34d399]');
+
+                startRevealFx(() => {
+                    state.phase = 'done';
+                    dom.studioDock.classList.remove('hidden');
+                    showToast('Background isolated in HD', 'success');
+                });
+
+            } catch (err) {
+                console.error(err);
+                stopFx();
+                showToast(err?.message || 'Background removal failed. Please try again.', 'error');
+                resetApp();
+            }
+        }
+
+        // =====================================================================
+        // 7. STUDIO DOCK: COMPARE SLIDER, BACKGROUNDS, REPLAY, DOWNLOAD, RESET
+        // =====================================================================
+        function setComparePosition(pct) {
+            const clamped = Math.max(0, Math.min(100, pct));
+            state.comparePos = clamped;
+            // Left side = Original, Right side = Cutout
+            dom.layerCutout.style.clipPath = `inset(0 0 0 ${clamped}%)`;
+            dom.compareDivider.style.left = `${clamped}%`;
+            dom.compareHandle.style.left = `${clamped}%`;
+        }
+
+        function updateCompareFromX(clientX) {
+            const rect = dom.stageViewport.getBoundingClientRect();
+            if (rect.width <= 0) return;
+            setComparePosition(((clientX - rect.left) / rect.width) * 100);
+        }
+
+        dom.stageViewport.addEventListener('mousedown', (e) => {
+            if (!state.compareActive) return;
+            state.isDraggingCompare = true;
+            updateCompareFromX(e.clientX);
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!state.isDraggingCompare) return;
+            updateCompareFromX(e.clientX);
+        });
+
+        window.addEventListener('mouseup', () => {
+            state.isDraggingCompare = false;
+        });
+
+        dom.stageViewport.addEventListener('touchstart', (e) => {
+            if (!state.compareActive || !e.touches[0]) return;
+            state.isDraggingCompare = true;
+            updateCompareFromX(e.touches[0].clientX);
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+            if (!state.isDraggingCompare || !e.touches[0]) return;
+            updateCompareFromX(e.touches[0].clientX);
+        }, { passive: true });
+
+        window.addEventListener('touchend', () => {
+            state.isDraggingCompare = false;
+        });
+
+        // Toggle Compare Mode
+        dom.btnCompare.addEventListener('click', () => {
+            if (state.phase !== 'done') return;
+            state.compareActive = !state.compareActive;
+            if (state.compareActive) {
+                dom.compareUi.classList.remove('hidden');
+                dom.btnCompare.classList.add('border-sky-400/50', 'bg-sky-500/15', 'text-sky-200');
+                setComparePosition(50);
+            } else {
+                dom.compareUi.classList.add('hidden');
+                dom.btnCompare.classList.remove('border-sky-400/50', 'bg-sky-500/15', 'text-sky-200');
+                dom.layerCutout.style.clipPath = 'inset(0 0 0% 0)';
+            }
+        });
+
+        // Replay Nano Scanning Wipe Reveal
+        dom.btnReplay.addEventListener('click', () => {
+            if (state.phase !== 'done') return;
+            state.compareActive = false;
+            dom.compareUi.classList.add('hidden');
+            dom.btnCompare.classList.remove('border-sky-400/50', 'bg-sky-500/15', 'text-sky-200');
+
+            state.phase = 'revealing';
+            startRevealFx(() => {
+                state.phase = 'done';
+            });
+        });
+
+        // Background Studio Swatches
+        function applyBackdrop(type, val = '', stops = []) {
+            state.bgType = type;
+            state.bgVal = val;
+            state.gradStops = stops;
+
+            if (type === 'transparent') {
+                dom.layerCutout.style.background = '';
+                dom.layerCutout.classList.add('checkerboard');
+            } else {
+                dom.layerCutout.classList.remove('checkerboard');
+                dom.layerCutout.style.background = val;
+            }
+        }
+
+        function clearActiveSwatches() {
+            dom.swatches.forEach((s) => s.classList.remove('active'));
+            dom.customColorInput.parentElement.classList.remove('active');
+        }
+
+        dom.swatches.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                clearActiveSwatches();
+                btn.classList.add('active');
+                const stops = btn.dataset.gradStops ? btn.dataset.gradStops.split(',') : [];
+                applyBackdrop(btn.dataset.bgType, btn.dataset.bgVal || '', stops);
+            });
+        });
+
+        dom.customColorInput.addEventListener('input', (e) => {
+            clearActiveSwatches();
+            dom.customColorInput.parentElement.classList.add('active');
+            applyBackdrop('solid', e.target.value);
+        });
+
+        // Full-Resolution Canvas Export
+        dom.btnDownload.addEventListener('click', () => {
+            if (!state.cutoutUrl) return;
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = img.naturalWidth;
+                canvas.height = img.naturalHeight;
+                const ctx = canvas.getContext('2d');
+
+                if (state.bgType === 'solid') {
+                    ctx.fillStyle = state.bgVal;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                } else if (state.bgType === 'gradient' && state.gradStops.length >= 2) {
+                    const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                    state.gradStops.forEach((c, i) => grad.addColorStop(i / (state.gradStops.length - 1), c));
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                }
+
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                canvas.toBlob((blob) => {
+                    if (!blob) return;
+                    const dlUrl = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = dlUrl;
+                    a.download = `ZHH_Isolated_${Date.now()}.png`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(dlUrl), 1500);
+                    showToast('HD PNG downloaded', 'success');
+                }, 'image/png');
+            };
+            img.src = state.cutoutUrl;
+        });
+
+        // Reset & Cleanup
+        function revokeUrls() {
+            if (state.origUrl) {
+                URL.revokeObjectURL(state.origUrl);
+                state.origUrl = null;
+            }
+            if (state.cutoutUrl) {
+                URL.revokeObjectURL(state.cutoutUrl);
+                state.cutoutUrl = null;
+            }
+        }
+
+        function resetApp() {
+            stopFx();
+            revokeUrls();
+            state.phase = 'idle';
+            state.compareActive = false;
+
+            dom.fileInput.value = '';
+            dom.imgOriginal.src = '';
+            dom.imgCutout.src = '';
+            dom.imgOriginal.classList.remove('processing-pulse');
+            dom.compareUi.classList.add('hidden');
+            dom.btnCompare.classList.remove('border-sky-400/50', 'bg-sky-500/15', 'text-sky-200');
+            dom.studioDock.classList.add('hidden');
+            dom.progressPill.classList.add('hidden');
+            dom.stageViewport.classList.add('hidden');
+            dom.dropZone.classList.remove('hidden');
+
+            clearActiveSwatches();
+            dom.swatches[0].classList.add('active');
+            applyBackdrop('transparent');
+            setEngineBadge('Neural Engine · Ready', 'bg-emerald-400 shadow-[0_0_8px_#34d399]');
+        }
+
+        dom.btnReset.addEventListener('click', resetApp);
+
+        // =====================================================================
+        // 8. INPUT HANDLERS (Click, Drag & Drop, Ctrl+V Paste)
+        // =====================================================================
+        dom.dropZone.addEventListener('click', () => dom.fileInput.click());
+
+        dom.fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                processFile(e.target.files[0]);
+            }
+        });
+
+        dom.dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dom.dropZone.classList.add('drag-active');
+        });
+
+        dom.dropZone.addEventListener('dragleave', () => {
+            dom.dropZone.classList.remove('drag-active');
+        });
+
+        dom.dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dom.dropZone.classList.remove('drag-active');
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                processFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        window.addEventListener('paste', (e) => {
+            if (state.phase === 'processing' || state.phase === 'revealing') return;
+            const items = e.clipboardData?.items;
+            if (!items) return;
+            for (const item of items) {
+                if (item.type.startsWith('image/')) {
+                    const pasted = item.getAsFile();
+                    if (pasted) {
+                        showToast('Image pasted from clipboard', 'info');
+                        processFile(pasted);
+                        break;
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
