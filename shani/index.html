@@ -269,11 +269,11 @@
 
   <script type="module">
     import { TOOLS } from "/script.js";
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, collection, getDocs, updateDoc, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const app = initializeApp({
+    const app = getApps().length ? getApp() : initializeApp({
       apiKey: "AIzaSyBuXTYm0DmtD8JfWZcqHzbD-V4Mxv5wgWA",
       authDomain: "zhhtools.firebaseapp.com",
       projectId: "zhhtools",
@@ -317,11 +317,25 @@
     // Firebase Auth
     document.getElementById("loginForm").onsubmit = async e => {
       e.preventDefault();
-      document.getElementById("loginErr").textContent = "";
+      const errEl = document.getElementById("loginErr");
+      const btn = e.target.querySelector("button[type='submit']");
+      errEl.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
       try {
         await signInWithEmailAndPassword(auth, document.getElementById("adminEmail").value.trim(), document.getElementById("adminPass").value);
       } catch (err) {
-        document.getElementById("loginErr").textContent = "Invalid email or password.";
+        const code = err?.code || "";
+        if (code === "auth/unauthorized-domain") {
+          errEl.textContent = "Domain not authorized in Firebase Auth settings (" + location.hostname + ").";
+        } else if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+          errEl.textContent = "Invalid email or password.";
+        } else {
+          errEl.textContent = "Login failed: " + (code || err?.message || "Unknown error");
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign In to /shani";
       }
     };
     document.getElementById("logoutBtn").onclick = () => signOut(auth);
@@ -344,12 +358,16 @@
     }
 
     async function loadAdminData() {
-      const snap = await getDoc(doc(db, "site", "config"));
-      if (snap.exists()) cfg = { ...cfg, ...snap.data() };
+      try {
+        const snap = await getDoc(doc(db, "site", "config"));
+        if (snap.exists()) cfg = { ...cfg, ...snap.data() };
+      } catch (e) {
+        toast("Firestore config read warning: " + (e.code || e.message));
+      }
       populateForms();
       renderToolsManager();
-      await loadAnalytics();
-      await loadInbox();
+      try { await loadAnalytics(); } catch (e) { document.getElementById("analyticsList").textContent = "No analytics yet."; }
+      try { await loadInbox(); } catch (e) { document.getElementById("inboxList").textContent = "No inbox messages yet."; }
     }
 
     function populateForms() {

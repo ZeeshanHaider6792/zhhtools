@@ -1636,6 +1636,8 @@ function checkCustomPopup() {
 }
 
 // --- 8. AUTO CACHE-CLEAR RELOAD (Preserves localStorage Favorites/Recent) ---
+if (document.getElementById("toolsGrid")) {
+
 document.getElementById("updateReloadBtn").onclick = async () => {
   playThemeTone("click");
   localStorage.setItem("zhh_cache_ver", String(liveConfig.cacheVersion || "1"));
@@ -1759,3 +1761,5 @@ startMotionBackground();
     triggerWelcomeSound();
   }
 })();
+
+}
