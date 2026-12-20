@@ -347,11 +347,93 @@ html[data-theme="titanium"] .tool-card:active {
   box-shadow: 0 2px 0 var(--extrude);
 }
 
-/* Theme Mashup Blends */
-html[data-mash="skywhite"] .tool-card { border-radius: 30px; }
-html[data-mash="espresso"] .tool-card { border-radius: 32px; box-shadow: inset 0 2px 4px rgba(255,255,255,0.22), 0 18px 34px -8px rgba(0,0,0,0.45); }
-html[data-mash="crimson"] .tool-card { border-radius: 16px; }
-html[data-mash="titanium"] .tool-card { border-radius: 12px; border-width: 2px; }
+/* REAL VISIBLE THEME MASHUP BLENDS (Combines Primary Base + Secondary Accent, Geometry & 3D Material!) */
+html[data-mash="liquid"] {
+  --accent: #38BDF8;
+  --accent-2: #A78BFA;
+  --border-hi: rgba(125, 211, 252, 0.82);
+  --dock-pill: linear-gradient(135deg, #38BDF8, #8B5CF6);
+  --dock-pill-text: #FFFFFF;
+}
+html[data-mash="liquid"] .tool-card {
+  backdrop-filter: blur(26px) saturate(210%);
+  -webkit-backdrop-filter: blur(26px) saturate(210%);
+  border-radius: 28px;
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.45), inset 0 -5px 16px rgba(56,189,248,0.22), 0 20px 42px -12px rgba(56,189,248,0.28);
+}
+html[data-mash="skywhite"] {
+  --accent: #0EA5E9;
+  --accent-2: #38BDF8;
+  --border-hi: #38BDF8;
+  --dock-pill: linear-gradient(135deg, #38BDF8, #0284C7);
+  --dock-pill-text: #FFFFFF;
+  --title-grad: linear-gradient(125deg, #FFFFFF 0%, #BAE6FD 50%, #0EA5E9 100%);
+}
+html[data-mash="skywhite"] .tool-card {
+  border-radius: 30px;
+  box-shadow: inset 0 2px 3px rgba(255,255,255,0.42), 0 18px 38px -10px rgba(14,165,233,0.34);
+}
+html[data-mash="espresso"] {
+  --accent: #D8B4A6;
+  --accent-2: #A27264;
+  --border-hi: #D8B4A6;
+  --dock-pill: linear-gradient(135deg, #D8B4A6, #A27264);
+  --dock-pill-text: #1B1514;
+  --title-grad: linear-gradient(125deg, #FFF5F0 0%, #D8B4A6 60%, #A27264 100%);
+}
+html[data-mash="espresso"] .tool-card {
+  border-radius: 32px;
+  box-shadow: inset 0 3px 5px rgba(255,238,230,0.25), inset 0 -6px 14px rgba(0,0,0,0.42), 0 20px 38px -10px rgba(162,114,100,0.34);
+}
+html[data-mash="crimson"] {
+  --accent: #E8899D;
+  --accent-2: #B03F5B;
+  --border-hi: #F4A5B5;
+  --dock-pill: linear-gradient(135deg, #B03F5B, #E8899D);
+  --dock-pill-text: #FFFFFF;
+  --title-grad: linear-gradient(125deg, #FFF0F3 0%, #F4A5B5 55%, #C9516E 100%);
+}
+html[data-mash="crimson"] .tool-card {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255,210,222,0.34), 0 20px 42px -10px rgba(176,63,91,0.42);
+}
+html[data-mash="titanium"] {
+  --border-hi: #38BDF8;
+  --extrude: rgba(4, 6, 12, 0.88);
+  --extrude-hi: #0284C7;
+}
+html[data-mash="titanium"] .tool-card {
+  border-radius: 12px;
+  border-width: 2px;
+  box-shadow: 0 7px 0 var(--extrude), 0 16px 30px rgba(0,0,0,0.48);
+}
+html[data-mash="titanium"] .tool-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 0 var(--extrude-hi), 0 22px 42px rgba(56,189,248,0.28);
+}
+html[data-mash="titanium"] .tool-card:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--extrude);
+}
+
+/* Mobile 3-column & 4-column compact card scaling when set from /shani */
+@media (max-width: 720px) {
+  html[data-mobile-cols="3"] .tool-card { min-height: 138px; padding: 12px 6px 10px; }
+  html[data-mobile-cols="3"] .tool-icon-box { width: 52px; height: 52px; margin-bottom: 7px; padding: 6px; }
+  html[data-mobile-cols="3"] .tool-name { font-size: 0.78rem; }
+  html[data-mobile-cols="3"] .tool-cat { font-size: 0.65rem; }
+  html[data-mobile-cols="3"] .fav-btn { width: 26px; height: 26px; top: 6px; right: 6px; }
+  html[data-mobile-cols="3"] .fav-btn svg { width: 13px; height: 13px; }
+
+  html[data-mobile-cols="4"] .tools-grid { gap: 8px; }
+  html[data-mobile-cols="4"] .tool-card { min-height: 112px; padding: 10px 4px 8px; border-radius: 18px; }
+  html[data-mobile-cols="4"] .tool-icon-box { width: 44px; height: 44px; margin-bottom: 5px; padding: 5px; border-radius: 14px; }
+  html[data-mobile-cols="4"] .tool-name { font-size: 0.68rem; line-height: 1.18; }
+  html[data-mobile-cols="4"] .tool-cat { display: none; }
+  html[data-mobile-cols="4"] .fav-btn { width: 22px; height: 22px; top: 5px; right: 5px; }
+  html[data-mobile-cols="4"] .fav-btn svg { width: 11px; height: 11px; }
+}
 
 /* ==========================================================================
    BASE RESET & CANVAS

@@ -890,7 +890,23 @@
       a.href = URL.createObjectURL(blob);
       a.click();
     };
-    document.getElementById("saveAllBtn").onclick = () => saveConfig("All changes saved live!");
+    function syncThemeFormToCfg() {
+      cfg.mashTheme = document.getElementById("cfgMash").value;
+      cfg.desktopCols = Number(document.getElementById("cfgDesktopCols").value || 6);
+      cfg.mobileCols = Number(document.getElementById("cfgMobileCols").value || 2);
+      cfg.animatedBg = document.getElementById("cfgAnimBg").checked;
+      cfg.sfxEnabled = document.getElementById("cfgSfx").checked;
+      cfg.welcomeSoundEnabled = document.getElementById("cfgWelcomeSfx").checked;
+      cfg.welcomeSoundUrl = document.getElementById("cfgWelcomeUrl").value.trim() || "/welcome.mp3";
+      cfg.sfxClickUrl = document.getElementById("cfgSfxClickUrl").value.trim();
+      cfg.sfxOpenUrl = document.getElementById("cfgSfxOpenUrl").value.trim();
+      cfg.sfxToggleUrl = document.getElementById("cfgSfxToggleUrl").value.trim();
+    }
+    ["cfgMash", "cfgDesktopCols", "cfgMobileCols", "cfgAnimBg", "cfgSfx", "cfgWelcomeSfx"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("change", () => { syncThemeFormToCfg(); playThemeSFX("click", cfg.theme); });
+    });
+    document.getElementById("saveAllBtn").onclick = () => { syncThemeFormToCfg(); saveConfig("All changes saved live!"); };
   </script>
 </body>
 </html>

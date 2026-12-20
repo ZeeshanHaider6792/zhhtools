@@ -1226,8 +1226,30 @@ export function playThemeSFX(kind = "click", themeOverride = null) {
       tone("sine", 620, 340, 0.11, 0.05, 0);
       return;
     }
+    if (kind === "dock") {
+      tone("sine", 420, 680, 0.095, 0.055, 0);
+      tone("triangle", 680, 920, 0.08, 0.03, 0.03);
+      return;
+    }
+    if (kind === "category") {
+      tone("triangle", 520, 780, 0.075, 0.05, 0);
+      return;
+    }
+    if (kind === "search_close") {
+      tone("sine", 780, 420, 0.09, 0.042, 0);
+      return;
+    }
+    if (kind === "modal_open") {
+      tone("sine", 440, 660, 0.14, 0.055, 0);
+      tone("sine", 660, 990, 0.16, 0.045, 0.05);
+      return;
+    }
+    if (kind === "modal_close") {
+      tone("sine", 620, 390, 0.1, 0.045, 0);
+      return;
+    }
     if (kind === "hover") {
-      tone("sine", 740, 820, 0.035, 0.014, 0);
+      tone("sine", 760, 860, 0.03, 0.012, 0);
       return;
     }
 
@@ -1558,6 +1580,7 @@ if (document.getElementById("toolsGrid")) {
   });
   clearSearchBtn.addEventListener("click", e => {
     e.stopPropagation();
+    playThemeSFX("search_close");
     searchInput.value = "";
     clearSearchBtn.classList.remove("visible");
     searchInput.focus();
@@ -1621,7 +1644,7 @@ if (document.getElementById("toolsGrid")) {
 
   floatingDock.querySelectorAll("button.dock-item").forEach(btn => {
     btn.addEventListener("click", () => {
-      playThemeSFX("click");
+      playThemeSFX("dock");
       floatingDock.querySelectorAll(".dock-item").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       moveDockPill(btn);
@@ -1663,7 +1686,7 @@ if (document.getElementById("toolsGrid")) {
     ).join("");
     catStrip.querySelectorAll(".cat-chip").forEach(btn => {
       btn.onclick = () => {
-        playThemeSFX("click");
+        playThemeSFX("category");
         activeCategory = btn.dataset.cat;
         renderCategories(tools);
         renderTools();
@@ -1762,6 +1785,16 @@ if (document.getElementById("toolsGrid")) {
         }, { once: true });
       }
 
+      // Subtle throttled tactile hover SFX on desktop
+      card.addEventListener("pointerenter", e => {
+        if (e.pointerType !== "mouse") return;
+        const nowT = performance.now();
+        if (nowT - (window.__zhhLastHover || 0) > 130) {
+          window.__zhhLastHover = nowT;
+          playThemeSFX("hover");
+        }
+      });
+
       // Interactive 3D Liquid Glass Tilt + Caustic Glare
       card.addEventListener("pointermove", e => {
         if (normalizeTheme(liveConfig.theme) !== "liquid" && liveConfig.mashTheme !== "liquid") return;
@@ -1819,8 +1852,14 @@ if (document.getElementById("toolsGrid")) {
     // Apply Dynamic Vertical Columns from /shani
     const dCols = Math.min(8, Math.max(3, Number(liveConfig.desktopCols) || 6));
     const mCols = Math.min(4, Math.max(2, Number(liveConfig.mobileCols) || 2));
+    root.dataset.desktopCols = String(dCols);
+    root.dataset.mobileCols = String(mCols);
     root.style.setProperty("--grid-cols-desktop", String(dCols));
     root.style.setProperty("--grid-cols-mobile", String(mCols));
+    if (toolsGrid) {
+      toolsGrid.style.setProperty("--grid-cols-desktop", String(dCols));
+      toolsGrid.style.setProperty("--grid-cols-mobile", String(mCols));
+    }
 
     applyColorMode(colorMode);
 
@@ -1871,6 +1910,7 @@ if (document.getElementById("toolsGrid")) {
       b2.style.display = p.url ? "inline-flex" : "none";
       document.getElementById("popupDontShowWrap").style.display = p.allowDontShow !== false ? "flex" : "none";
       document.getElementById("popupModal").classList.add("open");
+      playThemeSFX("modal_open");
     }
 
     // Announcement Modal
@@ -1892,6 +1932,7 @@ if (document.getElementById("toolsGrid")) {
       localStorage.setItem("zhh_hide_pop_" + liveConfig.popup.id, "1");
     }
     document.getElementById("popupModal").classList.remove("open");
+    playThemeSFX("modal_close");
   };
   document.getElementById("popupCloseX").onclick = closePopup;
   document.getElementById("popupBtn1").onclick = closePopup;
@@ -1899,6 +1940,7 @@ if (document.getElementById("toolsGrid")) {
   const closeAnn = () => {
     if (liveConfig.announcement?.id) sessionStorage.setItem("zhh_seen_ann_" + liveConfig.announcement.id, "1");
     document.getElementById("announceModal").classList.remove("open");
+    playThemeSFX("modal_close");
   };
   document.getElementById("announceCloseX").onclick = closeAnn;
   document.getElementById("announceContinueBtn").onclick = () => {
