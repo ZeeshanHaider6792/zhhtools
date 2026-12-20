@@ -2,73 +2,223 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#060811">
-  <title>ZHH Tools — Control Panel</title>
+  <meta name="theme-color" content="#040714">
+  <title>ZHH Tools — Liquid Glass Control Panel</title>
   <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#060811;--panel:#0e1326;--card:#131932;--border:rgba(124,58,237,.32);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8;--danger:#ef4444;--ok:#10b981}
-    *{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-    body{background:var(--bg);color:var(--text);min-height:100vh}
+    :root {
+      --bg: #0D0B14;
+      --glass: linear-gradient(145deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.04) 55%, rgba(56,189,248,0.09) 100%);
+      --glass-strong: linear-gradient(145deg, rgba(16,24,52,0.82), rgba(7,12,28,0.92));
+      --border: rgba(255,255,255,0.22);
+      --accent: #B8AFCC;
+      --accent2: #6B5F84;
+      --accent3: #D28B96;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --ok: #10b981;
+      --danger: #ef4444;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+    #adminBg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+    /* 3D Liquid Glass Surface */
+    .glass-box {
+      background: var(--glass);
+      backdrop-filter: blur(26px) saturate(200%);
+      -webkit-backdrop-filter: blur(26px) saturate(200%);
+      border: 1.5px solid var(--border);
+      box-shadow:
+        inset 0 2px 3px rgba(255,255,255,0.38),
+        inset 0 -3px 10px rgba(56,189,248,0.16),
+        0 20px 46px rgba(2,6,23,0.62);
+    }
+
     /* Login Screen */
-    .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-    .login-box{width:min(100%,400px);background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:28px 22px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
-    .badge-sec{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#6ee7b7;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.35);padding:4px 10px;border-radius:999px;margin-bottom:12px}
-    h1{font-size:22px;font-weight:800;margin-bottom:6px}
-    p.sub{color:var(--muted);font-size:13px;margin-bottom:18px}
-    label{display:block;font-size:12.5px;color:#cbd5e1;margin-bottom:5px;font-weight:600}
-    input,select,textarea{width:100%;background:#080c1a;border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:11px;padding:10px 12px;font-size:13.5px;margin-bottom:12px;outline:none;font-family:inherit}
-    input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-    input[type="checkbox"]{width:auto;margin:0}
-    input[type="color"]{height:42px;padding:4px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:11px;padding:10px 16px;font-weight:700;font-size:13px;cursor:pointer}
-    .btn.sec{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15)}
-    .btn.danger{background:rgba(239,68,68,.18);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
-    .btn.full{width:100%}
-    .err{color:#fca5a5;font-size:12.5px;min-height:18px;margin-bottom:8px}
+    .login-wrap { position: relative; z-index: 2; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .login-box { width: min(100%, 420px); border-radius: 28px; padding: 32px 24px; animation: popIn 0.55s var(--spring) both; }
+    .badge-sec {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #6ee7b7; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.4);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981; animation: pulse 1.8s infinite; }
+    h1 { font-size: 24px; font-weight: 900; margin-bottom: 6px; background: linear-gradient(90deg, #fff, #7dd3fc, #d8b4fe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    p.sub { color: var(--muted); font-size: 13.5px; margin-bottom: 18px; line-height: 1.5; }
+    label { display: block; font-size: 12.5px; color: #cbd5e1; margin-bottom: 6px; font-weight: 700; }
+    input, select, textarea {
+      width: 100%; background: rgba(5, 10, 26, 0.72); border: 1px solid rgba(255,255,255,0.18);
+      color: #fff; border-radius: 13px; padding: 11px 13px; font-size: 13.5px; margin-bottom: 13px; outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.18); }
+    input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+    input[type="color"] { height: 44px; padding: 4px; cursor: pointer; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      color: #fff; border: none; border-radius: 13px; padding: 11px 17px;
+      font-weight: 800; font-size: 13px; cursor: pointer; text-decoration: none;
+      box-shadow: 0 10px 26px rgba(56,189,248,0.28);
+      transition: transform 0.22s var(--spring), box-shadow 0.22s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(56,189,248,0.42); }
+    .btn:active { transform: scale(0.97); }
+    .btn.sec { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.2); box-shadow: none; }
+    .btn.danger { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); box-shadow: none; }
+    .btn.sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
+    .btn.full { width: 100%; }
+    .err { color: #fca5a5; font-size: 12.5px; min-height: 18px; margin-bottom: 10px; font-weight: 600; }
 
     /* Admin App Layout */
-    .admin-app{display:none;min-height:100vh}
-    .admin-app.open{display:flex}
-    .sidebar{width:240px;background:var(--panel);border-right:1px solid var(--border);padding:18px 12px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;flex-shrink:0}
-    .nav-btn{display:flex;align-items:center;justify-content:space-between;width:100%;background:transparent;border:1px solid transparent;color:var(--muted);padding:10px 12px;border-radius:11px;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left}
-    .nav-btn:hover,.nav-btn.active{background:rgba(6,182,212,.14);color:#fff;border-color:rgba(6,182,212,.35)}
-    .pill-cnt{font-size:11px;padding:1px 7px;border-radius:999px;background:var(--danger);color:#fff}
-    .main{flex:1;padding:18px 20px 60px;min-width:0}
-    .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08)}
-    .menu-toggle{display:none;background:var(--card);border:1px solid var(--border);color:#fff;padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:16px}
-    .card h2{font-size:16.5px;font-weight:800;margin-bottom:12px}
-    .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-    .check-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:13.5px;cursor:pointer}
-    .section{display:none}
-    .section.active{display:block}
-    .toast{position:fixed;bottom:18px;right:18px;background:#0f172a;border:1px solid var(--accent);color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:700;display:none;z-index:99}
-    .toast.show{display:block}
-    .tool-row{display:grid;grid-template-columns:1.5fr 1fr 1fr auto auto;gap:8px;align-items:center;padding:10px;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px}
-    .tool-row input,.tool-row select{margin:0;padding:7px 9px;font-size:12px}
-    .inbox-item{background:#0b1022;border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:14px;margin-bottom:10px}
-    .inbox-item.unread{border-color:var(--accent)}
-    .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
-    .stat-box{background:#0b1022;border:1px solid var(--border);border-radius:14px;padding:14px}
-    .stat-box b{font-size:24px;color:var(--accent);display:block}
-    .stat-box span{font-size:12px;color:var(--muted)}
-    @media(max-width:820px){
-      .menu-toggle{display:inline-flex}
-      .sidebar{position:fixed;left:-260px;top:0;bottom:0;z-index:80;transition:left .25s ease;box-shadow:10px 0 30px rgba(0,0,0,.7)}
-      .sidebar.open{left:0}
-      .tool-row{grid-template-columns:1fr 1fr;gap:8px}
+    .admin-app { position: relative; z-index: 2; display: none; min-height: 100vh; }
+    .admin-app.open { display: flex; }
+    .sidebar {
+      width: 262px; padding: 20px 14px; display: flex; flex-direction: column; gap: 6px;
+      position: sticky; top: 0; height: 100vh; flex-shrink: 0;
+      border-right: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(12,18,40,0.82), rgba(5,9,22,0.92));
+      backdrop-filter: blur(28px);
+    }
+    .brand-admin {
+      padding: 8px 12px 16px;
+      font-weight: 900; font-size: 18px;
+      background: linear-gradient(90deg, #fff, #7dd3fc, #d8b4fe);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-btn {
+      display: flex; align-items: center; justify-content: space-between; width: 100%;
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 11px 13px; border-radius: 14px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; text-align: left; transition: all 0.22s var(--spring);
+    }
+    .nav-btn:hover { color: #fff; background: rgba(255,255,255,0.07); transform: translateX(3px); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(168,85,247,0.28), rgba(56,189,248,0.26));
+      color: #fff; border-color: rgba(125,211,252,0.48);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.35), 0 8px 20px rgba(0,0,0,0.28);
+    }
+    .pill-cnt { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--danger); color: #fff; }
+    .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(2,6,20,0.62); backdrop-filter: blur(6px); z-index: 75; }
+    .drawer-backdrop.open { display: block; }
+
+    .main { flex: 1; padding: 20px 22px 72px; min-width: 0; max-width: 1120px; margin: 0 auto; width: 100%; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 20px; padding: 14px 16px; border-radius: 20px;
+    }
+    .menu-toggle {
+      display: none; background: rgba(255,255,255,0.1); border: 1px solid var(--border);
+      color: #fff; padding: 9px 14px; border-radius: 12px; font-weight: 800; cursor: pointer;
+    }
+
+    .card { border-radius: 24px; padding: 22px; margin-bottom: 18px; animation: fadeUp 0.4s var(--spring) both; }
+    .card h2 { font-size: 17.5px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .check-row {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 13px;
+      font-size: 13.5px; font-weight: 600; cursor: pointer;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+      padding: 11px 14px; border-radius: 14px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Visual Theme Picker Cards */
+    .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .theme-opt {
+      position: relative; border-radius: 18px; padding: 14px; cursor: pointer;
+      border: 2px solid rgba(255,255,255,0.16); background: rgba(8,14,32,0.7);
+      transition: all 0.25s var(--spring); text-align: left; color: #fff;
+    }
+    .theme-opt:hover { transform: translateY(-4px); border-color: rgba(125,211,252,0.65); }
+    .theme-opt.active {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56,189,248,0.28), 0 14px 32px rgba(56,189,248,0.28);
+    }
+    .theme-swatch {
+      height: 54px; border-radius: 12px; margin-bottom: 10px;
+      border: 1px solid rgba(255,255,255,0.25); position: relative; overflow: hidden;
+    }
+    .theme-opt b { display: block; font-size: 13.5px; margin-bottom: 2px; }
+    .theme-opt span { font-size: 11px; color: var(--muted); }
+
+    /* Visual Layout & Icon Shape Pickers */
+    .pill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .choice-card {
+      padding: 12px; border-radius: 15px; border: 1.5px solid rgba(255,255,255,0.16);
+      background: rgba(8,14,32,0.62); color: #e2e8f0; cursor: pointer; text-align: center;
+      font-size: 12.5px; font-weight: 700; transition: all 0.22s var(--spring);
+    }
+    .choice-card:hover { transform: translateY(-2px); border-color: rgba(125,211,252,0.6); }
+    .choice-card.active {
+      background: linear-gradient(135deg, rgba(168,85,247,0.32), rgba(56,189,248,0.32));
+      border-color: #38bdf8; color: #fff;
+      box-shadow: 0 8px 22px rgba(56,189,248,0.25);
+    }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat-box { border-radius: 20px; padding: 18px; }
+    .stat-box b { font-size: 28px; color: var(--accent); display: block; font-weight: 900; }
+    .stat-box span { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    .bar-row { margin-bottom: 10px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+    .bar-track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent2), var(--accent)); }
+
+    .tool-row {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr auto auto; gap: 8px; align-items: center;
+      padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13px;
+    }
+    .tool-row input, .tool-row select { margin: 0; padding: 7px 9px; font-size: 12px; }
+    .inbox-item {
+      background: rgba(8,14,32,0.7); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px; padding: 15px; margin-bottom: 10px;
+    }
+    .inbox-item.unread { border-color: var(--accent); box-shadow: 0 0 20px rgba(56,189,248,0.16); }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 120;
+      background: rgba(8, 16, 36, 0.94); backdrop-filter: blur(18px);
+      border: 1.5px solid var(--accent); color: #fff;
+      padding: 12px 18px; border-radius: 14px; font-size: 13px; font-weight: 800;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.6);
+      transform: translateY(20px); opacity: 0; pointer-events: none; transition: all 0.28s var(--spring);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @keyframes popIn { from { opacity: 0; transform: scale(0.92) translateY(18px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.5; } }
+
+    @media (max-width: 840px) {
+      .menu-toggle { display: inline-flex; }
+      .sidebar { position: fixed; left: -280px; top: 0; bottom: 0; z-index: 85; transition: left 0.28s var(--spring); }
+      .sidebar.open { left: 0; }
+      .main { padding: 14px 12px 72px; }
+      .tool-row { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
 <body>
-  <!-- Secure Firebase Login (ZERO credentials stored in code!) -->
+  <canvas id="adminBg" aria-hidden="true"></canvas>
+  <div class="drawer-backdrop" id="drawerBg"></div>
+
+  <!-- Secure Firebase Login -->
   <div class="login-wrap" id="loginWrap">
-    <form class="login-box" id="loginForm">
-      <div class="badge-sec">● Firebase Secured</div>
-      <h1>ZHH Tools — Control Panel</h1>
-      <p class="sub">Sign in with your Firebase Admin email and password.</p>
+    <form class="login-box glass-box" id="loginForm">
+      <div class="badge-sec"><span class="pulse"></span>Firebase Secured</div>
+      <h1>ZHH Tools Studio</h1>
+      <p class="sub">Sign in with your Firebase Admin email &amp; password to control themes, layouts, tools, popups, and inbox live.</p>
       <label>Admin Email</label>
       <input type="email" id="adminEmail" required placeholder="admin@example.com" autocomplete="username">
       <label>Password</label>
@@ -78,93 +228,182 @@
     </form>
   </div>
 
-  <!-- A-to-Z Live Admin Dashboard -->
+  <!-- Luxury 3D Liquid Glass Admin Dashboard -->
   <div class="admin-app" id="adminApp">
     <aside class="sidebar" id="sidebar">
-      <div style="padding:6px 10px 14px;font-weight:800;font-size:17px;">ZHH Tools Admin</div>
+      <div class="brand-admin">ZHH Tools Studio</div>
       <button class="nav-btn active" data-sec="dash">Dashboard &amp; Analytics</button>
-      <button class="nav-btn" data-sec="themes">Themes, Mixer &amp; SFX</button>
+      <button class="nav-btn" data-sec="themes">Themes, Layouts &amp; SFX</button>
       <button class="nav-btn" data-sec="tools">Tools &amp; Multi-Badges</button>
-      <button class="nav-btn" data-sec="popup">Custom Popup</button>
-      <button class="nav-btn" data-sec="announce">Announcement</button>
+      <button class="nav-btn" data-sec="popup">Custom Popup Studio</button>
+      <button class="nav-btn" data-sec="announce">Announcement Studio</button>
       <button class="nav-btn" data-sec="maint">Maintenance Mode</button>
       <button class="nav-btn" data-sec="inbox">Inbox <span class="pill-cnt" id="unreadBadge" style="display:none">0</span></button>
       <button class="nav-btn" data-sec="settings">Site Settings &amp; Backup</button>
       <div style="margin-top:auto;padding-top:14px;display:grid;gap:8px;">
-        <a href="/" target="_blank" class="btn sec" style="text-decoration:none;">Open Live Site ↗</a>
+        <a href="/" target="_blank" class="btn sec">Open Live Site ↗</a>
         <button class="btn danger" id="logoutBtn">Logout</button>
       </div>
     </aside>
 
     <main class="main">
-      <div class="topbar">
+      <div class="topbar glass-box">
         <div style="display:flex;align-items:center;gap:10px;">
           <button class="menu-toggle" id="menuToggle">☰ Menu</button>
-          <span class="badge-sec" style="margin:0;">● Live Firebase Sync</span>
+          <span class="badge-sec" style="margin:0;"><span class="pulse"></span>Live Firebase Sync</span>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn" id="pushCacheBtn">Push Cache-Clear Update</button>
-          <button class="btn sec" id="saveAllBtn">Save All Changes</button>
+          <button class="btn sm" id="pushCacheBtn">Push Cache-Clear Update</button>
+          <button class="btn sm sec" id="saveAllBtn">Save All Live</button>
         </div>
       </div>
 
       <!-- 1. Dashboard & Live Analytics -->
       <section class="section active" id="sec-dash">
         <div class="stat-grid">
-          <div class="stat-box"><b id="stTools">0</b><span>Total Active Tools</span></div>
-          <div class="stat-box"><b id="stClicks">0</b><span>Total Recorded Clicks</span></div>
-          <div class="stat-box"><b id="stInbox">0</b><span>Inbox Messages</span></div>
-          <div class="stat-box"><b id="stCache">1</b><span>Cache Version</span></div>
+          <div class="stat-box glass-box"><b id="stTools">0</b><span>Active Tools</span></div>
+          <div class="stat-box glass-box"><b id="stClicks">0</b><span>Total Clicks</span></div>
+          <div class="stat-box glass-box"><b id="stInbox">0</b><span>Inbox Messages</span></div>
+          <div class="stat-box glass-box"><b id="stTheme" style="font-size:18px;text-transform:uppercase">LIQUID</b><span>Live Theme</span></div>
         </div>
-        <div class="card">
+        <div class="card glass-box">
           <h2>Top Most-Used Tools (Live Analytics)</h2>
           <div id="analyticsList" style="font-size:13.5px;color:var(--muted);">Loading analytics...</div>
         </div>
       </section>
 
-      <!-- 2. Themes, Mashup Mixer & SFX -->
+      <!-- 2. Themes, Card Layouts, Icon Shapes & SFX Studio -->
       <section class="section" id="sec-themes">
-        <div class="card">
-          <h2>Admin-Only Full-Site Theme Engine</h2>
+        <div class="card glass-box">
+          <h2>1. Full-Site Architectural Theme (6 Distinct Designs)</h2>
+          <div class="theme-grid" id="themePicker">
+            <button type="button" class="theme-opt" data-val="liquid">
+              <div class="theme-swatch" style="background:linear-gradient(125deg,#090714 0%,#1E1838 35%,#38BDF8 72%,#A78BFA 100%)"></div>
+              <b>Real 3D Liquid Glass</b>
+              <span>Dark + Light • Optical 3D refraction</span>
+            </button>
+            <button type="button" class="theme-opt" data-val="skywhite">
+              <div class="theme-swatch" style="background:linear-gradient(125deg,#FFFFFF 0%,#E0F2FE 42%,#38BDF8 78%,#0284C7 100%)"></div>
+              <b>Sky Blue &amp; White Air 3D</b>
+              <span>Pure Sky &amp; White • No Dark Toggle</span>
+            </button>
+            <button type="button" class="theme-opt" data-val="espresso">
+              <div class="theme-swatch" style="background:linear-gradient(125deg,#1B1514 0%,#60433D 40%,#C1A094 74%,#F3E8E2 100%)"></div>
+              <b>Espresso Rose Bronze 3D</b>
+              <span>Dark + Light • Soft tactile clay 3D</span>
+            </button>
+            <button type="button" class="theme-opt" data-val="crimson">
+              <div class="theme-swatch" style="background:linear-gradient(125deg,#15070C 0%,#481829 42%,#B03F5B 76%,#F4A5B5 100%)"></div>
+              <b>Crimson Velvet Couture</b>
+              <span>Pure Dark Velvet • No Light Toggle</span>
+            </button>
+            <button type="button" class="theme-opt" data-val="titanium">
+              <div class="theme-swatch" style="background:linear-gradient(125deg,#0A0C12 0%,#1F2636 45%,#38BDF8 78%,#E9EEF5 100%)"></div>
+              <b>Titanium Monolith 3D</b>
+              <span>Dark + Light • Hard extruded 3D</span>
+            </button>
+          </div>
+
           <div class="row">
             <div>
-              <label>Primary Pure Theme (Users cannot change)</label>
-              <select id="cfgTheme">
-                <option value="obsidian">1. Obsidian Motion Glass (Default)</option>
-                <option value="liquid">2. Pure Liquid UI</option>
-                <option value="soft3d">3. Soft 3D HD (Sculpted Matte)</option>
-                <option value="cyber">4. Cyber Command Deck</option>
-                <option value="hard3d">5. Hard 3D Tactile</option>
-              </select>
-            </div>
-            <div>
-              <label>Theme Mashup Mixer (Optional 2nd Theme Blend)</label>
+              <label>Optional Theme Mashup Mixer (Blend 2nd Theme Geometry)</label>
               <select id="cfgMash">
-                <option value="none">None (Keep 100% Pure)</option>
-                <option value="obsidian">Mash with Obsidian Glass</option>
-                <option value="liquid">Mash with Pure Liquid UI</option>
-                <option value="soft3d">Mash with Soft 3D HD</option>
-                <option value="cyber">Mash with Cyber Deck</option>
-                <option value="hard3d">Mash with Hard 3D Tactile</option>
+                <option value="none">None (Keep 100% Pure Theme)</option>
+                <option value="liquid">Mash with Real 3D Liquid Glass</option>
+                <option value="skywhite">Mash with Sky Blue &amp; White Curves</option>
+                <option value="espresso">Mash with Espresso Clay Depth</option>
+                <option value="crimson">Mash with Crimson Couture Edges</option>
+                <option value="titanium">Mash with Titanium Extruded 3D</option>
               </select>
             </div>
           </div>
-          <label class="check-row"><input type="checkbox" id="cfgAnimBg"> Enable Animated HD Motion-Graphics Background (Off = Static Smooth Background)</label>
+
+          <label class="check-row">
+            <input type="checkbox" id="cfgAnimBg">
+            <span>Enable Live Theme-Adaptive Animated Background (Uncheck to pause background motion)</span>
+          </label>
         </div>
-        <div class="card">
-          <h2>Theme-Specific SFX &amp; Welcome Sound</h2>
-          <label class="check-row"><input type="checkbox" id="cfgSfx"> Enable UI Sound Effects (Click / Open / Close)</label>
+
+        <div class="card glass-box">
+          <h2>2. Tool Card Style &amp; Full Icon Shape (Works in Every Theme)</h2>
+          <label>Card Layout Style</label>
+          <div class="pill-grid" id="layoutPicker">
+            <button type="button" class="choice-card" data-val="vertical">Vertical Card (Classic)</button>
+            <button type="button" class="choice-card" data-val="horizontal">Horizontal Row</button>
+            <button type="button" class="choice-card" data-val="compact">Compact App Grid</button>
+            <button type="button" class="choice-card" data-val="bento">Bento Large Tiles</button>
+          </div>
+
+          <div class="row" style="margin-bottom:6px;">
+            <div>
+              <label>Vertical Cards Per Row (Desktop)</label>
+              <select id="cfgDesktopCols">
+                <option value="3">3 Cards / Row (Extra Large)</option>
+                <option value="4">4 Cards / Row (Large)</option>
+                <option value="5">5 Cards / Row (Balanced)</option>
+                <option value="6" selected>6 Cards / Row (Classic Default)</option>
+                <option value="7">7 Cards / Row (Dense)</option>
+                <option value="8">8 Cards / Row (Ultra Compact)</option>
+              </select>
+            </div>
+            <div>
+              <label>Vertical Cards Per Row (Mobile)</label>
+              <select id="cfgMobileCols">
+                <option value="2" selected>2 Cards / Row (Classic Default)</option>
+                <option value="3">3 Cards / Row (Compact Grid)</option>
+                <option value="4">4 Cards / Row (App Icons Grid)</option>
+              </select>
+            </div>
+          </div>
+
+          <label>Icon Frame Shape (100% Uncropped Full Icon Display)</label>
+          <div class="pill-grid" id="iconShapePicker">
+            <button type="button" class="choice-card" data-val="rounded">Rounded Square</button>
+            <button type="button" class="choice-card" data-val="square">Crisp Square</button>
+            <button type="button" class="choice-card" data-val="circle">Full Circle</button>
+            <button type="button" class="choice-card" data-val="squircle">Liquid Squircle</button>
+          </div>
+        </div>
+
+        <div class="card glass-box">
+          <h2>3. Theme SFX Studio (zhhtoolssfx.pages.dev + Synth Fallback)</h2>
+          <p class="sub">Paste any direct MP3/OGG/WAV URL from your <b>zhhtoolssfx.pages.dev</b> library below, or leave blank to use the built-in theme-matched Web Audio SFX.</p>
+          <label class="check-row"><input type="checkbox" id="cfgSfx"> Enable UI Sound Effects (Click / Open / Dark-Light Toggle)</label>
           <label class="check-row"><input type="checkbox" id="cfgWelcomeSfx"> Enable Welcome Sound on Site Open</label>
-          <label>Welcome Sound URL (Local `/welcome.mp3` or any `https://zhhtoolssfx.pages.dev/...` MP3)</label>
-          <input id="cfgWelcomeUrl" placeholder="/welcome.mp3">
-          <button class="btn" id="saveThemesBtn">Save Theme &amp; Audio Live</button>
+          <div class="row">
+            <div>
+              <label>Click / Dock SFX URL (optional)</label>
+              <input id="cfgSfxClickUrl" placeholder="https://zhhtoolssfx.pages.dev/...">
+            </div>
+            <div>
+              <label>Tool Open SFX URL (optional)</label>
+              <input id="cfgSfxOpenUrl" placeholder="https://zhhtoolssfx.pages.dev/...">
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Dark/Light Toggle SFX URL (optional)</label>
+              <input id="cfgSfxToggleUrl" placeholder="https://zhhtoolssfx.pages.dev/...">
+            </div>
+            <div>
+              <label>Welcome Sound URL (or <code>synth</code> / <code>/welcome.mp3</code>)</label>
+              <input id="cfgWelcomeUrl" placeholder="/welcome.mp3 or https://zhhtoolssfx.pages.dev/...">
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <button type="button" class="btn sm sec" id="testClickSfx">▶ Test Click SFX</button>
+            <button type="button" class="btn sm sec" id="testOpenSfx">▶ Test Open SFX</button>
+            <button type="button" class="btn sm sec" id="testToggleSfx">▶ Test Toggle SFX</button>
+            <button type="button" class="btn sm sec" id="testWelcomeSfx">▶ Test Welcome Chime</button>
+          </div>
+          <button class="btn" id="saveThemesBtn">Publish Theme, Layout &amp; SFX Live</button>
         </div>
       </section>
 
       <!-- 3. Tools & Multi-Badge Manager -->
       <section class="section" id="sec-tools">
-        <div class="card">
-          <h2>Add New Tool Live (Without Re-Uploading Site)</h2>
+        <div class="card glass-box">
+          <h2>Add New Tool Live (Instant)</h2>
           <div class="row">
             <div><label>Tool ID (e.g. my-tool)</label><input id="newTid" placeholder="my-tool"></div>
             <div><label>Tool Name</label><input id="newTname" placeholder="My New Tool"></div>
@@ -180,26 +419,26 @@
           <button class="btn" id="addCustomToolBtn">+ Add Tool Live</button>
         </div>
 
-        <div class="card">
-          <h2>Manage All Tools, Multi-Badges, Timers &amp; Pin-to-Top</h2>
-          <input id="toolSearch" placeholder="Search 120+ tools by name or ID...">
+        <div class="card glass-box">
+          <h2>Manage All 120+ Tools, Multi-Badges, Timers &amp; Pin-to-Top</h2>
+          <input id="toolSearch" placeholder="Search tools by name or ID...">
           <div id="toolsManagerList" style="max-height:540px;overflow-y:auto;"></div>
           <div style="margin-top:14px;"><button class="btn" id="saveToolsBtn">Save Tool Badges &amp; Visibility</button></div>
         </div>
       </section>
 
-      <!-- 4. Separate Custom Popup Studio -->
+      <!-- 4. Custom Popup Studio -->
       <section class="section" id="sec-popup">
-        <div class="card">
-          <h2>Custom Popup Studio (2 Buttons + URL + Resettable "Don't Show Again")</h2>
+        <div class="card glass-box">
+          <h2>Custom Popup Studio (Inherits Active Theme Automatically)</h2>
           <label class="check-row"><input type="checkbox" id="popEnabled"> Enable Custom Popup</label>
           <label>Popup Title</label><input id="popTitle" placeholder="New Tool Launched!">
-          <label>Popup Message</label><textarea id="popMsg" rows="3" placeholder="Try our brand new AuraMesh studio now!"></textarea>
-          <label>Target URL (for Button 2)</label><input id="popUrl" placeholder="/auramesh/ or https://...">
+          <label>Popup Message</label><textarea id="popMsg" rows="3" placeholder="Try our upgraded MockupForge & AuraMesh studios now!"></textarea>
+          <label>Target URL (for Button 2)</label><input id="popUrl" placeholder="/mockupforge/ or https://...">
           <div class="row">
             <div><label>Button 1 (Close/Cancel)</label><input id="popBtn1" value="Close"></div>
             <div><label>Button 2 (Open/View Tool)</label><input id="popBtn2" value="Open Tool"></div>
-            <div><label>Popup Accent Color</label><input type="color" id="popAccent" value="#06b6d4"></div>
+            <div><label>Accent Color</label><input type="color" id="popAccent" value="#38bdf8"></div>
           </div>
           <label class="check-row"><input type="checkbox" id="popDontShow" checked> Show "Don't show this again" checkbox</label>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -209,50 +448,51 @@
         </div>
       </section>
 
-      <!-- 5. Separate Announcement Studio -->
+      <!-- 5. Announcement Studio -->
       <section class="section" id="sec-announce">
-        <div class="card">
-          <h2>Announcement Studio (Separate Modal — Continue + Optional URL &amp; Close ×)</h2>
+        <div class="card glass-box">
+          <h2>Announcement Studio (Theme-Adaptive Modal)</h2>
           <label class="check-row"><input type="checkbox" id="annEnabled"> Enable Announcement</label>
           <label>Announcement Title</label><input id="annTitle" placeholder="Important Notice">
-          <label>Announcement Message</label><textarea id="annMsg" rows="3" placeholder="Join our official updates or read this important notice..."></textarea>
+          <label>Announcement Message</label><textarea id="annMsg" rows="3" placeholder="Read this update from Zeeshan Haider..."></textarea>
           <div class="row">
             <div><label>Continue Button Text</label><input id="annBtn" value="Continue"></div>
-            <div><label>Optional URL behind Continue (leave blank to just enter site)</label><input id="annUrl" placeholder="https://whatsapp.com/channel/..."></div>
-            <div><label>Announcement Accent Color</label><input type="color" id="annAccent" value="#7c3aed"></div>
+            <div><label>Optional URL behind Continue</label><input id="annUrl" placeholder="https://..."></div>
+            <div><label>Accent Color</label><input type="color" id="annAccent" value="#a855f7"></div>
           </div>
           <label class="check-row"><input type="checkbox" id="annCloseX"> Show optional Close (×) button</label>
           <button class="btn" id="saveAnnBtn">Publish Announcement Live</button>
         </div>
       </section>
 
-      <!-- 6. Maintenance / Updating Mode -->
+      <!-- 6. Maintenance Mode -->
       <section class="section" id="sec-maint">
-        <div class="card">
-          <h2>Maintenance / Updating Mode</h2>
+        <div class="card glass-box">
+          <h2>Cinematic Animated Maintenance / Updating Mode</h2>
+          <p class="sub">Displays live 3D orbiting rings, animated gradient text, equalizer wave, theme canvas background, and countdown timer.</p>
           <label class="check-row"><input type="checkbox" id="maintEnabled"> Activate Maintenance / Updating Mode</label>
           <label>Headline</label><input id="maintTitle" value="We'll Be Right Back">
-          <label>Message to Visitors</label><textarea id="maintMsg" rows="3">ZHH Tools is being updated with exciting new tools.</textarea>
+          <label>Message to Visitors</label><textarea id="maintMsg" rows="3">ZHH Tools is being upgraded with exciting new tools and features.</textarea>
           <label>Auto-Reopen Duration in Minutes (0 = stay closed until you turn it off)</label>
           <input type="number" id="maintMins" value="0" min="0">
           <button class="btn" id="saveMaintBtn">Save Maintenance Status</button>
         </div>
       </section>
 
-      <!-- 7. Persistent Inbox (Never Auto-Deletes!) -->
+      <!-- 7. Persistent Inbox -->
       <section class="section" id="sec-inbox">
-        <div class="card">
-          <h2>Persistent Inbox (Reports, Tool Requests &amp; "Tell Admin" Alerts)</h2>
-          <p class="sub" style="margin-bottom:14px;">Messages stay saved permanently even after reading until you manually delete them.</p>
+        <div class="card glass-box">
+          <h2>Persistent Inbox (Reports, Tool Requests &amp; 404 Alerts)</h2>
+          <p class="sub">Messages stay permanently saved even after reading until you manually delete them.</p>
           <div id="inboxList">Loading inbox...</div>
         </div>
       </section>
 
-      <!-- 8. Site Settings & Backup -->
+      <!-- 8. Settings & Backup -->
       <section class="section" id="sec-settings">
-        <div class="card">
+        <div class="card glass-box">
           <h2>Contact &amp; Owner Settings</h2>
-          <label>Contact Email (Displayed on About &amp; Support page)</label>
+          <label>Contact Email (Shown on About &amp; Support page)</label>
           <input id="cfgEmail" value="zeeshan.hackers.hub@gmail.com">
           <label>Owner Bio</label>
           <textarea id="cfgBio" rows="3">F.Sc Pre-Engineering student, website builder and UI/UX designer. ZHH Tools is a practical collection of 120+ free, fast digital tools built for everyone.</textarea>
@@ -268,10 +508,35 @@
   <div class="toast" id="toast">Saved!</div>
 
   <script type="module">
-    import { TOOLS } from "/script.js";
+    import { TOOLS, playThemeSFX } from "/script.js";
     import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, collection, getDocs, updateDoc, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // Smooth Liquid Orbs Animated Background for Admin Panel
+    (() => {
+      const c = document.getElementById("adminBg"), x = c.getContext("2d");
+      const orbs = Array.from({ length: 6 }, (_, i) => ({
+        x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+        vx: (Math.random() - 0.5) * 0.55, vy: (Math.random() - 0.5) * 0.55,
+        r: 120 + (i % 3) * 70, col: i % 3 === 0 ? "56,189,248" : i % 3 === 1 ? "168,85,247" : "244,114,182"
+      }));
+      const resize = () => { c.width = innerWidth; c.height = innerHeight; };
+      resize(); addEventListener("resize", resize);
+      const loop = () => {
+        x.clearRect(0, 0, c.width, c.height);
+        orbs.forEach(o => {
+          o.x += o.vx; o.y += o.vy;
+          if (o.x < -o.r) o.x = c.width + o.r; if (o.x > c.width + o.r) o.x = -o.r;
+          if (o.y < -o.r) o.y = c.height + o.r; if (o.y > c.height + o.r) o.y = -o.r;
+          const g = x.createRadialGradient(o.x, o.y, 10, o.x, o.y, o.r);
+          g.addColorStop(0, `rgba(${o.col},0.22)`); g.addColorStop(1, `rgba(${o.col},0)`);
+          x.fillStyle = g; x.beginPath(); x.arc(o.x, o.y, o.r, 0, Math.PI * 2); x.fill();
+        });
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    })();
 
     const app = getApps().length ? getApp() : initializeApp({
       apiKey: "AIzaSyBuXTYm0DmtD8JfWZcqHzbD-V4Mxv5wgWA",
@@ -285,13 +550,14 @@
     const db = getFirestore(app);
 
     let cfg = {
-      theme: "obsidian", mashTheme: "none", animatedBg: true, sfxEnabled: true,
-      welcomeSoundEnabled: true, welcomeSoundUrl: "/welcome.mp3", cacheVersion: "1",
-      contactEmail: "zeeshan.hackers.hub@gmail.com", ownerBio: "",
+      theme: "liquid", mashTheme: "none", cardLayout: "vertical", iconShape: "rounded", desktopCols: 6, mobileCols: 2,
+      animatedBg: true, sfxEnabled: true, welcomeSoundEnabled: true, welcomeSoundUrl: "/welcome.mp3",
+      sfxClickUrl: "", sfxOpenUrl: "", sfxToggleUrl: "",
+      cacheVersion: "2", contactEmail: "zeeshan.hackers.hub@gmail.com", ownerBio: "",
       maintenance: { enabled: false, title: "We'll Be Right Back", message: "ZHH Tools is updating.", endTime: 0 },
       badges: {}, hiddenTools: [], customTools: [],
-      popup: { enabled: false, id: "p1", title: "", message: "", url: "", btn1: "Close", btn2: "Open Tool", allowDontShow: true, accent: "#06b6d4" },
-      announcement: { enabled: false, id: "a1", title: "", message: "", continueText: "Continue", continueUrl: "", showCloseX: false, accent: "#7c3aed" }
+      popup: { enabled: false, id: "p1", title: "", message: "", url: "", btn1: "Close", btn2: "Open Tool", allowDontShow: true, accent: "#38bdf8" },
+      announcement: { enabled: false, id: "a1", title: "", message: "", continueText: "Continue", continueUrl: "", showCloseX: false, accent: "#a855f7" }
     };
 
     function toast(msg) {
@@ -303,16 +569,56 @@
 
     // Navigation & Mobile Drawer
     const sidebar = document.getElementById("sidebar");
-    document.getElementById("menuToggle").onclick = () => sidebar.classList.toggle("open");
+    const drawerBg = document.getElementById("drawerBg");
+    const closeDrawer = () => { sidebar.classList.remove("open"); drawerBg.classList.remove("open"); };
+    document.getElementById("menuToggle").onclick = () => {
+      playThemeSFX("click", cfg.theme);
+      sidebar.classList.toggle("open");
+      drawerBg.classList.toggle("open");
+    };
+    drawerBg.onclick = closeDrawer;
+
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.onclick = () => {
+        playThemeSFX("click", cfg.theme);
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
         document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
         btn.classList.add("active");
         document.getElementById("sec-" + btn.dataset.sec).classList.add("active");
-        sidebar.classList.remove("open");
+        closeDrawer();
       };
     });
+
+    // Visual Pickers
+    function syncVisualPickers() {
+      document.querySelectorAll("#themePicker .theme-opt").forEach(el => el.classList.toggle("active", el.dataset.val === cfg.theme));
+      document.querySelectorAll("#layoutPicker .choice-card").forEach(el => el.classList.toggle("active", el.dataset.val === (cfg.cardLayout || "vertical")));
+      document.querySelectorAll("#iconShapePicker .choice-card").forEach(el => el.classList.toggle("active", el.dataset.val === (cfg.iconShape || "rounded")));
+      const LEGACY_MAP = { amethyst: "liquid", sapphire: "skywhite", obsidian: "titanium", emerald: "skywhite", solaris: "espresso", soft3d: "skywhite", cyber: "crimson", hard3d: "titanium" };
+      if (LEGACY_MAP[cfg.theme]) cfg.theme = LEGACY_MAP[cfg.theme];
+      document.getElementById("stTheme").textContent = (cfg.theme || "liquid").toUpperCase();
+    }
+    document.querySelectorAll("#themePicker .theme-opt").forEach(el => {
+      el.onclick = () => { cfg.theme = el.dataset.val; syncVisualPickers(); playThemeSFX("open", cfg.theme); };
+    });
+    document.querySelectorAll("#layoutPicker .choice-card").forEach(el => {
+      el.onclick = () => { cfg.cardLayout = el.dataset.val; syncVisualPickers(); playThemeSFX("click", cfg.theme); };
+    });
+    document.querySelectorAll("#iconShapePicker .choice-card").forEach(el => {
+      el.onclick = () => { cfg.iconShape = el.dataset.val; syncVisualPickers(); playThemeSFX("click", cfg.theme); };
+    });
+
+    function previewSfx(urlInputId, kind) {
+      const u = (document.getElementById(urlInputId)?.value || "").trim();
+      if (u && u !== "synth") {
+        try { const a = new Audio(u); a.volume = 0.5; a.play().catch(() => playThemeSFX(kind, cfg.theme)); return; } catch {}
+      }
+      playThemeSFX(kind, cfg.theme);
+    }
+    document.getElementById("testClickSfx").onclick = () => previewSfx("cfgSfxClickUrl", "click");
+    document.getElementById("testOpenSfx").onclick = () => previewSfx("cfgSfxOpenUrl", "open");
+    document.getElementById("testToggleSfx").onclick = () => previewSfx("cfgSfxToggleUrl", "toggle");
+    document.getElementById("testWelcomeSfx").onclick = () => previewSfx("cfgWelcomeUrl", "welcome");
 
     // Firebase Auth
     document.getElementById("loginForm").onsubmit = async e => {
@@ -320,22 +626,16 @@
       const errEl = document.getElementById("loginErr");
       const btn = e.target.querySelector("button[type='submit']");
       errEl.textContent = "";
-      btn.disabled = true;
-      btn.textContent = "Signing in...";
+      btn.disabled = true; btn.textContent = "Signing in...";
       try {
         await signInWithEmailAndPassword(auth, document.getElementById("adminEmail").value.trim(), document.getElementById("adminPass").value);
       } catch (err) {
         const code = err?.code || "";
-        if (code === "auth/unauthorized-domain") {
-          errEl.textContent = "Domain not authorized in Firebase Auth settings (" + location.hostname + ").";
-        } else if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-          errEl.textContent = "Invalid email or password.";
-        } else {
-          errEl.textContent = "Login failed: " + (code || err?.message || "Unknown error");
-        }
+        if (code === "auth/unauthorized-domain") errEl.textContent = "Domain not authorized in Firebase Auth (" + location.hostname + ").";
+        else if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") errEl.textContent = "Invalid email or password.";
+        else errEl.textContent = "Login failed: " + (code || err?.message || "Unknown error");
       } finally {
-        btn.disabled = false;
-        btn.textContent = "Sign In to /shani";
+        btn.disabled = false; btn.textContent = "Sign In to /shani";
       }
     };
     document.getElementById("logoutBtn").onclick = () => signOut(auth);
@@ -353,7 +653,8 @@
 
     async function saveConfig(msg = "Saved live to Firebase!") {
       await setDoc(doc(db, "site", "config"), cfg, { merge: true });
-      document.getElementById("stCache").textContent = cfg.cacheVersion;
+      syncVisualPickers();
+      playThemeSFX("open", cfg.theme);
       toast(msg);
     }
 
@@ -361,23 +662,25 @@
       try {
         const snap = await getDoc(doc(db, "site", "config"));
         if (snap.exists()) cfg = { ...cfg, ...snap.data() };
-      } catch (e) {
-        toast("Firestore config read warning: " + (e.code || e.message));
-      }
+      } catch (e) { toast("Firestore config warning: " + (e.code || e.message)); }
       populateForms();
       renderToolsManager();
-      try { await loadAnalytics(); } catch (e) { document.getElementById("analyticsList").textContent = "No analytics yet."; }
-      try { await loadInbox(); } catch (e) { document.getElementById("inboxList").textContent = "No inbox messages yet."; }
+      try { await loadAnalytics(); } catch (e) { document.getElementById("analyticsList").textContent = "No analytics recorded yet."; }
+      try { await loadInbox(); } catch (e) { document.getElementById("inboxList").textContent = "Inbox is empty."; }
     }
 
     function populateForms() {
-      document.getElementById("cfgTheme").value = cfg.theme || "obsidian";
+      syncVisualPickers();
       document.getElementById("cfgMash").value = cfg.mashTheme || "none";
+      document.getElementById("cfgDesktopCols").value = String(cfg.desktopCols || 6);
+      document.getElementById("cfgMobileCols").value = String(cfg.mobileCols || 2);
       document.getElementById("cfgAnimBg").checked = cfg.animatedBg !== false;
       document.getElementById("cfgSfx").checked = cfg.sfxEnabled !== false;
       document.getElementById("cfgWelcomeSfx").checked = cfg.welcomeSoundEnabled !== false;
       document.getElementById("cfgWelcomeUrl").value = cfg.welcomeSoundUrl || "/welcome.mp3";
-      document.getElementById("stCache").textContent = cfg.cacheVersion || "1";
+      document.getElementById("cfgSfxClickUrl").value = cfg.sfxClickUrl || "";
+      document.getElementById("cfgSfxOpenUrl").value = cfg.sfxOpenUrl || "";
+      document.getElementById("cfgSfxToggleUrl").value = cfg.sfxToggleUrl || "";
 
       const p = cfg.popup || {};
       document.getElementById("popEnabled").checked = Boolean(p.enabled);
@@ -386,7 +689,7 @@
       document.getElementById("popUrl").value = p.url || "";
       document.getElementById("popBtn1").value = p.btn1 || "Close";
       document.getElementById("popBtn2").value = p.btn2 || "Open Tool";
-      document.getElementById("popAccent").value = p.accent || "#06b6d4";
+      document.getElementById("popAccent").value = p.accent || "#38bdf8";
       document.getElementById("popDontShow").checked = p.allowDontShow !== false;
 
       const a = cfg.announcement || {};
@@ -395,7 +698,7 @@
       document.getElementById("annMsg").value = a.message || "";
       document.getElementById("annBtn").value = a.continueText || "Continue";
       document.getElementById("annUrl").value = a.continueUrl || "";
-      document.getElementById("annAccent").value = a.accent || "#7c3aed";
+      document.getElementById("annAccent").value = a.accent || "#a855f7";
       document.getElementById("annCloseX").checked = Boolean(a.showCloseX);
 
       const m = cfg.maintenance || {};
@@ -427,11 +730,8 @@
           <div><b>${t.name}</b><div style="font-size:11px;color:#94a3b8">${t.id} • ${t.category}</div></div>
           <input class="b-lbl" placeholder="Badge (NEW/HOT)" value="${b.label || ""}">
           <select class="b-dur">
-            <option value="keep">Keep Timer</option>
-            <option value="24">24 Hours</option>
-            <option value="48">48 Hours</option>
-            <option value="168">7 Days</option>
-            <option value="0">Permanent</option>
+            <option value="keep">Keep Timer</option><option value="24">24 Hours</option>
+            <option value="48">48 Hours</option><option value="168">7 Days</option><option value="0">Permanent</option>
           </select>
           <label style="display:flex;align-items:center;gap:5px;margin:0;font-size:12px;"><input type="checkbox" class="b-pin" ${b.pinTop ? "checked" : ""}> Pin Top</label>
           <label style="display:flex;align-items:center;gap:5px;margin:0;font-size:12px;"><input type="checkbox" class="b-hide" ${hid ? "checked" : ""}> Hide</label>
@@ -442,25 +742,27 @@
 
     async function loadAnalytics() {
       const snap = await getDocs(collection(db, "analytics"));
-      const rows = [];
-      let total = 0;
-      snap.forEach(d => { const c = d.data().clicks || 0; total += c; rows.push({ id: d.id, clicks: c }); });
+      const rows = []; let total = 0;
+      snap.forEach(d => { const c = d.data().clicks || 0; total += c; rows.push({ id: d.id, name: d.data().name || d.id, clicks: c }); });
       rows.sort((a, b) => b.clicks - a.clicks);
       document.getElementById("stClicks").textContent = total.toLocaleString();
+      const maxC = Math.max(1, rows[0]?.clicks || 1);
       document.getElementById("analyticsList").innerHTML = rows.length
-        ? rows.slice(0, 20).map((r, i) => `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span>#${i + 1} <b>${r.id}</b></span><span style="color:var(--accent);font-weight:700">${r.clicks} clicks</span></div>`).join("")
+        ? rows.slice(0, 15).map((r, i) => `
+          <div class="bar-row">
+            <div class="bar-head"><span>#${i + 1} <b>${r.name}</b></span><span style="color:var(--accent);font-weight:800">${r.clicks}</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, (r.clicks / maxC) * 100)}%"></div></div>
+          </div>`).join("")
         : "No clicks recorded yet.";
     }
 
     async function loadInbox() {
       const snap = await getDocs(query(collection(db, "inbox"), orderBy("createdAt", "desc")));
-      const items = [];
-      let unread = 0;
+      const items = []; let unread = 0;
       snap.forEach(d => { const data = d.data(); if (!data.read) unread++; items.push({ id: d.id, ...data }); });
       document.getElementById("stInbox").textContent = items.length;
       const ub = document.getElementById("unreadBadge");
-      ub.style.display = unread ? "inline" : "none";
-      ub.textContent = unread;
+      ub.style.display = unread ? "inline" : "none"; ub.textContent = unread;
       const box = document.getElementById("inboxList");
       box.innerHTML = items.length ? items.map(m => `
         <div class="inbox-item ${m.read ? "" : "unread"}">
@@ -470,11 +772,10 @@
           </div>
           <p style="font-size:13.5px;color:#e2e8f0;margin-bottom:10px;white-space:pre-wrap">${m.message || ""}</p>
           <div style="display:flex;gap:8px;">
-            <button class="btn sec" data-read="${m.id}" data-val="${!m.read}">${m.read ? "Mark Unread" : "Mark Read"}</button>
-            <button class="btn danger" data-del="${m.id}">Delete</button>
+            <button class="btn sm sec" data-read="${m.id}" data-val="${!m.read}">${m.read ? "Mark Unread" : "Mark Read"}</button>
+            <button class="btn sm danger" data-del="${m.id}">Delete</button>
           </div>
         </div>`).join("") : "<p style='color:#94a3b8'>Inbox is empty.</p>";
-
       box.querySelectorAll("[data-read]").forEach(b => b.onclick = async () => {
         await updateDoc(doc(db, "inbox", b.dataset.read), { read: b.dataset.val === "true" });
         await loadInbox();
@@ -491,17 +792,19 @@
       cfg.cacheVersion = String(Date.now());
       await saveConfig("Cache-Clear Update pushed to all visitors!");
     };
-
     document.getElementById("saveThemesBtn").onclick = async () => {
-      cfg.theme = document.getElementById("cfgTheme").value;
       cfg.mashTheme = document.getElementById("cfgMash").value;
+      cfg.desktopCols = Number(document.getElementById("cfgDesktopCols").value || 6);
+      cfg.mobileCols = Number(document.getElementById("cfgMobileCols").value || 2);
       cfg.animatedBg = document.getElementById("cfgAnimBg").checked;
       cfg.sfxEnabled = document.getElementById("cfgSfx").checked;
       cfg.welcomeSoundEnabled = document.getElementById("cfgWelcomeSfx").checked;
       cfg.welcomeSoundUrl = document.getElementById("cfgWelcomeUrl").value.trim() || "/welcome.mp3";
-      await saveConfig("Theme & SFX updated live!");
+      cfg.sfxClickUrl = document.getElementById("cfgSfxClickUrl").value.trim();
+      cfg.sfxOpenUrl = document.getElementById("cfgSfxOpenUrl").value.trim();
+      cfg.sfxToggleUrl = document.getElementById("cfgSfxToggleUrl").value.trim();
+      await saveConfig("Theme, Layout, Icon Shape & SFX published live!");
     };
-
     document.getElementById("addCustomToolBtn").onclick = async () => {
       const id = document.getElementById("newTid").value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, "");
       const name = document.getElementById("newTname").value.trim();
@@ -514,7 +817,6 @@
       document.getElementById("newTid").value = document.getElementById("newTname").value = document.getElementById("newTurl").value = "";
       renderToolsManager();
     };
-
     document.getElementById("saveToolsBtn").onclick = async () => {
       cfg.badges = cfg.badges || {};
       const hiddenSet = new Set(cfg.hiddenTools || []);
@@ -530,14 +832,11 @@
           let expiresAt = prev.expiresAt || 0;
           if (dur !== "keep") expiresAt = Number(dur) > 0 ? Date.now() + Number(dur) * 3600 * 1000 : 0;
           cfg.badges[id] = { label: lbl, pinTop: pin, expiresAt };
-        } else {
-          delete cfg.badges[id];
-        }
+        } else delete cfg.badges[id];
       });
       cfg.hiddenTools = Array.from(hiddenSet);
       await saveConfig("Multi-badges, timers & tool visibility saved!");
     };
-
     async function savePopup(resetId) {
       cfg.popup = {
         enabled: document.getElementById("popEnabled").checked,
@@ -554,7 +853,6 @@
     }
     document.getElementById("savePopResetBtn").onclick = () => savePopup(true);
     document.getElementById("savePopBtn").onclick = () => savePopup(false);
-
     document.getElementById("saveAnnBtn").onclick = async () => {
       cfg.announcement = {
         enabled: document.getElementById("annEnabled").checked,
@@ -568,7 +866,6 @@
       };
       await saveConfig("Announcement published live!");
     };
-
     document.getElementById("saveMaintBtn").onclick = async () => {
       const mins = Number(document.getElementById("maintMins").value || 0);
       cfg.maintenance = {
@@ -579,13 +876,11 @@
       };
       await saveConfig("Maintenance mode updated!");
     };
-
     document.getElementById("saveSettingsBtn").onclick = async () => {
       cfg.contactEmail = document.getElementById("cfgEmail").value.trim();
       cfg.ownerBio = document.getElementById("cfgBio").value.trim();
       await saveConfig("Site settings saved!");
     };
-
     document.getElementById("exportBackupBtn").onclick = () => {
       const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
@@ -593,7 +888,6 @@
       a.href = URL.createObjectURL(blob);
       a.click();
     };
-
     document.getElementById("saveAllBtn").onclick = () => saveConfig("All changes saved live!");
   </script>
 </body>

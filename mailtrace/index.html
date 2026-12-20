@@ -1,68 +1,2868 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="emerald">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#060811">
-  <title>ZHH MailTrace — ZHH Tools</title>
-  <meta name="description" content="Offline Email Header SPF, DKIM, DMARC & Routing Analyzer. Free online tool on ZHH Tools by Zeeshan Haider.">
-  <link rel="canonical" href="https://zhhtools.pages.dev/mailtrace/">
-  <link rel="icon" type="image/png" href="/icons/mailtrace.png">
-  <meta property="og:title" content="ZHH MailTrace — ZHH Tools">
-  <meta property="og:description" content="Offline Email Header SPF, DKIM, DMARC & Routing Analyzer.">
-  <meta property="og:image" content="https://zhhtools.pages.dev/icons/mailtrace.png">
-  <meta property="og:url" content="https://zhhtools.pages.dev/mailtrace/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ZHH MailTrace — Email OSINT, DNS Mail-Security &amp; Header Forensics Suite</title>
+  <meta name="description" content="Free heavyweight Email OSINT, Gravatar &amp; GitHub public lookup, live DNS MX/SPF/DMARC/BIMI security audit, disposable mail detector, and raw email header forensics suite by ZHH Tools.">
+  <meta name="keywords" content="email osint, email forensics, dmarc checker, spf validator, bimi lookup, gravatar hash lookup, email header analyzer, disposable email checker, zhh mailtrace, zhh tools">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#041518">
+  <link rel="canonical" href="https://zhhtools.pages.dev/mailtrace">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ZHH MailTrace — Email OSINT &amp; Header Forensics Suite">
+  <meta property="og:description" content="Audit any email address or raw header with live DNS MX/SPF/DMARC/BIMI forensics, Gravatar &amp; GitHub public lookups, spoof detection, and OSINT dork launchers.">
+  <meta property="og:url" content="https://zhhtools.pages.dev/mailtrace">
+  <meta property="og:site_name" content="ZHH Tools">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/mailtrace.png">
+  <meta name="twitter:title" content="ZHH MailTrace — Email OSINT &amp; Mail-Security Suite">
+  <meta name="twitter:description" content="Real 3D Optical Liquid Glass Email OSINT workbench: live DNS-over-HTTPS mail security, header hop forensics, Gravatar lookup, and smart handle intelligence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZHH MailTrace",
+    "url": "https://zhhtools.pages.dev/mailtrace",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Modern HTML5 browser.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Standalone Email OSINT, live DNS MX/SPF/DMARC/BIMI mail-security auditor, Gravatar public profile lookup, and raw email header forensics suite by ZHH Tools.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "ZHH Tools",
+      "url": "https://zhhtools.pages.dev"
+    }
+  }
+  </script>
   <style>
-:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
-.wrap{max-width:920px;margin:0 auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
-.brand{font-size:13px;color:var(--muted);font-weight:600}
-h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
-label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
-input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
-.stat span{font-size:12px;color:var(--muted)}
-canvas{max-width:100%;border-radius:14px;display:block}
-</style>
+    :root {
+      --bg-base: #041316;
+      --bg-grad-1: radial-gradient(circle at 18% 18%, rgba(16, 185, 168, 0.34), transparent 46%);
+      --bg-grad-2: radial-gradient(circle at 82% 24%, rgba(212, 175, 95, 0.26), transparent 44%);
+      --bg-grad-3: radial-gradient(circle at 52% 84%, rgba(10, 118, 134, 0.36), transparent 52%);
+      --ribbon-a: rgba(34, 211, 194, 0.22);
+      --ribbon-b: rgba(226, 188, 108, 0.16);
+      --glass-core: rgba(5, 22, 26, 0.62);
+      --glass-core-strong: rgba(4, 17, 21, 0.78);
+      --glass-hover: rgba(10, 38, 44, 0.68);
+      --rim-top: rgba(255, 255, 255, 0.44);
+      --rim-bottom: rgba(74, 234, 214, 0.32);
+      --rim-border: rgba(168, 245, 236, 0.22);
+      --text-primary: #eefaf8;
+      --text-secondary: #a8ccc8;
+      --text-muted: #709b97;
+      --accent-primary: #2ce0c8;
+      --accent-gold: #e5be74;
+      --accent-gold-soft: rgba(229, 190, 116, 0.16);
+      --accent-soft: rgba(44, 224, 200, 0.14);
+      --status-good: #34d399;
+      --status-warn: #f5b942;
+      --status-bad: #f87171;
+      --shadow-glass: 0 22px 48px -14px rgba(0, 8, 10, 0.72), 0 4px 14px rgba(0, 0, 0, 0.35);
+      --grid-line: rgba(114, 238, 224, 0.08);
+      --input-bg: rgba(3, 14, 17, 0.64);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    html[data-theme="obsidian"] {
+      --bg-base: #060816;
+      --bg-grad-1: radial-gradient(circle at 20% 20%, rgba(56, 128, 255, 0.32), transparent 48%);
+      --bg-grad-2: radial-gradient(circle at 80% 18%, rgba(224, 184, 102, 0.24), transparent 44%);
+      --bg-grad-3: radial-gradient(circle at 48% 86%, rgba(99, 72, 235, 0.30), transparent 54%);
+      --ribbon-a: rgba(96, 165, 250, 0.22);
+      --ribbon-b: rgba(232, 196, 118, 0.15);
+      --glass-core: rgba(9, 13, 30, 0.64);
+      --glass-core-strong: rgba(7, 10, 24, 0.80);
+      --glass-hover: rgba(16, 23, 48, 0.72);
+      --rim-top: rgba(255, 255, 255, 0.42);
+      --rim-bottom: rgba(125, 178, 255, 0.34);
+      --rim-border: rgba(180, 210, 255, 0.22);
+      --text-primary: #f1f5ff;
+      --text-secondary: #aebbd8;
+      --text-muted: #7282a8;
+      --accent-primary: #60a5fa;
+      --accent-gold: #ebd08c;
+      --accent-soft: rgba(96, 165, 250, 0.15);
+      --grid-line: rgba(147, 197, 253, 0.08);
+      --input-bg: rgba(5, 8, 20, 0.68);
+    }
+
+    html[data-theme="velvet"] {
+      --bg-base: #16060b;
+      --bg-grad-1: radial-gradient(circle at 18% 22%, rgba(210, 52, 92, 0.34), transparent 48%);
+      --bg-grad-2: radial-gradient(circle at 82% 20%, rgba(234, 179, 88, 0.28), transparent 45%);
+      --bg-grad-3: radial-gradient(circle at 50% 85%, rgba(128, 22, 58, 0.38), transparent 54%);
+      --ribbon-a: rgba(244, 114, 146, 0.22);
+      --ribbon-b: rgba(234, 184, 96, 0.18);
+      --glass-core: rgba(29, 9, 16, 0.64);
+      --glass-core-strong: rgba(22, 6, 12, 0.82);
+      --glass-hover: rgba(46, 14, 24, 0.72);
+      --rim-top: rgba(255, 240, 232, 0.44);
+      --rim-bottom: rgba(244, 186, 110, 0.32);
+      --rim-border: rgba(252, 204, 188, 0.22);
+      --text-primary: #fff4f6;
+      --text-secondary: #d9b4be;
+      --text-muted: #a27885;
+      --accent-primary: #f59e6c;
+      --accent-gold: #f0ca7d;
+      --accent-soft: rgba(245, 158, 108, 0.16);
+      --grid-line: rgba(248, 180, 160, 0.08);
+      --input-bg: rgba(18, 5, 10, 0.66);
+    }
+
+    html[data-theme="arctic"] {
+      --bg-base: #e7f0f3;
+      --bg-grad-1: radial-gradient(circle at 16% 18%, rgba(20, 164, 168, 0.28), transparent 48%);
+      --bg-grad-2: radial-gradient(circle at 84% 16%, rgba(198, 154, 72, 0.22), transparent 45%);
+      --bg-grad-3: radial-gradient(circle at 50% 88%, rgba(45, 116, 182, 0.24), transparent 52%);
+      --ribbon-a: rgba(14, 148, 162, 0.18);
+      --ribbon-b: rgba(196, 148, 62, 0.14);
+      --glass-core: rgba(250, 253, 255, 0.68);
+      --glass-core-strong: rgba(255, 255, 255, 0.84);
+      --glass-hover: rgba(255, 255, 255, 0.86);
+      --rim-top: rgba(255, 255, 255, 0.96);
+      --rim-bottom: rgba(14, 134, 148, 0.28);
+      --rim-border: rgba(15, 76, 92, 0.16);
+      --text-primary: #0b242c;
+      --text-secondary: #2e535e;
+      --text-muted: #557882;
+      --accent-primary: #0b8a82;
+      --accent-gold: #a87624;
+      --accent-gold-soft: rgba(168, 118, 36, 0.12);
+      --accent-soft: rgba(11, 138, 130, 0.12);
+      --status-good: #059669;
+      --status-warn: #c27803;
+      --status-bad: #dc2626;
+      --shadow-glass: 0 18px 42px -14px rgba(10, 44, 58, 0.18), 0 4px 12px rgba(10, 44, 58, 0.08);
+      --grid-line: rgba(11, 96, 112, 0.09);
+      --input-bg: rgba(255, 255, 255, 0.78);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    /* Animated Volumetric Caustics Backdrop so 3D Liquid Glass bevels visibly refract! */
+    .volumetric-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3), var(--bg-base);
+    }
+    .caustic-grid {
+      position: absolute;
+      inset: -40px;
+      background-image:
+        repeating-linear-gradient(122deg, transparent 0 38px, var(--grid-line) 38px 40px),
+        repeating-linear-gradient(32deg, transparent 0 58px, var(--grid-line) 58px 59px);
+      animation: driftGrid 28s linear infinite;
+    }
+    .caustic-ribbon {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(56px);
+      opacity: 0.85;
+      will-change: transform;
+    }
+    .ribbon-1 {
+      width: 58vmax; height: 34vmax;
+      top: -10vmax; left: -12vmax;
+      background: linear-gradient(135deg, var(--ribbon-a), transparent 72%);
+      animation: floatRibbonA 18s ease-in-out infinite alternate;
+    }
+    .ribbon-2 {
+      width: 52vmax; height: 38vmax;
+      bottom: -14vmax; right: -10vmax;
+      background: linear-gradient(315deg, var(--ribbon-b), transparent 70%);
+      animation: floatRibbonB 22s ease-in-out infinite alternate;
+    }
+    .ribbon-3 {
+      width: 40vmax; height: 22vmax;
+      top: 42%; left: 32%;
+      background: radial-gradient(ellipse, var(--ribbon-a), transparent 70%);
+      animation: floatRibbonA 25s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes driftGrid {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(40px, 40px, 0); }
+    }
+    @keyframes floatRibbonA {
+      0% { transform: translate3d(0, 0, 0) rotate(-6deg) scale(1); }
+      100% { transform: translate3d(6vw, 4vh, 0) rotate(8deg) scale(1.12); }
+    }
+    @keyframes floatRibbonB {
+      0% { transform: translate3d(0, 0, 0) rotate(4deg) scale(1.05); }
+      100% { transform: translate3d(-5vw, -5vh, 0) rotate(-9deg) scale(0.96); }
+    }
+
+    /* REAL 3D OPTICAL LIQUID GLASS SURFACE */
+    .lg-card {
+      position: relative;
+      background: var(--glass-core);
+      border: 1px solid var(--rim-border);
+      border-radius: var(--radius-lg);
+      box-shadow:
+        var(--shadow-glass),
+        inset 0 1.5px 0 var(--rim-top),
+        inset 0 -1.5px 0 var(--rim-bottom),
+        inset 1.5px 0 0 rgba(255, 255, 255, 0.14),
+        inset -1.5px 0 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: url(#lg-refract) saturate(1.42) contrast(1.05);
+      -webkit-backdrop-filter: blur(22px) saturate(1.55);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
+    }
+    @supports not (backdrop-filter: url(#lg-refract)) {
+      .lg-card {
+        backdrop-filter: blur(22px) saturate(1.55);
+      }
+    }
+    .lg-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 32%, transparent 62%, rgba(44, 224, 200, 0.06) 100%);
+    }
+    .lg-pill {
+      position: relative;
+      background: var(--glass-core-strong);
+      border: 1px solid var(--rim-border);
+      border-radius: var(--radius-pill);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.32),
+        inset 0 1.25px 0 var(--rim-top),
+        inset 0 -1px 0 var(--rim-bottom);
+      backdrop-filter: url(#lg-refract-pill) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.45);
+    }
+
+    /* Animated Intro Overlay (1.55s with Skip button) */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 44%, #092c32 0%, #031114 72%);
+      color: #eefaf8;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+      padding: 24px;
+    }
+    .intro-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intro-emblem {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+    }
+    .intro-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(44, 224, 200, 0.35);
+      border-top-color: #e5be74;
+      border-right-color: #2ce0c8;
+      animation: introSpin 1.4s cubic-bezier(0.3, 0.8, 0.3, 1) infinite;
+    }
+    .intro-core {
+      width: 74px;
+      height: 74px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(44, 224, 200, 0.28), rgba(229, 190, 116, 0.16));
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 42px rgba(44, 224, 200, 0.34), inset 0 1px 0 rgba(255,255,255,0.5);
+      animation: introPulse 1.2s ease-out forwards;
+    }
+    .intro-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, 5vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin: 0;
+      background: linear-gradient(95deg, #ffffff 10%, #8bf5e6 55%, #e5be74 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: introRise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    .intro-sub {
+      font-size: 0.82rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #8bb8b4;
+      margin: 8px 0 26px;
+      text-align: center;
+      animation: introRise 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    .intro-skip {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #e6f7f5;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      min-height: 42px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .intro-skip:hover { background: rgba(44, 224, 200, 0.2); transform: translateY(-1px); }
+    @keyframes introSpin { to { transform: rotate(360deg); } }
+    @keyframes introPulse {
+      0% { transform: scale(0.75) rotate(-8deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes introRise {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Unique Telemetry Toast Pill */
+    .telemetry-toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translate(-50%, -120%);
+      z-index: 9500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      max-width: calc(100vw - 28px);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+    .telemetry-toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+    .toast-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--accent-primary);
+      box-shadow: 0 0 12px var(--accent-primary);
+    }
+    .telemetry-toast[data-level="warn"] .toast-dot { background: var(--status-warn); box-shadow: 0 0 12px var(--status-warn); }
+    .telemetry-toast[data-level="error"] .toast-dot { background: var(--status-bad); box-shadow: 0 0 12px var(--status-bad); }
+
+    /* App Shell — Desktop Vertical Glass Rail + Mobile Bottom Dock */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: 100vh;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 12px 104px;
+      gap: 16px;
+    }
+    @media (min-width: 960px) {
+      .app-shell {
+        grid-template-columns: 248px minmax(0, 1fr);
+        padding: 24px 24px 48px;
+        gap: 24px;
+        align-items: start;
+      }
+    }
+
+    /* Desktop Left Optical Rail */
+    .desktop-rail {
+      display: none;
+    }
+    @media (min-width: 960px) {
+      .desktop-rail {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        position: sticky;
+        top: 24px;
+        padding: 20px 16px;
+      }
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+    .brand-crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(44, 224, 200, 0.28), rgba(229, 190, 116, 0.2));
+      border: 1px solid var(--rim-border);
+      box-shadow: inset 0 1px 0 var(--rim-top), 0 8px 20px rgba(0, 0, 0, 0.26);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+    }
+    .brand-tag {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rail-btn {
+      appearance: none;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      min-height: 46px;
+      transition: all 0.2s ease;
+    }
+    .rail-btn:hover {
+      background: var(--accent-soft);
+      color: var(--text-primary);
+    }
+    .rail-btn.active {
+      background: linear-gradient(135deg, var(--accent-soft), var(--accent-gold-soft));
+      border-color: var(--rim-border);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: inset 0 1px 0 var(--rim-top);
+    }
+    .rail-badge {
+      margin-left: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--accent-primary);
+    }
+
+    /* Theme Optical Switcher */
+    .theme-block {
+      padding-top: 12px;
+      border-top: 1px solid var(--rim-border);
+    }
+    .theme-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .theme-orbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .theme-orb {
+      appearance: none;
+      width: 100%;
+      height: 36px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255,255,255,0.22);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .theme-orb:hover { transform: translateY(-2px); }
+    .theme-orb.active {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 2px rgba(229, 190, 116, 0.35);
+    }
+    .theme-orb[data-set-theme="emerald"] { background: linear-gradient(135deg, #0b5d5c, #2ce0c8 58%, #e5be74); }
+    .theme-orb[data-set-theme="obsidian"] { background: linear-gradient(135deg, #10183a, #4e8df5 58%, #e8c476); }
+    .theme-orb[data-set-theme="velvet"] { background: linear-gradient(135deg, #3c0a19, #d9466e 58%, #f0ca7d); }
+    .theme-orb[data-set-theme="arctic"] { background: linear-gradient(135deg, #dceef3, #7bd3d6 55%, #ffffff); }
+
+    /* Mobile Top Bar */
+    .mobile-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+    }
+    @media (min-width: 960px) {
+      .mobile-header { display: none; }
+    }
+    .mobile-orbs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mobile-orbs .theme-orb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+    }
+
+    /* Mobile Floating Bottom Dock */
+    .mobile-dock {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      z-index: 900;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 6px;
+      border-radius: 22px;
+    }
+    @media (min-width: 960px) {
+      .mobile-dock { display: none; }
+    }
+    .dock-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 2px;
+      min-height: 50px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dock-btn.active {
+      background: linear-gradient(145deg, var(--accent-soft), var(--accent-gold-soft));
+      border-color: var(--rim-border);
+      color: var(--text-primary);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    /* Hero Forensic Scanner Console */
+    .hero-console {
+      padding: 20px 16px;
+    }
+    @media (min-width: 640px) {
+      .hero-console { padding: 26px 26px; }
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.55rem, 4.2vw, 2.25rem);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.1;
+    }
+    .hero-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin: 6px 0 0;
+      max-width: 660px;
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      border: 1px solid var(--rim-border);
+      color: var(--accent-primary);
+    }
+    .live-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      animation: pulseRing 2s ease-out infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(44, 224, 200, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(44, 224, 200, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(44, 224, 200, 0); }
+    }
+
+    .scan-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .scan-form { flex-direction: row; align-items: stretch; }
+    }
+    .input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent-primary);
+      pointer-events: none;
+    }
+    .email-input {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px 12px 44px;
+      border-radius: 16px;
+      border: 1px solid var(--rim-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .email-input:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .email-input::placeholder { color: var(--text-muted); }
+
+    .btn-primary {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 12px 22px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: linear-gradient(135deg, #0d9488 0%, #14b8a6 52%, #d4a652 100%);
+      color: #031517;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 12px 26px -8px rgba(20, 184, 166, 0.55), inset 0 1px 0 rgba(255,255,255,0.55);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:disabled { opacity: 0.65; cursor: wait; }
+
+    .btn-ghost {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 9px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--rim-border);
+      background: var(--accent-soft);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.18s ease;
+    }
+    .btn-ghost:hover { background: var(--glass-hover); transform: translateY(-1px); }
+
+    .sample-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .sample-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .chip-btn {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--rim-border);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 6px 12px;
+      min-height: 34px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .chip-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+
+    /* Tab Panels */
+    .tab-panel { display: none; flex-direction: column; gap: 16px; }
+    .tab-panel.active { display: flex; animation: panelIn 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .card-pad { padding: 18px 16px; }
+    @media (min-width: 640px) { .card-pad { padding: 22px; } }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: 0.01em;
+    }
+    .card-title svg { color: var(--accent-primary); flex-shrink: 0; }
+
+    /* Radial Trust Gauge & Identity Hero */
+    .score-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
+    }
+    @media (min-width: 520px) {
+      .score-layout { flex-direction: row; text-align: left; }
+    }
+    .gauge-box {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      flex-shrink: 0;
+    }
+    .gauge-box svg { transform: rotate(-90deg); width: 118px; height: 118px; }
+    .gauge-track { fill: none; stroke: rgba(255, 255, 255, 0.12); stroke-width: 9; }
+    .gauge-fill {
+      fill: none;
+      stroke: var(--accent-primary);
+      stroke-width: 9;
+      stroke-linecap: round;
+      stroke-dasharray: 314;
+      stroke-dashoffset: 314;
+      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+    }
+    .gauge-value {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .gauge-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .gauge-sub {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Avatar & Identity Card */
+    .avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .avatar-frame {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      border: 1.5px solid var(--rim-border);
+      background: linear-gradient(145deg, var(--accent-soft), var(--accent-gold-soft));
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .avatar-initials {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    /* Status Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .pill-good { background: rgba(52, 211, 153, 0.14); color: var(--status-good); border-color: rgba(52, 211, 153, 0.3); }
+    .pill-warn { background: rgba(245, 185, 66, 0.14); color: var(--status-warn); border-color: rgba(245, 185, 66, 0.32); }
+    .pill-bad { background: rgba(248, 113, 113, 0.15); color: var(--status-bad); border-color: rgba(248, 113, 113, 0.34); }
+    .pill-info { background: var(--accent-soft); color: var(--accent-primary); border-color: var(--rim-border); }
+
+    /* Key-Value Stacked Rows (360px Safe!) */
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .kv-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      min-width: 0;
+    }
+    @media (min-width: 560px) {
+      .kv-item.inline-kv {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+    }
+    .kv-key {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .kv-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      word-break: break-all;
+      overflow-wrap: anywhere;
+    }
+
+    /* Copyable Hash Row */
+    .hash-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hash-meta { min-width: 0; flex: 1; }
+    .copy-mini {
+      appearance: none;
+      background: var(--accent-soft);
+      border: 1px solid var(--rim-border);
+      color: var(--accent-primary);
+      border-radius: 10px;
+      padding: 7px 11px;
+      min-height: 36px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .copy-mini:hover { background: var(--glass-hover); }
+
+    /* DNS Record Blocks */
+    .dns-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--rim-border);
+      color: var(--text-primary);
+      word-break: break-all;
+      overflow-wrap: anywhere;
+      line-height: 1.55;
+      margin-top: 8px;
+    }
+    .bimi-preview {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 4px;
+      object-fit: contain;
+      border: 1px solid var(--rim-border);
+    }
+
+    /* Raw Header Textarea & Hop Timeline */
+    .header-textarea {
+      width: 100%;
+      min-height: 168px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--rim-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+    .header-textarea:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .hop-timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-left: 20px;
+    }
+    .hop-timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent-primary), var(--accent-gold));
+      opacity: 0.45;
+    }
+    .hop-node {
+      position: relative;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--rim-border);
+    }
+    .hop-node::before {
+      content: "";
+      position: absolute;
+      left: -19px;
+      top: 16px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      box-shadow: 0 0 10px var(--accent-primary);
+    }
+    .hop-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    /* Dorks & Permutator Grids */
+    .dork-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 600px) {
+      .dork-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .dork-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--rim-border);
+      text-decoration: none;
+      color: var(--text-primary);
+      min-height: 54px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .dork-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+    .dork-name { font-size: 0.84rem; font-weight: 600; }
+    .dork-desc { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+    .handle-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .handle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--rim-border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .handle-pill:hover { border-color: var(--accent-gold); background: var(--accent-gold-soft); }
+
+    /* Report Preview */
+    .report-pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      line-height: 1.55;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--rim-border);
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 360px;
+      overflow-y: auto;
+      margin: 0;
+    }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* SEO & FAQ Accordion */
+    .seo-section { padding: 20px 16px; }
+    @media (min-width: 640px) { .seo-section { padding: 24px; } }
+    .faq-item {
+      border-bottom: 1px solid var(--rim-border);
+      padding: 12px 0;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item summary {
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 36px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item p {
+      margin: 8px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      padding: 6px 0 12px;
+    }
+    .footer-note a { color: var(--accent-primary); text-decoration: none; }
+
+    @media print {
+      .volumetric-stage, .desktop-rail, .mobile-header, .mobile-dock, .intro-overlay, .telemetry-toast, .sample-row, .action-bar { display: none !important; }
+      .app-shell { display: block; padding: 0; }
+      .lg-card { box-shadow: none !important; border: 1px solid #ccc !important; background: #fff !important; color: #111 !important; }
+      body { background: #fff !important; color: #111 !important; }
+    }
+  </style>
+  <!-- Favicon & Social Preview Icon (WhatsApp / OG / Twitter) -->
+  <link rel="icon" type="image/png" href="/icons/mailtrace.png" />
+  <link rel="apple-touch-icon" href="/icons/mailtrace.png" />
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/mailtrace.png" />
+  <meta property="og:image:secure_url" content="https://zhhtools.pages.dev/icons/mailtrace.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="483" />
+  <meta property="og:image:alt" content="ZHH MailTrace Icon" />
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/mailtrace.png" />
+  <meta name="twitter:image:alt" content="ZHH MailTrace Icon" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="/">← ZHH Tools</a>
-      <span class="brand">ZHH Tools • Free & Fast</span>
-    </div>
-    <h1>ZHH MailTrace</h1>
-    <p class="sub">Offline Email Header SPF, DKIM, DMARC & Routing Analyzer.</p>
-    <div class="card"><label>Paste Raw Email Headers</label><textarea id="h" rows="7" placeholder="Paste full raw email headers here..."></textarea><button class="btn" id="go">Analyze Headers</button><div class="out" id="out" style="margin-top:12px">Waiting for headers...</div></div>
-  </div>
-  <script>document.getElementById('go').onclick=()=>{const t=document.getElementById('h').value;const find=k=>(t.match(new RegExp('^'+k+':\s*(.+)$','im'))||[])[1]||'Not found';
-const spf=(t.match(/spf=(pass|fail|softfail|neutral)/i)||[])[1]||'Not found';const dkim=(t.match(/dkim=(pass|fail)/i)||[])[1]||'Not found';const dmarc=(t.match(/dmarc=(pass|fail)/i)||[])[1]||'Not found';
-const hops=(t.match(/^Received:/gim)||[]).length;
-document.getElementById('out').textContent=`From: ${find('From')}
-To: ${find('To')}
-Subject: ${find('Subject')}
-Date: ${find('Date')}
-Return-Path: ${find('Return-Path')}
+  <!-- Hidden SVG Filter Bank for REAL 3D Optical Liquid Glass Bevel Refraction -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="lg-refract" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feImage id="lg-map-card" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispMap"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.4" result="softBg"/>
+        <feDisplacementMap in="softBg" in2="dispMap" scale="26" xChannelSelector="R" yChannelSelector="G" result="refracted"/>
+      </filter>
+      <filter id="lg-refract-pill" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feImage id="lg-map-pill" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispMapPill"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="softPill"/>
+        <feDisplacementMap in="softPill" in2="dispMapPill" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
 
-Authentication:
-  SPF:   ${spf}
-  DKIM:  ${dkim}
-  DMARC: ${dmarc}
-Relay Hops: ${hops}`;};</script>
+  <!-- Animated Volumetric Backdrop -->
+  <div class="volumetric-stage" aria-hidden="true">
+    <div class="caustic-grid"></div>
+    <div class="caustic-ribbon ribbon-1"></div>
+    <div class="caustic-ribbon ribbon-2"></div>
+    <div class="caustic-ribbon ribbon-3"></div>
+  </div>
+
+  <!-- 1.55s Animated Motion-Graphics Intro -->
+  <div id="introOverlay" class="intro-overlay" role="dialog" aria-label="ZHH MailTrace Welcome">
+    <div class="intro-emblem">
+      <div class="intro-ring"></div>
+      <div class="intro-core">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="url(#introGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <linearGradient id="introGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8bf5e6"/>
+              <stop offset="100%" stop-color="#e5be74"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="4" width="20" height="16" rx="3"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          <circle cx="17.5" cy="15.5" r="3.2" fill="#041518"/>
+          <path d="m20 18 2 2"/>
+        </svg>
+      </div>
+    </div>
+    <h1 class="intro-title">ZHH MAILTRACE</h1>
+    <p class="intro-sub">Email OSINT &amp; Mail-Security Forensics</p>
+    <button type="button" id="skipIntroBtn" class="intro-skip">Skip Intro</button>
+  </div>
+
+  <!-- Unique Telemetry Notification Pill -->
+  <div id="telemetryToast" class="telemetry-toast lg-pill" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastText">Ready for email trace.</span>
+  </div>
+
+  <div class="app-shell">
+    <!-- Mobile Slim Brand + Theme Switcher Header -->
+    <header class="mobile-header lg-card">
+      <a href="#top" class="brand-lockup" aria-label="ZHH MailTrace Home">
+        <div class="brand-crest">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-primary)">
+            <rect x="2" y="4" width="20" height="16" rx="3"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">ZHH MailTrace</div>
+          <div class="brand-tag">Email OSINT Suite</div>
+        </div>
+      </a>
+      <div class="mobile-orbs" role="group" aria-label="Optical Glass Themes">
+        <button type="button" class="theme-orb active" data-set-theme="emerald" title="Emerald Caustics" aria-label="Emerald Caustics theme"></button>
+        <button type="button" class="theme-orb" data-set-theme="obsidian" title="Obsidian Prism" aria-label="Obsidian Prism theme"></button>
+        <button type="button" class="theme-orb" data-set-theme="velvet" title="Venetian Velvet" aria-label="Venetian Velvet theme"></button>
+        <button type="button" class="theme-orb" data-set-theme="arctic" title="Arctic Crystal Light" aria-label="Arctic Crystal light theme"></button>
+      </div>
+    </header>
+
+    <!-- Desktop Vertical Optical Glass Rail -->
+    <aside class="desktop-rail lg-card" aria-label="Primary Navigation">
+      <a href="#top" class="brand-lockup">
+        <div class="brand-crest">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-primary)">
+            <rect x="2" y="4" width="20" height="16" rx="3"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">ZHH MailTrace</div>
+          <div class="brand-tag">Email OSINT Suite</div>
+        </div>
+      </a>
+
+      <nav class="rail-nav">
+        <button type="button" class="rail-btn active" data-tab="overview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span>Identity &amp; Score</span>
+          <span class="rail-badge" id="badgeScore">--</span>
+        </button>
+        <button type="button" class="rail-btn" data-tab="dns">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>DNS &amp; Security</span>
+          <span class="rail-badge" id="badgeDns">--</span>
+        </button>
+        <button type="button" class="rail-btn" data-tab="headers">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>Header Forensics</span>
+          <span class="rail-badge" id="badgeHops">0</span>
+        </button>
+        <button type="button" class="rail-btn" data-tab="dorks">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Footprint &amp; Dorks</span>
+          <span class="rail-badge">14</span>
+        </button>
+        <button type="button" class="rail-btn" data-tab="report">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+          <span>Dossier &amp; Export</span>
+          <span class="rail-badge" id="badgeHistory">0</span>
+        </button>
+      </nav>
+
+      <div class="theme-block">
+        <div class="theme-label">Optical Backdrop</div>
+        <div class="theme-orbs" role="group" aria-label="Desktop Optical Glass Themes">
+          <button type="button" class="theme-orb active" data-set-theme="emerald" title="Emerald Caustics" aria-label="Emerald Caustics"></button>
+          <button type="button" class="theme-orb" data-set-theme="obsidian" title="Obsidian Prism" aria-label="Obsidian Prism"></button>
+          <button type="button" class="theme-orb" data-set-theme="velvet" title="Venetian Velvet" aria-label="Venetian Velvet"></button>
+          <button type="button" class="theme-orb" data-set-theme="arctic" title="Arctic Crystal Light" aria-label="Arctic Crystal Light"></button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Forensic Workspace -->
+    <main id="top" class="workspace">
+      <!-- Hero Scanner Prism -->
+      <section class="hero-console lg-card" aria-label="Email OSINT Scanner">
+        <div class="hero-top">
+          <div>
+            <h1 class="hero-title">Deep Email Intelligence &amp; Mail-Security Audit</h1>
+            <p class="hero-subtitle">Inspect public Gravatar &amp; GitHub identities, live MX/SPF/DMARC/BIMI records via DNS-over-HTTPS, typosquatting, disposable domains, and raw header hops — 100% client-side.</p>
+          </div>
+          <div class="live-badge">
+            <span class="live-pulse"></span>
+            <span id="engineStatus">DoH Engine Ready</span>
+          </div>
+        </div>
+
+        <form id="scanForm" class="scan-form" novalidate>
+          <div class="input-wrap">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="16" rx="3"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <input id="emailInput" class="email-input" type="email" autocomplete="off" spellcheck="false" placeholder="Enter target email (e.g. security@github.com)" value="security@github.com" aria-label="Email address to inspect">
+          </div>
+          <button type="submit" id="traceBtn" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <span id="traceBtnText">Run Deep Trace</span>
+          </button>
+        </form>
+
+        <div class="sample-row">
+          <span class="sample-label">Quick Samples:</span>
+          <button type="button" class="chip-btn" data-sample="security@github.com">security@github.com</button>
+          <button type="button" class="chip-btn" data-sample="torvalds@linux-foundation.org">torvalds@linux-foundation.org</button>
+          <button type="button" class="chip-btn" data-sample="demo.user+promo@gmaiil.com">demo.user+promo@gmaiil.com</button>
+          <button type="button" class="chip-btn" data-sample="burner99@mailinator.com">burner99@mailinator.com</button>
+        </div>
+      </section>
+
+      <!-- TAB 1: OVERVIEW & IDENTITY -->
+      <section id="tab-overview" class="tab-panel active" aria-label="Identity and Trust Overview">
+        <div class="grid-2">
+          <!-- Trust Score Card -->
+          <article class="lg-card card-pad">
+            <div class="card-head">
+              <h2 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Trust &amp; Mail-Security Index
+              </h2>
+              <span id="trustVerdictPill" class="pill pill-info">Analyzing</span>
+            </div>
+            <div class="score-layout">
+              <div class="gauge-box">
+                <svg viewBox="0 0 118 118">
+                  <circle class="gauge-track" cx="59" cy="59" r="50"/>
+                  <circle id="gaugeArc" class="gauge-fill" cx="59" cy="59" r="50"/>
+                </svg>
+                <div class="gauge-value">
+                  <span id="scoreNum" class="gauge-num">--</span>
+                  <span class="gauge-sub">/ 100</span>
+                </div>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div id="scoreSummary" style="font-size:0.9rem;font-weight:600;margin-bottom:8px;">Run a trace to calculate mail-security posture.</div>
+                <div id="scoreSignals" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Public Identity Card (Gravatar + GitHub) -->
+          <article class="lg-card card-pad">
+            <div class="card-head">
+              <h2 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                Public Avatar &amp; Identity Probes
+              </h2>
+              <span id="identityStatusPill" class="pill pill-info">Live Check</span>
+            </div>
+            <div class="avatar-row">
+              <div class="avatar-frame" id="avatarFrame">
+                <span class="avatar-initials" id="avatarInitials">ZM</span>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div id="publicName" style="font-size:1rem;font-weight:700;">Checking public directories...</div>
+                <div id="publicSub" style="font-size:0.8rem;color:var(--text-secondary);margin-top:3px;">Gravatar SHA-256 &amp; GitHub public email lookup</div>
+                <div id="publicBadges" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;"></div>
+              </div>
+            </div>
+            <div id="githubMatchBox" style="margin-top:12px;"></div>
+          </article>
+        </div>
+
+        <!-- Email Anatomy + Cryptographic Hashes -->
+        <div class="grid-2">
+          <article class="lg-card card-pad">
+            <div class="card-head">
+              <h2 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                Email Anatomy &amp; Risk Signals
+              </h2>
+            </div>
+            <div id="anatomyGrid" class="kv-list"></div>
+          </article>
+
+          <article class="lg-card card-pad">
+            <div class="card-head">
+              <h2 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                OSINT Fingerprint Hashes
+              </h2>
+              <span class="pill pill-info">RFC Normalized</span>
+            </div>
+            <div id="hashList" class="kv-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 2: DNS & MAIL SECURITY -->
+      <section id="tab-dns" class="tab-panel" aria-label="DNS and Mail Security Forensics">
+        <div class="grid-3">
+          <article class="lg-card card-pad">
+            <div class="kv-key">Detected Mail Provider</div>
+            <div id="dnsProvider" style="font-size:1.05rem;font-weight:700;margin-top:6px;">--</div>
+            <div id="dnsMxCount" style="font-size:0.78rem;color:var(--text-secondary);margin-top:4px;">MX records pending</div>
+          </article>
+          <article class="lg-card card-pad">
+            <div class="kv-key">Spoof Resistance (DMARC)</div>
+            <div id="dnsDmarcGrade" style="font-size:1.05rem;font-weight:700;margin-top:6px;">--</div>
+            <div id="dnsDmarcPolicy" style="font-size:0.78rem;color:var(--text-secondary);margin-top:4px;">Policy pending</div>
+          </article>
+          <article class="lg-card card-pad">
+            <div class="kv-key">Transport &amp; Brand Trust</div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:6px;">
+              <div id="bimiSlot"></div>
+              <div>
+                <div id="dnsTransport" style="font-size:0.95rem;font-weight:700;">--</div>
+                <div id="dnsBimiText" style="font-size:0.76rem;color:var(--text-secondary);">BIMI &amp; MTA-STS</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="lg-card card-pad">
+            <div class="card-head">
+              <h2 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg>
+                MX Mail Exchangers
+              </h2>
+              <span id="mxBadge" class="pill pill-info">DoH</span>
+            </div>
+            <div id="mxList" class="kv-list"></div>
+          </article>
+
+          <article class="lg-card card-pad">
+            <div class="card-head">
+              <h2 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                SPF Sender Policy Audit
+              </h2>
+              <span id="spfBadge" class="pill pill-info">TXT</span>
+            </div>
+            <div id="spfDetails"></div>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="lg-card card-pad">
+            <div class="card-head">
+              <h2 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                DMARC Enforcement Record
+              </h2>
+              <span id="dmarcBadge" class="pill pill-info">_dmarc</span>
+            </div>
+            <div id="dmarcDetails"></div>
+          </article>
+
+          <article class="lg-card card-pad">
+            <div class="card-head">
+              <h2 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg>
+                Domain Infrastructure (A / NS / BIMI / MTA-STS)
+              </h2>
+            </div>
+            <div id="infraDetails" class="kv-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 3: RAW EMAIL HEADER FORENSICS -->
+      <section id="tab-headers" class="tab-panel" aria-label="Raw Email Header Forensics">
+        <article class="lg-card card-pad">
+          <div class="card-head">
+            <h2 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+              Raw Email Header Forensics &amp; Spoof Detector
+            </h2>
+            <span class="pill pill-info">Offline Parser</span>
+          </div>
+          <textarea id="rawHeaderInput" class="header-textarea" placeholder="Paste raw email headers (View Original / Show Source from Gmail, Outlook, or Apple Mail)..."></textarea>
+          <div class="action-bar" style="margin-top:12px;">
+            <button type="button" id="analyzeHeaderBtn" class="btn-primary" style="min-height:44px;padding:10px 18px;">Analyze Headers</button>
+            <button type="button" id="loadLegitHeaderBtn" class="btn-ghost">Load Verified Sample</button>
+            <button type="button" id="loadSpoofHeaderBtn" class="btn-ghost">Load Phishing Spoof Sample</button>
+            <button type="button" id="clearHeaderBtn" class="btn-ghost">Clear</button>
+          </div>
+        </article>
+
+        <div class="grid-2">
+          <article class="lg-card card-pad">
+            <div class="card-head">
+              <h2 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Authentication &amp; Spoof Alignment
+              </h2>
+              <span id="headerVerdictPill" class="pill pill-info">Awaiting Input</span>
+            </div>
+            <div id="headerAuthSummary" class="kv-list"></div>
+          </article>
+
+          <article class="lg-card card-pad">
+            <div class="card-head">
+              <h2 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Mail Server Hop Timeline
+              </h2>
+              <span id="hopCountPill" class="pill pill-info">0 Hops</span>
+            </div>
+            <div id="hopTimeline" class="hop-timeline"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 4: FOOTPRINT, HANDLE PERMUTATOR & OSINT DORKS -->
+      <section id="tab-dorks" class="tab-panel" aria-label="Public Footprint and OSINT Dorks">
+        <article class="lg-card card-pad">
+          <div class="card-head">
+            <h2 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Derived Handle Permutations (Click to Copy)
+            </h2>
+            <span id="baseHandlePill" class="pill pill-info">@handle</span>
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-secondary);margin:0 0 12px;">Public creators often reuse their email prefix as a social handle. Click any generated handle to copy, or launch direct public profile checks below.</p>
+          <div id="handleChips" class="handle-chips"></div>
+          <div id="platformQuickGrid" class="dork-grid" style="margin-top:14px;"></div>
+        </article>
+
+        <article class="lg-card card-pad">
+          <div class="card-head">
+            <h2 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              Precision OSINT Dorks &amp; Official Breach Portals
+            </h2>
+            <span class="pill pill-info">14 Launchers</span>
+          </div>
+          <div id="dorkGrid" class="dork-grid"></div>
+        </article>
+      </section>
+
+      <!-- TAB 5: DOSSIER & HISTORY -->
+      <section id="tab-report" class="tab-panel" aria-label="Forensic Dossier Export and Scan History">
+        <article class="lg-card card-pad">
+          <div class="card-head">
+            <h2 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Executive Forensic Dossier
+            </h2>
+          </div>
+          <div class="action-bar" style="margin-bottom:14px;">
+            <button type="button" id="copyMdBtn" class="btn-primary" style="min-height:44px;padding:10px 18px;">Copy Markdown</button>
+            <button type="button" id="exportJsonBtn" class="btn-ghost">Export JSON</button>
+            <button type="button" id="exportTxtBtn" class="btn-ghost">Export TXT Report</button>
+            <button type="button" id="printReportBtn" class="btn-ghost">Print / Save PDF</button>
+          </div>
+          <pre id="dossierPreview" class="report-pre">Run a trace to generate an executive forensic dossier.</pre>
+        </article>
+
+        <article class="lg-card card-pad">
+          <div class="card-head">
+            <h2 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Local Trace History
+            </h2>
+            <button type="button" id="clearHistoryBtn" class="copy-mini">Clear All</button>
+          </div>
+          <div id="historyList" class="kv-list"></div>
+        </article>
+      </section>
+
+      <!-- Google-Scannable English Features & FAQ Section -->
+      <section class="seo-section lg-card" aria-label="Features and Frequently Asked Questions">
+        <div class="card-head">
+          <h2 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            About ZHH MailTrace &amp; Frequently Asked Questions
+          </h2>
+        </div>
+        <details class="faq-item" open>
+          <summary>What does ZHH MailTrace inspect in real time?</summary>
+          <p>ZHH MailTrace performs live public DNS-over-HTTPS queries for MX mail servers, SPF sender policies, DMARC anti-spoofing enforcement, BIMI verified brand logos, and MTA-STS transport security. It also checks public Gravatar avatars (using both SHA-256 and MD5 hashes), public GitHub email listings, disposable/burner email databases, typosquatting lookalikes, and full raw email header hop timelines.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does the Raw Email Header Forensics module detect phishing or spoofing?</summary>
+          <p>Paste the original source headers from Gmail, Outlook, or Apple Mail. MailTrace parses every Received hop chronologically, calculates exact server-to-server transit delays, extracts IPv4/IPv6 relay addresses, verifies Authentication-Results (SPF, DKIM, DMARC, ARC), and flags domain mismatches between From, Return-Path, Reply-To, and DKIM signatures.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is my inspected email or raw header sent to a private ZHH server?</summary>
+          <p>No. Syntax parsing, cryptographic hashing (SHA-256, MD5, SHA-1), disposable-domain detection, typosquatting analysis, and raw header forensics run 100% locally in your browser. Only the domain name is queried against Google Public DNS-over-HTTPS, and only public hash/directory lookups are requested from Gravatar and GitHub.</p>
+        </details>
+      </section>
+
+      <footer class="footer-note">
+        ZHH MailTrace — Part of <a href="https://zhhtools.pages.dev" target="_blank" rel="noopener noreferrer">ZHH Tools</a>. Built for defensive email security auditing and ethical public OSINT.
+      </footer>
+    </main>
+  </div>
+
+  <!-- Mobile Floating 3D Liquid Glass Bottom Dock -->
+  <nav class="mobile-dock lg-card" aria-label="Mobile Navigation">
+    <button type="button" class="dock-btn active" data-tab="overview">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <span>Identity</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="dns">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>DNS</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="headers">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>Headers</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="dorks">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>Dorks</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="report">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      <span>Export</span>
+    </button>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. REAL 3D OPTICAL LIQUID GLASS NORMAL-BEVEL GENERATOR
+         ========================================================= */
+      function buildLiquidGlassDisplacementMaps() {
+        function makeBevelDataUrl(size, bevelWidth, power) {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const img = ctx.createImageData(size, size);
+          const data = img.data;
+          const half = size / 2;
+
+          for (let y = 0; y < size; y++) {
+            for (let x = 0; x < size; x++) {
+              const dx = Math.min(x, size - 1 - x) / size;
+              const dy = Math.min(y, size - 1 - y) / size;
+              let nx = 0;
+              let ny = 0;
+
+              if (dx < bevelWidth) {
+                const t = 1 - dx / bevelWidth;
+                const mag = Math.pow(t, power);
+                nx = x < half ? -mag : mag;
+              }
+              if (dy < bevelWidth) {
+                const t = 1 - dy / bevelWidth;
+                const mag = Math.pow(t, power);
+                ny = y < half ? -mag : mag;
+              }
+
+              const idx = (y * size + x) * 4;
+              data[idx] = Math.max(0, Math.min(255, Math.round(128 + nx * 124)));
+              data[idx + 1] = Math.max(0, Math.min(255, Math.round(128 + ny * 124)));
+              data[idx + 2] = 128;
+              data[idx + 3] = 255;
+            }
+          }
+          ctx.putImageData(img, 0, 0);
+          return canvas.toDataURL('image/png');
+        }
+
+        const cardUrl = makeBevelDataUrl(256, 0.14, 1.85);
+        const pillUrl = makeBevelDataUrl(128, 0.24, 1.65);
+        const cardMapEl = document.getElementById('lg-map-card');
+        const pillMapEl = document.getElementById('lg-map-pill');
+        if (cardMapEl) cardMapEl.setAttribute('href', cardUrl);
+        if (pillMapEl) pillMapEl.setAttribute('href', pillUrl);
+      }
+
+      /* =========================================================
+         2. PURE-JS MD5 + SHA-256 / SHA-1 CRYPTO UTILITIES
+         ========================================================= */
+      function md5(str) {
+        function rotl(v, s) { return (v << s) | (v >>> (32 - s)); }
+        function add(x, y) { return (x + y) >>> 0; }
+        const bytes = new TextEncoder().encode(str);
+        const bitLen = bytes.length * 8;
+        const padLen = ((bytes.length + 8) >>> 6 << 6) + 64;
+        const buf = new Uint8Array(padLen);
+        buf.set(bytes);
+        buf[bytes.length] = 0x80;
+        const view = new DataView(buf.buffer);
+        view.setUint32(padLen - 8, bitLen >>> 0, true);
+        view.setUint32(padLen - 4, Math.floor(bitLen / 0x100000000), true);
+
+        let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+        const S = [
+          7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,
+          5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,
+          4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,
+          6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21
+        ];
+        const K = new Uint32Array(64);
+        for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 0x100000000) >>> 0;
+
+        for (let i = 0; i < padLen; i += 64) {
+          const M = new Uint32Array(16);
+          for (let j = 0; j < 16; j++) M[j] = view.getUint32(i + j * 4, true);
+          let A = a0, B = b0, C = c0, D = d0;
+          for (let j = 0; j < 64; j++) {
+            let F, g;
+            if (j < 16) { F = (B & C) | (~B & D); g = j; }
+            else if (j < 32) { F = (D & B) | (~D & C); g = (5 * j + 1) % 16; }
+            else if (j < 48) { F = B ^ C ^ D; g = (3 * j + 5) % 16; }
+            else { F = C ^ (B | ~D); g = (7 * j) % 16; }
+            const tmp = D;
+            D = C;
+            C = B;
+            B = add(B, rotl(add(add(A, F), add(K[j], M[g])), S[j]));
+            A = tmp;
+          }
+          a0 = add(a0, A); b0 = add(b0, B); c0 = add(c0, C); d0 = add(d0, D);
+        }
+        return [a0, b0, c0, d0].map(n => {
+          let h = '';
+          for (let i = 0; i < 4; i++) h += ((n >>> (i * 8)) & 0xff).toString(16).padStart(2, '0');
+          return h;
+        }).join('');
+      }
+
+      function sha256Pure(str) {
+        const rightRotate = (v, a) => (v >>> a) | (v << (32 - a));
+        const K = [
+          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+        ];
+        const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+        const bytes = new TextEncoder().encode(str);
+        const bitLen = bytes.length * 8;
+        const padLen = ((bytes.length + 9 + 63) >> 6) << 6;
+        const buf = new Uint8Array(padLen);
+        buf.set(bytes);
+        buf[bytes.length] = 0x80;
+        const view = new DataView(buf.buffer);
+        view.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+        view.setUint32(padLen - 4, bitLen >>> 0, false);
+        const w = new Uint32Array(64);
+        for (let i = 0; i < padLen; i += 64) {
+          for (let t = 0; t < 16; t++) w[t] = view.getUint32(i + t * 4, false);
+          for (let t = 16; t < 64; t++) {
+            const s0 = rightRotate(w[t-15], 7) ^ rightRotate(w[t-15], 18) ^ (w[t-15] >>> 3);
+            const s1 = rightRotate(w[t-2], 17) ^ rightRotate(w[t-2], 19) ^ (w[t-2] >>> 10);
+            w[t] = (w[t-16] + s0 + w[t-7] + s1) >>> 0;
+          }
+          let [a,b,c,d,e,f,g,h] = H;
+          for (let t = 0; t < 64; t++) {
+            const S1 = rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25);
+            const ch = (e & f) ^ (~e & g);
+            const temp1 = (h + S1 + ch + K[t] + w[t]) >>> 0;
+            const S0 = rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const temp2 = (S0 + maj) >>> 0;
+            h = g; g = f; f = e; e = (d + temp1) >>> 0;
+            d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+          }
+          H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+          H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+        }
+        return H.map(x => x.toString(16).padStart(8, '0')).join('');
+      }
+
+      async function digestHex(algo, text) {
+        if (window.crypto && window.crypto.subtle) {
+          try {
+            const data = new TextEncoder().encode(text);
+            const hashBuf = await window.crypto.subtle.digest(algo, data);
+            return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+          } catch (_) {}
+        }
+        if (algo === 'SHA-256') return sha256Pure(text);
+        return sha256Pure(text).slice(0, 40);
+      }
+
+      /* =========================================================
+         3. KNOWLEDGE DATABASES (DISPOSABLE, FREE, ROLES, PROVIDERS)
+         ========================================================= */
+      const DISPOSABLE_DOMAINS = new Set([
+        'mailinator.com','guerrillamail.com','guerrillamail.net','guerrillamail.org','sharklasers.com',
+        'grr.la','pokemail.net','spam4.me','10minutemail.com','10minutemail.net','temp-mail.org',
+        'tempmail.com','tempmail.net','tempmailo.com','yopmail.com','yopmail.fr','yopmail.net',
+        'throwawaymail.com','trashmail.com','trashmail.net','maildrop.cc','getnada.com','nada.email',
+        'dispostable.com','fakeinbox.com','mintemail.com','mohmal.com','emailondeck.com','mytemp.email',
+        'tempail.com','tmpmail.org','tmpmail.net','burnermail.io','discard.email','mailnesia.com',
+        'mailcatch.com','spamgourmet.com','incognitomail.org','dropmail.me','harakirimail.com',
+        'jetable.org','mailexpire.com','mailnull.com','meltmail.com','moakt.com','mt2015.com',
+        'spambox.us','spamex.com','tempinbox.com','wegwerfmail.de','wegwerfmail.net','wegwerfmail.org',
+        '33mail.com','anonbox.net','binkmail.com','bobmail.info','chammy.info','devnullmail.com',
+        'dodgit.com','e4ward.com','filzmail.com','getairmail.com','guerrillamailblock.com','haltospam.com',
+        'inboxalias.com','klzlk.com','kurzepost.de','letthemeatspam.com','lhsdv.com','lifebyfood.com',
+        'lookugly.com','lortemail.dk','mailbidon.com','mailblocks.com','mailimate.com','mailin8r.com',
+        'mailinator2.com','mailincubator.com','mailismagic.com','mailmate.com','mailmoat.com','mailnator.com',
+        'mailshell.com','mailsiphon.com','mailtemp.info','mailtothis.com','mailzilla.com','mbx.cc',
+        'mintemail.com','mynetstore.de','no-spam.ws','nobulk.com','noclickemail.com','nogmailspam.info',
+        'nomail.xl.cx','nomail2me.com','nospam.ze.tc','nospam4.us','nospamfor.us','nowmymail.com',
+        'objectmail.com','obobbo.com','oneoffemail.com','onewaymail.com','ordinaryamerican.net','otherinbox.com',
+        'ourklips.com','outlawspam.com','ovpn.to','owlpic.com','pancakemail.com','pjjkp.com','plexolan.de',
+        'pookmail.com','privacy.net','proxymail.eu','prtnx.com','putthisinyourspamdatabase.com','quickinbox.com',
+        'rcpt.at','reallymymail.com','recode.me','recursor.net','regbypass.com','rmqkr.net','royal.net',
+        'rppkn.com','rtrtr.com','s0ny.net','safe-mail.net','safersignup.de','safetymail.info','safetypost.de'
+      ]);
+
+      const FREE_PROVIDERS = new Set([
+        'gmail.com','googlemail.com','outlook.com','hotmail.com','live.com','msn.com','yahoo.com',
+        'ymail.com','rocketmail.com','icloud.com','me.com','mac.com','proton.me','protonmail.com',
+        'aol.com','zoho.com','gmx.com','gmx.net','mail.com','yandex.com','yandex.ru','fastmail.com',
+        'tutanota.com','tuta.com','hey.com','inbox.com','pm.me','rediffmail.com','web.de'
+      ]);
+
+      const ROLE_PREFIXES = new Set([
+        'admin','administrator','support','info','contact','sales','billing','help','security',
+        'abuse','postmaster','webmaster','hostmaster','noreply','no-reply','donotreply','privacy',
+        'legal','hr','jobs','careers','press','media','marketing','hello','team','office','service',
+        'feedback','compliance','dpo','root','sysadmin','devops','ops','alerts','notifications'
+      ]);
+
+      const TOP_DOMAINS = [
+        'gmail.com','outlook.com','hotmail.com','yahoo.com','icloud.com','proton.me','protonmail.com',
+        'live.com','aol.com','zoho.com','gmx.com','yandex.com','fastmail.com','github.com','google.com',
+        'microsoft.com','apple.com','amazon.com','cloudflare.com','linkedin.com','facebook.com','paypal.com'
+      ];
+
+      function levenshtein(a, b) {
+        const m = a.length, n = b.length;
+        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+        for (let i = 0; i <= m; i++) dp[i][0] = i;
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+          }
+        }
+        return dp[m][n];
+      }
+
+      function detectTyposquat(domain) {
+        if (TOP_DOMAINS.includes(domain)) return null;
+        let best = null;
+        let bestDist = 3;
+        for (const target of TOP_DOMAINS) {
+          const d = levenshtein(domain, target);
+          if (d > 0 && d < bestDist && Math.abs(domain.length - target.length) <= 2) {
+            bestDist = d;
+            best = target;
+          }
+        }
+        return best;
+      }
+
+      function fingerprintMailProvider(mxHosts) {
+        const joined = mxHosts.join(' ').toLowerCase();
+        if (!joined) return 'No MX Found (Cannot Receive Mail)';
+        if (joined.includes('google.com') || joined.includes('googlemail.com')) return 'Google Workspace / Gmail';
+        if (joined.includes('protection.outlook.com') || joined.includes('hotmail.com')) return 'Microsoft 365 / Exchange Online';
+        if (joined.includes('protonmail.ch') || joined.includes('proton.me')) return 'Proton Mail';
+        if (joined.includes('mx.cloudflare.net')) return 'Cloudflare Email Routing';
+        if (joined.includes('zoho.com') || joined.includes('zoho.eu')) return 'Zoho Mail';
+        if (joined.includes('messagingengine.com')) return 'Fastmail';
+        if (joined.includes('icloud.com') || joined.includes('me.com')) return 'Apple iCloud Mail';
+        if (joined.includes('yahoodns.net')) return 'Yahoo Mail';
+        if (joined.includes('amazonses.com')) return 'Amazon SES';
+        if (joined.includes('mailgun.org')) return 'Mailgun';
+        if (joined.includes('sendgrid.net')) return 'Twilio SendGrid';
+        if (joined.includes('mimecast.com')) return 'Mimecast Secure Email Gateway';
+        if (joined.includes('pphosted.com')) return 'Proofpoint Enterprise Security';
+        if (joined.includes('barracudanetworks.com')) return 'Barracuda Email Security';
+        if (joined.includes('yandex.net') || joined.includes('yandex.ru')) return 'Yandex 360 Mail';
+        if (joined.includes('tutanota.de')) return 'Tuta (Tutanota)';
+        if (joined.includes('privateemail.com')) return 'Namecheap Private Email';
+        if (joined.includes('secureserver.net')) return 'GoDaddy Workspace';
+        if (joined.includes('improvmx.com')) return 'ImprovMX Forwarding';
+        if (joined.includes('mailinator.com')) return 'Mailinator Disposable Service';
+        return 'Custom / Self-Hosted (' + mxHosts[0] + ')';
+      }
+
+      /* =========================================================
+         4. STATE & UI HELPERS
+         ========================================================= */
+      const state = {
+        email: '',
+        local: '',
+        domain: '',
+        hashes: {},
+        anatomy: {},
+        gravatar: { found: false, url: '', profile: null },
+        github: { checked: false, found: false, user: null },
+        dns: { mx: [], spf: null, dmarc: null, bimi: null, mtaSts: null, tlsRpt: null, a: [], ns: [] },
+        score: 0,
+        verdict: '',
+        headers: null,
+        history: []
+      };
+
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      let toastTimer = null;
+      function showToast(msg, level = 'info') {
+        const el = document.getElementById('telemetryToast');
+        const txt = document.getElementById('toastText');
+        if (!el || !txt) return;
+        txt.textContent = msg;
+        el.setAttribute('data-level', level);
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+      }
+
+      async function copyText(text, label) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            throw new Error('fallback');
+          }
+          showToast((label || 'Copied') + ' copied to clipboard.');
+        } catch (e) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast((label || 'Copied') + ' copied to clipboard.'); }
+          catch (_) { showToast('Copy unavailable in this context.', 'warn'); }
+          document.body.removeChild(ta);
+        }
+      }
+
+      function switchTab(tabId) {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+        document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tabId));
+      }
+
+      function setTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelectorAll('[data-set-theme]').forEach(b => b.classList.toggle('active', b.getAttribute('data-set-theme') === theme));
+        try { localStorage.setItem('zhh_mailtrace_theme', theme); } catch (_) {}
+      }
+
+      /* =========================================================
+         5. LIVE DNS-OVER-HTTPS & PUBLIC DIRECTORY PROBES
+         ========================================================= */
+      async function dohQuery(name, type) {
+        try {
+          const res = await fetch('https://dns.google/resolve?name=' + encodeURIComponent(name) + '&type=' + encodeURIComponent(type), {
+            headers: { 'Accept': 'application/dns-json' }
+          });
+          if (!res.ok) return { ok: false, answers: [] };
+          const json = await res.json();
+          return { ok: true, answers: Array.isArray(json.Answer) ? json.Answer : [] };
+        } catch (_) {
+          return { ok: false, answers: [] };
+        }
+      }
+
+      function stripQuotes(txt) {
+        return String(txt || '').replace(/^"|"$/g, '').replace(/"\s+"/g, '');
+      }
+
+      function parseSpf(raw) {
+        if (!raw) return null;
+        const tokens = raw.split(/\s+/);
+        const includes = tokens.filter(t => t.startsWith('include:')).map(t => t.slice(8));
+        const ip4 = tokens.filter(t => t.startsWith('ip4:')).map(t => t.slice(4));
+        const ip6 = tokens.filter(t => t.startsWith('ip6:')).map(t => t.slice(4));
+        const redirect = tokens.find(t => t.startsWith('redirect='));
+        const allToken = tokens.find(t => /^[+\-~?]?all$/i.test(t)) || 'none';
+        const lookupCount = includes.length + tokens.filter(t => /^(a|mx|ptr|exists:|redirect=)/i.test(t)).length;
+        let policy = 'Missing';
+        let level = 'warn';
+        if (allToken === '-all') { policy = 'Hard Fail (-all) — Strict'; level = 'good'; }
+        else if (allToken === '~all') { policy = 'Soft Fail (~all) — Standard'; level = 'good'; }
+        else if (allToken === '?all') { policy = 'Neutral (?all) — Weak'; level = 'warn'; }
+        else if (allToken === '+all' || allToken === 'all') { policy = 'Pass All (+all) — Critical Risk'; level = 'bad'; }
+        return { raw, includes, ip4, ip6, redirect: redirect ? redirect.slice(9) : null, allToken, lookupCount, policy, level };
+      }
+
+      function parseDmarc(raw) {
+        if (!raw) return null;
+        const tags = {};
+        raw.split(';').forEach(part => {
+          const idx = part.indexOf('=');
+          if (idx > 0) {
+            const k = part.slice(0, idx).trim().toLowerCase();
+            const v = part.slice(idx + 1).trim();
+            tags[k] = v;
+          }
+        });
+        const p = (tags.p || 'none').toLowerCase();
+        let grade = 'F', label = 'No Enforcement', level = 'bad';
+        if (p === 'reject') { grade = 'A+'; label = 'Reject Spoofed Mail (Maximum)'; level = 'good'; }
+        else if (p === 'quarantine') { grade = 'A-'; label = 'Quarantine Spoofed Mail'; level = 'good'; }
+        else if (p === 'none') { grade = 'C'; label = 'Monitor Only (p=none)'; level = 'warn'; }
+        return { raw, tags, p, grade, label, level };
+      }
+
+      function parseBimi(raw) {
+        if (!raw) return null;
+        const tags = {};
+        raw.split(';').forEach(part => {
+          const idx = part.indexOf('=');
+          if (idx > 0) tags[part.slice(0, idx).trim().toLowerCase()] = part.slice(idx + 1).trim();
+        });
+        return { raw, logo: tags.l || '', cert: tags.a || '' };
+      }
+
+      function probeGravatarImage(sha256Hash) {
+        return new Promise((resolve) => {
+          const url = 'https://gravatar.com/avatar/' + sha256Hash + '?s=240&d=404';
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => resolve({ found: true, url });
+          img.onerror = () => resolve({ found: false, url: '' });
+          img.src = url;
+        });
+      }
+
+      async function probeGitHubPublic(email) {
+        try {
+          const res = await fetch('https://api.github.com/search/users?q=' + encodeURIComponent(email + ' in:email'), {
+            headers: { 'Accept': 'application/vnd.github+json' }
+          });
+          if (!res.ok) return { checked: true, found: false, rateLimited: res.status === 403, user: null };
+          const data = await res.json();
+          if (data && Array.isArray(data.items) && data.items.length > 0) {
+            return { checked: true, found: true, user: data.items[0] };
+          }
+          return { checked: true, found: false, user: null };
+        } catch (_) {
+          return { checked: false, found: false, user: null };
+        }
+      }
+
+      /* =========================================================
+         6. MAIN EMAIL TRACE PIPELINE
+         ========================================================= */
+      async function runEmailTrace(rawInput) {
+        const cleaned = String(rawInput || '').trim().toLowerCase();
+        const rfcRegex = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
+
+        if (!cleaned || !rfcRegex.test(cleaned)) {
+          showToast('Please enter a valid RFC-5322 email address.', 'error');
+          return;
+        }
+
+        const btn = document.getElementById('traceBtn');
+        const btnText = document.getElementById('traceBtnText');
+        const statusEl = document.getElementById('engineStatus');
+        btn.disabled = true;
+        btnText.textContent = 'Tracing...';
+        statusEl.textContent = 'Querying Live DNS & Public APIs...';
+
+        const atIdx = cleaned.lastIndexOf('@');
+        const local = cleaned.slice(0, atIdx);
+        const domain = cleaned.slice(atIdx + 1);
+
+        const plusIdx = local.indexOf('+');
+        const baseLocal = plusIdx > -1 ? local.slice(0, plusIdx) : local;
+        const subTag = plusIdx > -1 ? local.slice(plusIdx + 1) : '';
+        const isGmail = domain === 'gmail.com' || domain === 'googlemail.com';
+        const canonicalLocal = isGmail ? baseLocal.replace(/\./g, '') : baseLocal;
+        const canonicalEmail = canonicalLocal + '@' + domain;
+
+        const isDisposable = DISPOSABLE_DOMAINS.has(domain);
+        const isFree = FREE_PROVIDERS.has(domain);
+        const isRole = ROLE_PREFIXES.has(baseLocal.replace(/[0-9._-]/g, ''));
+        const typoSuggestion = detectTyposquat(domain);
+
+        const [sha256Hash, sha1Hash] = await Promise.all([
+          digestHex('SHA-256', cleaned),
+          digestHex('SHA-1', cleaned)
+        ]);
+        const md5Hash = md5(cleaned);
+
+        state.email = cleaned;
+        state.local = local;
+        state.domain = domain;
+        state.hashes = { sha256: sha256Hash, md5: md5Hash, sha1: sha1Hash };
+        state.anatomy = {
+          baseLocal, subTag, canonicalEmail, isGmail, isDisposable, isFree, isRole, typoSuggestion,
+          tier: isDisposable ? 'Disposable / Burner' : (isFree ? 'Free Consumer Provider' : 'Corporate / Custom Domain')
+        };
+
+        // Render immediate local intelligence while live probes execute in parallel
+        renderAnatomyAndHashes();
+        renderDorksAndHandles();
+
+        const [
+          mxAns, txtAns, dmarcAns, bimiAns, mtaStsAns, tlsRptAns, aAns, nsAns,
+          gravImg, ghRes
+        ] = await Promise.all([
+          dohQuery(domain, 'MX'),
+          dohQuery(domain, 'TXT'),
+          dohQuery('_dmarc.' + domain, 'TXT'),
+          dohQuery('default._bimi.' + domain, 'TXT'),
+          dohQuery('_mta-sts.' + domain, 'TXT'),
+          dohQuery('_smtp._tls.' + domain, 'TXT'),
+          dohQuery(domain, 'A'),
+          dohQuery(domain, 'NS'),
+          probeGravatarImage(sha256Hash),
+          probeGitHubPublic(cleaned)
+        ]);
+
+        const dnsReachable = Boolean(mxAns.ok || txtAns.ok || dmarcAns.ok);
+        const mxRecords = mxAns.answers
+          .filter(r => r.type === 15)
+          .map(r => {
+            const parts = String(r.data || '').trim().split(/\s+/);
+            return { priority: parseInt(parts[0], 10) || 0, host: (parts[1] || '').replace(/\.$/, '') };
+          })
+          .sort((a, b) => a.priority - b.priority);
+
+        const txtStrings = txtAns.answers.filter(r => r.type === 16).map(r => stripQuotes(r.data));
+        const spfRaw = txtStrings.find(t => t.toLowerCase().startsWith('v=spf1')) || '';
+        const dmarcRaw = dmarcAns.answers.filter(r => r.type === 16).map(r => stripQuotes(r.data)).find(t => t.toLowerCase().startsWith('v=dmarc1')) || '';
+        const bimiRaw = bimiAns.answers.filter(r => r.type === 16).map(r => stripQuotes(r.data)).find(t => t.toLowerCase().startsWith('v=bimi1')) || '';
+        const mtaRaw = mtaStsAns.answers.filter(r => r.type === 16).map(r => stripQuotes(r.data)).find(t => t.toLowerCase().startsWith('v=stsv1')) || '';
+        const tlsRaw = tlsRptAns.answers.filter(r => r.type === 16).map(r => stripQuotes(r.data)).find(t => t.toLowerCase().startsWith('v=tlsrptv1')) || '';
+
+        state.dns = {
+          reachable: dnsReachable,
+          mx: mxRecords,
+          provider: dnsReachable ? fingerprintMailProvider(mxRecords.map(m => m.host)) : 'Live DNS Offline (Connect to resolve MX)',
+          spf: parseSpf(spfRaw),
+          dmarc: parseDmarc(dmarcRaw),
+          bimi: parseBimi(bimiRaw),
+          mtaSts: mtaRaw || null,
+          tlsRpt: tlsRaw || null,
+          a: aAns.answers.filter(r => r.type === 1).map(r => r.data),
+          ns: nsAns.answers.filter(r => r.type === 2).map(r => String(r.data).replace(/\.$/, ''))
+        };
+        state.gravatar = gravImg;
+        state.github = ghRes;
+
+        computeScore();
+        renderOverviewScoreAndIdentity();
+        renderDnsSection();
+        saveToHistory(cleaned, state.score, state.dns.provider);
+        renderDossier();
+
+        btn.disabled = false;
+        btnText.textContent = 'Run Deep Trace';
+        statusEl.textContent = 'Trace Complete (' + domain + ')';
+        showToast('Deep trace completed for ' + cleaned);
+      }
+
+      function computeScore() {
+        let s = 30;
+        const signals = [];
+        if (state.anatomy.isDisposable) {
+          s -= 25;
+          signals.push({ text: 'Disposable Burner', cls: 'pill-bad' });
+        } else {
+          s += 15;
+          signals.push({ text: state.anatomy.isFree ? 'Trusted Free Provider' : 'Custom Domain', cls: 'pill-good' });
+        }
+        if (state.anatomy.typoSuggestion) {
+          s -= 25;
+          signals.push({ text: 'Typosquat Risk (' + state.anatomy.typoSuggestion + ')', cls: 'pill-bad' });
+        }
+        if (!state.dns.reachable) {
+          s += 25;
+          signals.push({ text: 'Local Audit (DNS Offline)', cls: 'pill-info' });
+        } else if (state.dns.mx.length > 0) {
+          s += 20;
+          signals.push({ text: state.dns.mx.length + ' MX Active', cls: 'pill-good' });
+        } else {
+          s -= 20;
+          signals.push({ text: 'No MX Records', cls: 'pill-bad' });
+        }
+        if (state.dns.spf) {
+          s += state.dns.spf.level === 'good' ? 15 : (state.dns.spf.level === 'warn' ? 7 : -10);
+          signals.push({ text: 'SPF ' + state.dns.spf.allToken, cls: 'pill-' + state.dns.spf.level });
+        } else {
+          signals.push({ text: 'No SPF', cls: 'pill-warn' });
+        }
+        if (state.dns.dmarc) {
+          s += state.dns.dmarc.p === 'reject' ? 15 : (state.dns.dmarc.p === 'quarantine' ? 12 : 5);
+          signals.push({ text: 'DMARC p=' + state.dns.dmarc.p, cls: 'pill-' + state.dns.dmarc.level });
+        } else {
+          signals.push({ text: 'No DMARC', cls: 'pill-warn' });
+        }
+        if (state.dns.bimi || state.dns.mtaSts) {
+          s += 5;
+          signals.push({ text: state.dns.bimi ? 'BIMI Verified' : 'MTA-STS Enabled', cls: 'pill-good' });
+        }
+        state.score = Math.max(5, Math.min(100, s));
+        state.signals = signals;
+        state.verdict = state.score >= 80 ? 'High Trust' : (state.score >= 55 ? 'Moderate Trust' : 'Elevated Risk');
+      }
+
+      /* =========================================================
+         7. RENDERERS
+         ========================================================= */
+      function renderOverviewScoreAndIdentity() {
+        const arc = document.getElementById('gaugeArc');
+        const num = document.getElementById('scoreNum');
+        const verdictPill = document.getElementById('trustVerdictPill');
+        const summary = document.getElementById('scoreSummary');
+        const sigBox = document.getElementById('scoreSignals');
+        const badgeScore = document.getElementById('badgeScore');
+        const badgeDns = document.getElementById('badgeDns');
+
+        const offset = 314 - (314 * state.score) / 100;
+        arc.style.strokeDashoffset = String(offset);
+        arc.style.stroke = state.score >= 80 ? 'var(--status-good)' : (state.score >= 55 ? 'var(--status-warn)' : 'var(--status-bad)');
+        num.textContent = String(state.score);
+        if (badgeScore) badgeScore.textContent = String(state.score);
+        if (badgeDns) badgeDns.textContent = state.dns.dmarc ? state.dns.dmarc.grade : 'N/A';
+
+        verdictPill.textContent = state.verdict;
+        verdictPill.className = 'pill ' + (state.score >= 80 ? 'pill-good' : (state.score >= 55 ? 'pill-warn' : 'pill-bad'));
+
+        summary.textContent = !state.dns.reachable
+          ? 'Local email anatomy, hashes, and header forensics are active. Live DNS-over-HTTPS requires internet access.'
+          : (state.dns.mx.length
+            ? 'Deliverable domain hosted on ' + state.dns.provider + '.'
+            : 'Domain has no active MX mail exchangers — cannot receive standard email.');
+
+        sigBox.innerHTML = state.signals.map(sig => '<span class="pill ' + sig.cls + '">' + esc(sig.text) + '</span>').join('');
+
+        // Identity Card
+        const frame = document.getElementById('avatarFrame');
+        const pubName = document.getElementById('publicName');
+        const pubSub = document.getElementById('publicSub');
+        const pubBadges = document.getElementById('publicBadges');
+        const idPill = document.getElementById('identityStatusPill');
+        const ghBox = document.getElementById('githubMatchBox');
+
+        const initials = state.local.slice(0, 2).toUpperCase();
+        if (state.gravatar.found) {
+          frame.innerHTML = '<img src="' + esc(state.gravatar.url) + '" alt="Public Gravatar avatar">';
+          pubName.textContent = 'Public Gravatar Detected';
+          pubSub.textContent = 'Matched via SHA-256 public Gravatar directory.';
+          idPill.textContent = 'Avatar Found';
+          idPill.className = 'pill pill-good';
+        } else if (state.github.found && state.github.user && state.github.user.avatar_url) {
+          frame.innerHTML = '<img src="' + esc(state.github.user.avatar_url) + '" alt="Public GitHub avatar">';
+          pubName.textContent = '@' + state.github.user.login;
+          pubSub.textContent = 'Public GitHub account matched via email directory.';
+          idPill.textContent = 'GitHub Match';
+          idPill.className = 'pill pill-good';
+        } else {
+          frame.innerHTML = '<span class="avatar-initials">' + esc(initials) + '</span>';
+          pubName.textContent = 'No Public Gravatar Set';
+          pubSub.textContent = 'Owner has not linked a public Gravatar image to this address.';
+          idPill.textContent = 'Private / Unlisted';
+          idPill.className = 'pill pill-info';
+        }
+
+        const badges = [];
+        badges.push(state.gravatar.found
+          ? '<a class="pill pill-good" style="text-decoration:none;" href="https://gravatar.com/' + esc(state.hashes.sha256) + '" target="_blank" rel="noopener noreferrer">Gravatar Profile</a>'
+          : '<span class="pill pill-info">Gravatar: None</span>');
+        badges.push(state.github.found
+          ? '<a class="pill pill-good" style="text-decoration:none;" href="' + esc(state.github.user.html_url) + '" target="_blank" rel="noopener noreferrer">GitHub: @' + esc(state.github.user.login) + '</a>'
+          : '<span class="pill pill-info">GitHub Email: ' + (state.github.rateLimited ? 'Rate-Limited' : 'Not Public') + '</span>');
+        pubBadges.innerHTML = badges.join('');
+
+        if (state.github.found && state.github.user) {
+          ghBox.innerHTML = '<div class="kv-item inline-kv"><div><div class="kv-key">Public GitHub Match</div><div class="kv-val">@' + esc(state.github.user.login) + '</div></div><a class="copy-mini" style="text-decoration:none;" href="' + esc(state.github.user.html_url) + '" target="_blank" rel="noopener noreferrer">Open Profile</a></div>';
+        } else {
+          ghBox.innerHTML = '';
+        }
+      }
+
+      function renderAnatomyAndHashes() {
+        const a = state.anatomy;
+        const rows = [
+          { k: 'Normalized Address', v: state.email },
+          { k: 'Provider Classification', v: a.tier },
+          { k: 'Local Handle / Domain', v: state.local + '  /  ' + state.domain },
+          { k: 'Canonical Form', v: a.canonicalEmail + (a.isGmail ? ' (Gmail dots ignored)' : '') },
+          { k: 'Sub-Address (+Alias)', v: a.subTag ? '+' + a.subTag + ' (Tag detected)' : 'None' },
+          { k: 'Role-Based Account', v: a.isRole ? 'Yes — Generic organizational mailbox' : 'No — Appears individual' },
+          { k: 'Disposable / Temp-Mail', v: a.isDisposable ? 'MATCH — Known burner domain' : 'Clean (Not in 120+ burner list)' },
+          { k: 'Typosquatting Check', v: a.typoSuggestion ? 'WARNING — Close lookalike of ' + a.typoSuggestion : 'No lookalike domain anomaly' }
+        ];
+        document.getElementById('anatomyGrid').innerHTML = rows.map(r =>
+          '<div class="kv-item inline-kv"><span class="kv-key">' + esc(r.k) + '</span><span class="kv-val">' + esc(r.v) + '</span></div>'
+        ).join('');
+
+        const hashes = [
+          { label: 'Gravatar SHA-256 (v3 Standard)', val: state.hashes.sha256 },
+          { label: 'Gravatar / Libravatar MD5', val: state.hashes.md5 },
+          { label: 'SHA-1 Digest (HIBP / Threat Feeds)', val: state.hashes.sha1 }
+        ];
+        document.getElementById('hashList').innerHTML = hashes.map((h, i) =>
+          '<div class="hash-row"><div class="hash-meta"><div class="kv-key">' + esc(h.label) + '</div><div class="kv-val">' + esc(h.val) + '</div></div><button type="button" class="copy-mini" data-copy-hash="' + i + '">Copy</button></div>'
+        ).join('');
+
+        document.querySelectorAll('[data-copy-hash]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-copy-hash'));
+            copyText(hashes[idx].val, hashes[idx].label);
+          });
+        });
+      }
+
+      function renderDnsSection() {
+        const d = state.dns;
+        document.getElementById('dnsProvider').textContent = d.provider;
+        document.getElementById('dnsMxCount').textContent = d.mx.length + ' active mail exchanger(s)';
+        document.getElementById('dnsDmarcGrade').textContent = d.dmarc ? ('Grade ' + d.dmarc.grade) : 'Grade F (Missing)';
+        document.getElementById('dnsDmarcPolicy').textContent = d.dmarc ? d.dmarc.label : 'Domain is vulnerable to direct spoofing';
+        document.getElementById('dnsTransport').textContent = d.mtaSts ? 'MTA-STS Active' : 'Standard Opportunistic TLS';
+        document.getElementById('dnsBimiText').textContent = d.bimi ? 'BIMI Brand Logo Published' : 'No BIMI record found';
+
+        const bimiSlot = document.getElementById('bimiSlot');
+        if (d.bimi && d.bimi.logo && d.bimi.logo.startsWith('https://')) {
+          bimiSlot.innerHTML = '<img class="bimi-preview" src="' + esc(d.bimi.logo) + '" alt="Verified BIMI domain logo" onerror="this.style.display=\'none\'">';
+        } else {
+          bimiSlot.innerHTML = '';
+        }
+
+        // MX List
+        const mxBadge = document.getElementById('mxBadge');
+        mxBadge.textContent = d.mx.length ? (d.mx.length + ' Active') : 'None';
+        mxBadge.className = 'pill ' + (d.mx.length ? 'pill-good' : 'pill-bad');
+        document.getElementById('mxList').innerHTML = d.mx.length
+          ? d.mx.map(m => '<div class="kv-item inline-kv"><span class="kv-key">Priority ' + m.priority + '</span><span class="kv-val">' + esc(m.host) + '</span></div>').join('')
+          : '<div class="kv-item"><span class="kv-val">No MX records published for ' + esc(state.domain) + '.</span></div>';
+
+        // SPF
+        const spfBadge = document.getElementById('spfBadge');
+        if (d.spf) {
+          spfBadge.textContent = d.spf.allToken;
+          spfBadge.className = 'pill pill-' + d.spf.level;
+          document.getElementById('spfDetails').innerHTML =
+            '<div class="kv-list">' +
+            '<div class="kv-item inline-kv"><span class="kv-key">Enforcement</span><span class="kv-val">' + esc(d.spf.policy) + '</span></div>' +
+            '<div class="kv-item inline-kv"><span class="kv-key">DNS Lookups</span><span class="kv-val">' + d.spf.lookupCount + ' / 10 RFC Limit</span></div>' +
+            '<div class="kv-item inline-kv"><span class="kv-key">Authorized Includes</span><span class="kv-val">' + esc(d.spf.includes.length ? d.spf.includes.join(', ') : (d.spf.redirect || 'Direct IP / None')) + '</span></div>' +
+            '</div><div class="dns-code">' + esc(d.spf.raw) + '</div>';
+        } else {
+          spfBadge.textContent = 'Missing';
+          spfBadge.className = 'pill pill-warn';
+          document.getElementById('spfDetails').innerHTML = '<div class="kv-item"><span class="kv-val">No v=spf1 TXT record found for ' + esc(state.domain) + '.</span></div>';
+        }
+
+        // DMARC
+        const dmarcBadge = document.getElementById('dmarcBadge');
+        if (d.dmarc) {
+          dmarcBadge.textContent = 'p=' + d.dmarc.p;
+          dmarcBadge.className = 'pill pill-' + d.dmarc.level;
+          document.getElementById('dmarcDetails').innerHTML =
+            '<div class="kv-list">' +
+            '<div class="kv-item inline-kv"><span class="kv-key">Policy / Subdomain</span><span class="kv-val">p=' + esc(d.dmarc.p) + ' | sp=' + esc(d.dmarc.tags.sp || d.dmarc.p) + ' | pct=' + esc(d.dmarc.tags.pct || '100') + '%</span></div>' +
+            '<div class="kv-item inline-kv"><span class="kv-key">Aggregate Reports (rua)</span><span class="kv-val">' + esc(d.dmarc.tags.rua || 'Not configured') + '</span></div>' +
+            '</div><div class="dns-code">' + esc(d.dmarc.raw) + '</div>';
+        } else {
+          dmarcBadge.textContent = 'Missing';
+          dmarcBadge.className = 'pill pill-bad';
+          document.getElementById('dmarcDetails').innerHTML = '<div class="kv-item"><span class="kv-val">No _dmarc.' + esc(state.domain) + ' record found.</span></div>';
+        }
+
+        // Infrastructure
+        document.getElementById('infraDetails').innerHTML = [
+          { k: 'A Records (IPv4)', v: d.a.length ? d.a.join(', ') : 'None' },
+          { k: 'Name Servers (NS)', v: d.ns.length ? d.ns.slice(0, 4).join(', ') : 'None' },
+          { k: 'MTA-STS Policy', v: d.mtaSts || 'Not published' },
+          { k: 'TLS-RPT Reporting', v: d.tlsRpt || 'Not published' },
+          { k: 'BIMI Record', v: d.bimi ? (d.bimi.logo || d.bimi.raw) : 'Not published' }
+        ].map(r => '<div class="kv-item"><span class="kv-key">' + esc(r.k) + '</span><span class="kv-val">' + esc(r.v) + '</span></div>').join('');
+      }
+
+      /* =========================================================
+         8. RAW EMAIL HEADER FORENSICS ENGINE
+         ========================================================= */
+      const SAMPLE_LEGIT_HEADER = `Delivered-To: analyst@zhhtools.pages.dev
+Received: by 2002:a05:6512:3b08:b0:512:a9c1:1102 with SMTP id k8csp1842102lfu;
+        Tue, 15 Dec 2026 09:12:44 -0800 (PST)
+Received: from mail-out-14.github.com (mail-out-14.github.com. [192.30.252.194])
+        by mx.google.com with ESMTPS id q12-20020a05620a140c00b0079a1234abcdsi98123qkl.210.2026.12.15.09.12.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 09:12:43 -0800 (PST)
+Received: from worker-prod-08.internal.github.net ([10.48.12.24])
+        by mail-out-14.github.com with ESMTPSA id 9F84A2104B;
+        Tue, 15 Dec 2026 09:12:40 -0800 (PST)
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@github.com header.s=pf2023 header.b=k9LmQ1xZ;
+       spf=pass (google.com: domain of security@github.com designates 192.30.252.194 as permitted sender) smtp.mailfrom=security@github.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=github.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=github.com; s=pf2023; h=From:To:Subject:Date:Message-ID;
+From: GitHub Security <security@github.com>
+Return-Path: <security@github.com>
+Reply-To: security@github.com
+To: analyst@zhhtools.pages.dev
+Subject: Security Advisory Verification Notice
+Date: Tue, 15 Dec 2026 17:12:39 +0000
+Message-ID: <20261215171239.8821@github.com>`;
+
+      const SAMPLE_SPOOF_HEADER = `Delivered-To: victim@example.com
+Received: by mx-inbound-02.example.com with SMTP id a912c88;
+        Tue, 15 Dec 2026 10:45:19 +0000 (UTC)
+Received: from vps-unverified-88.host-node.biz ([185.220.101.47])
+        by mx-inbound-02.example.com with ESMTP id 441B90C;
+        Tue, 15 Dec 2026 10:45:02 +0000 (UTC)
+Received: from DESKTOP-X91 ([91.214.124.18])
+        by vps-unverified-88.host-node.biz with SMTP id 11A9F;
+        Tue, 15 Dec 2026 10:42:11 +0000 (UTC)
+Authentication-Results: mx-inbound-02.example.com;
+       spf=fail (sender IP 185.220.101.47 is not authorized for paypal.com) smtp.mailfrom=alerts@paypa1-verify-billing.biz;
+       dkim=none;
+       dmarc=fail (p=REJECT) header.from=paypal.com
+From: PayPal Billing Support <service@paypal.com>
+Return-Path: <alerts@paypa1-verify-billing.biz>
+Reply-To: support-desk@secure-claim-portal.xyz
+To: victim@example.com
+Subject: URGENT: Account Suspension Notice
+Date: Tue, 15 Dec 2026 10:42:08 +0000
+X-Mailer: PHPMailer 5.2.9
+Message-ID: <9912488@vps-unverified-88.host-node.biz>`;
+
+      function extractDomain(val) {
+        const m = String(val || '').match(/@([a-z0-9.-]+\.[a-z]{2,})/i);
+        return m ? m[1].toLowerCase() : '';
+      }
+
+      function formatDelay(ms) {
+        if (!Number.isFinite(ms) || ms < 0) return '0s';
+        const sec = Math.round(ms / 1000);
+        if (sec < 60) return '+' + sec + 's';
+        const min = Math.floor(sec / 60);
+        const rem = sec % 60;
+        return '+' + min + 'm ' + rem + 's';
+      }
+
+      function analyzeRawHeaders() {
+        const raw = document.getElementById('rawHeaderInput').value.trim();
+        if (!raw) {
+          showToast('Paste raw email headers or load a sample first.', 'warn');
+          return;
+        }
+
+        // Unfold RFC-5322 multi-line headers
+        const unfolded = raw.replace(/\r?\n[ \t]+/g, ' ');
+        const lines = unfolded.split(/\r?\n/).filter(Boolean);
+        const map = {};
+        const receivedLines = [];
+
+        lines.forEach(line => {
+          const idx = line.indexOf(':');
+          if (idx === -1) return;
+          const key = line.slice(0, idx).trim().toLowerCase();
+          const val = line.slice(idx + 1).trim();
+          if (key === 'received') receivedLines.push(val);
+          if (!map[key]) map[key] = val;
+        });
+
+        const fromDomain = extractDomain(map['from']);
+        const returnDomain = extractDomain(map['return-path']);
+        const replyDomain = extractDomain(map['reply-to']);
+        const msgIdDomain = extractDomain(map['message-id']);
+        const authRes = (map['authentication-results'] || '').toLowerCase();
+
+        const getAuthStatus = (proto) => {
+          const m = authRes.match(new RegExp(proto + '=([a-z]+)'));
+          return m ? m[1].toUpperCase() : 'NOT PRESENT';
+        };
+        const spfStat = getAuthStatus('spf');
+        const dkimStat = getAuthStatus('dkim');
+        const dmarcStat = getAuthStatus('dmarc');
+
+        const mismatches = [];
+        if (fromDomain && returnDomain && fromDomain !== returnDomain) mismatches.push('From (' + fromDomain + ') != Return-Path (' + returnDomain + ')');
+        if (fromDomain && replyDomain && fromDomain !== replyDomain) mismatches.push('From (' + fromDomain + ') != Reply-To (' + replyDomain + ')');
+        if (fromDomain && msgIdDomain && !msgIdDomain.endsWith(fromDomain)) mismatches.push('Message-ID domain (' + msgIdDomain + ') differs from From');
+
+        const isSpoofRisk = spfStat === 'FAIL' || dmarcStat === 'FAIL' || mismatches.length > 0;
+        const verdictPill = document.getElementById('headerVerdictPill');
+        verdictPill.textContent = isSpoofRisk ? 'Spoof / Mismatch Alert' : 'Aligned & Verified';
+        verdictPill.className = 'pill ' + (isSpoofRisk ? 'pill-bad' : 'pill-good');
+
+        const authRows = [
+          { k: 'From Header', v: map['from'] || 'Not present' },
+          { k: 'Return-Path', v: map['return-path'] || 'Not present' },
+          { k: 'Reply-To', v: map['reply-to'] || 'Same as From' },
+          { k: 'SPF / DKIM / DMARC', v: 'SPF: ' + spfStat + '  |  DKIM: ' + dkimStat + '  |  DMARC: ' + dmarcStat },
+          { k: 'Alignment Audit', v: mismatches.length ? mismatches.join(' ; ') : 'All sender domains aligned' },
+          { k: 'Mailer / Client', v: map['x-mailer'] || map['user-agent'] || 'Not disclosed' }
+        ];
+        document.getElementById('headerAuthSummary').innerHTML = authRows.map(r =>
+          '<div class="kv-item"><span class="kv-key">' + esc(r.k) + '</span><span class="kv-val">' + esc(r.v) + '</span></div>'
+        ).join('');
+
+        // Chronological hop order (Received headers are top = newest, bottom = origin)
+        const chronoHops = receivedLines.slice().reverse().map((line, idx) => {
+          const fromM = line.match(/from\s+([^\s;()]+)/i);
+          const byM = line.match(/by\s+([^\s;()]+)/i);
+          const ipM = line.match(/\[([0-9a-fA-F:.]+)\]/);
+          const tls = /ESMTPS|TLS1_[23]|TLSv1/i.test(line);
+          const semi = line.lastIndexOf(';');
+          const dateStr = semi > -1 ? line.slice(semi + 1).trim() : '';
+          const ts = dateStr ? Date.parse(dateStr) : NaN;
+          return {
+            step: idx + 1,
+            from: fromM ? fromM[1] : 'Origin / Local',
+            by: byM ? byM[1] : 'Unknown Relay',
+            ip: ipM ? ipM[1] : 'No IP',
+            tls,
+            dateStr: dateStr || 'Timestamp unavailable',
+            ts
+          };
+        });
+
+        document.getElementById('hopCountPill').textContent = chronoHops.length + ' Hops';
+        const badgeHops = document.getElementById('badgeHops');
+        if (badgeHops) badgeHops.textContent = String(chronoHops.length);
+
+        document.getElementById('hopTimeline').innerHTML = chronoHops.length
+          ? chronoHops.map((h, i) => {
+              const delta = (i > 0 && Number.isFinite(h.ts) && Number.isFinite(chronoHops[i - 1].ts))
+                ? formatDelay(h.ts - chronoHops[i - 1].ts)
+                : (i === 0 ? 'Origin' : '--');
+              return '<div class="hop-node">' +
+                '<div class="hop-top">' +
+                  '<strong style="font-size:0.82rem;">Hop #' + h.step + ' (' + esc(delta) + ')</strong>' +
+                  '<span class="pill ' + (h.tls ? 'pill-good' : 'pill-warn') + '">' + (h.tls ? 'TLS Encrypted' : 'Plain / Unverified') + '</span>' +
+                '</div>' +
+                '<div class="kv-val" style="font-size:0.78rem;">From: ' + esc(h.from) + ' [' + esc(h.ip) + ']</div>' +
+                '<div class="kv-val" style="font-size:0.78rem;color:var(--text-secondary);">By: ' + esc(h.by) + '</div>' +
+                '<div style="font-size:0.7rem;color:var(--text-muted);margin-top:4px;">' + esc(h.dateStr) + '</div>' +
+              '</div>';
+            }).join('')
+          : '<div class="kv-item"><span class="kv-val">No Received: hop lines detected in pasted header.</span></div>';
+
+        state.headers = { spfStat, dkimStat, dmarcStat, mismatches, hops: chronoHops.length, isSpoofRisk };
+        renderDossier();
+        showToast('Parsed ' + chronoHops.length + ' mail server hop(s).', isSpoofRisk ? 'warn' : 'info');
+      }
+
+      /* =========================================================
+         9. HANDLE PERMUTATOR & PRECISION OSINT DORKS
+         ========================================================= */
+      function renderDorksAndHandles() {
+        const rawBase = state.anatomy.baseLocal || 'user';
+        const cleanAlpha = rawBase.replace(/[^a-z0-9]/gi, '');
+        const noNums = cleanAlpha.replace(/[0-9]+$/g, '') || cleanAlpha;
+        const parts = rawBase.split(/[._-]+/).filter(Boolean);
+
+        const set = new Set([
+          rawBase,
+          cleanAlpha,
+          noNums,
+          parts.join('_'),
+          parts.join('.'),
+          parts.join('-'),
+          parts.length >= 2 ? parts[0] + parts[1] : cleanAlpha + 'official',
+          parts.length >= 2 ? parts[0] + '_' + parts[1] : 'the' + noNums,
+          parts.length >= 2 ? parts[1] + parts[0] : noNums + '_hq',
+          noNums + 'dev',
+          noNums + 'yt',
+          'real' + noNums
+        ]);
+        const handles = Array.from(set).filter(Boolean).slice(0, 12);
+
+        document.getElementById('baseHandlePill').textContent = '@' + rawBase;
+        const chipsBox = document.getElementById('handleChips');
+        chipsBox.innerHTML = handles.map(h =>
+          '<button type="button" class="handle-pill" data-copy-handle="' + esc(h) + '">@' + esc(h) + '</button>'
+        ).join('');
+        chipsBox.querySelectorAll('[data-copy-handle]').forEach(b => {
+          b.addEventListener('click', () => copyText(b.getAttribute('data-copy-handle'), 'Handle'));
+        });
+
+        const primaryHandle = encodeURIComponent(cleanAlpha || rawBase);
+        const quickPlatforms = [
+          { name: 'GitHub Public Profile', desc: 'github.com/' + (cleanAlpha || rawBase), url: 'https://github.com/' + primaryHandle },
+          { name: 'YouTube Handle Lookup', desc: 'youtube.com/@' + (cleanAlpha || rawBase), url: 'https://www.youtube.com/@' + primaryHandle },
+          { name: 'Instagram Handle Lookup', desc: 'instagram.com/' + (cleanAlpha || rawBase), url: 'https://www.instagram.com/' + primaryHandle + '/' },
+          { name: 'X / Twitter Handle', desc: 'x.com/' + (cleanAlpha || rawBase), url: 'https://x.com/' + primaryHandle },
+          { name: 'Reddit User Profile', desc: 'reddit.com/u/' + (cleanAlpha || rawBase), url: 'https://www.reddit.com/user/' + primaryHandle },
+          { name: 'TikTok Public Handle', desc: 'tiktok.com/@' + (cleanAlpha || rawBase), url: 'https://www.tiktok.com/@' + primaryHandle }
+        ];
+        document.getElementById('platformQuickGrid').innerHTML = quickPlatforms.map(p =>
+          '<a class="dork-card" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' +
+            '<div><div class="dork-name">' + esc(p.name) + '</div><div class="dork-desc">' + esc(p.desc) + '</div></div>' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent-primary);flex-shrink:0;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' +
+          '</a>'
+        ).join('');
+
+        const qEmail = encodeURIComponent('"' + state.email + '"');
+        const qDomain = encodeURIComponent(state.domain);
+        const dorks = [
+          { name: 'Exact Public Web Mentions', desc: 'Google exact-phrase search for this email', url: 'https://www.google.com/search?q=' + qEmail },
+          { name: 'YouTube & Instagram Bio Mentions', desc: 'Finds creators who listed this email publicly', url: 'https://www.google.com/search?q=' + encodeURIComponent('"' + state.email + '" (site:youtube.com OR site:instagram.com OR site:linktr.ee)') },
+          { name: 'LinkedIn & X / Twitter Mentions', desc: 'Public professional bios & posts', url: 'https://www.google.com/search?q=' + encodeURIComponent('"' + state.email + '" (site:linkedin.com OR site:x.com OR site:twitter.com)') },
+          { name: 'GitHub Public Code & Commits', desc: 'Public repositories referencing this address', url: 'https://github.com/search?q=' + qEmail + '&type=code' },
+          { name: 'Public Documents (PDF / DOCX / XLS)', desc: 'Indexed resumes, reports & public filings', url: 'https://www.google.com/search?q=' + encodeURIComponent('"' + state.email + '" (filetype:pdf OR filetype:docx OR filetype:xlsx)') },
+          { name: 'Paste Sites & Public Dumps', desc: 'Pastebin, Ghostbin, and Gist mentions', url: 'https://www.google.com/search?q=' + encodeURIComponent('"' + state.email + '" (site:pastebin.com OR site:gist.github.com)') },
+          { name: 'OpenPGP Keyserver Lookup', desc: 'Check public PGP encryption keys & real name', url: 'https://keys.openpgp.org/search?q=' + encodeURIComponent(state.email) },
+          { name: 'Gravatar Direct Profile', desc: 'Official Gravatar SHA-256 profile page', url: 'https://gravatar.com/' + encodeURIComponent(state.hashes.sha256) },
+          { name: 'Have I Been Pwned (Official)', desc: 'Check public data breach exposure', url: 'https://haveibeenpwned.com/account/' + encodeURIComponent(state.email) },
+          { name: 'XposedOrNot Breach Portal', desc: 'Free public breach analytics', url: 'https://xposedornot.com/' },
+          { name: 'Intelligence X Public Search', desc: 'Public web & archive search engine', url: 'https://intelx.io/?s=' + encodeURIComponent(state.email) },
+          { name: 'MXToolbox Domain Health', desc: 'External SMTP & blacklist diagnostics', url: 'https://mxtoolbox.com/SuperTool.aspx?action=mx%3a' + qDomain },
+          { name: 'crt.sh Domain Certificates', desc: 'SSL/TLS certificate transparency logs', url: 'https://crt.sh/?q=' + qDomain },
+          { name: 'WHOIS / RDAP Domain Intel', desc: 'Registrar & domain age lookup', url: 'https://lookup.icann.org/en/lookup?name=' + qDomain }
+        ];
+        document.getElementById('dorkGrid').innerHTML = dorks.map(d =>
+          '<a class="dork-card" href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">' +
+            '<div><div class="dork-name">' + esc(d.name) + '</div><div class="dork-desc">' + esc(d.desc) + '</div></div>' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent-gold);flex-shrink:0;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' +
+          '</a>'
+        ).join('');
+      }
+
+      /* =========================================================
+         10. DOSSIER EXPORT & LOCAL HISTORY
+         ========================================================= */
+      function buildMarkdownDossier() {
+        const d = state.dns;
+        return [
+          '# ZHH MailTrace — Forensic Email OSINT Dossier',
+          'Generated: ' + new Date().toISOString(),
+          '',
+          '## 1. Target Summary',
+          '- Email: ' + state.email,
+          '- Canonical Form: ' + (state.anatomy.canonicalEmail || state.email),
+          '- Classification: ' + (state.anatomy.tier || '--'),
+          '- Trust Index: ' + state.score + '/100 (' + state.verdict + ')',
+          '- Gravatar Public Avatar: ' + (state.gravatar.found ? 'Found (' + state.gravatar.url + ')' : 'None'),
+          '- GitHub Public Email Match: ' + (state.github.found ? '@' + state.github.user.login + ' (' + state.github.user.html_url + ')' : 'None'),
+          '',
+          '## 2. Cryptographic Fingerprints',
+          '- SHA-256: ' + (state.hashes.sha256 || '--'),
+          '- MD5: ' + (state.hashes.md5 || '--'),
+          '- SHA-1: ' + (state.hashes.sha1 || '--'),
+          '',
+          '## 3. Live DNS & Mail-Security Audit (' + state.domain + ')',
+          '- Mail Provider: ' + (d.provider || '--'),
+          '- MX Records: ' + (d.mx.length ? d.mx.map(m => m.priority + ' ' + m.host).join('; ') : 'None'),
+          '- SPF Policy: ' + (d.spf ? d.spf.policy + ' | ' + d.spf.raw : 'Missing'),
+          '- DMARC Policy: ' + (d.dmarc ? 'Grade ' + d.dmarc.grade + ' (' + d.dmarc.label + ') | ' + d.dmarc.raw : 'Missing'),
+          '- BIMI: ' + (d.bimi ? (d.bimi.logo || d.bimi.raw) : 'Not published'),
+          '- MTA-STS: ' + (d.mtaSts || 'Not published'),
+          '',
+          '## 4. Raw Header Analysis',
+          state.headers
+            ? '- Verdict: ' + (state.headers.isSpoofRisk ? 'Spoof/Mismatch Alert' : 'Aligned & Verified') + ' | Hops: ' + state.headers.hops + ' | SPF: ' + state.headers.spfStat + ', DKIM: ' + state.headers.dkimStat + ', DMARC: ' + state.headers.dmarcStat
+            : '- No raw email header analyzed in this session.'
+        ].join('\n');
+      }
+
+      function renderDossier() {
+        document.getElementById('dossierPreview').textContent = buildMarkdownDossier();
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem('zhh_mailtrace_history');
+          state.history = raw ? JSON.parse(raw) : [];
+        } catch (_) {
+          state.history = [];
+        }
+        renderHistory();
+      }
+
+      function saveToHistory(email, score, provider) {
+        state.history = state.history.filter(h => h.email !== email);
+        state.history.unshift({ email, score, provider, ts: new Date().toLocaleString() });
+        state.history = state.history.slice(0, 10);
+        try { localStorage.setItem('zhh_mailtrace_history', JSON.stringify(state.history)); } catch (_) {}
+        renderHistory();
+      }
+
+      function renderHistory() {
+        const badge = document.getElementById('badgeHistory');
+        if (badge) badge.textContent = String(state.history.length);
+        const box = document.getElementById('historyList');
+        if (!state.history.length) {
+          box.innerHTML = '<div class="kv-item"><span class="kv-val">No recent traces saved locally.</span></div>';
+          return;
+        }
+        box.innerHTML = state.history.map((h, i) =>
+          '<div class="hash-row"><div class="hash-meta"><div class="kv-val">' + esc(h.email) + '</div><div class="kv-key" style="margin-top:3px;">Score ' + h.score + '/100 — ' + esc(h.provider) + ' (' + esc(h.ts) + ')</div></div><button type="button" class="copy-mini" data-reload-hist="' + i + '">Trace</button></div>'
+        ).join('');
+        box.querySelectorAll('[data-reload-hist]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = state.history[Number(btn.getAttribute('data-reload-hist'))];
+            if (item) {
+              document.getElementById('emailInput').value = item.email;
+              switchTab('overview');
+              runEmailTrace(item.email);
+            }
+          });
+        });
+      }
+
+      /* =========================================================
+         11. BOOTSTRAP & EVENT LISTENERS
+         ========================================================= */
+      function init() {
+        buildLiquidGlassDisplacementMaps();
+
+        try {
+          const savedTheme = localStorage.getItem('zhh_mailtrace_theme');
+          if (savedTheme) setTheme(savedTheme);
+        } catch (_) {}
+
+        // Intro dismissal (1.55s auto + Skip button)
+        const intro = document.getElementById('introOverlay');
+        const dismissIntro = () => { if (intro) intro.classList.add('hidden'); };
+        document.getElementById('skipIntroBtn').addEventListener('click', dismissIntro);
+        setTimeout(dismissIntro, 1550);
+
+        // Tab navigation (both desktop rail and mobile dock)
+        document.querySelectorAll('[data-tab]').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+        });
+
+        // Theme switchers
+        document.querySelectorAll('[data-set-theme]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const t = btn.getAttribute('data-set-theme');
+            setTheme(t);
+            showToast('Optical backdrop switched to ' + t.charAt(0).toUpperCase() + t.slice(1) + '.');
+          });
+        });
+
+        // Form submit
+        document.getElementById('scanForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          runEmailTrace(document.getElementById('emailInput').value);
+        });
+
+        // Sample chips
+        document.querySelectorAll('[data-sample]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sample = btn.getAttribute('data-sample');
+            document.getElementById('emailInput').value = sample;
+            runEmailTrace(sample);
+          });
+        });
+
+        // Header forensics buttons
+        document.getElementById('analyzeHeaderBtn').addEventListener('click', analyzeRawHeaders);
+        document.getElementById('loadLegitHeaderBtn').addEventListener('click', () => {
+          document.getElementById('rawHeaderInput').value = SAMPLE_LEGIT_HEADER;
+          analyzeRawHeaders();
+        });
+        document.getElementById('loadSpoofHeaderBtn').addEventListener('click', () => {
+          document.getElementById('rawHeaderInput').value = SAMPLE_SPOOF_HEADER;
+          analyzeRawHeaders();
+        });
+        document.getElementById('clearHeaderBtn').addEventListener('click', () => {
+          document.getElementById('rawHeaderInput').value = '';
+          document.getElementById('headerAuthSummary').innerHTML = '';
+          document.getElementById('hopTimeline').innerHTML = '';
+          document.getElementById('hopCountPill').textContent = '0 Hops';
+          document.getElementById('headerVerdictPill').textContent = 'Awaiting Input';
+          document.getElementById('headerVerdictPill').className = 'pill pill-info';
+        });
+
+        // Export & History controls
+        document.getElementById('copyMdBtn').addEventListener('click', () => copyText(buildMarkdownDossier(), 'Markdown Dossier'));
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+          downloadFile('zhh-mailtrace-' + (state.domain || 'report') + '.json', JSON.stringify(state, null, 2), 'application/json');
+          showToast('JSON forensic dossier exported.');
+        });
+        document.getElementById('exportTxtBtn').addEventListener('click', () => {
+          downloadFile('zhh-mailtrace-' + (state.domain || 'report') + '.txt', buildMarkdownDossier(), 'text/plain');
+          showToast('TXT forensic dossier exported.');
+        });
+        document.getElementById('printReportBtn').addEventListener('click', () => window.print());
+        document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+          state.history = [];
+          try { localStorage.removeItem('zhh_mailtrace_history'); } catch (_) {}
+          renderHistory();
+          showToast('Local trace history cleared.');
+        });
+
+        loadHistory();
+        // Pre-populate header tab with verified sample so it opens rich, and run initial trace
+        document.getElementById('rawHeaderInput').value = SAMPLE_LEGIT_HEADER;
+        analyzeRawHeaders();
+        runEmailTrace('security@github.com');
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
 </body>
 </html>

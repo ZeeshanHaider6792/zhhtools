@@ -1,69 +1,2277 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#060811">
-  <title>ZHH FileDNA — ZHH Tools</title>
-  <meta name="description" content="Offline OSINT & Digital Forensics File Inspector — Magic Bytes, Crypto Hashes & Entropy. Free online tool on ZHH Tools by Zeeshan Haider.">
-  <link rel="canonical" href="https://zhhtools.pages.dev/filedna/">
-  <link rel="icon" type="image/png" href="/icons/filedna.png">
-  <meta property="og:title" content="ZHH FileDNA — ZHH Tools">
-  <meta property="og:description" content="Offline OSINT & Digital Forensics File Inspector — Magic Bytes, Crypto Hashes & Entropy.">
-  <meta property="og:image" content="https://zhhtools.pages.dev/icons/filedna.png">
-  <meta property="og:url" content="https://zhhtools.pages.dev/filedna/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/filedna.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ZHH FileDNA — Free Client-Side File Forensics, Magic-Byte, Hash &amp; Entropy Inspector</title>
+  <meta name="description" content="Inspect any file 100% offline in your browser with ZHH FileDNA. Detect spoofed file extensions via magic bytes, calculate SHA-256/SHA-512/MD5/CRC32 hashes, visualize Shannon entropy, extract OSINT URLs/IPs/emails, and browse raw Hex dumps." />
+  <meta name="keywords" content="file forensics tool, magic byte detector, file extension spoof checker, sha256 file hash generator, md5 checksum verifier, shannon entropy analyzer, hex dump viewer online, osint strings extractor, client side malware triage, zhh tools" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Zeeshan Haider — ZHH Tools" />
+  <meta name="theme-color" content="#040c10" />
+  <link rel="canonical" href="https://zhhtools.pages.dev/filedna" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ZHH FileDNA — Client-Side Digital Forensics &amp; File Inspector" />
+  <meta property="og:description" content="Zero-upload browser forensics: magic-byte spoof detection, SHA-256/MD5/CRC32 hashing, Shannon entropy spectrum, OSINT strings extraction, and live Hex dump." />
+  <meta property="og:url" content="https://zhhtools.pages.dev/filedna" />
+  <meta property="og:site_name" content="ZHH Tools" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZHH FileDNA — Browser File Forensics &amp; Hash Inspector" />
+  <meta name="twitter:description" content="Analyze suspicious files safely offline: magic bytes, extension spoofing, SHA-256/MD5 hashes, entropy waveform, OSINT artifacts &amp; Hex viewer." />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZHH FileDNA",
+    "url": "https://zhhtools.pages.dev/filedna",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires HTML5 and Web Crypto API",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Zeeshan Haider",
+      "url": "https://zhhtools.pages.dev"
+    },
+    "description": "Free 100% client-side digital forensics and OSINT file inspection studio featuring magic-byte signature verification, extension spoof detection, SHA-256/SHA-512/SHA-1/MD5/CRC32 hashing, Shannon entropy spectrum visualization, embedded strings extraction, and interactive Hex inspection.",
+    "featureList": [
+      "Magic-Byte True File Type & Extension Spoof Detection",
+      "Offline SHA-256, SHA-512, SHA-1, MD5 & CRC32 Hashing",
+      "Checksum Comparison & VirusTotal/MalwareBazaar Hash Links",
+      "64-Chunk Shannon Entropy Spectrum Visualizer",
+      "OSINT Artifact Extractor (URLs, IPv4, Emails, Domains, API Keys)",
+      "Interactive Hex & ASCII Dump Inspector with Offset Jump",
+      "JSON Forensics Report Export"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
   <style>
-:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
-.wrap{max-width:920px;margin:0 auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
-.brand{font-size:13px;color:var(--muted);font-weight:600}
-h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
-label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
-input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
-.stat span{font-size:12px;color:var(--muted)}
-canvas{max-width:100%;border-radius:14px;display:block}
-</style>
+    :root {
+      --bg-abyss: #040c10;
+      --bg-deep: #07151c;
+      --glass: rgba(10, 28, 37, 0.62);
+      --glass-strong: rgba(12, 34, 45, 0.82);
+      --glass-border: rgba(0, 229, 255, 0.16);
+      --glass-border-hi: rgba(0, 229, 255, 0.38);
+      --cyan: #00e5ff;
+      --cyan-soft: rgba(0, 229, 255, 0.14);
+      --amber: #ffb703;
+      --amber-soft: rgba(255, 183, 3, 0.14);
+      --coral: #ff4757;
+      --coral-soft: rgba(255, 71, 87, 0.16);
+      --emerald: #10d998;
+      --emerald-soft: rgba(16, 217, 152, 0.14);
+      --text-hi: #edf8fb;
+      --text-mid: #9cb8c4;
+      --text-dim: #62808e;
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --rail-w: 76px;
+      --dock-h: 68px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-abyss);
+      color: var(--text-hi);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 18% 12%, rgba(0, 229, 255, 0.08), transparent 42%),
+                  radial-gradient(circle at 82% 85%, rgba(255, 183, 3, 0.06), transparent 45%),
+                  var(--bg-abyss);
+      color: var(--text-hi);
+      line-height: 1.55;
+      padding-bottom: calc(var(--dock-h) + 28px);
+    }
+
+    /* Animated 60fps Sonar Background Canvas */
+    #sonarBg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Animated Motion-Graphics Intro */
+    #introOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      background: radial-gradient(circle at center, #08202b 0%, #03090d 72%);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+    }
+    #introOverlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intro-ring-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+    }
+    .intro-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 229, 255, 0.16);
+      border-top-color: var(--cyan);
+      border-right-color: var(--amber);
+      animation: introSpin 1.15s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+    }
+    .intro-ring-inner {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255, 183, 3, 0.45);
+      animation: introSpinRev 2.4s linear infinite;
+    }
+    .intro-core {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(255, 183, 3, 0.16));
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      box-shadow: 0 0 32px rgba(0, 229, 255, 0.25);
+      animation: introPulse 1.4s ease-in-out infinite;
+    }
+    .intro-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-hi);
+      opacity: 0;
+      transform: translateY(10px);
+      animation: introFadeUp 0.55s 0.2s forwards;
+    }
+    .intro-title span { color: var(--cyan); }
+    .intro-sub {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber);
+      opacity: 0;
+      animation: introFadeUp 0.55s 0.4s forwards;
+    }
+    .intro-bar {
+      width: 180px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .intro-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--amber));
+      animation: introLoad 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .intro-skip {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-mid);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 8px 14px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .intro-skip:hover {
+      color: var(--text-hi);
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.12);
+    }
+
+    @keyframes introSpin { to { transform: rotate(360deg); } }
+    @keyframes introSpinRev { to { transform: rotate(-360deg); } }
+    @keyframes introPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    @keyframes introFadeUp { to { opacity: 1; transform: translateY(0); } }
+    @keyframes introLoad { to { width: 100%; } }
+
+    /* Floating Navigation Dock (Mobile Bottom Pill -> Desktop Left Vertical Rail) */
+    .nav-dock {
+      position: fixed;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      background: rgba(6, 20, 28, 0.86);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 999px;
+      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      max-width: calc(100vw - 20px);
+    }
+    .dock-brand {
+      display: none;
+    }
+    .dock-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 58px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-mid);
+      font-family: var(--font-body);
+      font-size: 0.67rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+    .dock-btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+    .dock-btn:hover {
+      color: var(--text-hi);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .dock-btn.active {
+      color: #031015;
+      background: linear-gradient(135deg, var(--cyan), #4ef0ff);
+      box-shadow: 0 4px 18px rgba(0, 229, 255, 0.38);
+    }
+    .dock-badge {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 99px;
+      background: var(--amber);
+      color: #091318;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .dock-badge.show { display: inline-flex; }
+
+    /* Main Workspace Shell */
+    .shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 14px 36px;
+    }
+
+    /* Editorial HUD Header (No boxy sticky topbar) */
+    .hud-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(255, 183, 3, 0.14));
+      border: 1px solid rgba(0, 229, 255, 0.36);
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.18);
+      flex-shrink: 0;
+    }
+    .brand-text h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 4vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .brand-text h1 span { color: var(--cyan); }
+    .brand-text p {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-mid);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 99px;
+      background: rgba(16, 217, 152, 0.1);
+      border: 1px solid rgba(16, 217, 152, 0.28);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--emerald);
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: dotPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    /* Glass Panel System */
+    .glass-panel {
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(155%);
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    /* Hero Scanner Drop-Well */
+    .scanner-stage {
+      padding: 20px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .scanner-stage.drag-over {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.28), 0 18px 48px rgba(0, 229, 255, 0.18);
+    }
+    .scanner-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .drop-zone {
+      position: relative;
+      border: 1.5px dashed rgba(0, 229, 255, 0.34);
+      border-radius: var(--radius-lg);
+      padding: 24px 16px;
+      text-align: center;
+      background: rgba(4, 15, 21, 0.55);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .drop-zone:hover, .drop-zone:focus-within {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.06);
+    }
+    .drop-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .drop-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      background: var(--cyan-soft);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+    }
+    .drop-title {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text-hi);
+    }
+    .drop-sub {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      margin-top: 4px;
+    }
+    .sample-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      justify-content: center;
+    }
+    .sample-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
+    .sample-chip {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-hi);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .sample-chip:hover {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      transform: translateY(-1px);
+    }
+    .sample-chip.warn:hover {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+      color: #ff7b87;
+    }
+    .sample-chip.amber:hover {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    /* Live Verdict Banner (Shown once file is loaded) */
+    .verdict-strip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background: rgba(5, 19, 26, 0.78);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      animation: panelReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .verdict-strip.visible { display: flex; }
+    .verdict-strip.status-danger {
+      border-color: rgba(255, 71, 87, 0.5);
+      background: linear-gradient(135deg, rgba(255, 71, 87, 0.14), rgba(8, 20, 28, 0.85));
+    }
+    .verdict-strip.status-warn {
+      border-color: rgba(255, 183, 3, 0.45);
+      background: linear-gradient(135deg, rgba(255, 183, 3, 0.12), rgba(8, 20, 28, 0.85));
+    }
+    .verdict-strip.status-safe {
+      border-color: rgba(16, 217, 152, 0.42);
+      background: linear-gradient(135deg, rgba(16, 217, 152, 0.1), rgba(8, 20, 28, 0.85));
+    }
+    .verdict-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+    .dna-gauge {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+    .dna-gauge svg {
+      width: 62px;
+      height: 62px;
+      transform: rotate(-90deg);
+    }
+    .dna-gauge-val {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-hi);
+    }
+    .verdict-meta {
+      min-width: 0;
+    }
+    .verdict-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 99px;
+      margin-bottom: 5px;
+    }
+    .badge-safe { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-warn { background: var(--amber-soft); color: var(--amber); }
+    .badge-danger { background: var(--coral-soft); color: #ff7582; }
+    .verdict-filename {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-hi);
+      word-break: break-all;
+    }
+    .verdict-summary {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      margin-top: 2px;
+    }
+    .verdict-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #38ecff);
+      color: #031117;
+      box-shadow: 0 4px 16px rgba(0, 229, 255, 0.26);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(0, 229, 255, 0.38);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: var(--text-hi);
+    }
+    .btn-ghost:hover {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+    }
+    .btn-amber {
+      background: var(--amber-soft);
+      border-color: rgba(255, 183, 3, 0.36);
+      color: var(--amber);
+    }
+    .btn-amber:hover {
+      background: rgba(255, 183, 3, 0.24);
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      animation: panelReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tab-panel.active { display: block; }
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Metric Ribbon (Single-Row Fluid Flex) */
+    .metric-ribbon {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .metric-cell {
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      background: rgba(7, 22, 30, 0.72);
+      border: 1px solid rgba(0, 229, 255, 0.12);
+    }
+    .metric-k {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+    .metric-v {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-hi);
+      word-break: break-word;
+    }
+    .metric-v.mono { font-family: var(--font-mono); font-size: 0.88rem; }
+
+    /* Section Card inside Tab */
+    .deck-section {
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+    .section-title svg { color: var(--cyan); width: 18px; height: 18px; }
+
+    /* Hash Table List */
+    .hash-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hash-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: rgba(3, 12, 17, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hash-algo {
+      min-width: 72px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.06em;
+    }
+    .hash-val {
+      flex: 1 1 200px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-hi);
+      word-break: break-all;
+      user-select: all;
+    }
+    .copy-mini {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .copy-mini:hover {
+      background: var(--cyan);
+      color: #031117;
+    }
+
+    /* Checksum Verifier */
+    .verify-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .input-field {
+      flex: 1 1 220px;
+      min-width: 0;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      background: rgba(3, 12, 17, 0.78);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      color: var(--text-hi);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .input-field:focus { border-color: var(--cyan); }
+    .verify-result {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      display: none;
+    }
+    .verify-result.match {
+      display: block;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 217, 152, 0.4);
+      color: var(--emerald);
+    }
+    .verify-result.mismatch {
+      display: block;
+      background: var(--coral-soft);
+      border: 1px solid rgba(255, 71, 87, 0.42);
+      color: #ff7e8a;
+    }
+
+    /* Entropy Canvas */
+    .entropy-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      border-radius: var(--radius-lg);
+      background: rgba(3, 11, 16, 0.78);
+      border: 1px solid rgba(0, 229, 255, 0.16);
+      overflow: hidden;
+    }
+    #entropyCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .entropy-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-mid);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* OSINT Strings Filter & List */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-mid);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .filter-pill.active, .filter-pill:hover {
+      background: var(--cyan-soft);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .artifact-list {
+      max-height: 340px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-right: 4px;
+    }
+    .artifact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(3, 12, 17, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+    .artifact-tag {
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .tag-url { background: var(--cyan-soft); color: var(--cyan); }
+    .tag-ip { background: var(--amber-soft); color: var(--amber); }
+    .tag-email { background: var(--emerald-soft); color: var(--emerald); }
+    .tag-secret { background: var(--coral-soft); color: #ff7e8a; }
+    .tag-str { background: rgba(255, 255, 255, 0.08); color: var(--text-mid); }
+    .artifact-val {
+      flex: 1;
+      min-width: 0;
+      word-break: break-all;
+      color: var(--text-hi);
+    }
+
+    /* Hex Dump Viewer */
+    .hex-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .hex-viewer {
+      background: rgba(2, 9, 13, 0.88);
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      max-height: 380px;
+      overflow-y: auto;
+    }
+    .hex-line {
+      display: flex;
+      gap: 14px;
+      white-space: pre;
+    }
+    .hex-off { color: var(--amber); user-select: none; }
+    .hex-bytes { color: var(--text-hi); }
+    .hex-bytes .magic-hi {
+      color: var(--cyan);
+      font-weight: 700;
+      background: rgba(0, 229, 255, 0.16);
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+    .hex-ascii { color: var(--text-mid); border-left: 1px solid rgba(255,255,255,0.1); padding-left: 12px; }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-mid);
+    }
+    .empty-state svg {
+      width: 38px;
+      height: 38px;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+    }
+    .empty-state p { font-size: 0.86rem; }
+
+    /* SEO Features & Accordion FAQ */
+    .feature-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .feature-box {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: rgba(7, 22, 30, 0.65);
+      border: 1px solid rgba(0, 229, 255, 0.14);
+    }
+    .feature-box h3 {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .feature-box p {
+      font-size: 0.83rem;
+      color: var(--text-mid);
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .faq-item {
+      border-radius: var(--radius-md);
+      background: rgba(5, 17, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .faq-item summary {
+      list-style: none;
+      padding: 14px 16px;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--text-hi);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: '+';
+      font-family: var(--font-mono);
+      color: var(--cyan);
+      font-size: 1.1rem;
+      transition: transform 0.2s ease;
+    }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-body {
+      padding: 0 16px 14px;
+      font-size: 0.84rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+    .site-footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+    .site-footer a:hover { text-decoration: underline; }
+
+    /* Custom Telemetry Toast Notification */
+    #toastContainer {
+      position: fixed;
+      bottom: calc(var(--dock-h) + 22px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      width: min(92vw, 390px);
+    }
+    .sonar-toast {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 15px;
+      border-radius: 14px;
+      background: rgba(6, 24, 33, 0.94);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(0, 229, 255, 0.42);
+      color: var(--text-hi);
+      font-size: 0.82rem;
+      font-weight: 500;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52);
+      animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sonar-toast.toast-warn { border-color: rgba(255, 183, 3, 0.55); }
+    .sonar-toast.toast-danger { border-color: rgba(255, 71, 87, 0.6); }
+    .sonar-toast::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2.5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--amber));
+      animation: toastBar 2.8s linear forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes toastBar {
+      from { width: 100%; }
+      to { width: 0%; }
+    }
+
+    /* Desktop Left Floating Rail Layout (>= 900px) */
+    @media (min-width: 900px) {
+      body {
+        padding-bottom: 32px;
+        padding-left: calc(var(--rail-w) + 24px);
+      }
+      .nav-dock {
+        bottom: auto;
+        top: 50%;
+        left: 18px;
+        transform: translateY(-50%);
+        flex-direction: column;
+        padding: 10px 8px;
+        border-radius: 26px;
+        gap: 8px;
+      }
+      .dock-btn {
+        min-width: 60px;
+        padding: 10px 8px;
+        border-radius: 16px;
+      }
+      .shell {
+        padding: 28px 28px 40px;
+      }
+      .scanner-stage {
+        padding: 24px;
+      }
+      #toastContainer {
+        bottom: 24px;
+      }
+    }
+  </style>
+  <!-- Favicon & Social Preview Icon (WhatsApp / OG / Twitter) -->
+  <link rel="icon" type="image/png" href="/icons/filedna.png" />
+  <link rel="apple-touch-icon" href="/icons/filedna.png" />
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/filedna.png" />
+  <meta property="og:image:secure_url" content="https://zhhtools.pages.dev/icons/filedna.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="508" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="ZHH FileDNA Icon" />
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/filedna.png" />
+  <meta name="twitter:image:alt" content="ZHH FileDNA Icon" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="/">← ZHH Tools</a>
-      <span class="brand">ZHH Tools • Free & Fast</span>
-    </div>
-    <h1>ZHH FileDNA</h1>
-    <p class="sub">Offline OSINT & Digital Forensics File Inspector — Magic Bytes, Crypto Hashes & Entropy.</p>
-    <div class="card"><label>Select Any File (100% Local Inspection)</label><input type="file" id="f"><div class="grid" id="stats"></div><label style="margin-top:12px">Forensic DNA Report & Hex Header</label><div class="out" id="out">Drop or select a file to inspect its true magic bytes, SHA-256/SHA-1 hashes, and Shannon entropy.</div></div>
-  </div>
-  <script>const MAG={'89504E47':'PNG Image','FFD8FF':'JPEG Image','25504446':'PDF Document','504B0304':'ZIP / Office / APK Archive','47494638':'GIF Image','494433':'MP3 Audio','1F8B':'GZIP Archive','7F454C46':'ELF Binary','4D5A':'Windows PE/EXE'};
-document.getElementById('f').onchange=async e=>{const file=e.target.files[0];if(!file)return;const buf=await file.arrayBuffer();const bytes=new Uint8Array(buf);
-const hex=Array.from(bytes.slice(0,32)).map(b=>b.toString(16).padStart(2,'0').toUpperCase()).join('');
-const magic=Object.entries(MAG).find(([k])=>hex.startsWith(k))?.[1]||'Unknown / Text';
-const freq=new Uint32Array(256);bytes.forEach(b=>freq[b]++);let ent=0;for(let c of freq){if(c){const p=c/bytes.length;ent-=p*Math.log2(p);}}
-const sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf))).map(b=>b.toString(16).padStart(2,'0')).join('');
-const sha1=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',buf))).map(b=>b.toString(16).padStart(2,'0')).join('');
-document.getElementById('stats').innerHTML=`<div class="stat"><b>${(file.size/1024).toFixed(1)} KB</b><span>File Size</span></div><div class="stat"><b>${ent.toFixed(2)}</b><span>Entropy / 8.0</span></div><div class="stat"><b>${magic}</b><span>True Magic Type</span></div>`;
-document.getElementById('out').textContent=`File: ${file.name}
-True Type: ${magic}
-SHA-256: ${sha256}
-SHA-1:   ${sha1}
+  <canvas id="sonarBg" aria-hidden="true"></canvas>
 
-First 32 Bytes (Hex):
-${hex.match(/.{1,2}/g).join(' ')}`;};</script>
+  <!-- 1.5s Motion-Graphics Intro -->
+  <div id="introOverlay" role="dialog" aria-label="ZHH FileDNA Loading Intro">
+    <button type="button" class="intro-skip" id="skipIntroBtn">Skip Intro</button>
+    <div class="intro-ring-wrap">
+      <div class="intro-ring"></div>
+      <div class="intro-ring-inner"></div>
+      <div class="intro-core">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 15c6.667-6 13.333 0 20-6"/>
+          <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/>
+          <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/>
+          <path d="m17 6-2.5-2.5"/>
+          <path d="m14 8-1-1"/>
+          <path d="m7 18 2.5 2.5"/>
+          <path d="m3.5 14.5.5.5"/>
+          <path d="m20 9 .5.5"/>
+          <path d="m6.5 12.5 1 1"/>
+          <path d="m16.5 10.5 1 1"/>
+          <path d="m10 16 1.5 1.5"/>
+        </svg>
+      </div>
+    </div>
+    <div class="intro-title">ZHH <span>FileDNA</span></div>
+    <div class="intro-sub">Offline Binary Forensics Lab</div>
+    <div class="intro-bar"><div class="intro-bar-fill"></div></div>
+  </div>
+
+  <!-- Floating Navigation Dock (Mobile Bottom Pill / Desktop Left Rail) -->
+  <nav class="nav-dock" aria-label="Forensic Workspace Views">
+    <button type="button" class="dock-btn active" data-tab="overview" aria-label="Overview and Hashes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      <span>DNA</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="entropy" aria-label="Shannon Entropy Lab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span>Entropy</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="strings" aria-label="OSINT Strings and Artifacts">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+      <span>OSINT</span>
+      <span class="dock-badge" id="osintBadge">0</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="hex" aria-label="Raw Hex Dump Viewer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h4"/><path d="M7 12h10"/><path d="M7 16h7"/></svg>
+      <span>Hex</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="guide" aria-label="Features and FAQ">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>Guide</span>
+    </button>
+  </nav>
+
+  <main class="shell">
+    <!-- Minimalist Editorial HUD Header -->
+    <header class="hud-header">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 15c6.667-6 13.333 0 20-6"/>
+            <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/>
+            <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/>
+            <path d="m17 6-2.5-2.5"/>
+            <path d="m7 18 2.5 2.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>ZHH <span>FileDNA</span></h1>
+          <p>MAGIC-BYTE &bull; CRYPTO HASH &bull; ENTROPY &bull; OSINT</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="pill-status" title="All binary inspection runs locally in browser RAM">
+          <span class="pulse-dot"></span>
+          <span>100% OFFLINE</span>
+        </div>
+        <button type="button" class="btn btn-ghost" id="exportReportBtn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>JSON Report</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Primary Scanner Drop-Well & Live Verdict Stage -->
+    <section class="glass-panel scanner-stage" id="scannerStage" aria-label="File Drop Scanner">
+      <div class="scanner-grid">
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="fileInput" aria-label="Select any file to inspect locally" />
+          <div class="drop-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <div class="drop-title">Drop any file here or tap to inspect locally</div>
+          <div class="drop-sub">Zero server uploads &mdash; runs directly on raw binary bytes in your browser.</div>
+          <div class="sample-row">
+            <span class="sample-label">Instant Demo:</span>
+            <button type="button" class="sample-chip warn" data-sample="spoofed">Spoofed Invoice.pdf</button>
+            <button type="button" class="sample-chip amber" data-sample="packed">Packed Payload.bin</button>
+            <button type="button" class="sample-chip" data-sample="clean">Clean PNG Image</button>
+          </div>
+        </div>
+
+        <!-- Live Verdict Strip -->
+        <div class="verdict-strip" id="verdictStrip" role="status" aria-live="polite">
+          <div class="verdict-left">
+            <div class="dna-gauge" aria-label="Shannon Entropy Score">
+              <svg viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5" />
+                <circle id="gaugeArc" cx="32" cy="32" r="26" fill="none" stroke="#00e5ff" stroke-width="5" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36" style="transition: stroke-dashoffset 0.7s cubic-bezier(0.22,1,0.36,1), stroke 0.3s ease;" />
+              </svg>
+              <span class="dna-gauge-val" id="gaugeVal">0.00</span>
+            </div>
+            <div class="verdict-meta">
+              <span class="verdict-badge badge-safe" id="verdictBadge">VERIFIED</span>
+              <div class="verdict-filename" id="verdictName">—</div>
+              <div class="verdict-summary" id="verdictSummary">—</div>
+            </div>
+          </div>
+          <div class="verdict-actions">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-amber" id="vtLink">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              <span>VirusTotal Hash</span>
+            </a>
+            <button type="button" class="btn btn-ghost" id="clearFileBtn">Clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: OVERVIEW & CRYPTOGRAPHIC HASHES -->
+    <section class="tab-panel active" id="tab-overview" aria-label="File DNA Overview and Cryptographic Hashes">
+      <div class="metric-ribbon">
+        <div class="metric-cell">
+          <div class="metric-k">Detected Magic Type</div>
+          <div class="metric-v" id="mDetected">Awaiting file</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-k">Claimed Extension</div>
+          <div class="metric-v mono" id="mClaimed">—</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-k">Exact Byte Size</div>
+          <div class="metric-v mono" id="mSize">—</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-k">Magic Header (Hex)</div>
+          <div class="metric-v mono" id="mMagicHex">—</div>
+        </div>
+      </div>
+
+      <div class="glass-panel deck-section">
+        <div class="section-head">
+          <h2 class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Cryptographic Fingerprints
+          </h2>
+          <button type="button" class="btn btn-ghost" id="copyAllHashesBtn" disabled>Copy All Hashes</button>
+        </div>
+
+        <div class="hash-list" id="hashList">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <p>Drop a file or pick an instant demo above to compute SHA-256, SHA-512, SHA-1, MD5, and CRC32 fingerprints.</p>
+          </div>
+        </div>
+
+        <div class="verify-bar">
+          <input type="text" class="input-field" id="verifyHashInput" placeholder="Paste an expected SHA-256, SHA-512, SHA-1, MD5, or CRC32 hash to verify..." autocomplete="off" spellcheck="false" />
+          <button type="button" class="btn btn-primary" id="verifyHashBtn">Verify Checksum</button>
+        </div>
+        <div class="verify-result" id="verifyResult" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SHANNON ENTROPY LAB -->
+    <section class="tab-panel" id="tab-entropy" aria-label="Shannon Entropy Spectrum Lab">
+      <div class="glass-panel deck-section">
+        <div class="section-head">
+          <h2 class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            64-Chunk Shannon Entropy Spectrum
+          </h2>
+          <span class="pill-status" id="entropyVerdictPill" style="background:var(--cyan-soft);border-color:var(--glass-border-hi);color:var(--cyan);">0.00 / 8.00 bits</span>
+        </div>
+        <div class="entropy-canvas-wrap">
+          <canvas id="entropyCanvas"></canvas>
+        </div>
+        <div class="entropy-legend">
+          <span><span class="legend-dot" style="background:#10d998;"></span>0.0–5.5 Plaintext / Structured</span>
+          <span><span class="legend-dot" style="background:#ffb703;"></span>5.5–7.2 Compiled / Binary</span>
+          <span><span class="legend-dot" style="background:#ff4757;"></span>7.2–8.0 Packed / Encrypted / Compressed</span>
+        </div>
+      </div>
+
+      <div class="metric-ribbon">
+        <div class="metric-cell">
+          <div class="metric-k">Overall Entropy</div>
+          <div class="metric-v mono" id="eOverall">—</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-k">Peak Chunk Entropy</div>
+          <div class="metric-v mono" id="ePeak">—</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-k">Unique Byte Values</div>
+          <div class="metric-v mono" id="eUnique">—</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-k">Null Byte Ratio</div>
+          <div class="metric-v mono" id="eNullRatio">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: OSINT STRINGS & ARTIFACT EXTRACTOR -->
+    <section class="tab-panel" id="tab-strings" aria-label="OSINT Strings and Artifacts Extractor">
+      <div class="glass-panel deck-section">
+        <div class="section-head">
+          <h2 class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Embedded OSINT Artifacts &amp; Strings
+          </h2>
+          <button type="button" class="btn btn-ghost" id="exportStringsBtn" disabled>Export .TXT</button>
+        </div>
+
+        <div class="filter-pills" id="artifactFilters">
+          <button type="button" class="filter-pill active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="url">URLs</button>
+          <button type="button" class="filter-pill" data-filter="ip">IPv4</button>
+          <button type="button" class="filter-pill" data-filter="email">Emails</button>
+          <button type="button" class="filter-pill" data-filter="secret">Keys / Tokens</button>
+          <button type="button" class="filter-pill" data-filter="str">Printable Strings</button>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <input type="search" class="input-field" id="stringSearchInput" placeholder="Filter extracted URLs, IPs, domains, or strings..." style="width:100%;" />
+        </div>
+
+        <div class="artifact-list" id="artifactList">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <p>Load any file to extract embedded URLs, IP addresses, emails, API tokens, and ASCII strings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: RAW HEX & ASCII DUMP INSPECTOR -->
+    <section class="tab-panel" id="tab-hex" aria-label="Raw Hex and ASCII Dump Viewer">
+      <div class="glass-panel deck-section">
+        <div class="hex-toolbar">
+          <h2 class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h4"/><path d="M7 12h10"/><path d="M7 16h7"/></svg>
+            Raw Binary Hex &amp; ASCII Viewer
+          </h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn btn-ghost" id="hexPrevBtn" disabled>Prev 512B</button>
+            <span class="pill-status" id="hexRangeLabel" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.14);color:var(--text-mid);">0x00000000</span>
+            <button type="button" class="btn btn-ghost" id="hexNextBtn" disabled>Next 512B</button>
+            <button type="button" class="btn btn-ghost" id="hexTailBtn" disabled>Jump Tail</button>
+          </div>
+        </div>
+        <div class="hex-viewer" id="hexViewer">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10"/><path d="M7 12h10"/></svg>
+            <p>Inspect raw hexadecimal bytes and decoded ASCII side-by-side with highlighted magic headers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SEO FEATURES & FAQ GUIDE -->
+    <section class="tab-panel" id="tab-guide" aria-label="ZHH FileDNA Features and Frequently Asked Questions">
+      <div class="feature-strip">
+        <article class="feature-box">
+          <h3>Magic-Byte Spoof Detection</h3>
+          <p>Reads raw binary signatures at offset 0x00 to identify true file formats (PE/EXE, ELF, PDF, PNG, ZIP, APK, SQLite, WASM) and immediately flags disguised extensions.</p>
+        </article>
+        <article class="feature-box">
+          <h3>5-Algorithm Crypto Hashing</h3>
+          <p>Generates SHA-256, SHA-512, SHA-1, MD5, and CRC32 checksums locally via Web Crypto API, with instant checksum matching and safe VirusTotal hash lookup links.</p>
+        </article>
+        <article class="feature-box">
+          <h3>Shannon Entropy &amp; OSINT Strings</h3>
+          <p>Plots a 64-chunk entropy spectrum to reveal encrypted or packed regions while scanning binary buffers for embedded URLs, IPv4 addresses, emails, and API tokens.</p>
+        </article>
+      </div>
+
+      <div class="glass-panel deck-section">
+        <div class="section-head">
+          <h2 class="section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Frequently Asked Questions
+          </h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Are my files uploaded to any server when using ZHH FileDNA?</summary>
+            <div class="faq-body">Never. ZHH FileDNA processes every byte locally inside your browser using the HTML5 FileReader API and Web Crypto API. Even sensitive contracts, private archives, or suspicious attachments stay 100% on your device.</div>
+          </details>
+          <details class="faq-item">
+            <summary>How does Magic-Byte Extension Spoof Detection work?</summary>
+            <div class="faq-body">File extensions like .pdf or .jpg are just labels that anyone can rename. Real file formats begin with fixed hexadecimal "magic numbers" (for example, 4D 5A for Windows executables or 25 50 44 46 for PDFs). FileDNA compares the actual binary header against the filename extension to expose masquerading files.</div>
+          </details>
+          <details class="faq-item">
+            <summary>What does a high Shannon Entropy score (above 7.2) mean?</summary>
+            <div class="faq-body">Shannon entropy measures byte randomness from 0.00 (uniform) to 8.00 (pure randomness). Plaintext files usually score 3.5–5.5, whereas encrypted payloads, compressed archives (ZIP/GZIP), and packed executables score between 7.2 and 8.0.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I check a suspicious file on VirusTotal without uploading the file itself?</summary>
+            <div class="faq-body">Yes. Click the "VirusTotal Hash" button after scanning a file. It opens VirusTotal using only the computed SHA-256 fingerprint, keeping your private file completely off third-party servers.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      Crafted by <a href="https://zhhtools.pages.dev" target="_blank" rel="noopener noreferrer">Zeeshan Haider &mdash; ZHH Tools</a> &bull; 100% Client-Side Digital Forensics Studio
+    </footer>
+  </main>
+
+  <div id="toastContainer" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ================= 1. ANIMATED 60FPS SONAR BACKGROUND ================= */
+      const bgCanvas = document.getElementById('sonarBg');
+      const bgCtx = bgCanvas.getContext('2d');
+      let bgW = 0, bgH = 0, sweepAngle = 0, pulseBoost = 0;
+      const nodes = [];
+
+      function resizeBg() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        bgW = window.innerWidth;
+        bgH = window.innerHeight;
+        bgCanvas.width = Math.floor(bgW * dpr);
+        bgCanvas.height = Math.floor(bgH * dpr);
+        bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initNodes() {
+        nodes.length = 0;
+        const count = Math.min(34, Math.max(16, Math.floor(window.innerWidth / 42)));
+        for (let i = 0; i < count; i++) {
+          nodes.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            vx: (Math.random() - 0.5) * 0.24,
+            vy: (Math.random() - 0.5) * 0.24,
+            r: Math.random() * 1.8 + 0.8,
+            amber: Math.random() > 0.78
+          });
+        }
+      }
+
+      function renderBg() {
+        bgCtx.clearRect(0, 0, bgW, bgH);
+        const cx = bgW * 0.52;
+        const cy = bgH * 0.32;
+        const maxR = Math.max(bgW, bgH) * 0.65;
+
+        // Concentric sonar rings
+        bgCtx.strokeStyle = 'rgba(0, 229, 255, 0.045)';
+        bgCtx.lineWidth = 1;
+        for (let r = 110; r < maxR; r += 130) {
+          bgCtx.beginPath();
+          bgCtx.arc(cx, cy, r, 0, Math.PI * 2);
+          bgCtx.stroke();
+        }
+
+        // Rotating sonar radar sweep cone
+        sweepAngle = (sweepAngle + 0.0055 + pulseBoost * 0.025) % (Math.PI * 2);
+        if (pulseBoost > 0.002) pulseBoost *= 0.94;
+        const grad = bgCtx.createRadialGradient(cx, cy, 10, cx, cy, maxR * 0.72);
+        grad.addColorStop(0, `rgba(0, 229, 255, ${0.1 + pulseBoost * 0.14})`);
+        grad.addColorStop(0.6, 'rgba(0, 229, 255, 0.025)');
+        grad.addColorStop(1, 'rgba(0, 229, 255, 0)');
+        bgCtx.fillStyle = grad;
+        bgCtx.beginPath();
+        bgCtx.moveTo(cx, cy);
+        bgCtx.arc(cx, cy, maxR * 0.72, sweepAngle - 0.34, sweepAngle);
+        bgCtx.closePath();
+        bgCtx.fill();
+
+        // Floating constellation nodes
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0) n.x = bgW;
+          if (n.x > bgW) n.x = 0;
+          if (n.y < 0) n.y = bgH;
+          if (n.y > bgH) n.y = 0;
+
+          bgCtx.fillStyle = n.amber ? 'rgba(255, 183, 3, 0.42)' : 'rgba(0, 229, 255, 0.38)';
+          bgCtx.beginPath();
+          bgCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          bgCtx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dx = n.x - m.x;
+            const dy = n.y - m.y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < 16500) {
+              bgCtx.strokeStyle = `rgba(0, 229, 255, ${(1 - d2 / 16500) * 0.09})`;
+              bgCtx.beginPath();
+              bgCtx.moveTo(n.x, n.y);
+              bgCtx.lineTo(m.x, m.y);
+              bgCtx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(renderBg);
+      }
+
+      resizeBg();
+      initNodes();
+      window.addEventListener('resize', () => { resizeBg(); drawEntropyChart(); });
+      requestAnimationFrame(renderBg);
+
+      /* ================= 2. INTRO OVERLAY ================= */
+      const introOverlay = document.getElementById('introOverlay');
+      const skipIntroBtn = document.getElementById('skipIntroBtn');
+      const dismissIntro = () => introOverlay.classList.add('hidden');
+      skipIntroBtn.addEventListener('click', dismissIntro);
+      setTimeout(dismissIntro, 1550);
+
+      /* ================= 3. CUSTOM TOAST ================= */
+      const toastContainer = document.getElementById('toastContainer');
+      function showToast(message, type = 'info') {
+        const el = document.createElement('div');
+        el.className = 'sonar-toast' + (type === 'warn' ? ' toast-warn' : type === 'danger' ? ' toast-danger' : '');
+        const iconColor = type === 'danger' ? '#ff4757' : type === 'warn' ? '#ffb703' : '#00e5ff';
+        el.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${iconColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span></span>`;
+        el.querySelector('span').textContent = message;
+        toastContainer.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2800);
+      }
+
+      /* ================= 4. TAB DOCK NAVIGATION ================= */
+      const dockBtns = document.querySelectorAll('.dock-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      function switchTab(tabId) {
+        dockBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+        tabPanels.forEach(p => p.classList.toggle('active', p.id === `tab-${tabId}`));
+        if (tabId === 'entropy') setTimeout(drawEntropyChart, 30);
+      }
+      dockBtns.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+      /* ================= 5. MAGIC-BYTE SIGNATURE DATABASE ================= */
+      const SIGNATURES = [
+        { name: 'Windows PE Executable (EXE/DLL)', exts: ['exe', 'dll', 'sys', 'scr', 'msi'], bytes: [0x4D, 0x5A], risk: 'executable' },
+        { name: 'Linux ELF Binary', exts: ['elf', 'so', 'bin', 'out', ''], bytes: [0x7F, 0x45, 0x4C, 0x46], risk: 'executable' },
+        { name: 'WebAssembly Binary (WASM)', exts: ['wasm'], bytes: [0x00, 0x61, 0x73, 0x6D], risk: 'executable' },
+        { name: 'Mach-O macOS Binary', exts: ['dylib', 'bin', ''], bytes: [0xCF, 0xFA, 0xED, 0xFE], risk: 'executable' },
+        { name: 'PDF Document', exts: ['pdf'], bytes: [0x25, 0x50, 0x44, 0x46], risk: 'document' },
+        { name: 'PNG Image', exts: ['png'], bytes: [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A], risk: 'media' },
+        { name: 'JPEG Image', exts: ['jpg', 'jpeg', 'jfif'], bytes: [0xFF, 0xD8, 0xFF], risk: 'media' },
+        { name: 'GIF Image', exts: ['gif'], bytes: [0x47, 0x49, 0x46, 0x38], risk: 'media' },
+        { name: 'WebP Image', exts: ['webp'], bytes: [0x52, 0x49, 0x46, 0x46], offset8: [0x57, 0x45, 0x42, 0x50], risk: 'media' },
+        { name: 'ZIP / Office / APK Archive', exts: ['zip', 'docx', 'xlsx', 'pptx', 'apk', 'jar', 'epub'], bytes: [0x50, 0x4B, 0x03, 0x04], risk: 'archive' },
+        { name: 'GZIP Compressed Archive', exts: ['gz', 'tgz'], bytes: [0x1F, 0x8B], risk: 'archive' },
+        { name: '7-Zip Archive', exts: ['7z'], bytes: [0x37, 0x7A, 0xBC, 0xAF, 0x27, 0x1C], risk: 'archive' },
+        { name: 'RAR Archive', exts: ['rar'], bytes: [0x52, 0x61, 0x72, 0x21, 0x1A, 0x07], risk: 'archive' },
+        { name: 'SQLite 3 Database', exts: ['db', 'sqlite', 'sqlite3'], bytes: [0x53, 0x51, 0x4C, 0x69, 0x74, 0x65, 0x20, 0x66], risk: 'data' },
+        { name: 'MP3 Audio (ID3)', exts: ['mp3'], bytes: [0x49, 0x44, 0x33], risk: 'media' },
+        { name: 'WAV Audio', exts: ['wav'], bytes: [0x52, 0x49, 0x46, 0x46], offset8: [0x57, 0x41, 0x56, 0x45], risk: 'media' },
+        { name: 'MP4 / ISO Media', exts: ['mp4', 'm4a', 'mov', 'm4v'], offset: 4, bytes: [0x66, 0x74, 0x79, 0x70], risk: 'media' },
+        { name: 'OGG Media', exts: ['ogg', 'oga', 'ogv'], bytes: [0x4F, 0x67, 0x67, 0x53], risk: 'media' },
+        { name: 'FLAC Audio', exts: ['flac'], bytes: [0x66, 0x4C, 0x61, 0x43], risk: 'media' },
+        { name: 'Java Class Bytecode', exts: ['class'], bytes: [0xCA, 0xFE, 0xBA, 0xBE], risk: 'executable' }
+      ];
+
+      function detectMagic(u8) {
+        for (const sig of SIGNATURES) {
+          const off = sig.offset || 0;
+          if (u8.length < off + sig.bytes.length) continue;
+          let ok = true;
+          for (let i = 0; i < sig.bytes.length; i++) {
+            if (u8[off + i] !== sig.bytes[i]) { ok = false; break; }
+          }
+          if (ok && sig.offset8) {
+            if (u8.length < 12) ok = false;
+            else {
+              for (let i = 0; i < sig.offset8.length; i++) {
+                if (u8[8 + i] !== sig.offset8[i]) { ok = false; break; }
+              }
+            }
+          }
+          if (ok) return { ...sig, magicLen: off + sig.bytes.length };
+        }
+        // Heuristic check for UTF-8 / ASCII text
+        const sampleLen = Math.min(u8.length, 512);
+        let printable = 0;
+        for (let i = 0; i < sampleLen; i++) {
+          const b = u8[i];
+          if (b === 9 || b === 10 || b === 13 || (b >= 32 && b <= 126)) printable++;
+        }
+        if (sampleLen > 0 && printable / sampleLen > 0.92) {
+          return { name: 'Plain Text / Source Script', exts: ['txt', 'json', 'js', 'html', 'css', 'xml', 'csv', 'md', 'py', 'sh', 'log', 'svg', 'yaml', 'yml', 'ini'], magicLen: 0, risk: 'text' };
+        }
+        return { name: 'Unknown / Raw Binary Data', exts: [], magicLen: 0, risk: 'unknown' };
+      }
+
+      /* ================= 6. CRYPTO HASHING (WEB CRYPTO + PURE JS MD5 & CRC32) ================= */
+      function bufToHex(buffer) {
+        return Array.from(new Uint8Array(buffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      // Fast CRC32 table
+      const CRC_TABLE = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        CRC_TABLE[i] = c >>> 0;
+      }
+      function computeCRC32(u8) {
+        let crc = 0xFFFFFFFF;
+        for (let i = 0; i < u8.length; i++) crc = CRC_TABLE[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
+        return ((crc ^ 0xFFFFFFFF) >>> 0).toString(16).padStart(8, '0');
+      }
+
+      // Pure JS MD5 for Uint8Array
+      function computeMD5(u8) {
+        const len = u8.length;
+        const bitLen = len * 8;
+        const padLen = ((len + 8) >> 6) + 1;
+        const words = new Uint32Array(padLen * 16);
+        for (let i = 0; i < len; i++) words[i >> 2] |= u8[i] << ((i % 4) * 8);
+        words[len >> 2] |= 0x80 << ((len % 4) * 8);
+        words[padLen * 16 - 2] = bitLen >>> 0;
+        words[padLen * 16 - 1] = Math.floor(bitLen / 0x100000000) >>> 0;
+
+        let a0 = 0x67452301, b0 = 0xEFCDAB89, c0 = 0x98BADCFE, d0 = 0x10325476;
+        const s = [
+          7,12,17,22, 7,12,17,22, 7,12,17,22, 7,12,17,22,
+          5, 9,14,20, 5, 9,14,20, 5, 9,14,20, 5, 9,14,20,
+          4,11,16,23, 4,11,16,23, 4,11,16,23, 4,11,16,23,
+          6,10,15,21, 6,10,15,21, 6,10,15,21, 6,10,15,21
+        ];
+        const K = new Uint32Array(64);
+        for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 0x100000000) >>> 0;
+
+        for (let i = 0; i < words.length; i += 16) {
+          let A = a0, B = b0, C = c0, D = d0;
+          for (let j = 0; j < 64; j++) {
+            let F, g;
+            if (j < 16) { F = (B & C) | (~B & D); g = j; }
+            else if (j < 32) { F = (D & B) | (~D & C); g = (5 * j + 1) % 16; }
+            else if (j < 48) { F = B ^ C ^ D; g = (3 * j + 5) % 16; }
+            else { F = C ^ (B | ~D); g = (7 * j) % 16; }
+            F = (F + A + K[j] + words[i + g]) >>> 0;
+            A = D; D = C; C = B;
+            B = (B + ((F << s[j]) | (F >>> (32 - s[j])))) >>> 0;
+          }
+          a0 = (a0 + A) >>> 0; b0 = (b0 + B) >>> 0; c0 = (c0 + C) >>> 0; d0 = (d0 + D) >>> 0;
+        }
+        const toLE = v => [v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF]
+          .map(b => b.toString(16).padStart(2, '0')).join('');
+        return toLE(a0) + toLE(b0) + toLE(c0) + toLE(d0);
+      }
+
+      /* ================= 7. ENTROPY & OSINT EXTRACTOR ================= */
+      function calcEntropy(slice) {
+        if (!slice.length) return 0;
+        const freq = new Uint32Array(256);
+        for (let i = 0; i < slice.length; i++) freq[slice[i]]++;
+        let H = 0;
+        const n = slice.length;
+        for (let i = 0; i < 256; i++) {
+          if (freq[i]) {
+            const p = freq[i] / n;
+            H -= p * Math.log2(p);
+          }
+        }
+        return H;
+      }
+
+      function analyzeEntropy(u8) {
+        const overall = calcEntropy(u8);
+        const freq = new Uint32Array(256);
+        for (let i = 0; i < u8.length; i++) freq[u8[i]]++;
+        let unique = 0;
+        for (let i = 0; i < 256; i++) if (freq[i]) unique++;
+        const nullRatio = u8.length ? ((freq[0] / u8.length) * 100) : 0;
+
+        const numChunks = Math.min(64, Math.max(1, u8.length));
+        const chunkSize = Math.max(1, Math.floor(u8.length / numChunks));
+        const chunks = [];
+        let peak = 0;
+        for (let i = 0; i < numChunks; i++) {
+          const start = i * chunkSize;
+          const end = i === numChunks - 1 ? u8.length : start + chunkSize;
+          const e = calcEntropy(u8.subarray(start, end));
+          chunks.push(e);
+          if (e > peak) peak = e;
+        }
+        return { overall, peak, unique, nullRatio, chunks };
+      }
+
+      function extractOSINT(u8) {
+        // Cap scan at first 2MB to stay instantaneous on mobile
+        const scanLen = Math.min(u8.length, 2 * 1024 * 1024);
+        const rawStrings = [];
+        let buf = '';
+        for (let i = 0; i < scanLen; i++) {
+          const b = u8[i];
+          if (b >= 32 && b <= 126) {
+            buf += String.fromCharCode(b);
+          } else {
+            if (buf.length >= 6) rawStrings.push(buf);
+            buf = '';
+          }
+        }
+        if (buf.length >= 6) rawStrings.push(buf);
+
+        const joined = rawStrings.join('\n');
+        const items = [];
+        const seen = new Set();
+        const addItem = (type, val) => {
+          const key = `${type}:${val}`;
+          if (!seen.has(key) && items.length < 450) {
+            seen.add(key);
+            items.push({ type, val });
+          }
+        };
+
+        const urlRe = /\bhttps?:\/\/[^\s"'<>()\\]{5,180}/gi;
+        const emailRe = /\b[a-zA-Z0-9._%+-]{2,64}@[a-zA-Z0-9.-]{2,100}\.[a-zA-Z]{2,12}\b/g;
+        const ipRe = /\b(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\b/g;
+        const secretRe = /\b(?:AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z\-_]{35}|ghp_[0-9A-Za-z]{36}|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}|sk-[a-zA-Z0-9]{20,})\b/g;
+
+        (joined.match(urlRe) || []).forEach(m => addItem('url', m));
+        (joined.match(emailRe) || []).forEach(m => addItem('email', m));
+        (joined.match(ipRe) || []).forEach(m => addItem('ip', m));
+        (joined.match(secretRe) || []).forEach(m => addItem('secret', m));
+
+        for (const s of rawStrings) {
+          if (items.length >= 450) break;
+          if (s.length >= 8 && s.length <= 160) addItem('str', s);
+        }
+        return items;
+      }
+
+      /* ================= 8. APPLICATION STATE & RENDERING ================= */
+      let state = {
+        fileName: '',
+        bytes: null,
+        magic: null,
+        spoofed: false,
+        hashes: null,
+        entropy: null,
+        artifacts: [],
+        activeFilter: 'all',
+        hexOffset: 0
+      };
+
+      const el = {
+        fileInput: document.getElementById('fileInput'),
+        dropZone: document.getElementById('dropZone'),
+        scannerStage: document.getElementById('scannerStage'),
+        verdictStrip: document.getElementById('verdictStrip'),
+        gaugeArc: document.getElementById('gaugeArc'),
+        gaugeVal: document.getElementById('gaugeVal'),
+        verdictBadge: document.getElementById('verdictBadge'),
+        verdictName: document.getElementById('verdictName'),
+        verdictSummary: document.getElementById('verdictSummary'),
+        vtLink: document.getElementById('vtLink'),
+        clearFileBtn: document.getElementById('clearFileBtn'),
+        exportReportBtn: document.getElementById('exportReportBtn'),
+        mDetected: document.getElementById('mDetected'),
+        mClaimed: document.getElementById('mClaimed'),
+        mSize: document.getElementById('mSize'),
+        mMagicHex: document.getElementById('mMagicHex'),
+        hashList: document.getElementById('hashList'),
+        copyAllHashesBtn: document.getElementById('copyAllHashesBtn'),
+        verifyHashInput: document.getElementById('verifyHashInput'),
+        verifyHashBtn: document.getElementById('verifyHashBtn'),
+        verifyResult: document.getElementById('verifyResult'),
+        entropyCanvas: document.getElementById('entropyCanvas'),
+        entropyVerdictPill: document.getElementById('entropyVerdictPill'),
+        eOverall: document.getElementById('eOverall'),
+        ePeak: document.getElementById('ePeak'),
+        eUnique: document.getElementById('eUnique'),
+        eNullRatio: document.getElementById('eNullRatio'),
+        artifactList: document.getElementById('artifactList'),
+        artifactFilters: document.getElementById('artifactFilters'),
+        stringSearchInput: document.getElementById('stringSearchInput'),
+        exportStringsBtn: document.getElementById('exportStringsBtn'),
+        osintBadge: document.getElementById('osintBadge'),
+        hexViewer: document.getElementById('hexViewer'),
+        hexRangeLabel: document.getElementById('hexRangeLabel'),
+        hexPrevBtn: document.getElementById('hexPrevBtn'),
+        hexNextBtn: document.getElementById('hexNextBtn'),
+        hexTailBtn: document.getElementById('hexTailBtn')
+      };
+
+      function formatBytes(b) {
+        if (b < 1024) return `${b} B`;
+        if (b < 1048576) return `${(b / 1024).toFixed(2)} KB (${b.toLocaleString()} B)`;
+        return `${(b / 1048576).toFixed(2)} MB (${b.toLocaleString()} B)`;
+      }
+
+      async function inspectBuffer(fileName, arrayBuffer) {
+        pulseBoost = 1;
+        const u8 = new Uint8Array(arrayBuffer);
+        const magic = detectMagic(u8);
+        const extMatch = fileName.includes('.') ? fileName.split('.').pop().toLowerCase() : '';
+        const spoofed = magic.exts.length > 0 && extMatch !== '' && !magic.exts.includes(extMatch);
+
+        // Compute hashes
+        const [sha256Buf, sha512Buf, sha1Buf] = await Promise.all([
+          crypto.subtle.digest('SHA-256', arrayBuffer),
+          crypto.subtle.digest('SHA-512', arrayBuffer),
+          crypto.subtle.digest('SHA-1', arrayBuffer)
+        ]);
+        const hashes = {
+          'SHA-256': bufToHex(sha256Buf),
+          'SHA-512': bufToHex(sha512Buf),
+          'SHA-1': bufToHex(sha1Buf),
+          'MD5': computeMD5(u8),
+          'CRC32': computeCRC32(u8)
+        };
+
+        const entropy = analyzeEntropy(u8);
+        const artifacts = extractOSINT(u8);
+
+        state = {
+          fileName,
+          bytes: u8,
+          magic,
+          spoofed,
+          hashes,
+          entropy,
+          artifacts,
+          activeFilter: 'all',
+          hexOffset: 0
+        };
+
+        renderAll();
+        if (spoofed) {
+          showToast(`Extension Spoof Alert: .${extMatch} is actually ${magic.name}`, 'danger');
+        } else if (entropy.overall > 7.2) {
+          showToast(`High entropy (${entropy.overall.toFixed(2)} bits) — compressed or encrypted payload.`, 'warn');
+        } else {
+          showToast(`Inspected ${fileName} locally in browser RAM.`);
+        }
+      }
+
+      function renderAll() {
+        const { fileName, bytes, magic, spoofed, hashes, entropy, artifacts } = state;
+        const ext = fileName.includes('.') ? '.' + fileName.split('.').pop().toLowerCase() : 'None';
+
+        // Verdict strip & gauge
+        el.verdictStrip.classList.add('visible');
+        el.verdictStrip.classList.remove('status-danger', 'status-warn', 'status-safe');
+        el.verdictBadge.classList.remove('badge-danger', 'badge-warn', 'badge-safe');
+
+        const highEnt = entropy.overall > 7.2;
+        if (spoofed) {
+          el.verdictStrip.classList.add('status-danger');
+          el.verdictBadge.classList.add('badge-danger');
+          el.verdictBadge.textContent = 'EXTENSION SPOOF DETECTED';
+          el.verdictSummary.textContent = `Claimed ${ext}, but binary header matches ${magic.name}. Treat with caution.`;
+          el.gaugeArc.style.stroke = '#ff4757';
+        } else if (highEnt || magic.risk === 'executable') {
+          el.verdictStrip.classList.add('status-warn');
+          el.verdictBadge.classList.add('badge-warn');
+          el.verdictBadge.textContent = magic.risk === 'executable' ? 'EXECUTABLE BINARY' : 'HIGH ENTROPY / PACKED';
+          el.verdictSummary.textContent = `${magic.name} • Entropy ${entropy.overall.toFixed(2)} / 8.00 bits/byte.`;
+          el.gaugeArc.style.stroke = '#ffb703';
+        } else {
+          el.verdictStrip.classList.add('status-safe');
+          el.verdictBadge.classList.add('badge-safe');
+          el.verdictBadge.textContent = 'SIGNATURE CONSISTENT';
+          el.verdictSummary.textContent = `${magic.name} matches extension ${ext} • Entropy ${entropy.overall.toFixed(2)} bits.`;
+          el.gaugeArc.style.stroke = '#10d998';
+        }
+
+        el.verdictName.textContent = fileName;
+        const pct = Math.min(1, entropy.overall / 8);
+        el.gaugeArc.style.strokeDashoffset = (163.36 * (1 - pct)).toFixed(2);
+        el.gaugeVal.textContent = entropy.overall.toFixed(2);
+        el.vtLink.href = `https://www.virustotal.com/gui/file/${hashes['SHA-256']}`;
+        el.exportReportBtn.disabled = false;
+        el.copyAllHashesBtn.disabled = false;
+        el.exportStringsBtn.disabled = artifacts.length === 0;
+
+        // Overview metrics
+        el.mDetected.textContent = magic.name;
+        el.mClaimed.textContent = ext;
+        el.mSize.textContent = formatBytes(bytes.length);
+        const magicSlice = Array.from(bytes.subarray(0, Math.min(8, bytes.length)))
+          .map(b => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+        el.mMagicHex.textContent = magicSlice || 'EMPTY';
+
+        // Hashes
+        el.hashList.innerHTML = '';
+        Object.entries(hashes).forEach(([algo, val]) => {
+          const row = document.createElement('div');
+          row.className = 'hash-row';
+          row.innerHTML = `<span class="hash-algo">${algo}</span><span class="hash-val"></span><button type="button" class="copy-mini">Copy</button>`;
+          row.querySelector('.hash-val').textContent = val;
+          row.querySelector('.copy-mini').addEventListener('click', () => copyText(val, `${algo} copied to clipboard`));
+          el.hashList.appendChild(row);
+        });
+        el.verifyResult.className = 'verify-result';
+        el.verifyResult.textContent = '';
+
+        // Entropy metrics + chart
+        el.entropyVerdictPill.textContent = `${entropy.overall.toFixed(2)} / 8.00 bits`;
+        el.eOverall.textContent = `${entropy.overall.toFixed(3)} bits/byte`;
+        el.ePeak.textContent = `${entropy.peak.toFixed(3)} bits/byte`;
+        el.eUnique.textContent = `${entropy.unique} / 256`;
+        el.eNullRatio.textContent = `${entropy.nullRatio.toFixed(2)}%`;
+        drawEntropyChart();
+
+        // OSINT badge & list
+        const highSignalCount = artifacts.filter(a => a.type !== 'str').length;
+        el.osintBadge.textContent = highSignalCount > 99 ? '99+' : String(highSignalCount);
+        el.osintBadge.classList.toggle('show', highSignalCount > 0);
+        renderArtifacts();
+
+        // Hex dump
+        renderHex();
+      }
+
+      function drawEntropyChart() {
+        const canvas = el.entropyCanvas;
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const w = rect.width;
+        const h = rect.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // Horizontal reference grid (2, 4, 6, 7.2, 8)
+        const padL = 34, padR = 14, padT = 16, padB = 24;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        ctx.font = '10px "JetBrains Mono", monospace';
+        [0, 2, 4, 6, 7.2, 8].forEach(val => {
+          const y = padT + plotH * (1 - val / 8);
+          ctx.strokeStyle = val === 7.2 ? 'rgba(255, 71, 87, 0.35)' : 'rgba(255, 255, 255, 0.07)';
+          ctx.setLineDash(val === 7.2 ? [4, 4] : []);
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(w - padR, y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = val === 7.2 ? '#ff7582' : '#62808e';
+          ctx.fillText(val.toFixed(1), 4, y + 3);
+        });
+
+        if (!state.entropy) {
+          ctx.fillStyle = '#62808e';
+          ctx.font = '12px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Load a file to visualize its 64-chunk entropy spectrum', w / 2, h / 2);
+          return;
+        }
+
+        const chunks = state.entropy.chunks;
+        const barW = Math.max(2, plotW / chunks.length - 2);
+        chunks.forEach((val, idx) => {
+          const x = padL + (idx / chunks.length) * plotW + 1;
+          const bh = (val / 8) * plotH;
+          const y = padT + plotH - bh;
+          ctx.fillStyle = val >= 7.2 ? '#ff4757' : val >= 5.5 ? '#ffb703' : '#10d998';
+          ctx.fillRect(x, y, barW, Math.max(2, bh));
+        });
+
+        // Smooth overlay line
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.85)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        chunks.forEach((val, idx) => {
+          const x = padL + ((idx + 0.5) / chunks.length) * plotW;
+          const y = padT + plotH * (1 - val / 8);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+
+      function renderArtifacts() {
+        const q = el.stringSearchInput.value.trim().toLowerCase();
+        const filtered = state.artifacts.filter(a => {
+          if (state.activeFilter !== 'all' && a.type !== state.activeFilter) return false;
+          if (q && !a.val.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        el.artifactList.innerHTML = '';
+        if (!filtered.length) {
+          el.artifactList.innerHTML = `<div class="empty-state"><p>No matching artifacts found in this filter.</p></div>`;
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        const labels = { url: 'URL', ip: 'IPv4', email: 'Email', secret: 'Token', str: 'String' };
+        filtered.slice(0, 220).forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'artifact-item';
+          row.innerHTML = `<span class="artifact-tag tag-${item.type}">${labels[item.type]}</span><span class="artifact-val"></span><button type="button" class="copy-mini">Copy</button>`;
+          row.querySelector('.artifact-val').textContent = item.val;
+          row.querySelector('.copy-mini').addEventListener('click', () => copyText(item.val, 'Artifact copied'));
+          frag.appendChild(row);
+        });
+        el.artifactList.appendChild(frag);
+      }
+
+      function renderHex() {
+        if (!state.bytes) return;
+        const u8 = state.bytes;
+        const pageSize = 512;
+        const start = Math.max(0, Math.min(state.hexOffset, Math.max(0, u8.length - 1)));
+        const end = Math.min(u8.length, start + pageSize);
+        const magicLen = state.magic ? state.magic.magicLen : 0;
+
+        el.hexRangeLabel.textContent = `0x${start.toString(16).toUpperCase().padStart(8, '0')} – 0x${end.toString(16).toUpperCase().padStart(8, '0')}`;
+        el.hexPrevBtn.disabled = start === 0;
+        el.hexNextBtn.disabled = end >= u8.length;
+        el.hexTailBtn.disabled = u8.length <= pageSize;
+
+        let html = '';
+        for (let off = start; off < end; off += 16) {
+          const offHex = off.toString(16).toUpperCase().padStart(8, '0');
+          let hexPart = '';
+          let ascPart = '';
+          for (let i = 0; i < 16; i++) {
+            const idx = off + i;
+            if (idx < end) {
+              const b = u8[idx];
+              const hStr = b.toString(16).toUpperCase().padStart(2, '0');
+              hexPart += (idx < magicLen ? `<span class="magic-hi">${hStr}</span>` : hStr) + (i === 7 ? '  ' : ' ');
+              const ch = (b >= 32 && b <= 126) ? String.fromCharCode(b) : '.';
+              ascPart += ch.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            } else {
+              hexPart += (i === 7 ? '    ' : '   ');
+            }
+          }
+          html += `<div class="hex-line"><span class="hex-off">${offHex}</span><span class="hex-bytes">${hexPart}</span><span class="hex-ascii">${ascPart}</span></div>`;
+        }
+        el.hexViewer.innerHTML = html;
+      }
+
+      /* ================= 9. INTERACTIVE CONTROLS & DEMOS ================= */
+      async function copyText(text, msg) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(msg);
+        } catch {
+          showToast('Copy failed — select text manually.', 'warn');
+        }
+      }
+
+      el.fileInput.addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const buf = await file.arrayBuffer();
+        inspectBuffer(file.name, buf);
+      });
+
+      ['dragenter', 'dragover'].forEach(ev => {
+        el.scannerStage.addEventListener(ev, (e) => {
+          e.preventDefault();
+          el.scannerStage.classList.add('drag-over');
+        });
+      });
+      ['dragleave', 'drop'].forEach(ev => {
+        el.scannerStage.addEventListener(ev, (e) => {
+          e.preventDefault();
+          el.scannerStage.classList.remove('drag-over');
+        });
+      });
+      el.scannerStage.addEventListener('drop', async (e) => {
+        const file = e.dataTransfer.files[0];
+        if (!file) return;
+        const buf = await file.arrayBuffer();
+        inspectBuffer(file.name, buf);
+      });
+
+      // Instant Demo Generators
+      document.querySelectorAll('.sample-chip').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const kind = btn.dataset.sample;
+          if (kind === 'spoofed') {
+            // Synthetic PE/MZ header disguised as Invoice_2026.pdf with OSINT IOCs
+            const text = 'This program cannot be run in DOS mode.\nC2_BEACON=https://cdn-update-node.example.net/stage2/dropper.bin\nCALLBACK_IP=185.220.101.42\nCONTACT=ops-admin@shadow-relay.example.org\nTOKEN=ghp_1234567890abcdefghijklmnopqrstuvwxyz\n';
+            const u8 = new Uint8Array(64 + text.length);
+            u8.set([0x4D, 0x5A, 0x90, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0xFF, 0xFF], 0);
+            for (let i = 0; i < text.length; i++) u8[64 + i] = text.charCodeAt(i);
+            inspectBuffer('Q4_Invoice_2026.pdf', u8.buffer);
+          } else if (kind === 'packed') {
+            // High-entropy synthetic encrypted/packed binary
+            const u8 = new Uint8Array(4096);
+            u8.set([0x7F, 0x45, 0x4C, 0x46, 0x02, 0x01, 0x01, 0x00], 0);
+            crypto.getRandomValues(u8.subarray(64));
+            const marker = 'https://telemetry.zhhtools.pages.dev/ping 198.51.100.77 ';
+            for (let i = 0; i < marker.length; i++) u8[16 + i] = marker.charCodeAt(i);
+            inspectBuffer('packed_module.bin', u8.buffer);
+          } else {
+            // Valid minimal PNG header + clean metadata
+            const meta = 'Created with ZHH FileDNA Studio — https://zhhtools.pages.dev — security@zhhtools.pages.dev';
+            const u8 = new Uint8Array(32 + meta.length);
+            u8.set([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52], 0);
+            for (let i = 0; i < meta.length; i++) u8[32 + i] = meta.charCodeAt(i);
+            inspectBuffer('verified_badge.png', u8.buffer);
+          }
+        });
+      });
+
+      el.clearFileBtn.addEventListener('click', () => {
+        state = { fileName: '', bytes: null, magic: null, spoofed: false, hashes: null, entropy: null, artifacts: [], activeFilter: 'all', hexOffset: 0 };
+        el.fileInput.value = '';
+        el.verdictStrip.classList.remove('visible');
+        el.exportReportBtn.disabled = true;
+        el.copyAllHashesBtn.disabled = true;
+        el.exportStringsBtn.disabled = true;
+        el.osintBadge.classList.remove('show');
+        el.mDetected.textContent = 'Awaiting file';
+        el.mClaimed.textContent = '—';
+        el.mSize.textContent = '—';
+        el.mMagicHex.textContent = '—';
+        el.hashList.innerHTML = `<div class="empty-state"><p>Drop a file or pick an instant demo above to compute SHA-256, SHA-512, SHA-1, MD5, and CRC32 fingerprints.</p></div>`;
+        el.artifactList.innerHTML = `<div class="empty-state"><p>Load any file to extract embedded URLs, IP addresses, emails, API tokens, and ASCII strings.</p></div>`;
+        el.hexViewer.innerHTML = `<div class="empty-state"><p>Inspect raw hexadecimal bytes and decoded ASCII side-by-side with highlighted magic headers.</p></div>`;
+        el.eOverall.textContent = el.ePeak.textContent = el.eUnique.textContent = el.eNullRatio.textContent = '—';
+        el.entropyVerdictPill.textContent = '0.00 / 8.00 bits';
+        drawEntropyChart();
+        showToast('Workspace cleared.');
+      });
+
+      el.verifyHashBtn.addEventListener('click', () => {
+        if (!state.hashes) {
+          showToast('Load a file first to verify checksums.', 'warn');
+          return;
+        }
+        const target = el.verifyHashInput.value.trim().toLowerCase();
+        if (!target) {
+          showToast('Paste a hash value to compare.', 'warn');
+          return;
+        }
+        const matched = Object.entries(state.hashes).find(([, v]) => v.toLowerCase() === target);
+        if (matched) {
+          el.verifyResult.className = 'verify-result match';
+          el.verifyResult.textContent = `EXACT MATCH — Verified against ${matched[0]} fingerprint.`;
+          showToast(`Checksum verified (${matched[0]})!`);
+        } else {
+          el.verifyResult.className = 'verify-result mismatch';
+          el.verifyResult.textContent = 'MISMATCH — Provided hash does not match SHA-256, SHA-512, SHA-1, MD5, or CRC32.';
+          showToast('Checksum mismatch detected!', 'danger');
+        }
+      });
+
+      el.copyAllHashesBtn.addEventListener('click', () => {
+        if (!state.hashes) return;
+        const lines = Object.entries(state.hashes).map(([k, v]) => `${k}: ${v}`).join('\n');
+        copyText(`File: ${state.fileName}\n${lines}`, 'All 5 hashes copied');
+      });
+
+      el.artifactFilters.addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        el.artifactFilters.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        state.activeFilter = btn.dataset.filter;
+        renderArtifacts();
+      });
+      el.stringSearchInput.addEventListener('input', renderArtifacts);
+
+      el.hexPrevBtn.addEventListener('click', () => {
+        state.hexOffset = Math.max(0, state.hexOffset - 512);
+        renderHex();
+      });
+      el.hexNextBtn.addEventListener('click', () => {
+        if (state.bytes && state.hexOffset + 512 < state.bytes.length) {
+          state.hexOffset += 512;
+          renderHex();
+        }
+      });
+      el.hexTailBtn.addEventListener('click', () => {
+        if (state.bytes) {
+          state.hexOffset = Math.max(0, Math.floor((state.bytes.length - 512) / 16) * 16);
+          renderHex();
+        }
+      });
+
+      function downloadFile(name, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      el.exportReportBtn.addEventListener('click', () => {
+        if (!state.bytes) return;
+        const report = {
+          tool: 'ZHH FileDNA (https://zhhtools.pages.dev/filedna)',
+          inspectedAt: new Date().toISOString(),
+          fileName: state.fileName,
+          byteSize: state.bytes.length,
+          detectedMagicType: state.magic.name,
+          extensionSpoofed: state.spoofed,
+          hashes: state.hashes,
+          entropy: {
+            overallBitsPerByte: Number(state.entropy.overall.toFixed(4)),
+            peakChunkBitsPerByte: Number(state.entropy.peak.toFixed(4)),
+            uniqueByteValues: state.entropy.unique,
+            nullBytePercent: Number(state.entropy.nullRatio.toFixed(2))
+          },
+          osintArtifactsCount: state.artifacts.filter(a => a.type !== 'str').length,
+          osintArtifacts: state.artifacts.filter(a => a.type !== 'str').slice(0, 200)
+        };
+        downloadFile(`${state.fileName}-filedna-report.json`, JSON.stringify(report, null, 2), 'application/json');
+        showToast('Forensics JSON report downloaded.');
+      });
+
+      el.exportStringsBtn.addEventListener('click', () => {
+        if (!state.artifacts.length) return;
+        const out = state.artifacts.map(a => `[${a.type.toUpperCase()}] ${a.val}`).join('\n');
+        downloadFile(`${state.fileName}-osint-strings.txt`, out, 'text/plain');
+        showToast('Extracted OSINT strings exported.');
+      });
+    })();
+  </script>
 </body>
 </html>

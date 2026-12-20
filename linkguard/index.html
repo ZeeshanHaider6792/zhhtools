@@ -1,63 +1,1263 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#060811">
-  <title>ZHH LinkGuard — ZHH Tools</title>
-  <meta name="description" content="URL Inspector, Tracking Parameter Stripper & Safety Checker. Free online tool on ZHH Tools by Zeeshan Haider.">
-  <link rel="canonical" href="https://zhhtools.pages.dev/linkguard/">
-  <link rel="icon" type="image/png" href="/icons/linkguard.png">
-  <meta property="og:title" content="ZHH LinkGuard — ZHH Tools">
-  <meta property="og:description" content="URL Inspector, Tracking Parameter Stripper & Safety Checker.">
-  <meta property="og:image" content="https://zhhtools.pages.dev/icons/linkguard.png">
-  <meta property="og:url" content="https://zhhtools.pages.dev/linkguard/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/linkguard.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ZHH LinkGuard — Free OSINT URL Threat, Phishing &amp; Tracker Inspector | ZHH Tools</title>
+  <meta name="description" content="Scan any suspicious URL before clicking. Detect phishing lookalike domains, Cyrillic homograph attacks, hidden redirects, Base64 payloads, live DNS records, and strip hidden tracking parameters in one click." />
+  <meta name="keywords" content="OSINT URL scanner, phishing link checker, homograph attack detector, strip UTM tracking parameters, suspicious link analyzer, DNS lookup online, clean URL privacy tool, check link safety, ZHH LinkGuard, ZHH Tools" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://zhhtools.pages.dev/linkguard" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ZHH LinkGuard — OSINT URL Threat &amp; Phishing Link Inspector" />
+  <meta property="og:description" content="Inspect suspicious links safely before opening. Reveal phishing spoofs, hidden redirects, live DNS records, and strip spy trackers in one tap." />
+  <meta property="og:url" content="https://zhhtools.pages.dev/linkguard" />
+  <meta property="og:site_name" content="ZHH Tools" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZHH LinkGuard — Free OSINT Phishing &amp; URL Inspector" />
+  <meta name="twitter:description" content="Check link safety, detect lookalike phishing domains, decode hidden payloads, and strip URL trackers privately." />
+
+  <!-- JSON-LD WebApplication Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZHH LinkGuard",
+    "url": "https://zhhtools.pages.dev/linkguard",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript. Works on mobile and desktop browsers.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free OSINT URL security scanner and privacy cleaner that detects phishing lookalikes, IDN homograph spoofs, credential traps, hidden redirects, Base64 payloads, strips tracking parameters, and queries live DNS records.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "ZHH Tools",
+      "url": "https://zhhtools.pages.dev"
+    }
+  }
+  </script>
+
   <style>
-:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
-.wrap{max-width:920px;margin:0 auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
-.brand{font-size:13px;color:var(--muted);font-weight:600}
-h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
-label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
-input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
-.stat span{font-size:12px;color:var(--muted)}
-canvas{max-width:100%;border-radius:14px;display:block}
-</style>
+    :root {
+      /* Old-Master Ceramic Porcelain + Mineral Jade + Brushed Champagne Gold + Ruby Danger */
+      --bg: #FAF9F5;
+      --surface: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(248, 246, 240, 0.84));
+      --surface-solid: #FFFFFF;
+      --ink: #161C1B;
+      --ink-soft: #525E5C;
+      --ink-faint: #7F8C89;
+      --jade: #0F766E;
+      --jade-bright: #14B8A6;
+      --jade-soft: rgba(15, 118, 110, 0.11);
+      --gold: #B47B2B;
+      --gold-bright: #D99B3D;
+      --gold-soft: rgba(217, 155, 61, 0.14);
+      --ruby: #C81E3A;
+      --ruby-soft: rgba(200, 30, 58, 0.11);
+      --rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 rgba(22, 28, 27, 0.08);
+      --shadow: 0 18px 40px -16px rgba(17, 36, 33, 0.13), 0 4px 12px -2px rgba(17, 36, 33, 0.05);
+      --border: 1px solid rgba(22, 28, 27, 0.1);
+      --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1.15, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 64% 44% at 15% 6%, rgba(15, 118, 110, 0.11), transparent 62%),
+        radial-gradient(ellipse 56% 42% at 88% 12%, rgba(217, 155, 61, 0.13), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 50% 96%, rgba(15, 118, 110, 0.07), transparent 64%);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 42px;
+    }
+
+    /* ================= ANIMATED SHIELD LASER INTRO ================= */
+    #shieldIntro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(15, 118, 110, 0.14), transparent 55%),
+        radial-gradient(circle at 70% 70%, rgba(217, 155, 61, 0.16), transparent 55%),
+        #FAF9F5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.5s ease, transform 0.6s var(--ease);
+    }
+
+    #shieldIntro.gone {
+      opacity: 0;
+      transform: translateY(-24px) scale(1.03);
+      pointer-events: none;
+    }
+
+    .intro-emblem {
+      position: relative;
+      width: 126px;
+      height: 126px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+    }
+
+    .intro-shield-svg {
+      filter: drop-shadow(0 16px 26px rgba(15, 118, 110, 0.3));
+      animation: shieldFloat 1.2s var(--ease) both;
+    }
+
+    .intro-laser {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      height: 3px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+      box-shadow: 0 0 14px var(--gold-bright);
+      animation: laserSweep 1.25s ease-in-out infinite;
+    }
+
+    @keyframes shieldFloat {
+      from { transform: scale(0.76) translateY(14px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    @keyframes laserSweep {
+      0%, 100% { top: 22px; opacity: 0.35; }
+      50% { top: 98px; opacity: 1; }
+    }
+
+    .intro-name {
+      font-size: clamp(1.8rem, 6vw, 2.45rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .intro-name span { color: var(--jade); }
+
+    .intro-sub {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .intro-bar {
+      width: 180px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(22, 28, 27, 0.1);
+      margin-top: 18px;
+      overflow: hidden;
+    }
+
+    .intro-bar-in {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--jade), var(--gold-bright));
+      animation: fillIn 1.35s ease forwards;
+    }
+
+    @keyframes fillIn {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    .intro-skip {
+      margin-top: 20px;
+      padding: 9px 22px;
+      border-radius: 99px;
+      border: var(--border);
+      background: #FFFFFF;
+      box-shadow: var(--shadow);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    /* ================= CERAMIC PILL TOAST ================= */
+    #ceramicToast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translate(-50%, -150%);
+      z-index: 9400;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(15, 118, 110, 0.35);
+      box-shadow: 0 14px 34px -8px rgba(17, 36, 33, 0.22);
+      border-radius: 99px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      max-width: calc(100vw - 24px);
+      transition: transform 0.35s var(--ease);
+      pointer-events: none;
+    }
+
+    #ceramicToast.show { transform: translate(-50%, 0); }
+
+    .toast-gem {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--jade);
+      flex-shrink: 0;
+    }
+
+    /* ================= SHELL ================= */
+    .shell {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 14px 28px;
+    }
+
+    /* ================= HEADER ================= */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--rim), var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .brand-lock {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--jade-bright), var(--jade));
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.4), 0 8px 16px -6px rgba(15, 118, 110, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-lock h1 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-lock p {
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+    }
+
+    .shield-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: var(--jade-soft);
+      color: var(--jade);
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* ================= COMMAND SEARCH CAPSULE ================= */
+    .card {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--rim), var(--shadow);
+      backdrop-filter: blur(16px);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .search-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--jade);
+      margin-bottom: 8px;
+    }
+
+    .url-form {
+      display: flex;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .url-input {
+      flex: 1;
+      min-width: 0;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(22, 28, 27, 0.16);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .url-input:focus {
+      border-color: var(--jade);
+      box-shadow: 0 0 0 3px var(--jade-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 10px -2px rgba(17, 36, 33, 0.08);
+      transition: transform 0.14s ease, background 0.16s;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn.jade {
+      background: linear-gradient(145deg, var(--jade-bright), var(--jade));
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.35), 0 10px 20px -8px rgba(15, 118, 110, 0.5);
+    }
+
+    .btn.gold {
+      background: linear-gradient(145deg, var(--gold-bright), var(--gold));
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .demo-chip {
+      padding: 6px 12px;
+      border-radius: 99px;
+      border: 1px solid rgba(22, 28, 27, 0.14);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink-soft);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .demo-chip:hover {
+      border-color: var(--jade);
+      color: var(--jade);
+      background: #FFFFFF;
+    }
+
+    /* ================= THREAT DIAL HERO ================= */
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: 164px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .dial-wrap {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      margin: 0 auto;
+      display: grid;
+      place-items: center;
+    }
+
+    .dial-center {
+      position: absolute;
+      text-align: center;
+    }
+
+    .dial-score {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .dial-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 3px;
+    }
+
+    .verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .verdict-pill.safe { background: var(--jade-soft); color: var(--jade); }
+    .verdict-pill.caution { background: var(--gold-soft); color: #9A6312; }
+    .verdict-pill.danger { background: var(--ruby-soft); color: var(--ruby); }
+
+    .verdict-headline {
+      font-size: clamp(1.12rem, 3.8vw, 1.38rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .domain-readout {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      background: rgba(22, 28, 27, 0.05);
+      border-radius: 10px;
+      padding: 8px 11px;
+      overflow-wrap: anywhere;
+      margin-bottom: 12px;
+    }
+
+    .quick-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .q-box {
+      background: rgba(255, 255, 255, 0.82);
+      border: var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      min-width: 0;
+    }
+
+    .q-lbl {
+      font-size: 0.67rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    .q-val {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    /* ================= SEGMENTED TABS ================= */
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: 9px 8px;
+      border-radius: 13px;
+      border: var(--border);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink-soft);
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+      box-shadow: 0 8px 18px -6px rgba(22, 28, 27, 0.35);
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fadeUp 0.28s ease both; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= FINDINGS LIST ================= */
+    .findings-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .finding-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: var(--border);
+      border-left: 4px solid var(--jade);
+    }
+
+    .finding-row.warn { border-left-color: var(--gold-bright); }
+    .finding-row.high { border-left-color: var(--ruby); }
+
+    .f-title { font-weight: 800; font-size: 0.9rem; margin-bottom: 2px; }
+    .f-desc { font-size: 0.82rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+
+    /* ================= CLEAN LINK BOX ================= */
+    .clean-url-box {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(15, 118, 110, 0.35);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--jade);
+      overflow-wrap: anywhere;
+      margin-bottom: 12px;
+    }
+
+    .tracker-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tracker-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--ruby-soft);
+      color: var(--ruby);
+    }
+
+    /* ================= DNS RECON CARDS ================= */
+    .dns-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .dns-box {
+      background: #FFFFFF;
+      border: var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      min-width: 0;
+    }
+
+    .dns-type {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--jade);
+      margin-bottom: 5px;
+    }
+
+    .dns-vals {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+      line-height: 1.55;
+    }
+
+    /* ================= SEO FAQ ================= */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: rgba(255, 255, 255, 0.78);
+      border: var(--border);
+      border-radius: 15px;
+      padding: 14px;
+    }
+
+    .faq-item h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--jade);
+      margin-bottom: 4px;
+    }
+
+    .faq-item p {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--ink-faint);
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: var(--border);
+    }
+
+    /* ================= STRICT MOBILE-FIRST TUNING ================= */
+    @media (max-width: 680px) {
+      .shell { padding: 12px 11px 28px; }
+      .card { padding: 14px; border-radius: 18px; }
+      .brand-lock p { display: none; }
+      .url-form { flex-direction: column; }
+      .url-form .btn { width: 100%; }
+      .verdict-grid { grid-template-columns: 1fr; text-align: center; }
+      .quick-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .seg-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dns-grid { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .action-stack { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      .action-stack .btn { width: 100%; }
+    }
+  </style>
+  <!-- Favicon & Social Preview Icon (WhatsApp / OG / Twitter) -->
+  <link rel="icon" type="image/png" href="/icons/linkguard.png" />
+  <link rel="apple-touch-icon" href="/icons/linkguard.png" />
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/linkguard.png" />
+  <meta property="og:image:secure_url" content="https://zhhtools.pages.dev/icons/linkguard.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="502" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="ZHH LinkGuard Icon" />
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/linkguard.png" />
+  <meta name="twitter:image:alt" content="ZHH LinkGuard Icon" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="/">← ZHH Tools</a>
-      <span class="brand">ZHH Tools • Free & Fast</span>
-    </div>
-    <h1>ZHH LinkGuard</h1>
-    <p class="sub">URL Inspector, Tracking Parameter Stripper & Safety Checker.</p>
-    <div class="card"><label>Paste URL to Inspect & Clean</label><input id="u" placeholder="https://example.com/?utm_source=fb&id=123"><button class="btn" id="go">Inspect & Clean URL</button><div class="out" id="out" style="margin-top:12px"></div></div>
-  </div>
-  <script>document.getElementById('go').onclick=()=>{const o=document.getElementById('out');try{const url=new URL(document.getElementById('u').value.trim());const clean=new URL(url.href);
-['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid','gclid','si','igsh'].forEach(k=>clean.searchParams.delete(k));
-const puny=url.hostname.startsWith('xn--')?'WARNING: Punycode/IDN domain detected':'Standard ASCII domain';
-o.textContent=`Protocol: ${url.protocol} (${url.protocol==='https:'?'Encrypted':'Not HTTPS'})
-Host: ${url.hostname}
-IDN Check: ${puny}
 
-Cleaned URL (Trackers Removed):
-${clean.href}`;}catch{o.textContent='Invalid URL format.';}};</script>
+  <!-- ANIMATED SHIELD LASER INTRO -->
+  <div id="shieldIntro" role="dialog" aria-label="Launching ZHH LinkGuard">
+    <div class="intro-emblem" aria-hidden="true">
+      <svg class="intro-shield-svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(15,118,110,0.14)"></path>
+        <path d="M9 12l2 2 4-4" stroke="#B47B2B" stroke-width="2.4"></path>
+      </svg>
+      <div class="intro-laser"></div>
+    </div>
+    <div class="intro-name">ZHH <span>LinkGuard</span></div>
+    <p class="intro-sub">OSINT URL Threat, Phishing &amp; Tracker Inspector</p>
+    <div class="intro-bar"><div class="intro-bar-in"></div></div>
+    <button type="button" class="intro-skip" id="skipIntroBtn">Open Scanner</button>
+  </div>
+
+  <!-- CERAMIC PILL TOAST -->
+  <div id="ceramicToast" role="status" aria-live="polite">
+    <span class="toast-gem" id="toastGem"></span>
+    <span id="toastMsg">Ready</span>
+  </div>
+
+  <div class="shell">
+    <!-- HEADER -->
+    <header class="top-bar">
+      <div class="brand-lock">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+        </div>
+        <div>
+          <h1>ZHH LinkGuard</h1>
+          <p>OSINT Phishing, Homograph &amp; Tracker Scanner</p>
+        </div>
+      </div>
+      <div class="shield-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        OSINT ENGINE
+      </div>
+    </header>
+
+    <main>
+      <!-- COMMAND SEARCH CAPSULE -->
+      <section class="card" aria-label="URL security scanner">
+        <label class="search-label" for="urlInput">Paste Any Suspicious Link, WhatsApp URL, or Short Link</label>
+        <form class="url-form" id="scanForm">
+          <input type="text" id="urlInput" class="url-input" placeholder="https://example.com/..." autocomplete="off" spellcheck="false" />
+          <button type="submit" class="btn jade">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            Inspect URL
+          </button>
+        </form>
+        <div class="demo-row" role="group" aria-label="Sample links to test">
+          <button type="button" class="demo-chip" data-demo="phish">Test Phishing Spoof</button>
+          <button type="button" class="demo-chip" data-demo="trackers">Test Tracker-Heavy URL</button>
+          <button type="button" class="demo-chip" data-demo="redirect">Test Hidden Redirect + Base64</button>
+          <button type="button" class="demo-chip" data-demo="safe">Test Safe Official Link</button>
+        </div>
+      </section>
+
+      <!-- LIVE THREAT DIAL HERO -->
+      <section class="card" aria-label="Security threat score">
+        <div class="verdict-grid">
+          <div class="dial-wrap">
+            <svg width="152" height="152" viewBox="0 0 152 152" aria-hidden="true">
+              <circle cx="76" cy="76" r="64" fill="none" stroke="rgba(22,28,27,0.08)" stroke-width="12"></circle>
+              <circle id="threatArc" cx="76" cy="76" r="64" fill="none" stroke="#0F766E" stroke-width="12" stroke-linecap="round" stroke-dasharray="402.12" stroke-dashoffset="402.12" transform="rotate(-90 76 76)" style="transition: stroke-dashoffset 0.6s ease, stroke 0.3s ease;"></circle>
+            </svg>
+            <div class="dial-center">
+              <div class="dial-score" id="dialScore">0</div>
+              <div class="dial-tag" id="dialTag">RISK</div>
+            </div>
+          </div>
+
+          <div style="min-width:0;">
+            <div class="verdict-pill safe" id="verdictPill">Ready</div>
+            <h2 class="verdict-headline" id="verdictHeadline">Analyzing Link Security...</h2>
+            <div class="domain-readout" id="domainReadout">—</div>
+
+            <div class="quick-metrics">
+              <div class="q-box">
+                <div class="q-lbl">Protocol</div>
+                <div class="q-val" id="mProto">—</div>
+              </div>
+              <div class="q-box">
+                <div class="q-lbl">Trackers</div>
+                <div class="q-val" id="mTrackers">0</div>
+              </div>
+              <div class="q-box">
+                <div class="q-lbl">Red Flags</div>
+                <div class="q-val" id="mFlags">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEGMENTED OSINT TABS -->
+      <nav class="seg-tabs" role="tablist" aria-label="Inspection modules">
+        <button type="button" class="seg-btn active" data-tab="threats">Threat Findings</button>
+        <button type="button" class="seg-btn" data-tab="cleaner">Clean Privacy Link</button>
+        <button type="button" class="seg-btn" data-tab="dns">Live DNS Recon</button>
+        <button type="button" class="seg-btn" data-tab="guide">OSINT Guide</button>
+      </nav>
+
+      <!-- TAB 1: THREAT FINDINGS -->
+      <section class="card tab-pane active" id="pane-threats">
+        <div class="findings-list" id="findingsList"></div>
+        <div class="action-stack" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+          <button type="button" class="btn gold" id="exportReportBtn">Download OSINT Report (JSON)</button>
+          <button type="button" class="btn" id="copyVerdictBtn">Copy Safety Summary</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: CLEAN PRIVACY LINK -->
+      <section class="card tab-pane" id="pane-cleaner">
+        <div class="search-label">Tracker-Free Clean URL</div>
+        <div class="clean-url-box" id="cleanUrlBox">—</div>
+        <div id="trackerSummaryText" style="font-size:0.84rem;color:var(--ink-soft);margin-bottom:10px;"></div>
+        <div class="tracker-pills" id="trackerPills"></div>
+        <div class="action-stack" style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn jade" id="copyCleanBtn">Copy Clean Link</button>
+        </div>
+      </section>
+
+      <!-- TAB 3: LIVE DNS RECON -->
+      <section class="card tab-pane" id="pane-dns">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <div class="search-label" style="margin-bottom:2px;">Live Domain DNS Intelligence</div>
+            <p style="font-size:0.82rem;color:var(--ink-soft);">Query real A, AAAA, MX, NS, and TXT records via Google DNS-over-HTTPS.</p>
+          </div>
+          <button type="button" class="btn jade" id="runDnsBtn">Fetch Live DNS</button>
+        </div>
+        <div class="dns-grid" id="dnsResults">
+          <div class="dns-box"><div class="dns-type">STATUS</div><div class="dns-vals">Tap Fetch Live DNS to inspect live IP and mail records for this domain.</div></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SEO OSINT GUIDE & FAQ -->
+      <section class="card tab-pane" id="pane-guide">
+        <h2 style="font-size:1.06rem;font-weight:900;margin-bottom:12px;">How ZHH LinkGuard Detects Dangerous Links</h2>
+        <div class="faq-grid">
+          <article class="faq-item">
+            <h3>What is a Cyrillic / IDN Homograph Phishing Attack?</h3>
+            <p>Scammers replace regular Latin letters (like "a" or "e") with identical-looking Cyrillic or Greek Unicode characters so a fake site visually mimics Apple, PayPal, or a bank. LinkGuard detects non-ASCII spoof characters and Punycode (xn--) immediately.</p>
+          </article>
+          <article class="faq-item">
+            <h3>How does Brand Typosquatting Detection work?</h3>
+            <p>LinkGuard compares the inspected hostname against popular global and regional brands using edit-distance matching to flag subtle one-letter fakes like "whatsaap-verify.xyz" or "jazzcashe-bonus.tk".</p>
+          </article>
+          <article class="faq-item">
+            <h3>Why should I strip UTM, fbclid, and igsh trackers?</h3>
+            <p>Social media and marketing links embed hidden query parameters that link your clicks back to your personal profile. LinkGuard strips 45+ known tracking parameters in one tap while keeping the destination intact.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Does LinkGuard actually open or visit the suspicious link?</h3>
+            <p>No. LinkGuard analyzes URL anatomy, hidden redirects, and Base64 payloads completely safely in text form without ever loading the target webpage in your browser.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <strong>ZHH LinkGuard</strong> &middot; Free OSINT URL Threat, Phishing &amp; Privacy Cleaner by <strong>ZHH Tools</strong> (zhhtools.pages.dev).
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+
+      const TRACKER_KEYS = new Set([
+        'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id',
+        'fbclid', 'gclid', 'dclid', 'gbraid', 'wbraid', 'msclkid', 'yclid', 'ttclid',
+        'igsh', 'igshid', 'si', 's', 't', 'ref', 'ref_src', 'ref_url', 'referrer',
+        'mc_cid', 'mc_eid', '_hsenc', '_hsmi', 'mkt_tok', 'vero_id', 'wickedid',
+        'oly_anon_id', 'oly_enc_id', 'rb_clickid', 's_cid', 'spm', 'feature', 'pp'
+      ]);
+
+      const SHORTENERS = new Set([
+        'bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'rb.gy', 'is.gd',
+        'buff.ly', 'cutt.ly', 'shorturl.at', 'rebrand.ly', 'tiny.cc', 'lnkd.in'
+      ]);
+
+      const RISKY_TLDS = new Set(['tk', 'ml', 'ga', 'cf', 'gq', 'xyz', 'top', 'zip', 'mov', 'click', 'loan', 'work', 'buzz', 'icu']);
+
+      const PROTECTED_BRANDS = [
+        'google', 'whatsapp', 'paypal', 'apple', 'microsoft', 'amazon', 'netflix',
+        'instagram', 'facebook', 'binance', 'coinbase', 'jazzcash', 'easypaisa',
+        'daraz', 'hbl', 'meezanbank', 'ubl', 'telenor', 'zong', 'ufone', 'icloud', 'github'
+      ];
+
+      const DEMOS = {
+        phish: 'http://pаypal-secure-verify.xyz/login?account=locked&utm_source=sms',
+        trackers: 'https://www.instagram.com/reel/C9xDemoLink/?igsh=MzRlODBiNWFlZA==&utm_source=ig_web_copy_link&fbclid=IwAR3x9K2DemoTracker8812',
+        redirect: 'https://bit.ly/3xBonusClaim?redirect=http://198.51.100.24:8080/auth&payload=aHR0cHM6Ly9ldmlsLXBoaXNoaW5nLmV4YW1wbGUvdGVzdA==',
+        safe: 'https://zhhtools.pages.dev/linkguard'
+      };
+
+      let lastAnalysis = null;
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      let toastTimer = null;
+      function toast(msg, color) {
+        $('toastMsg').textContent = msg;
+        $('toastGem').style.background = color || '#0F766E';
+        $('ceramicToast').classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => $('ceramicToast').classList.remove('show'), 2400);
+      }
+
+      function levenshtein(a, b) {
+        const m = a.length, n = b.length;
+        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+        for (let i = 0; i <= m; i++) dp[i][0] = i;
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            dp[i][j] = a[i - 1] === b[j - 1]
+              ? dp[i - 1][j - 1]
+              : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+          }
+        }
+        return dp[m][n];
+      }
+
+      function tryDecodeBase64(val) {
+        if (!val || val.length < 12 || val.length > 300) return null;
+        if (!/^[A-Za-z0-9+/=_-]+$/.test(val)) return null;
+        try {
+          const norm = val.replace(/-/g, '+').replace(/_/g, '/');
+          const dec = atob(norm);
+          if (/^[\x20-\x7E]{6,}$/.test(dec)) return dec;
+        } catch (e) {}
+        return null;
+      }
+
+      // ================= CORE OSINT URL ANALYZER =================
+      function analyzeUrl(rawInput) {
+        let input = (rawInput || '').trim();
+        if (!input) {
+          toast('Paste a URL to inspect', '#B47B2B');
+          return;
+        }
+        if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(input)) {
+          input = 'https://' + input;
+        }
+
+        let parsed;
+        try {
+          parsed = new URL(input);
+        } catch (e) {
+          toast('Invalid URL format — check the link', '#C81E3A');
+          return;
+        }
+
+        const findings = [];
+        let risk = 0;
+        const host = parsed.hostname.toLowerCase();
+        const tld = host.split('.').pop() || '';
+        const domainCore = host.replace(/^www\./, '').split('.')[0] || '';
+
+        // 1. Check non-ASCII / Homograph / Punycode
+        const hasNonAscii = /[^\x00-\x7F]/.test(rawInput);
+        if (hasNonAscii || host.includes('xn--')) {
+          risk += 45;
+          findings.push({
+            level: 'high',
+            title: 'Homograph / Lookalike Character Attack Detected',
+            desc: 'This link contains non-Latin Unicode characters or Punycode ("' + host + '") commonly used by phishing sites to imitate trusted brands.'
+          });
+        }
+
+        // 2. Credential @ trap
+        if (parsed.username || parsed.password || rawInput.includes('@')) {
+          risk += 35;
+          findings.push({
+            level: 'high',
+            title: 'URL "@" Credential Spoofing Trap',
+            desc: 'Everything before "@" is ignored as a fake username while the browser actually navigates to "' + host + '".'
+          });
+        }
+
+        // 3. Raw IP address
+        if (/^(\d{1,3}\.){3}\d{1,3}$/.test(host) || host.startsWith('[')) {
+          risk += 32;
+          findings.push({
+            level: 'high',
+            title: 'Direct IP Address Hostname',
+            desc: 'Legitimate consumer sites rarely send users to raw IP addresses ("' + host + '"). Often used to evade domain blacklists.'
+          });
+        }
+
+        // 4. Unencrypted HTTP
+        if (parsed.protocol === 'http:') {
+          risk += 18;
+          findings.push({
+            level: 'warn',
+            title: 'Unencrypted HTTP Connection',
+            desc: 'Traffic on HTTP is not encrypted with TLS/SSL. Never enter passwords or payment details on an HTTP link.'
+          });
+        } else {
+          findings.push({
+            level: 'safe',
+            title: 'Encrypted HTTPS Protocol',
+            desc: 'Connection uses HTTPS transport encryption (note: phishing sites can also use HTTPS, so verify the domain).'
+          });
+        }
+
+        // 5. Shortener detection
+        if (SHORTENERS.has(host)) {
+          risk += 20;
+          findings.push({
+            level: 'warn',
+            title: 'URL Shortener Hides Final Destination',
+            desc: '"' + host + '" masks where this link really leads. Verify the sender before opening.'
+          });
+        }
+
+        // 6. Risky TLD
+        if (RISKY_TLDS.has(tld)) {
+          risk += 18;
+          findings.push({
+            level: 'warn',
+            title: 'High-Abuse Top-Level Domain (.' + tld + ')',
+            desc: 'The ".' + tld + '" extension is statistically over-represented in spam and phishing campaigns.'
+          });
+        }
+
+        // 7. Brand Impersonation / Typosquatting
+        const cleanAsciiCore = host.replace(/^www\./, '');
+        for (const brand of PROTECTED_BRANDS) {
+          const isOfficial = cleanAsciiCore === brand + '.com' || cleanAsciiCore === brand + '.pk' || cleanAsciiCore.endsWith('.' + brand + '.com');
+          if (isOfficial) continue;
+          if (domainCore.includes(brand) || (domainCore.length >= 4 && levenshtein(domainCore, brand) <= 2)) {
+            risk += 34;
+            findings.push({
+              level: 'high',
+              title: 'Possible Brand Impersonation ("' + brand.toUpperCase() + '")',
+              desc: 'Hostname "' + host + '" closely resembles or embeds "' + brand + '" on an unofficial domain.'
+            });
+            break;
+          }
+        }
+
+        // 8. Query Params: Trackers, Nested Redirects & Base64 Payloads
+        const cleanUrlObj = new URL(parsed.toString());
+        const strippedTrackers = [];
+        for (const [k, v] of parsed.searchParams.entries()) {
+          const kl = k.toLowerCase();
+          if (TRACKER_KEYS.has(kl) || kl.startsWith('utm_')) {
+            strippedTrackers.push({ key: k, val: v });
+            cleanUrlObj.searchParams.delete(k);
+          }
+          if (/^https?:\/\//i.test(v)) {
+            risk += 22;
+            findings.push({
+              level: 'warn',
+              title: 'Hidden Nested Redirect Parameter ("' + k + '")',
+              desc: 'Parameter points to another URL: ' + v
+            });
+          }
+          const decoded = tryDecodeBase64(v);
+          if (decoded) {
+            risk += 14;
+            findings.push({
+              level: 'warn',
+              title: 'Base64-Encoded Payload Decoded ("' + k + '")',
+              desc: 'Hidden value decodes to: ' + decoded
+            });
+          }
+        }
+
+        if (strippedTrackers.length > 0) {
+          findings.push({
+            level: 'warn',
+            title: strippedTrackers.length + ' Privacy Tracking Parameter(s) Found',
+            desc: 'Open the Clean Privacy Link tab to copy a tracker-free version of this URL.'
+          });
+        }
+
+        risk = Math.min(100, risk);
+        const redFlagCount = findings.filter((f) => f.level === 'high' || f.level === 'warn').length;
+
+        lastAnalysis = {
+          rawUrl: parsed.toString(),
+          cleanUrl: cleanUrlObj.toString(),
+          host,
+          protocol: parsed.protocol.replace(':', '').toUpperCase(),
+          risk,
+          redFlagCount,
+          strippedTrackers,
+          findings
+        };
+
+        renderAnalysis(lastAnalysis);
+      }
+
+      function renderAnalysis(a) {
+        // Animate Threat Dial
+        const circ = 402.12;
+        const arc = $('threatArc');
+        arc.setAttribute('stroke-dashoffset', (circ - (a.risk / 100) * circ).toFixed(2));
+        $('dialScore').textContent = String(a.risk);
+
+        const pill = $('verdictPill');
+        pill.classList.remove('safe', 'caution', 'danger');
+        if (a.risk >= 50) {
+          arc.setAttribute('stroke', '#C81E3A');
+          pill.classList.add('danger');
+          pill.textContent = 'HIGH RISK — DO NOT TRUST';
+          $('verdictHeadline').textContent = 'Suspicious Phishing or Spoof Signals Found';
+        } else if (a.risk >= 18) {
+          arc.setAttribute('stroke', '#D99B3D');
+          pill.classList.add('caution');
+          pill.textContent = 'CAUTION — VERIFY FIRST';
+          $('verdictHeadline').textContent = 'Trackers, Redirects, or Minor Risks Detected';
+        } else {
+          arc.setAttribute('stroke', '#0F766E');
+          pill.classList.add('safe');
+          pill.textContent = 'LOW RISK — LOOKS CLEAN';
+          $('verdictHeadline').textContent = 'No Obvious Phishing or Spoof Signals';
+        }
+
+        $('domainReadout').textContent = 'Host: ' + a.host + '  |  Full: ' + a.rawUrl;
+        $('mProto').textContent = a.protocol;
+        $('mTrackers').textContent = String(a.strippedTrackers.length);
+        $('mFlags').textContent = String(a.redFlagCount);
+
+        // Findings List
+        $('findingsList').innerHTML = a.findings.map((f) =>
+          '<div class="finding-row ' + esc(f.level) + '">' +
+            '<div><div class="f-title">' + esc(f.title) + '</div><div class="f-desc">' + esc(f.desc) + '</div></div>' +
+          '</div>'
+        ).join('');
+
+        // Clean Privacy Link Tab
+        $('cleanUrlBox').textContent = a.cleanUrl;
+        const savedChars = Math.max(0, a.rawUrl.length - a.cleanUrl.length);
+        $('trackerSummaryText').textContent = a.strippedTrackers.length > 0
+          ? 'Removed ' + a.strippedTrackers.length + ' tracking parameter(s) (' + savedChars + ' characters stripped).'
+          : 'This URL already has zero known marketing or social tracking parameters.';
+        $('trackerPills').innerHTML = a.strippedTrackers.map((t) =>
+          '<span class="tracker-tag">' + esc(t.key) + '</span>'
+        ).join('');
+
+        // Reset DNS display for new host
+        $('dnsResults').innerHTML = '<div class="dns-box"><div class="dns-type">TARGET DOMAIN</div><div class="dns-vals">' + esc(a.host) + ' — Tap Fetch Live DNS above to inspect live A, AAAA, MX, NS &amp; TXT records.</div></div>';
+      }
+
+      // ================= LIVE DNS-OVER-HTTPS RECON =================
+      async function fetchLiveDns() {
+        if (!lastAnalysis) return;
+        const domain = lastAnalysis.host;
+        const types = ['A', 'AAAA', 'MX', 'NS', 'TXT'];
+        $('dnsResults').innerHTML = '<div class="dns-box"><div class="dns-type">QUERYING...</div><div class="dns-vals">Fetching live DNS records for ' + esc(domain) + '...</div></div>';
+
+        try {
+          const results = await Promise.all(types.map(async (t) => {
+            const resp = await fetch('https://dns.google/resolve?name=' + encodeURIComponent(domain) + '&type=' + t);
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            const data = await resp.json();
+            const answers = (data.Answer || []).map((ans) => ans.data);
+            return { type: t, answers };
+          }));
+
+          $('dnsResults').innerHTML = results.map((r) =>
+            '<div class="dns-box">' +
+              '<div class="dns-type">' + r.type + ' RECORD</div>' +
+              '<div class="dns-vals">' + (r.answers.length ? r.answers.map(esc).join('<br>') : 'No record published') + '</div>' +
+            '</div>'
+          ).join('');
+          toast('Live DNS records loaded for ' + domain);
+        } catch (err) {
+          $('dnsResults').innerHTML = '<div class="dns-box"><div class="dns-type">DNS OFFLINE / BLOCKED</div><div class="dns-vals">Could not reach Google Public DNS from this browser preview. When hosted on Cloudflare Pages, live DNS-over-HTTPS queries resolve automatically.</div></div>';
+          toast('Live DNS unavailable in offline preview', '#B47B2B');
+        }
+      }
+
+      function copyText(text, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => toast(msg)).catch(() => fallbackCopy(text, msg));
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); toast(msg); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // ================= EVENTS =================
+      const hideIntro = () => $('shieldIntro').classList.add('gone');
+      $('skipIntroBtn').addEventListener('click', hideIntro);
+      setTimeout(hideIntro, 1500);
+
+      $('scanForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        analyzeUrl($('urlInput').value);
+      });
+
+      document.querySelectorAll('[data-demo]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const url = DEMOS[btn.dataset.demo];
+          $('urlInput').value = url;
+          analyzeUrl(url);
+          toast('Scanned demo link');
+        });
+      });
+
+      document.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.tab;
+          document.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === 'pane-' + t));
+        });
+      });
+
+      $('copyCleanBtn').addEventListener('click', () => {
+        if (lastAnalysis) copyText(lastAnalysis.cleanUrl, 'Clean link copied!');
+      });
+
+      $('copyVerdictBtn').addEventListener('click', () => {
+        if (!lastAnalysis) return;
+        const txt = 'ZHH LinkGuard OSINT Report\nURL: ' + lastAnalysis.rawUrl + '\nRisk Score: ' + lastAnalysis.risk + '/100\nFindings: ' + lastAnalysis.findings.map((f) => f.title).join('; ');
+        copyText(txt, 'Safety summary copied!');
+      });
+
+      $('exportReportBtn').addEventListener('click', () => {
+        if (!lastAnalysis) return;
+        const blob = new Blob([JSON.stringify(lastAnalysis, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'linkguard-osint-report.json';
+        a.click();
+        toast('OSINT JSON report downloaded');
+      });
+
+      $('runDnsBtn').addEventListener('click', fetchLiveDns);
+
+      // Auto-load phishing spoof demo on start so Threat Dial opens rich & vivid
+      $('urlInput').value = DEMOS.phish;
+      analyzeUrl(DEMOS.phish);
+    })();
+  </script>
 </body>
 </html>

@@ -1,62 +1,1481 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#060811">
-  <title>ZHH SignCraft — ZHH Tools</title>
-  <meta name="description" content="100% Offline Digital Signature Pad — Draw & Export Transparent PNG. Free online tool on ZHH Tools by Zeeshan Haider.">
-  <link rel="canonical" href="https://zhhtools.pages.dev/signcraft/">
-  <link rel="icon" type="image/png" href="/icons/signcraft.png">
-  <meta property="og:title" content="ZHH SignCraft — ZHH Tools">
-  <meta property="og:description" content="100% Offline Digital Signature Pad — Draw & Export Transparent PNG.">
-  <meta property="og:image" content="https://zhhtools.pages.dev/icons/signcraft.png">
-  <meta property="og:url" content="https://zhhtools.pages.dev/signcraft/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/signcraft.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ZHH SignCraft — Free Digital Signature Maker, Official Stamp &amp; Document Signer</title>
+  <meta name="description" content="Create studio-grade handwritten digital signatures (transparent 3x PNG &amp; vector SVG), typed calligraphy signatures, custom circular official stamps, and sign documents directly in your browser with ZHH SignCraft. 100% free, offline, and private." />
+  <meta name="keywords" content="free digital signature maker, transparent PNG signature generator, draw signature online free, calligraphy signature creator, official round stamp maker, sign document online free, vector SVG signature, ZHH Tools, SignCraft" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://zhhtools.pages.dev/signcraft" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ZHH SignCraft — Digital Signature, Official Stamp &amp; Document Signer" />
+  <meta property="og:description" content="Draw velocity-sensitive fountain pen signatures, generate calligraphy scripts, design custom rubber stamps, and place them onto documents 100% offline." />
+  <meta property="og:url" content="https://zhhtools.pages.dev/signcraft" />
+  <meta property="og:site_name" content="ZHH Tools" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZHH SignCraft — Free Digital Signature &amp; Stamp Atelier" />
+  <meta name="twitter:description" content="Create crisp transparent PNG/SVG signatures, official seals, and sign documents locally with zero uploads." />
+  <meta name="theme-color" content="#f8f6f0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=JetBrains+Mono:wght@400;500;600&family=Sacramento&family=Satisfy&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZHH SignCraft",
+    "url": "https://zhhtools.pages.dev/signcraft",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "description": "Free offline digital signature studio with pressure-sensitive fountain pen drawing, 6 calligraphy script fonts, custom circular and rectangular official stamp maker, interactive drag-and-drop document signer, and transparent 3x PNG/SVG export.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "creator": { "@type": "Organization", "name": "ZHH Tools", "url": "https://zhhtools.pages.dev" }
+  }
+  </script>
   <style>
-:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
-.wrap{max-width:920px;margin:0 auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
-.brand{font-size:13px;color:var(--muted);font-weight:600}
-h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
-label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
-input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
-.stat span{font-size:12px;color:var(--muted)}
-canvas{max-width:100%;border-radius:14px;display:block}
-</style>
+    :root {
+      --paper: #f8f6f0;
+      --paper-card: rgba(255, 254, 250, 0.9);
+      --paper-soft: #f0ece2;
+      --sumi: #141918;
+      --slate: #4c5654;
+      --muted: #76807d;
+      --jade: #0f766e;
+      --jade-bright: #14b8a6;
+      --jade-soft: rgba(15, 118, 110, 0.1);
+      --vermilion: #c83e2b;
+      --vermilion-soft: rgba(200, 62, 43, 0.11);
+      --ochre: #b45309;
+      --border: rgba(20, 25, 24, 0.11);
+      --border-strong: rgba(15, 118, 110, 0.35);
+      --shadow-desk: 0 22px 54px rgba(20, 25, 24, 0.085), 0 2px 6px rgba(20, 25, 24, 0.04);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--sumi);
+      background-color: var(--paper);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Animated 60fps Washi Paper & Flowing Ink-Silk Motion Background */
+    #washi-motion-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* 1.5s Calligraphic Nib & Wax-Seal Intro */
+    #intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 44%, #ffffff 0%, #f3eee3 74%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.48s;
+    }
+    #intro-curtain.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .intro-svg { width: 150px; height: 78px; overflow: visible; }
+    .intro-stroke {
+      fill: none;
+      stroke: var(--jade);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawSig 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .intro-seal {
+      fill: var(--vermilion);
+      transform-origin: center;
+      animation: sealStamp 0.45s 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    .intro-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 6vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--sumi);
+      animation: fadeUp 0.5s 0.15s both;
+    }
+    .intro-title span { color: var(--jade); font-style: italic; }
+    .intro-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      animation: fadeUp 0.5s 0.28s both;
+    }
+    .intro-skip {
+      position: absolute; top: 18px; right: 18px;
+      background: #ffffff; border: 1px solid var(--border);
+      color: var(--slate); border-radius: 99px; padding: 8px 16px;
+      font-family: var(--font-mono); font-size: 0.73rem; font-weight: 600; cursor: pointer;
+    }
+    @keyframes drawSig { to { stroke-dashoffset: 0; } }
+    @keyframes sealStamp { from { opacity: 0; transform: scale(1.7); } to { opacity: 1; transform: scale(1); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Vermilion Wax-Seal Notification Toast */
+    #toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      right: 16px;
+      z-index: 9000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: calc(100vw - 32px);
+      pointer-events: none;
+    }
+    .seal-toast {
+      background: var(--sumi);
+      color: #fffef9;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border-left: 4px solid var(--vermilion);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 14px 32px rgba(20, 25, 24, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      animation: fadeUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .seal-pip { width: 8px; height: 8px; border-radius: 50%; background: var(--jade-bright); flex-shrink: 0; }
+
+    /* Centered Editorial Masthead (NO Heavy Boxy Sticky Topbar!) */
+    .masthead {
+      position: relative;
+      z-index: 10;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+    .masthead-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--jade), #0b524d);
+      color: #fffef9;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.24);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 5vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .brand-title span { color: var(--jade); font-style: italic; }
+    .seal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: var(--vermilion-soft);
+      border: 1px solid rgba(200, 62, 43, 0.28);
+      color: var(--vermilion);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Mode Pill Bar */
+    .studio-shell {
+      position: relative;
+      z-index: 10;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 6px 12px 34px;
+    }
+    .mode-nav {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 4px 2px 14px;
+      justify-content: flex-start;
+    }
+    @media (min-width: 640px) { .mode-nav { justify-content: center; } }
+    .mode-nav::-webkit-scrollbar { display: none; }
+    .mode-pill {
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: rgba(255, 254, 250, 0.85);
+      backdrop-filter: blur(10px);
+      color: var(--slate);
+      font-family: var(--font-body);
+      font-size: 0.81rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s;
+    }
+    .mode-pill:hover { border-color: var(--jade); color: var(--jade); }
+    .mode-pill.active {
+      background: var(--sumi);
+      color: #fffef9;
+      border-color: var(--sumi);
+      box-shadow: 0 8px 22px rgba(20, 25, 24, 0.18);
+    }
+
+    /* SINGLE CENTERED ARTBOARD DESK PAD */
+    .desk-pad {
+      background: var(--paper-card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      backdrop-filter: blur(16px);
+      padding: 14px;
+      box-shadow: var(--shadow-desk);
+      min-width: 0;
+    }
+    @media (min-width: 640px) { .desk-pad { padding: 22px; } }
+    .pane { display: none; animation: fadeUp 0.24s ease-out; }
+    .pane.active { display: block; }
+
+    /* Toolbar Strips */
+    .tool-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .strip-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .ink-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .ink-dot:hover { transform: scale(1.12); }
+    .ink-dot.active { border-color: #ffffff; box-shadow: 0 0 0 2px var(--jade); transform: scale(1.12); }
+
+    .slider-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: var(--paper-soft);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--slate);
+    }
+    .slider-pill input { width: 82px; accent-color: var(--jade); cursor: pointer; }
+
+    .btn-ink {
+      min-height: 40px;
+      padding: 0 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--jade), #0b524d);
+      color: #fffef9;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.24);
+      transition: transform 0.15s, box-shadow 0.18s;
+      white-space: nowrap;
+    }
+    .btn-ink:hover { transform: translateY(-1px); box-shadow: 0 11px 22px rgba(15, 118, 110, 0.32); }
+    .btn-vermilion {
+      background: linear-gradient(135deg, var(--vermilion), #a12c1c);
+      box-shadow: 0 8px 18px rgba(200, 62, 43, 0.24);
+    }
+    .btn-paper {
+      min-height: 40px;
+      padding: 0 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--sumi);
+      font-family: var(--font-body);
+      font-size: 0.79rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .btn-paper:hover { border-color: var(--jade); color: var(--jade); background: var(--jade-soft); }
+
+    /* Signature Drawing Canvas */
+    .canvas-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      border: 1.5px dashed rgba(20, 25, 24, 0.18);
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(rgba(15, 118, 110, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 118, 110, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      overflow: hidden;
+      touch-action: none;
+    }
+    .sign-baseline {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 24%;
+      height: 1px;
+      background: rgba(20, 25, 24, 0.14);
+      pointer-events: none;
+    }
+    .sign-x {
+      position: absolute;
+      left: 7%;
+      bottom: calc(24% + 6px);
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: rgba(20, 25, 24, 0.28);
+      pointer-events: none;
+    }
+    #draw-canvas {
+      width: 100%;
+      height: 270px;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    @media (min-width: 640px) { #draw-canvas { height: 320px; } }
+
+    /* Typed Calligraphy Gallery */
+    .text-field {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--sumi);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 500;
+      outline: none;
+    }
+    .text-field:focus { border-color: var(--jade); box-shadow: 0 0 0 3px var(--jade-soft); }
+
+    .script-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (min-width: 640px) { .script-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .script-card {
+      padding: 16px 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s;
+      min-height: 98px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .script-card:hover { border-color: var(--jade); transform: translateY(-2px); }
+    .script-card.active { border-color: var(--jade); background: #f4fbfa; box-shadow: 0 8px 20px rgba(15, 118, 110, 0.12); }
+    .script-sample { font-size: 2.15rem; line-height: 1.15; word-break: break-word; }
+    .script-name { font-family: var(--font-mono); font-size: 0.64rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.08em; }
+
+    /* Stamp Maker Layout */
+    .stamp-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+    @media (min-width: 740px) { .stamp-stage { grid-template-columns: 310px minmax(0, 1fr); } }
+    .stamp-preview-box {
+      border-radius: 18px;
+      border: 1.5px dashed rgba(20, 25, 24, 0.16);
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, rgba(20, 25, 24, 0.035) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(20, 25, 24, 0.035) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(20, 25, 24, 0.035) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(20, 25, 24, 0.035) 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+      padding: 16px;
+      display: grid;
+      place-items: center;
+    }
+    #stamp-canvas { width: 250px; height: 250px; max-width: 100%; height: auto; display: block; }
+    .stamp-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    @media (min-width: 520px) { .stamp-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .field-label { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; text-transform: uppercase; color: var(--slate); margin-bottom: 4px; display: block; }
+
+    /* Interactive Document Signer */
+    .doc-canvas-box {
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: #e9e4d9;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: none;
+    }
+    #doc-canvas {
+      max-width: 100%;
+      max-height: 54vh;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 12px 30px rgba(20, 25, 24, 0.16);
+      cursor: grab;
+      touch-action: none;
+      display: block;
+    }
+    #doc-canvas:active { cursor: grabbing; }
+
+    /* Bottom Action Dock */
+    .action-dock {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Vault Strip */
+    .vault-strip {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 18px;
+      background: var(--paper-soft);
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .vault-strip.active { display: block; animation: fadeUp 0.2s ease-out; }
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .vault-tile {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .vault-tile img { max-width: 100%; height: 54px; object-fit: contain; display: block; margin: 0 auto 6px; }
+    .vault-tile span { font-family: var(--font-mono); font-size: 0.64rem; color: var(--muted); }
+
+    /* 3-Pillar Feature Strip + Editorial Accordion FAQ */
+    .pillars {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    @media (min-width: 720px) { .pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .pillar {
+      background: var(--paper-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .pillar h2 { font-family: var(--font-display); font-size: 1.15rem; margin: 0 0 5px; color: var(--jade); }
+    .pillar p { font-size: 0.82rem; color: var(--slate); line-height: 1.55; margin: 0; }
+
+    .faq-wrap { margin-top: 18px; }
+    .faq-head { font-family: var(--font-display); font-size: 1.35rem; text-align: center; margin: 0 0 12px; }
+    details.faq-item {
+      background: var(--paper-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+    }
+    details.faq-item summary { font-weight: 700; font-size: 0.86rem; color: var(--sumi); cursor: pointer; list-style: none; }
+    details.faq-item p { font-size: 0.82rem; color: var(--slate); line-height: 1.58; margin: 8px 0 0; }
+
+    .site-footer {
+      position: relative;
+      z-index: 10;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 16px 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+    .site-footer a { color: var(--jade); text-decoration: none; font-weight: 600; }
+  </style>
+  <!-- Favicon & Social Preview Icon (WhatsApp / OG / Twitter) -->
+  <link rel="icon" type="image/png" href="/icons/signcraft.png" />
+  <link rel="apple-touch-icon" href="/icons/signcraft.png" />
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/signcraft.png" />
+  <meta property="og:image:secure_url" content="https://zhhtools.pages.dev/icons/signcraft.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="493" />
+  <meta property="og:image:alt" content="ZHH SignCraft Icon" />
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/signcraft.png" />
+  <meta name="twitter:image:alt" content="ZHH SignCraft Icon" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="/">← ZHH Tools</a>
-      <span class="brand">ZHH Tools • Free & Fast</span>
-    </div>
-    <h1>ZHH SignCraft</h1>
-    <p class="sub">100% Offline Digital Signature Pad — Draw & Export Transparent PNG.</p>
-    <div class="card"><canvas id="pad" width="840" height="300" style="width:100%;background:#ffffff;touch-action:none;cursor:crosshair"></canvas><div class="row" style="margin-top:12px"><div><label>Ink Color</label><input type="color" id="col" value="#0f172a"></div><div><label>Pen Thickness</label><input type="range" id="sz" min="1" max="10" value="3"></div></div><div class="btns"><button class="btn" id="dl">Download Transparent PNG</button><button class="btn sec" id="clr">Clear Pad</button></div></div>
+
+  <!-- Animated 60fps Washi Paper & Flowing Ink Motion Background -->
+  <canvas id="washi-motion-bg" aria-hidden="true"></canvas>
+
+  <!-- 1.5s Calligraphic Nib & Seal Intro -->
+  <div id="intro-curtain" role="dialog" aria-label="ZHH SignCraft Intro">
+    <button type="button" class="intro-skip" id="skip-intro-btn">Skip</button>
+    <svg class="intro-svg" viewBox="0 0 180 90" aria-hidden="true">
+      <path class="intro-stroke" d="M18,62 C34,20 56,18 52,54 C48,74 72,22 92,48 C104,64 126,24 148,46 C158,56 164,44 170,40" />
+      <circle class="intro-seal" cx="152" cy="64" r="11" />
+    </svg>
+    <div class="intro-title">ZHH <span>SignCraft</span></div>
+    <div class="intro-sub">Fountain Ink &middot; Official Seals &middot; Offline Signer</div>
   </div>
-  <script>const c=document.getElementById('pad'),x=c.getContext('2d');let d=false;
-function pos(e){const r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return [(t.clientX-r.left)*(c.width/r.width),(t.clientY-r.top)*(c.height/r.height)];}
-const start=e=>{d=true;x.beginPath();x.strokeStyle=document.getElementById('col').value;x.lineWidth=document.getElementById('sz').value;x.lineCap='round';x.lineJoin='round';const [px,py]=pos(e);x.moveTo(px,py);};
-const move=e=>{if(!d)return;e.preventDefault();const [px,py]=pos(e);x.lineTo(px,py);x.stroke();};
-const end=()=>d=false;
-c.onmousedown=start;c.onmousemove=move;window.onmouseup=end;c.ontouchstart=start;c.ontouchmove=move;c.ontouchend=end;
-document.getElementById('clr').onclick=()=>x.clearRect(0,0,c.width,c.height);
-document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.download='zhh-signature.png';a.href=c.toDataURL('image/png');a.click();};</script>
+
+  <div id="toast-wrap" aria-live="polite"></div>
+
+  <!-- Minimalist Centered Editorial Masthead -->
+  <header class="masthead">
+    <div class="masthead-row">
+      <div class="monogram" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/>
+        </svg>
+      </div>
+      <div class="brand-title">ZHH <span>SignCraft</span></div>
+    </div>
+    <div class="seal-badge">100% Offline &middot; Transparent 3x PNG &amp; Vector SVG</div>
+  </header>
+
+  <main class="studio-shell">
+    <!-- 4-Mode Studio Switcher -->
+    <nav class="mode-nav" aria-label="Signature Studio Modes">
+      <button type="button" class="mode-pill active" data-mode="draw">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+        Draw Signature
+      </button>
+      <button type="button" class="mode-pill" data-mode="type">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+        Type Calligraphy
+      </button>
+      <button type="button" class="mode-pill" data-mode="stamp">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg>
+        Official Stamp
+      </button>
+      <button type="button" class="mode-pill" data-mode="doc">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Sign Document
+      </button>
+    </nav>
+
+    <!-- Single Centered Artboard Desk Pad -->
+    <section class="desk-pad" aria-label="Signature Creation Desk">
+      <!-- MODE 1: DRAW SIGNATURE -->
+      <div class="pane active" id="pane-draw">
+        <div class="tool-strip">
+          <div class="strip-group">
+            <button type="button" class="ink-dot active" data-ink="#141918" style="background:#141918;" title="Sumi Black"></button>
+            <button type="button" class="ink-dot" data-ink="#1d4ed8" style="background:#1d4ed8;" title="Executive Blue"></button>
+            <button type="button" class="ink-dot" data-ink="#0f766e" style="background:#0f766e;" title="Imperial Jade"></button>
+            <button type="button" class="ink-dot" data-ink="#c83e2b" style="background:#c83e2b;" title="Vermilion Seal"></button>
+            <label class="slider-pill">Nib <input id="rng-nib" type="range" min="2" max="9" step="0.5" value="4" /><span id="val-nib">4px</span></label>
+          </div>
+          <div class="strip-group">
+            <button type="button" class="btn-paper" id="btn-undo">Undo</button>
+            <button type="button" class="btn-paper" id="btn-clear-draw">Clear</button>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <div class="sign-x" aria-hidden="true">X</div>
+          <div class="sign-baseline" aria-hidden="true"></div>
+          <canvas id="draw-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- MODE 2: TYPE CALLIGRAPHY -->
+      <div class="pane" id="pane-type">
+        <div class="tool-strip">
+          <input id="inp-sig-name" class="text-field" type="text" value="Zeeshan Haider" placeholder="Type your full name..." style="flex:1; min-width:200px;" />
+          <div class="strip-group">
+            <button type="button" class="ink-dot active" data-tink="#141918" style="background:#141918;" title="Black"></button>
+            <button type="button" class="ink-dot" data-tink="#1d4ed8" style="background:#1d4ed8;" title="Blue"></button>
+            <button type="button" class="ink-dot" data-tink="#0f766e" style="background:#0f766e;" title="Jade"></button>
+            <button type="button" class="ink-dot" data-tink="#c83e2b" style="background:#c83e2b;" title="Vermilion"></button>
+          </div>
+        </div>
+        <div class="script-grid" id="script-grid"></div>
+      </div>
+
+      <!-- MODE 3: OFFICIAL STAMP MAKER -->
+      <div class="pane" id="pane-stamp">
+        <div class="stamp-stage">
+          <div class="stamp-preview-box">
+            <canvas id="stamp-canvas" width="600" height="600"></canvas>
+          </div>
+          <div class="stamp-form">
+            <div>
+              <label class="field-label" for="st-top">Top Arc / Organization</label>
+              <input id="st-top" class="text-field" type="text" value="ZHH TOOLS STUDIO" />
+            </div>
+            <div>
+              <label class="field-label" for="st-bot">Bottom Arc / City or Reg</label>
+              <input id="st-bot" class="text-field" type="text" value="OFFICIAL SEAL · VERIFIED" />
+            </div>
+            <div>
+              <label class="field-label" for="st-mid">Center Stamp Title</label>
+              <input id="st-mid" class="text-field" type="text" value="APPROVED" />
+            </div>
+            <div>
+              <label class="field-label" for="st-date">Center Sub-Line / Date</label>
+              <input id="st-date" class="text-field" type="text" value="18 DEC 2026" />
+            </div>
+            <div>
+              <label class="field-label" for="st-shape">Stamp Shape</label>
+              <select id="st-shape" class="text-field">
+                <option value="round">Circular Official Seal</option>
+                <option value="rect">Rectangular Rubber Stamp</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="st-color">Stamp Ink Color</label>
+              <select id="st-color" class="text-field">
+                <option value="#c83e2b">Vermilion Crimson</option>
+                <option value="#1d4ed8">Royal Notary Blue</option>
+                <option value="#0f766e">Imperial Jade</option>
+                <option value="#141918">Classic Sumi Black</option>
+              </select>
+            </div>
+            <label style="grid-column:1 / -1; display:flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="st-distress" checked style="accent-color:var(--vermilion); width:17px; height:17px;" />
+              Authentic Rubber Ink Texture (Subtle Distress)
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE 4: SIGN DOCUMENT -->
+      <div class="pane" id="pane-doc">
+        <div class="tool-strip">
+          <div class="strip-group">
+            <label class="btn-ink" style="cursor:pointer;">
+              <input type="file" id="doc-upload" accept="image/*" style="display:none;" />
+              Upload Form / Letter
+            </label>
+            <button type="button" class="btn-paper" id="btn-doc-add-sig">+ Place Signature</button>
+            <button type="button" class="btn-paper" id="btn-doc-add-stamp">+ Place Stamp</button>
+          </div>
+          <div class="strip-group">
+            <label class="slider-pill">Size <input id="rng-doc-scale" type="range" min="40" max="170" value="100" /><span id="val-doc-scale">100%</span></label>
+            <button type="button" class="btn-ink btn-vermilion" id="btn-doc-export">Download Signed Page</button>
+          </div>
+        </div>
+        <p style="font-size:0.79rem; color:var(--slate); margin:0 0 10px;">
+          Drag your signature or official stamp directly on the document below to position it, adjust Size, then export a high-resolution signed PNG.
+        </p>
+        <div class="doc-canvas-box">
+          <canvas id="doc-canvas" width="900" height="1160"></canvas>
+        </div>
+      </div>
+
+      <!-- Bottom Action Dock -->
+      <div class="action-dock">
+        <div class="strip-group">
+          <button type="button" class="btn-ink" id="btn-export-png">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export Transparent PNG
+          </button>
+          <button type="button" class="btn-paper" id="btn-export-svg">Export Vector .SVG</button>
+        </div>
+        <div class="strip-group">
+          <button type="button" class="btn-paper" id="btn-save-vault">Save to Vault</button>
+          <button type="button" class="btn-paper" id="btn-toggle-vault">Saved Vault (<span id="vault-count">0</span>)</button>
+        </div>
+      </div>
+
+      <!-- Collapsible Local Vault Drawer -->
+      <div class="vault-strip" id="vault-strip">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.84rem;">Private On-Device Signature &amp; Stamp Vault</strong>
+          <button type="button" class="btn-paper" id="btn-clear-vault" style="min-height:32px; font-size:0.72rem;">Clear All</button>
+        </div>
+        <div class="vault-grid" id="vault-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3-Pillar Features -->
+    <section class="pillars" aria-label="Core Features">
+      <article class="pillar">
+        <h2>Velocity Fountain Ink</h2>
+        <p>Smooth quadratic Bezier strokes naturally taper with your finger or mouse speed, exporting tight-cropped 3x transparent PNGs and crisp vector SVGs.</p>
+      </article>
+      <article class="pillar">
+        <h2>Custom Official Seals</h2>
+        <p>Design circular notary seals or rectangular rubber stamps with curved arc text, dates, and authentic rubber ink distress texture in seconds.</p>
+      </article>
+      <article class="pillar">
+        <h2>Drag-and-Drop Signer</h2>
+        <p>Drop any photographed contract, invoice, or form, position your signature and stamp with touch or mouse, and save a signed copy with zero server uploads.</p>
+      </article>
+    </section>
+
+    <!-- Accordion FAQ -->
+    <section class="faq-wrap" aria-label="Frequently Asked Questions">
+      <h1 class="faq-head">Frequently Asked Questions</h1>
+      <details class="faq-item">
+        <summary>Are my signatures or uploaded documents ever sent to a server?</summary>
+        <p>Never. ZHH SignCraft executes 100% locally inside your browser using HTML5 Canvas and LocalStorage. Your signatures, stamps, and contracts remain strictly on your device.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Will the exported PNG signature have a completely transparent background?</summary>
+        <p>Yes. Both drawn and typed signatures as well as official stamps are automatically tight-cropped and exported as pure transparent-background PNG files ready for Word, Google Docs, or PDF editors.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I export a scalable SVG vector signature?</summary>
+        <p>Yes. Click Export Vector .SVG in Draw Signature or Type Calligraphy mode to download an infinitely sharp SVG vector file.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 ZHH Tools &mdash; Digital Signature &amp; Seal Atelier</span>
+    <span><a href="https://zhhtools.pages.dev">zhhtools.pages.dev</a> &middot; 100% Private Local Canvas</span>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const VAULT_KEY = 'zhh_signcraft_vault_v1';
+      const SCRIPTS = [
+        { name: 'Great Vibes', font: '"Great Vibes", cursive', size: 78 },
+        { name: 'Dancing Script', font: '"Dancing Script", cursive', size: 68 },
+        { name: 'Alex Brush', font: '"Alex Brush", cursive', size: 76 },
+        { name: 'Sacramento', font: '"Sacramento", cursive', size: 76 },
+        { name: 'Satisfy', font: '"Satisfy", cursive', size: 64 },
+        { name: 'Caveat Ink', font: '"Caveat", cursive', size: 70 }
+      ];
+
+      const state = {
+        mode: 'draw',
+        inkColor: '#141918',
+        nibSize: 4,
+        strokes: [],
+        drawing: false,
+        curStroke: null,
+        typedName: 'Zeeshan Haider',
+        typedColor: '#141918',
+        typedScriptIdx: 0,
+        docBgImg: null,
+        docSigImg: null,
+        docStampImg: null,
+        docSigPos: { x: 0.64, y: 0.77, scale: 1.0 },
+        docStampPos: { x: 0.27, y: 0.77, scale: 1.0 },
+        activeDrag: null
+      };
+
+      function showToast(msg) {
+        const wrap = document.getElementById('toast-wrap');
+        const el = document.createElement('div');
+        el.className = 'seal-toast';
+        el.innerHTML = '<span class="seal-pip"></span><span></span>';
+        el.querySelectorAll('span')[1].textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s';
+          setTimeout(() => el.remove(), 260);
+        }, 2500);
+      }
+
+      // 60fps Luminous Washi Paper & Flowing Jade-Vermilion Silk Motion Background
+      function startWashiMotion() {
+        const c = document.getElementById('washi-motion-bg');
+        const ctx = c.getContext('2d');
+        const motes = Array.from({ length: 24 }, () => ({
+          x: Math.random(), y: Math.random(), r: 1.6 + Math.random() * 2.8,
+          vx: (Math.random() - 0.5) * 0.00018, vy: -0.0001 - Math.random() * 0.00018,
+          red: Math.random() > 0.65
+        }));
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          c.width = Math.floor(window.innerWidth * dpr);
+          c.height = Math.floor(window.innerHeight * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        let t = 0;
+        function tick() {
+          t += 0.008;
+          const W = window.innerWidth, H = window.innerHeight;
+          ctx.clearRect(0, 0, W, H);
+
+          // Soft ambient jade & ochre paper washes
+          const g1 = ctx.createRadialGradient(W * (0.16 + Math.sin(t * 0.6) * 0.04), H * 0.14, 10, W * 0.16, H * 0.14, W * 0.45);
+          g1.addColorStop(0, 'rgba(15, 118, 110, 0.075)');
+          g1.addColorStop(1, 'rgba(15, 118, 110, 0)');
+          ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+
+          const g2 = ctx.createRadialGradient(W * (0.86 + Math.cos(t * 0.5) * 0.04), H * 0.22, 10, W * 0.86, H * 0.22, W * 0.42);
+          g2.addColorStop(0, 'rgba(200, 62, 43, 0.06)');
+          g2.addColorStop(1, 'rgba(200, 62, 43, 0)');
+          ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+          // Flowing calligraphic silk lines
+          for (let k = 0; k < 2; k++) {
+            ctx.beginPath();
+            for (let x = 0; x <= W; x += 24) {
+              const y = H * (0.28 + k * 0.44) + Math.sin(x * 0.0032 + t * (1 + k * 0.35) + k * 2) * 34;
+              if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = k === 0 ? 'rgba(15, 118, 110, 0.09)' : 'rgba(180, 83, 9, 0.07)';
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+          }
+
+          motes.forEach(m => {
+            m.x = (m.x + m.vx + 1) % 1;
+            m.y = (m.y + m.vy + 1) % 1;
+            ctx.beginPath();
+            ctx.arc(m.x * W, m.y * H, m.r, 0, Math.PI * 2);
+            ctx.fillStyle = m.red ? 'rgba(200, 62, 43, 0.16)' : 'rgba(15, 118, 110, 0.14)';
+            ctx.fill();
+          });
+
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // MODE 1: VELOCITY-SENSITIVE FOUNTAIN PEN DRAWING
+      function resizeDrawCanvas() {
+        const c = document.getElementById('draw-canvas');
+        const rect = c.getBoundingClientRect();
+        if (!rect.width) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        c.width = Math.round(rect.width * dpr);
+        c.height = Math.round(rect.height * dpr);
+        redrawStrokes();
+      }
+
+      function redrawStrokes(targetCanvas) {
+        const c = targetCanvas || document.getElementById('draw-canvas');
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        state.strokes.forEach(st => {
+          const pts = st.pts;
+          if (!pts.length) return;
+          ctx.strokeStyle = st.color;
+          ctx.fillStyle = st.color;
+          if (pts.length === 1) {
+            ctx.beginPath();
+            ctx.arc(pts[0].x * c.width, pts[0].y * c.height, st.size * 0.9, 0, Math.PI * 2);
+            ctx.fill();
+            return;
+          }
+          for (let i = 1; i < pts.length; i++) {
+            const p0 = pts[i - 1], p1 = pts[i];
+            ctx.beginPath();
+            ctx.moveTo(p0.x * c.width, p0.y * c.height);
+            ctx.lineTo(p1.x * c.width, p1.y * c.height);
+            ctx.lineWidth = Math.max(1.2, p1.w * (c.width / 820));
+            ctx.stroke();
+          }
+        });
+      }
+
+      function initDrawEvents() {
+        const c = document.getElementById('draw-canvas');
+        const getPt = e => {
+          const r = c.getBoundingClientRect();
+          return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, t: Date.now() };
+        };
+
+        c.addEventListener('pointerdown', e => {
+          c.setPointerCapture(e.pointerId);
+          state.drawing = true;
+          const p = getPt(e);
+          p.w = state.nibSize * 1.15;
+          state.curStroke = { color: state.inkColor, size: state.nibSize, pts: [p] };
+          state.strokes.push(state.curStroke);
+          redrawStrokes();
+        });
+
+        c.addEventListener('pointermove', e => {
+          if (!state.drawing || !state.curStroke) return;
+          const p = getPt(e);
+          const prev = state.curStroke.pts[state.curStroke.pts.length - 1];
+          const dist = Math.hypot((p.x - prev.x) * 800, (p.y - prev.y) * 300);
+          if (dist < 1.2) return;
+          const dt = Math.max(4, p.t - prev.t);
+          const speed = dist / dt;
+          const targetW = Math.max(state.nibSize * 0.45, Math.min(state.nibSize * 1.45, state.nibSize * (1.35 - speed * 0.22)));
+          p.w = prev.w * 0.65 + targetW * 0.35;
+          state.curStroke.pts.push(p);
+          redrawStrokes();
+        });
+
+        const end = () => { state.drawing = false; state.curStroke = null; };
+        c.addEventListener('pointerup', end);
+        c.addEventListener('pointercancel', end);
+      }
+
+      // Tight-crop any transparent canvas to non-empty bounding box
+      function tightCropCanvas(srcCanvas, pad) {
+        const w = srcCanvas.width, h = srcCanvas.height;
+        const ctx = srcCanvas.getContext('2d');
+        const data = ctx.getImageData(0, 0, w, h).data;
+        let minX = w, minY = h, maxX = -1, maxY = -1;
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            if (data[(y * w + x) * 4 + 3] > 8) {
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+        if (maxX < minX || maxY < minY) return null;
+        const p = pad || 18;
+        const sx = Math.max(0, minX - p), sy = Math.max(0, minY - p);
+        const sw = Math.min(w - sx, maxX - minX + 1 + p * 2);
+        const sh = Math.min(h - sy, maxY - minY + 1 + p * 2);
+        const out = document.createElement('canvas');
+        out.width = sw; out.height = sh;
+        out.getContext('2d').drawImage(srcCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+        return out;
+      }
+
+      // MODE 2: TYPED CALLIGRAPHY GALLERY & RENDERER
+      function renderTypedGallery() {
+        const grid = document.getElementById('script-grid');
+        grid.innerHTML = '';
+        SCRIPTS.forEach((sc, idx) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'script-card' + (idx === state.typedScriptIdx ? ' active' : '');
+          const sample = document.createElement('div');
+          sample.className = 'script-sample';
+          sample.style.fontFamily = sc.font;
+          sample.style.color = state.typedColor;
+          sample.textContent = state.typedName || 'Your Signature';
+          const lbl = document.createElement('div');
+          lbl.className = 'script-name';
+          lbl.textContent = sc.name;
+          card.appendChild(sample);
+          card.appendChild(lbl);
+          card.addEventListener('click', () => {
+            state.typedScriptIdx = idx;
+            renderTypedGallery();
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      function buildTypedSignatureCanvas() {
+        const sc = SCRIPTS[state.typedScriptIdx] || SCRIPTS[0];
+        const c = document.createElement('canvas');
+        c.width = 1400; c.height = 420;
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = state.typedColor;
+        ctx.font = (sc.size * 2.1) + 'px ' + sc.font;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(state.typedName || 'Zeeshan Haider', c.width / 2, c.height / 2, c.width - 80);
+        return tightCropCanvas(c, 26) || c;
+      }
+
+      // MODE 3: OFFICIAL STAMP MAKER (Curved Arc Text + Authentic Distress Texture)
+      function drawArcText(ctx, text, cx, cy, radius, startAngle, endAngle, flipBottom) {
+        const str = (text || '').toUpperCase().trim();
+        if (!str) return;
+        const chars = str.split('');
+        const step = (endAngle - startAngle) / Math.max(1, chars.length - 1);
+        chars.forEach((ch, i) => {
+          const ang = startAngle + i * step;
+          ctx.save();
+          ctx.translate(cx + Math.cos(ang) * radius, cy + Math.sin(ang) * radius);
+          ctx.rotate(ang + (flipBottom ? -Math.PI / 2 : Math.PI / 2));
+          ctx.fillText(ch, 0, 0);
+          ctx.restore();
+        });
+      }
+
+      function renderStamp() {
+        const c = document.getElementById('stamp-canvas');
+        const ctx = c.getContext('2d');
+        const W = c.width, H = c.height, cx = W / 2, cy = H / 2;
+        const topTxt = document.getElementById('st-top').value || 'ZHH TOOLS STUDIO';
+        const botTxt = document.getElementById('st-bot').value || 'OFFICIAL SEAL';
+        const midTxt = document.getElementById('st-mid').value || 'APPROVED';
+        const dateTxt = document.getElementById('st-date').value || '18 DEC 2026';
+        const shape = document.getElementById('st-shape').value;
+        const col = document.getElementById('st-color').value;
+        const distress = document.getElementById('st-distress').checked;
+
+        ctx.clearRect(0, 0, W, H);
+        ctx.strokeStyle = col;
+        ctx.fillStyle = col;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        if (shape === 'round') {
+          ctx.lineWidth = 12;
+          ctx.beginPath(); ctx.arc(cx, cy, 262, 0, Math.PI * 2); ctx.stroke();
+          ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(cx, cy, 244, 0, Math.PI * 2); ctx.stroke();
+          ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(cx, cy, 174, 0, Math.PI * 2); ctx.stroke();
+
+          ctx.font = '700 30px "DM Sans", sans-serif';
+          const topSpan = Math.min(2.35, 0.4 + topTxt.length * 0.11);
+          drawArcText(ctx, topTxt, cx, cy, 208, -Math.PI / 2 - topSpan / 2, -Math.PI / 2 + topSpan / 2, false);
+
+          ctx.font = '700 26px "DM Sans", sans-serif';
+          const botSpan = Math.min(2.2, 0.4 + botTxt.length * 0.095);
+          drawArcText(ctx, botTxt, cx, cy, 210, Math.PI / 2 + botSpan / 2, Math.PI / 2 - botSpan / 2, true);
+
+          // Center Banner
+          ctx.font = '800 46px "DM Sans", sans-serif';
+          ctx.fillText(midTxt.toUpperCase(), cx, cy - 14, 310);
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(cx - 120, cy + 20); ctx.lineTo(cx + 120, cy + 20); ctx.stroke();
+          ctx.font = '600 24px "JetBrains Mono", monospace';
+          ctx.fillText(dateTxt.toUpperCase(), cx, cy + 52, 290);
+        } else {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(-0.08);
+          ctx.lineWidth = 12;
+          ctx.strokeRect(-252, -138, 504, 276);
+          ctx.lineWidth = 4;
+          ctx.strokeRect(-236, -122, 472, 244);
+
+          ctx.font = '700 22px "JetBrains Mono", monospace';
+          ctx.fillText(topTxt.toUpperCase(), 0, -78, 430);
+          ctx.font = '800 58px "DM Sans", sans-serif';
+          ctx.fillText(midTxt.toUpperCase(), 0, -4, 430);
+          ctx.font = '600 24px "JetBrains Mono", monospace';
+          ctx.fillText(dateTxt.toUpperCase() + '  ·  ' + botTxt.toUpperCase(), 0, 74, 430);
+          ctx.restore();
+        }
+
+        // Authentic subtle rubber ink speckle distress (deterministic PRNG)
+        if (distress) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'destination-out';
+          let seed = 4217;
+          const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+          for (let i = 0; i < 650; i++) {
+            ctx.fillStyle = 'rgba(0,0,0,' + (0.25 + rand() * 0.45).toFixed(2) + ')';
+            ctx.beginPath();
+            ctx.arc(rand() * W, rand() * H, 0.8 + rand() * 2.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+
+      // MODE 4: INTERACTIVE DOCUMENT SIGNER
+      function buildSampleContractCanvas() {
+        const c = document.createElement('canvas');
+        c.width = 900; c.height = 1160;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#fffefb'; ctx.fillRect(0, 0, 900, 1160);
+        ctx.fillStyle = '#0f766e'; ctx.fillRect(0, 0, 900, 18);
+        ctx.fillStyle = '#141918';
+        ctx.font = '700 38px Georgia, serif';
+        ctx.fillText('SERVICE AGREEMENT & RELEASE', 72, 118);
+        ctx.fillStyle = '#6b7280';
+        ctx.font = '500 18px "JetBrains Mono", monospace';
+        ctx.fillText('DOCUMENT REF: ZHH-2026-SC09   |   DATE: 18 DEC 2026', 72, 158);
+        ctx.fillStyle = '#d6d3cb'; ctx.fillRect(72, 186, 756, 2);
+
+        ctx.fillStyle = '#374151';
+        ctx.font = '400 22px "DM Sans", sans-serif';
+        const lines = [
+          'This document confirms completion and acceptance of the digital deliverables',
+          'prepared under ZHH Tools Studio guidelines. Both parties acknowledge that',
+          'electronic signatures and official seals applied below carry full authorization.',
+          '',
+          'Upload your own photographed form, invoice, or contract using the button',
+          'above, then drag your signature and stamp directly onto the dotted lines.'
+        ];
+        lines.forEach((l, i) => ctx.fillText(l, 72, 250 + i * 42));
+
+        // Signature & Stamp lines
+        ctx.strokeStyle = '#9ca3af'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
+        ctx.beginPath(); ctx.moveTo(90, 955); ctx.lineTo(380, 955); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(490, 955); ctx.lineTo(810, 955); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#6b7280'; ctx.font = '600 16px "JetBrains Mono", monospace';
+        ctx.fillText('OFFICIAL STAMP / SEAL', 120, 988);
+        ctx.fillText('AUTHORIZED SIGNATURE', 540, 988);
+        return c;
+      }
+
+      function renderDocCanvas() {
+        const dc = document.getElementById('doc-canvas');
+        const ctx = dc.getContext('2d');
+        if (state.docBgImg) {
+          const maxW = 1200;
+          const sc = Math.min(1, maxW / state.docBgImg.width);
+          dc.width = Math.round(state.docBgImg.width * sc);
+          dc.height = Math.round(state.docBgImg.height * sc);
+          ctx.drawImage(state.docBgImg, 0, 0, dc.width, dc.height);
+        } else {
+          const sample = buildSampleContractCanvas();
+          dc.width = sample.width; dc.height = sample.height;
+          ctx.drawImage(sample, 0, 0);
+        }
+
+        if (state.docStampImg) {
+          const baseW = dc.width * 0.24 * state.docStampPos.scale;
+          const baseH = baseW * (state.docStampImg.height / state.docStampImg.width);
+          ctx.drawImage(state.docStampImg, state.docStampPos.x * dc.width - baseW / 2, state.docStampPos.y * dc.height - baseH / 2, baseW, baseH);
+        }
+        if (state.docSigImg) {
+          const baseW = dc.width * 0.32 * state.docSigPos.scale;
+          const baseH = baseW * (state.docSigImg.height / state.docSigImg.width);
+          ctx.drawImage(state.docSigImg, state.docSigPos.x * dc.width - baseW / 2, state.docSigPos.y * dc.height - baseH / 2, baseW, baseH);
+        }
+      }
+
+      function initDocDrag() {
+        const dc = document.getElementById('doc-canvas');
+        const getPos = e => {
+          const r = dc.getBoundingClientRect();
+          return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+        };
+        dc.addEventListener('pointerdown', e => {
+          const p = getPos(e);
+          const dSig = state.docSigImg ? Math.hypot(p.x - state.docSigPos.x, p.y - state.docSigPos.y) : 99;
+          const dSt = state.docStampImg ? Math.hypot(p.x - state.docStampPos.x, p.y - state.docStampPos.y) : 99;
+          if (Math.min(dSig, dSt) < 0.22) {
+            state.activeDrag = dSig <= dSt ? 'sig' : 'stamp';
+            dc.setPointerCapture(e.pointerId);
+          }
+        });
+        dc.addEventListener('pointermove', e => {
+          if (!state.activeDrag) return;
+          const p = getPos(e);
+          const target = state.activeDrag === 'sig' ? state.docSigPos : state.docStampPos;
+          target.x = Math.min(0.95, Math.max(0.05, p.x));
+          target.y = Math.min(0.95, Math.max(0.05, p.y));
+          renderDocCanvas();
+        });
+        const end = () => { state.activeDrag = null; };
+        dc.addEventListener('pointerup', end);
+        dc.addEventListener('pointercancel', end);
+      }
+
+      // Export Helpers
+      function getCurrentAssetCanvas() {
+        if (state.mode === 'draw') {
+          if (!state.strokes.length) return null;
+          const hi = document.createElement('canvas');
+          hi.width = 1800; hi.height = 680;
+          redrawStrokes(hi);
+          return tightCropCanvas(hi, 28);
+        }
+        if (state.mode === 'type') return buildTypedSignatureCanvas();
+        if (state.mode === 'stamp') {
+          renderStamp();
+          return tightCropCanvas(document.getElementById('stamp-canvas'), 16);
+        }
+        if (state.mode === 'doc') return document.getElementById('doc-canvas');
+        return null;
+      }
+
+      function exportCurrentSVG() {
+        if (state.mode === 'draw') {
+          if (!state.strokes.length) { showToast('Draw your signature first'); return; }
+          const W = 900, H = 340;
+          const paths = state.strokes.map(st => {
+            if (!st.pts.length) return '';
+            const d = st.pts.map((p, i) => (i === 0 ? 'M' : 'L') + (p.x * W).toFixed(1) + ' ' + (p.y * H).toFixed(1)).join(' ');
+            return '<path d="' + d + '" fill="none" stroke="' + st.color + '" stroke-width="' + st.size + '" stroke-linecap="round" stroke-linejoin="round"/>';
+          }).join('');
+          const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '">' + paths + '</svg>';
+          downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), 'zhh-signcraft-signature.svg');
+          showToast('Exported Vector .SVG signature');
+        } else if (state.mode === 'type') {
+          const sc = SCRIPTS[state.typedScriptIdx] || SCRIPTS[0];
+          const safeTxt = (state.typedName || 'Signature').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+          const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240"><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="' + state.typedColor + '" font-family="' + sc.name + ', cursive" font-size="96">' + safeTxt + '</text></svg>';
+          downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), 'zhh-signcraft-calligraphy.svg');
+          showToast('Exported Calligraphy .SVG');
+        } else {
+          showToast('Switch to Draw or Type Calligraphy for Vector .SVG');
+        }
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      // Vault (LocalStorage)
+      function loadVault() {
+        try { return JSON.parse(localStorage.getItem(VAULT_KEY) || '[]'); } catch (e) { return []; }
+      }
+      function renderVault() {
+        const items = loadVault();
+        document.getElementById('vault-count').textContent = String(items.length);
+        const grid = document.getElementById('vault-grid');
+        if (!items.length) {
+          grid.innerHTML = '<div style="font-size:0.78rem; color:var(--muted); grid-column:1 / -1; text-align:center; padding:10px;">No saved signatures or stamps yet.</div>';
+          return;
+        }
+        grid.innerHTML = '';
+        items.forEach(item => {
+          const tile = document.createElement('div');
+          tile.className = 'vault-tile';
+          const img = document.createElement('img');
+          img.src = item.dataUrl;
+          img.alt = item.label;
+          const lbl = document.createElement('span');
+          lbl.textContent = item.label;
+          tile.appendChild(img);
+          tile.appendChild(lbl);
+          tile.addEventListener('click', () => {
+            const a = document.createElement('a');
+            a.href = item.dataUrl;
+            a.download = 'zhh-signcraft-' + item.type + '.png';
+            a.click();
+            showToast('Downloaded saved ' + item.label);
+          });
+          grid.appendChild(tile);
+        });
+      }
+
+      function init() {
+        const curtain = document.getElementById('intro-curtain');
+        const hideIntro = () => curtain.classList.add('hidden');
+        document.getElementById('skip-intro-btn').addEventListener('click', hideIntro);
+        setTimeout(hideIntro, 1500);
+
+        startWashiMotion();
+        initDrawEvents();
+        initDocDrag();
+        resizeDrawCanvas();
+        window.addEventListener('resize', resizeDrawCanvas);
+
+        // Mode Switcher
+        document.querySelectorAll('.mode-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.mode = btn.dataset.mode;
+            document.querySelectorAll('.mode-pill').forEach(x => x.classList.toggle('active', x === btn));
+            document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + state.mode));
+            if (state.mode === 'draw') setTimeout(resizeDrawCanvas, 20);
+            if (state.mode === 'stamp') renderStamp();
+            if (state.mode === 'doc') renderDocCanvas();
+          });
+        });
+
+        // Draw Controls
+        document.querySelectorAll('[data-ink]').forEach(dot => {
+          dot.addEventListener('click', () => {
+            state.inkColor = dot.dataset.ink;
+            document.querySelectorAll('[data-ink]').forEach(x => x.classList.toggle('active', x === dot));
+          });
+        });
+        document.getElementById('rng-nib').addEventListener('input', e => {
+          state.nibSize = Number(e.target.value);
+          document.getElementById('val-nib').textContent = state.nibSize + 'px';
+        });
+        document.getElementById('btn-undo').addEventListener('click', () => {
+          state.strokes.pop(); redrawStrokes();
+        });
+        document.getElementById('btn-clear-draw').addEventListener('click', () => {
+          state.strokes = []; redrawStrokes(); showToast('Signature pad cleared');
+        });
+
+        // Type Calligraphy Controls
+        document.getElementById('inp-sig-name').addEventListener('input', e => {
+          state.typedName = e.target.value; renderTypedGallery();
+        });
+        document.querySelectorAll('[data-tink]').forEach(dot => {
+          dot.addEventListener('click', () => {
+            state.typedColor = dot.dataset.tink;
+            document.querySelectorAll('[data-tink]').forEach(x => x.classList.toggle('active', x === dot));
+            renderTypedGallery();
+          });
+        });
+
+        // Stamp Controls
+        ['st-top', 'st-bot', 'st-mid', 'st-date', 'st-shape', 'st-color', 'st-distress'].forEach(id => {
+          document.getElementById(id).addEventListener('input', renderStamp);
+          document.getElementById(id).addEventListener('change', renderStamp);
+        });
+
+        // Document Signer Controls
+        document.getElementById('doc-upload').addEventListener('change', e => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            const img = new Image();
+            img.onload = () => { state.docBgImg = img; renderDocCanvas(); showToast('Document loaded — place & drag signature'); };
+            img.src = String(r.result || '');
+          };
+          r.readAsDataURL(f);
+        });
+        document.getElementById('btn-doc-add-sig').addEventListener('click', () => {
+          let sigCanvas = null;
+          if (state.strokes.length) {
+            const hi = document.createElement('canvas');
+            hi.width = 1600; hi.height = 600;
+            redrawStrokes(hi);
+            sigCanvas = tightCropCanvas(hi, 20);
+          } else {
+            sigCanvas = buildTypedSignatureCanvas();
+          }
+          if (!sigCanvas) return;
+          const img = new Image();
+          img.onload = () => { state.docSigImg = img; renderDocCanvas(); showToast('Signature placed — drag to position'); };
+          img.src = sigCanvas.toDataURL('image/png');
+        });
+        document.getElementById('btn-doc-add-stamp').addEventListener('click', () => {
+          renderStamp();
+          const stC = tightCropCanvas(document.getElementById('stamp-canvas'), 12);
+          if (!stC) return;
+          const img = new Image();
+          img.onload = () => { state.docStampImg = img; renderDocCanvas(); showToast('Official stamp placed — drag to position'); };
+          img.src = stC.toDataURL('image/png');
+        });
+        document.getElementById('rng-doc-scale').addEventListener('input', e => {
+          const v = Number(e.target.value);
+          document.getElementById('val-doc-scale').textContent = v + '%';
+          state.docSigPos.scale = v / 100;
+          state.docStampPos.scale = v / 100;
+          renderDocCanvas();
+        });
+        document.getElementById('btn-doc-export').addEventListener('click', () => {
+          const dc = document.getElementById('doc-canvas');
+          const a = document.createElement('a');
+          a.download = 'zhh-signcraft-signed-document.png';
+          a.href = dc.toDataURL('image/png');
+          a.click();
+          showToast('Signed document downloaded!');
+        });
+
+        // Main Exports & Vault
+        document.getElementById('btn-export-png').addEventListener('click', () => {
+          const c = getCurrentAssetCanvas();
+          if (!c) { showToast('Draw a signature first before exporting'); return; }
+          const a = document.createElement('a');
+          a.download = 'zhh-signcraft-' + state.mode + '.png';
+          a.href = c.toDataURL('image/png');
+          a.click();
+          showToast('Exported transparent PNG!');
+        });
+        document.getElementById('btn-export-svg').addEventListener('click', exportCurrentSVG);
+        document.getElementById('btn-save-vault').addEventListener('click', () => {
+          const c = getCurrentAssetCanvas();
+          if (!c) { showToast('Nothing to save yet'); return; }
+          const items = loadVault();
+          items.unshift({ type: state.mode, label: state.mode.toUpperCase() + ' · ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), dataUrl: c.toDataURL('image/png') });
+          try { localStorage.setItem(VAULT_KEY, JSON.stringify(items.slice(0, 10))); } catch (e) {}
+          renderVault();
+          showToast('Saved to private on-device Vault');
+        });
+        document.getElementById('btn-toggle-vault').addEventListener('click', () => {
+          document.getElementById('vault-strip').classList.toggle('active');
+        });
+        document.getElementById('btn-clear-vault').addEventListener('click', () => {
+          localStorage.removeItem(VAULT_KEY); renderVault(); showToast('Vault cleared');
+        });
+
+        renderTypedGallery();
+        renderStamp();
+        renderDocCanvas();
+        renderVault();
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
 </body>
 </html>

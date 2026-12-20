@@ -2,57 +2,568 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#060811">
-  <title>ZHH LoanLens — ZHH Tools</title>
-  <meta name="description" content="Loan EMI, Interest & Monthly Payment Comparator. Free online tool on ZHH Tools by Zeeshan Haider.">
-  <link rel="canonical" href="https://zhhtools.pages.dev/loanlens/">
-  <link rel="icon" type="image/png" href="/icons/loanlens.png">
-  <meta property="og:title" content="ZHH LoanLens — ZHH Tools">
-  <meta property="og:description" content="Loan EMI, Interest & Monthly Payment Comparator.">
-  <meta property="og:image" content="https://zhhtools.pages.dev/icons/loanlens.png">
-  <meta property="og:url" content="https://zhhtools.pages.dev/loanlens/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ZHH LoanLens — Smart EMI, Prepayment Savings, SIP Wealth &amp; Loan Comparator</title>
+  <meta name="description" content="Calculate monthly EMI, home or car loan prepayment savings, SIP compound wealth projections, and compare two bank loan offers side-by-side. Export CSV amortization schedules free with ZHH LoanLens.">
+  <meta name="keywords" content="emi calculator, loan prepayment calculator, car loan calculator, home mortgage calculator, sip compound interest calculator, loan comparison tool, zhh loanlens, zhh tools">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="canonical" href="https://zhhtools.pages.dev/loanlens">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ZHH LoanLens — EMI, Prepayment &amp; Compound Wealth Planner">
+  <meta property="og:description" content="Editorial Swiss finance calculator for EMI, prepayment interest savings, SIP compounding, and side-by-side bank offer comparison.">
+  <meta property="og:url" content="https://zhhtools.pages.dev/loanlens">
+  <meta property="og:site_name" content="ZHH Tools">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/loanlens.png">
+  <meta name="twitter:title" content="ZHH LoanLens — Smart EMI &amp; Wealth Planner">
+  <meta name="twitter:description" content="Simulate loan prepayments, SIP compound wealth, and bank offer comparisons with interactive SVG charts and CSV export.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZHH LoanLens",
+    "url": "https://zhhtools.pages.dev/loanlens",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Standalone EMI, loan prepayment simulator, SIP compound wealth projector, and side-by-side bank loan offer comparator with multi-currency support and CSV export.",
+    "publisher": { "@type": "Organization", "name": "ZHH Tools", "url": "https://zhhtools.pages.dev" }
+  }
+  </script>
   <style>
-:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
-.wrap{max-width:920px;margin:0 auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
-.brand{font-size:13px;color:var(--muted);font-weight:600}
-h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
-label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
-input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
-.stat span{font-size:12px;color:var(--muted)}
-canvas{max-width:100%;border-radius:14px;display:block}
-</style>
+    :root {
+      --paper: #faf9f5;
+      --card: #ffffff;
+      --ink: #16161a;
+      --ink-sec: #52525b;
+      --ink-muted: #71717a;
+      --mint: #0f766e;
+      --mint-soft: #ccfbf1;
+      --gold: #b45309;
+      --gold-soft: #fef3c7;
+      --cobalt: #1d4ed8;
+      --cobalt-soft: #dbeafe;
+      --border: #16161a;
+      --border-soft: rgba(22, 22, 26, 0.16);
+      --shadow-hard: 4px 4px 0px #16161a;
+      --radius: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: hidden;
+      background-color: var(--paper); color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.5;
+    }
+
+    /* 1.55s Swiss Editorial Intro */
+    .intro-sheet {
+      position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: var(--paper); padding: 24px; transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .intro-sheet.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .intro-bars { display: flex; align-items: flex-end; gap: 8px; height: 64px; margin-bottom: 20px; }
+    .intro-bar {
+      width: 16px; border: 2px solid var(--ink); border-radius: 5px; background: var(--mint);
+      animation: barRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .intro-bar:nth-child(1) { height: 24px; background: #e4e4e7; animation-delay: 0.05s; }
+    .intro-bar:nth-child(2) { height: 38px; background: var(--gold-soft); animation-delay: 0.14s; }
+    .intro-bar:nth-child(3) { height: 50px; background: var(--mint-soft); animation-delay: 0.22s; }
+    .intro-bar:nth-child(4) { height: 64px; background: var(--mint); animation-delay: 0.3s; }
+    @keyframes barRise { from { transform: scaleY(0); transform-origin: bottom; opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+    .intro-title { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(2.2rem, 6vw, 3.2rem); margin: 0; line-height: 1; }
+    .intro-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink-sec); margin: 10px 0 24px; text-align: center; }
+    .intro-skip {
+      appearance: none; background: #fff; border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+      color: var(--ink); padding: 10px 22px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; min-height: 44px; cursor: pointer;
+    }
+
+    /* Editorial Stamp Toast */
+    .stamp-toast {
+      position: fixed; bottom: 18px; right: 18px; z-index: 9500;
+      padding: 11px 18px; background: var(--ink); color: #fff; border-radius: 12px;
+      font-size: 0.82rem; font-weight: 600; box-shadow: 4px 4px 0 var(--mint);
+      transform: translateY(140%); opacity: 0; pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+      max-width: calc(100vw - 36px);
+    }
+    .stamp-toast.show { transform: translateY(0); opacity: 1; }
+
+    .wrap {
+      max-width: 1200px; margin: 0 auto; padding: 14px 12px 52px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    @media (min-width: 720px) { .wrap { padding: 24px 24px 60px; gap: 20px; } }
+
+    .ed-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow-hard); min-width: 0; max-width: 100%;
+    }
+
+    .masthead {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .brand-sq {
+      width: 42px; height: 42px; border-radius: 11px; border: 1.5px solid var(--ink);
+      background: var(--mint-soft); color: var(--mint); display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand-name { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.75rem; line-height: 0.95; }
+    .brand-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-muted); }
+
+    .cur-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cur-btn {
+      appearance: none; border: 1.5px solid var(--border-soft); background: var(--paper); color: var(--ink);
+      border-radius: 10px; padding: 6px 10px; min-height: 36px; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .cur-btn.active { border-color: var(--ink); background: var(--ink); color: #fff; }
+
+    /* Mode Tabs */
+    .mode-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .mode-tab {
+      appearance: none; border: 1.5px solid var(--border); background: #fff; color: var(--ink);
+      border-radius: 13px; padding: 11px 8px; min-height: 46px; font-weight: 700;
+      font-size: clamp(0.72rem, 2.5vw, 0.86rem); cursor: pointer; box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .mode-tab.active { background: var(--mint); color: #fff; transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+
+    .pane { display: none; flex-direction: column; gap: 16px; }
+    .pane.active { display: flex; animation: fadeIn 0.28s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .split-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+    @media (min-width: 840px) { .split-2 { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); } }
+    .split-2 > * { min-width: 0; max-width: 100%; }
+
+    .pad { padding: 18px 16px; }
+    @media (min-width: 640px) { .pad { padding: 22px; } }
+    .h2 { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.55rem; margin: 0 0 14px; line-height: 1.1; }
+
+    .fields { display: flex; flex-direction: column; gap: 13px; }
+    .row-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    @media (min-width: 500px) { .row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .fld label { display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-sec); margin-bottom: 5px; }
+    .inp {
+      width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 11px;
+      border: 1.5px solid var(--border-soft); background: var(--paper); color: var(--ink);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.92rem; font-weight: 600; outline: none;
+    }
+    .inp:focus { border-color: var(--ink); background: #fff; }
+    input[type="range"] { width: 100%; accent-color: var(--mint); margin-top: 6px; cursor: pointer; }
+
+    /* KPI Hero */
+    .emi-hero {
+      padding: 18px; border-radius: 14px; background: var(--mint-soft); border: 1.5px solid var(--ink);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;
+    }
+    .emi-val { font-family: 'JetBrains Mono', monospace; font-size: clamp(1.5rem, 5vw, 2.2rem); font-weight: 700; color: var(--ink); line-height: 1.1; }
+    .stat-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat-box { padding: 12px; border-radius: 12px; background: var(--paper); border: 1px solid var(--border-soft); }
+    .stat-k { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); font-weight: 700; }
+    .stat-v { font-family: 'JetBrains Mono', monospace; font-size: 0.96rem; font-weight: 700; margin-top: 4px; word-break: break-word; }
+
+    .save-banner {
+      padding: 12px 14px; border-radius: 12px; background: var(--gold-soft); border: 1.5px solid var(--gold);
+      font-size: 0.82rem; font-weight: 600; color: #78350f; margin-bottom: 14px;
+    }
+
+    .donut-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; padding: 8px 0; }
+    .legend { display: flex; flex-direction: column; gap: 8px; font-size: 0.82rem; font-weight: 600; }
+    .leg-item { display: flex; align-items: center; gap: 8px; }
+    .leg-dot { width: 12px; height: 12px; border-radius: 4px; border: 1px solid var(--ink); }
+
+    .btn-ink {
+      appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 44px; padding: 10px 16px; border-radius: 11px; border: 1.5px solid var(--ink);
+      background: var(--ink); color: #fff; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    .btn-paper {
+      appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 44px; padding: 10px 16px; border-radius: 11px; border: 1.5px solid var(--ink);
+      background: #fff; color: var(--ink); font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    .btn-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Amortization List (Mobile-First Cards + Desktop Grid) */
+    .sched-list { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; }
+    .sched-row {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+      padding: 10px 12px; border-radius: 11px; background: var(--paper); border: 1px solid var(--border-soft);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem;
+    }
+    @media (min-width: 640px) { .sched-row { grid-template-columns: 72px repeat(3, minmax(0, 1fr)); } }
+
+    .faq-item { border-bottom: 1px solid var(--border-soft); padding: 11px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item summary { font-weight: 700; font-size: 0.88rem; cursor: pointer; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item p { margin: 7px 0 0; font-size: 0.82rem; color: var(--ink-sec); }
+    .foot { text-align: center; font-size: 0.76rem; color: var(--ink-muted); }
+    .foot a { color: var(--mint); text-decoration: none; font-weight: 700; }
+
+    @media print {
+      .intro-sheet, .stamp-toast, .mode-bar, .cur-bar, .btn-bar { display: none !important; }
+      .ed-card { box-shadow: none !important; }
+    }
+  </style>
+  <!-- Favicon & Social Preview Icon (WhatsApp / OG / Twitter) -->
+  <link rel="icon" type="image/png" href="/icons/loanlens.png" />
+  <link rel="apple-touch-icon" href="/icons/loanlens.png" />
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/loanlens.png" />
+  <meta property="og:image:secure_url" content="https://zhhtools.pages.dev/icons/loanlens.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="473" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="ZHH LoanLens Icon" />
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/loanlens.png" />
+  <meta name="twitter:image:alt" content="ZHH LoanLens Icon" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="/">← ZHH Tools</a>
-      <span class="brand">ZHH Tools • Free & Fast</span>
+  <div id="introSheet" class="intro-sheet" role="dialog" aria-label="ZHH LoanLens Welcome">
+    <div class="intro-bars" aria-hidden="true">
+      <div class="intro-bar"></div><div class="intro-bar"></div><div class="intro-bar"></div><div class="intro-bar"></div>
     </div>
-    <h1>ZHH LoanLens</h1>
-    <p class="sub">Loan EMI, Interest & Monthly Payment Comparator.</p>
-    <div class="card"><div class="row"><div><label>Loan Amount</label><input id="p" type="number" value="500000"></div><div><label>Annual Interest (%)</label><input id="r" type="number" step="0.1" value="12"></div><div><label>Tenure (Months)</label><input id="n" type="number" value="24"></div></div><div class="grid" id="st"></div></div>
+    <h1 class="intro-title">ZHH LoanLens</h1>
+    <p class="intro-sub">EMI, Prepayment &amp; Compound Wealth Studio</p>
+    <button type="button" id="skipIntroBtn" class="intro-skip">Skip Intro</button>
   </div>
-  <script>const ids=['p','r','n'].map(i=>document.getElementById(i));
-function calc(){const P=+ids[0].value||0,R=(+ids[1].value||0)/12/100,N=+ids[2].value||1;const emi=R?(P*R*Math.pow(1+R,N))/(Math.pow(1+R,N)-1):P/N;const tot=emi*N,intr=tot-P;
-document.getElementById('st').innerHTML=`<div class="stat"><b>${Math.round(emi).toLocaleString()}</b><span>Monthly EMI</span></div><div class="stat"><b>${Math.round(intr).toLocaleString()}</b><span>Total Interest</span></div><div class="stat"><b>${Math.round(tot).toLocaleString()}</b><span>Total Payable</span></div>`;}
-ids.forEach(i=>i.oninput=calc);calc();</script>
+
+  <div id="stampToast" class="stamp-toast" role="status" aria-live="polite">Updated.</div>
+
+  <div class="wrap">
+    <header class="ed-card masthead">
+      <a href="#top" class="brand">
+        <div class="brand-sq">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">ZHH LoanLens</div>
+          <div class="brand-tag">Editorial Finance Studio</div>
+        </div>
+      </a>
+      <div class="cur-bar" role="group" aria-label="Currency">
+        <button type="button" class="cur-btn active" data-cur="Rs ">PKR</button>
+        <button type="button" class="cur-btn" data-cur="$">USD</button>
+        <button type="button" class="cur-btn" data-cur="£">GBP</button>
+        <button type="button" class="cur-btn" data-cur="€">EUR</button>
+        <button type="button" class="cur-btn" data-cur="AED ">AED</button>
+        <button type="button" class="cur-btn" data-cur="₹">INR</button>
+      </div>
+    </header>
+
+    <nav class="mode-bar" aria-label="Financial Calculators">
+      <button type="button" class="mode-tab active" data-mode="emi">Loan &amp; EMI</button>
+      <button type="button" class="mode-tab" data-mode="sip">SIP &amp; Wealth</button>
+      <button type="button" class="mode-tab" data-mode="compare">Compare Offers</button>
+    </nav>
+
+    <main id="top">
+      <!-- PANE 1: LOAN & EMI + PREPAYMENT -->
+      <section id="pane-emi" class="pane active">
+        <div class="split-2">
+          <article class="ed-card pad">
+            <h2 class="h2">Loan &amp; Prepayment Parameters</h2>
+            <div class="fields">
+              <div class="fld">
+                <label for="loanAmt"><span>Loan Principal</span><span id="lblLoanAmt">3,000,000</span></label>
+                <input id="loanAmt" class="inp" type="number" min="1000" step="10000" value="3000000">
+                <input id="loanAmtRng" type="range" min="50000" max="25000000" step="50000" value="3000000" aria-label="Loan amount slider">
+              </div>
+              <div class="row-2">
+                <div class="fld">
+                  <label for="loanRate"><span>Annual Rate (%)</span></label>
+                  <input id="loanRate" class="inp" type="number" min="0.5" max="45" step="0.25" value="14.5">
+                </div>
+                <div class="fld">
+                  <label for="loanYears"><span>Tenure (Years)</span></label>
+                  <input id="loanYears" class="inp" type="number" min="1" max="40" step="1" value="5">
+                </div>
+              </div>
+              <div class="fld">
+                <label for="extraMonthly"><span>Optional Extra Monthly Prepayment</span></label>
+                <input id="extraMonthly" class="inp" type="number" min="0" step="5000" value="15000">
+              </div>
+            </div>
+          </article>
+
+          <article class="ed-card pad">
+            <div class="emi-hero">
+              <div>
+                <div class="stat-k">Monthly Installment (EMI)</div>
+                <div id="emiOut" class="emi-val">--</div>
+              </div>
+              <div class="btn-bar">
+                <button type="button" id="exportCsvBtn" class="btn-ink">CSV Schedule</button>
+                <button type="button" id="printBtn" class="btn-paper">Print PDF</button>
+              </div>
+            </div>
+
+            <div id="prepayBanner" class="save-banner">Add an extra monthly prepayment to see interest saved.</div>
+
+            <div class="stat-row">
+              <div class="stat-box"><div class="stat-k">Total Interest</div><div id="totIntOut" class="stat-v">--</div></div>
+              <div class="stat-box"><div class="stat-k">Total Payable</div><div id="totPayOut" class="stat-v">--</div></div>
+            </div>
+
+            <div class="donut-wrap">
+              <svg width="136" height="136" viewBox="0 0 136 136">
+                <circle cx="68" cy="68" r="52" fill="none" stroke="#e4e4e7" stroke-width="20"/>
+                <circle id="donutPrin" cx="68" cy="68" r="52" fill="none" stroke="#0f766e" stroke-width="20" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 68 68)" style="transition:stroke-dashoffset 0.5s ease;"/>
+                <circle id="donutInt" cx="68" cy="68" r="52" fill="none" stroke="#b45309" stroke-width="20" stroke-dasharray="326.7" stroke-dashoffset="200" transform="rotate(-90 68 68)" style="transition:stroke-dashoffset 0.5s ease;"/>
+              </svg>
+              <div class="legend">
+                <div class="leg-item"><span class="leg-dot" style="background:#0f766e;"></span><span id="legPrin">Principal: --%</span></div>
+                <div class="leg-item"><span class="leg-dot" style="background:#b45309;"></span><span id="legInt">Interest: --%</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="ed-card pad">
+          <h2 class="h2">Year-by-Year Amortization Breakdown</h2>
+          <div id="schedList" class="sched-list"></div>
+        </article>
+      </section>
+
+      <!-- PANE 2: SIP & COMPOUND WEALTH -->
+      <section id="pane-sip" class="pane">
+        <div class="split-2">
+          <article class="ed-card pad">
+            <h2 class="h2">Compound Growth &amp; SIP Inputs</h2>
+            <div class="fields">
+              <div class="row-2">
+                <div class="fld"><label for="sipInit">Initial Deposit</label><input id="sipInit" class="inp" type="number" min="0" step="10000" value="200000"></div>
+                <div class="fld"><label for="sipMonthly">Monthly Contribution</label><input id="sipMonthly" class="inp" type="number" min="0" step="5000" value="25000"></div>
+              </div>
+              <div class="row-2">
+                <div class="fld"><label for="sipRate">Expected Annual Return (%)</label><input id="sipRate" class="inp" type="number" min="1" max="35" step="0.5" value="12"></div>
+                <div class="fld"><label for="sipYears">Horizon (Years)</label><input id="sipYears" class="inp" type="number" min="1" max="40" step="1" value="10"></div>
+              </div>
+            </div>
+          </article>
+          <article class="ed-card pad">
+            <div class="emi-hero" style="background:var(--cobalt-soft);">
+              <div>
+                <div class="stat-k">Projected Future Wealth</div>
+                <div id="sipFuture" class="emi-val">--</div>
+              </div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-box"><div class="stat-k">Total Invested</div><div id="sipInvested" class="stat-v">--</div></div>
+              <div class="stat-box"><div class="stat-k">Compound Gains</div><div id="sipGains" class="stat-v" style="color:var(--mint);">--</div></div>
+            </div>
+            <svg id="sipChart" viewBox="0 0 420 150" style="width:100%;height:auto;display:block;border-radius:12px;background:var(--paper);border:1px solid var(--border-soft);"></svg>
+          </article>
+        </div>
+      </section>
+
+      <!-- PANE 3: COMPARE TWO OFFERS -->
+      <section id="pane-compare" class="pane">
+        <div class="split-2">
+          <article class="ed-card pad">
+            <h2 class="h2">Bank Offer A</h2>
+            <div class="fields">
+              <div class="fld"><label for="cmpAmtA">Loan Amount</label><input id="cmpAmtA" class="inp" type="number" value="2500000"></div>
+              <div class="row-2">
+                <div class="fld"><label for="cmpRateA">Rate (%)</label><input id="cmpRateA" class="inp" type="number" step="0.25" value="15.5"></div>
+                <div class="fld"><label for="cmpYrsA">Years</label><input id="cmpYrsA" class="inp" type="number" value="5"></div>
+              </div>
+            </div>
+          </article>
+          <article class="ed-card pad">
+            <h2 class="h2">Bank Offer B</h2>
+            <div class="fields">
+              <div class="fld"><label for="cmpAmtB">Loan Amount</label><input id="cmpAmtB" class="inp" type="number" value="2500000"></div>
+              <div class="row-2">
+                <div class="fld"><label for="cmpRateB">Rate (%)</label><input id="cmpRateB" class="inp" type="number" step="0.25" value="13.75"></div>
+                <div class="fld"><label for="cmpYrsB">Years</label><input id="cmpYrsB" class="inp" type="number" value="5"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <article class="ed-card pad">
+          <h2 class="h2">Head-to-Head Verdict</h2>
+          <div id="cmpVerdict" class="save-banner" style="background:var(--mint-soft);border-color:var(--mint);color:#134e4a;margin-bottom:0;"></div>
+        </article>
+      </section>
+    </main>
+
+    <section class="ed-card pad" aria-label="FAQ">
+      <h2 class="h2">Frequently Asked Questions</h2>
+      <details class="faq-item" open>
+        <summary>How much can extra monthly prepayments save on a loan?</summary>
+        <p>Every extra payment goes straight toward reducing your principal balance, which lowers future interest charges and shortens your loan tenure. Enter any monthly extra payment in LoanLens to see the exact currency saved and months shaved off.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is ZHH LoanLens calculation accurate across PKR, USD, GBP, and AED?</summary>
+        <p>Yes. LoanLens uses the standard reducing-balance amortization formula and monthly compounding math regardless of currency symbol, and lets you export the full annual schedule as CSV or print to PDF.</p>
+      </details>
+    </section>
+
+    <footer class="foot">ZHH LoanLens — Part of <a href="https://zhhtools.pages.dev" target="_blank" rel="noopener noreferrer">ZHH Tools</a>.</footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      let cur = 'Rs ';
+      let lastSchedule = [];
+
+      const fmt = n => cur + Math.round(Number(n) || 0).toLocaleString();
+      let tmr = null;
+      function toast(m) {
+        const el = document.getElementById('stampToast');
+        el.textContent = m; el.classList.add('show');
+        clearTimeout(tmr); tmr = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function calcEmiMath(P, annualRate, years) {
+        const n = Math.max(1, Math.round(years * 12));
+        const r = Math.max(0, annualRate) / 1200;
+        if (r === 0) return { emi: P / n, totalInt: 0, totalPay: P, n };
+        const f = Math.pow(1 + r, n);
+        const emi = (P * r * f) / (f - 1);
+        return { emi, totalInt: emi * n - P, totalPay: emi * n, n };
+      }
+
+      function updateEmi() {
+        const P = Math.max(1000, Number(document.getElementById('loanAmt').value) || 0);
+        const rate = Math.max(0.1, Number(document.getElementById('loanRate').value) || 0);
+        const yrs = Math.max(1, Number(document.getElementById('loanYears').value) || 1);
+        const extra = Math.max(0, Number(document.getElementById('extraMonthly').value) || 0);
+
+        document.getElementById('lblLoanAmt').textContent = P.toLocaleString();
+        const base = calcEmiMath(P, rate, yrs);
+
+        // Simulate month-by-month with prepayment
+        const r = rate / 1200;
+        let bal = P, m = 0, totalInt = 0;
+        const annual = [];
+        let yrP = 0, yrI = 0;
+        while (bal > 0.5 && m < 600) {
+          m++;
+          const interest = bal * r;
+          let principal = (base.emi + extra) - interest;
+          if (principal > bal) principal = bal;
+          bal -= principal;
+          totalInt += interest;
+          yrP += principal;
+          yrI += interest;
+          if (m % 12 === 0 || bal <= 0.5) {
+            annual.push({ year: Math.ceil(m / 12), principal: yrP, interest: yrI, balance: Math.max(0, bal) });
+            yrP = 0; yrI = 0;
+          }
+        }
+        lastSchedule = annual;
+
+        const totalPay = P + totalInt;
+        document.getElementById('emiOut').textContent = fmt(base.emi);
+        document.getElementById('totIntOut').textContent = fmt(totalInt);
+        document.getElementById('totPayOut').textContent = fmt(totalPay);
+
+        const saved = Math.max(0, base.totalInt - totalInt);
+        const monthsSaved = Math.max(0, base.n - m);
+        const banner = document.getElementById('prepayBanner');
+        banner.textContent = extra > 0
+          ? 'Prepayment Impact: You save ' + fmt(saved) + ' in interest and finish ' + monthsSaved + ' month(s) early!'
+          : 'Tip: Add a monthly extra payment above to simulate interest & tenure savings.';
+
+        const prinPct = totalPay > 0 ? (P / totalPay) : 1;
+        const circ = 326.7;
+        document.getElementById('donutInt').style.strokeDashoffset = String(circ * prinPct);
+        document.getElementById('legPrin').textContent = 'Principal: ' + (prinPct * 100).toFixed(1) + '%';
+        document.getElementById('legInt').textContent = 'Interest: ' + ((1 - prinPct) * 100).toFixed(1) + '%';
+
+        document.getElementById('schedList').innerHTML = annual.map(a =>
+          '<div class="sched-row"><strong>Yr ' + a.year + '</strong><span>Prin: ' + fmt(a.principal) + '</span><span>Int: ' + fmt(a.interest) + '</span><span>Bal: ' + fmt(a.balance) + '</span></div>'
+        ).join('');
+      }
+
+      function updateSip() {
+        const init = Math.max(0, Number(document.getElementById('sipInit').value) || 0);
+        const mon = Math.max(0, Number(document.getElementById('sipMonthly').value) || 0);
+        const rate = Math.max(0, Number(document.getElementById('sipRate').value) || 0) / 1200;
+        const yrs = Math.max(1, Number(document.getElementById('sipYears').value) || 1);
+
+        let val = init, inv = init;
+        const pts = [{ y: 0, v: val }];
+        for (let y = 1; y <= yrs; y++) {
+          for (let m = 0; m < 12; m++) { val = (val + mon) * (1 + rate); inv += mon; }
+          pts.push({ y, v: val });
+        }
+        document.getElementById('sipFuture').textContent = fmt(val);
+        document.getElementById('sipInvested').textContent = fmt(inv);
+        document.getElementById('sipGains').textContent = fmt(Math.max(0, val - inv));
+
+        const maxV = Math.max(1, val);
+        const poly = pts.map((p, i) => {
+          const x = 20 + (i / yrs) * 380;
+          const y = 132 - (p.v / maxV) * 112;
+          return x.toFixed(1) + ',' + y.toFixed(1);
+        }).join(' ');
+        document.getElementById('sipChart').innerHTML =
+          '<polyline fill="none" stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points="' + poly + '"/>' +
+          '<text x="20" y="145" font-size="10" fill="#71717a" font-family="monospace">Year 0</text>' +
+          '<text x="355" y="145" font-size="10" fill="#71717a" font-family="monospace">Year ' + yrs + '</text>';
+      }
+
+      function updateCompare() {
+        const a = calcEmiMath(Number(document.getElementById('cmpAmtA').value) || 1000, Number(document.getElementById('cmpRateA').value) || 1, Number(document.getElementById('cmpYrsA').value) || 1);
+        const b = calcEmiMath(Number(document.getElementById('cmpAmtB').value) || 1000, Number(document.getElementById('cmpRateB').value) || 1, Number(document.getElementById('cmpYrsB').value) || 1);
+        const diff = Math.abs(a.totalPay - b.totalPay);
+        const win = a.totalPay <= b.totalPay ? 'Offer A' : 'Offer B';
+        document.getElementById('cmpVerdict').textContent =
+          win + ' wins by saving ' + fmt(diff) + ' overall! (Offer A EMI: ' + fmt(a.emi) + ' | Offer B EMI: ' + fmt(b.emi) + ')';
+      }
+
+      function init() {
+        const intro = document.getElementById('introSheet');
+        const closeIntro = () => { if (intro) intro.classList.add('hidden'); };
+        document.getElementById('skipIntroBtn').addEventListener('click', closeIntro);
+        setTimeout(closeIntro, 1550);
+
+        document.querySelectorAll('[data-cur]').forEach(b => b.addEventListener('click', () => {
+          cur = b.getAttribute('data-cur');
+          document.querySelectorAll('[data-cur]').forEach(x => x.classList.toggle('active', x === b));
+          updateEmi(); updateSip(); updateCompare();
+        }));
+
+        document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+          const m = b.getAttribute('data-mode');
+          document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('active', x === b));
+          document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + m));
+        }));
+
+        const rng = document.getElementById('loanAmtRng');
+        const inp = document.getElementById('loanAmt');
+        rng.addEventListener('input', () => { inp.value = rng.value; updateEmi(); });
+        inp.addEventListener('input', () => { rng.value = inp.value; updateEmi(); });
+        ['loanRate','loanYears','extraMonthly'].forEach(id => document.getElementById(id).addEventListener('input', updateEmi));
+        ['sipInit','sipMonthly','sipRate','sipYears'].forEach(id => document.getElementById(id).addEventListener('input', updateSip));
+        ['cmpAmtA','cmpRateA','cmpYrsA','cmpAmtB','cmpRateB','cmpYrsB'].forEach(id => document.getElementById(id).addEventListener('input', updateCompare));
+
+        document.getElementById('exportCsvBtn').addEventListener('click', () => {
+          const csv = ['Year,PrincipalPaid,InterestPaid,RemainingBalance', ...lastSchedule.map(r => [r.year, Math.round(r.principal), Math.round(r.interest), Math.round(r.balance)].join(','))].join('\n');
+          const blob = new Blob([csv], { type: 'text/csv' });
+          const u = URL.createObjectURL(blob); const a = document.createElement('a');
+          a.href = u; a.download = 'zhh-loanlens-schedule.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(u), 1000);
+          toast('Amortization schedule exported as CSV.');
+        });
+        document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+        updateEmi(); updateSip(); updateCompare();
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
 </body>
 </html>

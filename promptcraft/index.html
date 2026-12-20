@@ -2,62 +2,625 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#060811">
-  <title>ZHH PromptCraft — ZHH Tools</title>
-  <meta name="description" content="Structured AI Prompt Engineering Studio. Free online tool on ZHH Tools by Zeeshan Haider.">
-  <link rel="canonical" href="https://zhhtools.pages.dev/promptcraft/">
-  <link rel="icon" type="image/png" href="/icons/promptcraft.png">
-  <meta property="og:title" content="ZHH PromptCraft — ZHH Tools">
-  <meta property="og:description" content="Structured AI Prompt Engineering Studio.">
-  <meta property="og:image" content="https://zhhtools.pages.dev/icons/promptcraft.png">
-  <meta property="og:url" content="https://zhhtools.pages.dev/promptcraft/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ZHH PromptCraft — AI Prompt Architect, Enhancer &amp; Midjourney/Veo Studio</title>
+  <meta name="description" content="Craft, score, and upgrade high-precision AI prompts for Gemini, ChatGPT, Claude, Midjourney, Flux, and Veo video generation. Free standalone AI Prompt Studio with live token estimator and local vault by ZHH Tools.">
+  <meta name="keywords" content="ai prompt generator, prompt enhancer, midjourney prompt builder, chatgpt prompt architect, gemini prompt studio, veo video prompt builder, zhh promptcraft, zhh tools">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f6f4fb">
+  <link rel="canonical" href="https://zhhtools.pages.dev/promptcraft">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ZHH PromptCraft — AI Prompt Architect &amp; Enhancer Studio">
+  <meta property="og:description" content="Score and upgrade rough prompts into pro structured frameworks for Chat, Image Gen, Video Gen, and Code — 100% client-side.">
+  <meta property="og:url" content="https://zhhtools.pages.dev/promptcraft">
+  <meta property="og:site_name" content="ZHH Tools">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/promptcraft.png">
+  <meta name="twitter:title" content="ZHH PromptCraft — AI Prompt Architect">
+  <meta name="twitter:description" content="Build pro AI prompts for Chat, Midjourney/Flux, Veo/Sora, and Coding with a 0-100 prompt quality scorer and local vault.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZHH PromptCraft",
+    "url": "https://zhhtools.pages.dev/promptcraft",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Standalone AI Prompt Architect, 0-100 Prompt Quality Scorer & Enhancer, and Multi-Model Builder for Chat, Image Gen, Video Gen, and Coding by ZHH Tools.",
+    "publisher": { "@type": "Organization", "name": "ZHH Tools", "url": "https://zhhtools.pages.dev" }
+  }
+  </script>
   <style>
-:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
-.wrap{max-width:920px;margin:0 auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
-.brand{font-size:13px;color:var(--muted);font-weight:600}
-h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
-label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
-input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
-.stat span{font-size:12px;color:var(--muted)}
-canvas{max-width:100%;border-radius:14px;display:block}
-</style>
+    :root {
+      --bg-pearl: #f6f4fb;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-soft: #eeeaf8;
+      --ink-dark: #17132a;
+      --ink-sec: #524b70;
+      --ink-muted: #7f779e;
+      --iris: #4f46e5;
+      --iris-deep: #3730a3;
+      --magenta: #ec4899;
+      --mint: #10b981;
+      --amber: #f59e0b;
+      --border-soft: rgba(79, 70, 229, 0.14);
+      --shadow-3d: 0 20px 44px -18px rgba(55, 48, 163, 0.22), 0 4px 12px rgba(23, 19, 42, 0.05), inset 0 1.5px 0 #ffffff;
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: hidden;
+      background-color: var(--bg-pearl);
+      color: var(--ink-dark);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    /* Animated Luminous Pearl Orbs */
+    .pearl-stage {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+      background: linear-gradient(155deg, #f8f6fd 0%, #f1ecfb 52%, #fdf2f8 100%);
+    }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(68px); opacity: 0.55; will-change: transform;
+    }
+    .orb-1 { width: 46vmax; height: 46vmax; top: -14vmax; left: -10vmax; background: radial-gradient(circle, rgba(129, 140, 248, 0.42), transparent 70%); animation: orbDrift 18s ease-in-out infinite alternate; }
+    .orb-2 { width: 42vmax; height: 42vmax; bottom: -16vmax; right: -8vmax; background: radial-gradient(circle, rgba(244, 114, 182, 0.36), transparent 70%); animation: orbDrift 22s ease-in-out infinite alternate-reverse; }
+    @keyframes orbDrift { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(4vw, 3vh, 0) scale(1.08); } }
+
+    /* 1.55s Prismatic Spark Intro */
+    .intro-veil {
+      position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #ede8fa 100%); padding: 24px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .intro-veil.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .spark-core {
+      width: 82px; height: 82px; border-radius: 26px; display: grid; place-items: center; margin-bottom: 18px;
+      background: linear-gradient(135deg, #4f46e5, #ec4899);
+      box-shadow: 0 18px 40px rgba(79, 70, 229, 0.38), inset 0 2px 0 rgba(255,255,255,0.55);
+      animation: sparkPop 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes sparkPop { 0% { transform: scale(0.5) rotate(-18deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+    .intro-h1 {
+      font-family: 'Syne', sans-serif; font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 800; margin: 0;
+      background: linear-gradient(95deg, #17132a, #4f46e5 55%, #ec4899);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .intro-sub { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-sec); margin: 8px 0 24px; font-weight: 700; text-align: center; }
+    .intro-skip {
+      appearance: none; background: #fff; border: 1px solid var(--border-soft); color: var(--iris);
+      padding: 10px 22px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; min-height: 44px; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(79,70,229,0.14);
+    }
+
+    /* Iridescent Pill Toast */
+    .iris-toast {
+      position: fixed; top: 16px; left: 50%; transform: translate(-50%, -140%); z-index: 9500;
+      display: flex; align-items: center; gap: 9px; padding: 11px 20px; border-radius: 999px;
+      background: linear-gradient(135deg, #1e1b4b, #4f46e5); color: #fff; font-size: 0.84rem; font-weight: 600;
+      box-shadow: 0 14px 32px rgba(79, 70, 229, 0.34); max-width: calc(100vw - 24px);
+      opacity: 0; pointer-events: none; transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .iris-toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    /* Layout Shell */
+    .craft-wrap {
+      position: relative; z-index: 1; max-width: 1200px; margin: 0 auto;
+      padding: 14px 12px 52px; display: flex; flex-direction: column; gap: 16px;
+    }
+    @media (min-width: 720px) { .craft-wrap { padding: 24px 24px 60px; gap: 20px; } }
+
+    .soft-card {
+      background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius-xl);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-3d); min-width: 0; max-width: 100%;
+    }
+
+    .top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; }
+    .brand-lock { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink-dark); }
+    .brand-orb {
+      width: 44px; height: 44px; border-radius: 15px; display: grid; place-items: center; flex-shrink: 0;
+      background: linear-gradient(135deg, #4f46e5, #ec4899); color: #fff;
+      box-shadow: 0 10px 22px -6px rgba(79, 70, 229, 0.5);
+    }
+    .brand-name { font-family: 'Syne', sans-serif; font-size: 1.35rem; font-weight: 800; line-height: 1.05; }
+    .brand-tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--iris); font-weight: 700; }
+
+    .token-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+      background: var(--bg-soft); font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 600; color: var(--iris-deep);
+    }
+
+    /* 5-Mode Horizontal Ribbon (Wraps cleanly on 360px) */
+    .engine-ribbon {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px;
+    }
+    @media (min-width: 680px) { .engine-ribbon { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .eng-btn {
+      appearance: none; border: 1px solid transparent; background: transparent; border-radius: 16px;
+      padding: 11px 10px; min-height: 48px; font-weight: 700; font-size: 0.8rem; color: var(--ink-sec);
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .eng-btn.active {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff;
+      box-shadow: 0 10px 22px -6px rgba(79, 70, 229, 0.48);
+    }
+    .eng-btn:active { transform: scale(0.96); }
+
+    /* Main Split Studio */
+    .studio-split {
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start;
+    }
+    @media (min-width: 900px) { .studio-split { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); } }
+    .studio-split > * { min-width: 0; max-width: 100%; }
+
+    .pad { padding: 18px 16px; }
+    @media (min-width: 640px) { .pad { padding: 22px; } }
+    .sec-title { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin: 0 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    .field-stack { display: flex; flex-direction: column; gap: 12px; }
+    .row-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    @media (min-width: 520px) { .row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .fld label { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 5px; }
+    .inp, .sel, .txa {
+      width: 100%; min-height: 46px; padding: 11px 13px; border-radius: 14px;
+      border: 1.5px solid var(--border-soft); background: #fff; color: var(--ink-dark);
+      font-family: inherit; font-size: 0.88rem; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .inp:focus, .sel:focus, .txa:focus { border-color: var(--iris); box-shadow: 0 0 0 3px rgba(79,70,229,0.12); }
+    .txa { min-height: 94px; resize: vertical; }
+
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag-chip {
+      appearance: none; border: 1px solid var(--border-soft); background: #fff; color: var(--ink-sec);
+      border-radius: 999px; padding: 6px 12px; min-height: 36px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tag-chip.active { background: var(--iris); color: #fff; border-color: var(--iris); }
+    .tag-chip:hover { border-color: var(--magenta); }
+
+    /* Output Studio */
+    .score-bar-box {
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px;
+      background: var(--bg-soft); margin-bottom: 14px;
+    }
+    .score-circle {
+      width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; flex-shrink: 0;
+      background: linear-gradient(135deg, #4f46e5, #ec4899); color: #fff;
+      font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.05rem;
+    }
+    .meter-track { height: 7px; border-radius: 999px; background: rgba(79,70,229,0.14); overflow: hidden; margin-top: 6px; }
+    .meter-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #4f46e5, #ec4899, #10b981); width: 78%; transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .output-box {
+      width: 100%; min-height: 230px; padding: 15px; border-radius: 16px;
+      background: #17132a; color: #f4f1ff; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+      border: 1px solid rgba(255,255,255,0.1); margin-bottom: 14px;
+      animation: fadeUp 0.28s ease;
+    }
+    @keyframes fadeUp { from { opacity: 0.6; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .btn-grad {
+      appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 11px 18px; border-radius: 15px; border: none;
+      background: linear-gradient(135deg, #4f46e5, #ec4899); color: #fff; font-weight: 700; font-size: 0.86rem; cursor: pointer;
+      box-shadow: 0 12px 24px -8px rgba(79, 70, 229, 0.5); transition: transform 0.18s ease;
+    }
+    .btn-grad:hover { transform: translateY(-1px); }
+    .btn-grad:active { transform: scale(0.97); }
+    .btn-soft {
+      appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 46px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--border-soft);
+      background: #fff; color: var(--ink-dark); font-weight: 600; font-size: 0.82rem; cursor: pointer;
+    }
+    .btn-soft:hover { border-color: var(--iris); color: var(--iris); }
+    .action-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+
+    /* Saved Library */
+    .lib-list { display: flex; flex-direction: column; gap: 10px; }
+    .lib-item {
+      display: flex; flex-direction: column; gap: 8px; padding: 13px 14px; border-radius: 15px;
+      background: var(--bg-soft); border: 1px solid var(--border-soft); min-width: 0;
+    }
+    @media (min-width: 560px) { .lib-item { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .lib-meta { min-width: 0; flex: 1; }
+    .lib-title { font-weight: 700; font-size: 0.84rem; word-break: break-word; }
+    .lib-preview { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--ink-sec); word-break: break-word; margin-top: 3px; }
+    .lib-btns { display: flex; gap: 7px; flex-shrink: 0; }
+
+    .faq-item { border-bottom: 1px solid var(--border-soft); padding: 11px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item summary { font-weight: 700; font-size: 0.88rem; cursor: pointer; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item p { margin: 7px 0 0; font-size: 0.82rem; color: var(--ink-sec); }
+    .foot { text-align: center; font-size: 0.78rem; color: var(--ink-muted); }
+    .foot a { color: var(--iris); text-decoration: none; font-weight: 700; }
+  </style>
+  <!-- Favicon & Social Preview Icon (WhatsApp / OG / Twitter) -->
+  <link rel="icon" type="image/png" href="/icons/promptcraft.png" />
+  <link rel="apple-touch-icon" href="/icons/promptcraft.png" />
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/promptcraft.png" />
+  <meta property="og:image:secure_url" content="https://zhhtools.pages.dev/icons/promptcraft.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="496" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="ZHH PromptCraft Icon" />
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/promptcraft.png" />
+  <meta name="twitter:image:alt" content="ZHH PromptCraft Icon" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="/">← ZHH Tools</a>
-      <span class="brand">ZHH Tools • Free & Fast</span>
-    </div>
-    <h1>ZHH PromptCraft</h1>
-    <p class="sub">Structured AI Prompt Engineering Studio.</p>
-    <div class="card"><div class="row"><div><label>Role / Persona</label><input id="role" value="Senior Product Designer"></div><div><label>Tone</label><input id="tone" value="Clear, concise, actionable"></div></div><label>Task / Goal</label><textarea id="task" rows="3" placeholder="Describe what you want the AI to produce..."></textarea><label>Constraints</label><input id="con" value="Use bullet points and concrete examples"><div class="btns"><button class="btn" id="cp">Copy Prompt</button></div><div class="out" id="out" style="margin-top:12px"></div></div>
+  <div class="pearl-stage" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
   </div>
-  <script>const ids=['role','tone','task','con'].map(i=>document.getElementById(i));
-function up(){document.getElementById('out').textContent=`Act as a ${ids[0].value}.
 
-Task:
-${ids[2].value||'[Describe your task]'}
+  <!-- 1.55s Prismatic Spark Intro -->
+  <div id="introVeil" class="intro-veil" role="dialog" aria-label="ZHH PromptCraft Welcome">
+    <div class="spark-core">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z"/></svg>
+    </div>
+    <h1 class="intro-h1">ZHH PromptCraft</h1>
+    <p class="intro-sub">AI Prompt Architect &amp; Multi-Model Studio</p>
+    <button type="button" id="skipIntroBtn" class="intro-skip">Skip Intro</button>
+  </div>
 
-Tone: ${ids[1].value}
-Constraints: ${ids[3].value}`;}
-ids.forEach(i=>i.oninput=up);document.getElementById('cp').onclick=()=>navigator.clipboard.writeText(document.getElementById('out').textContent);up();</script>
+  <div id="irisToast" class="iris-toast" role="status" aria-live="polite">
+    <span id="irisToastText">Prompt upgraded.</span>
+  </div>
+
+  <div class="craft-wrap">
+    <header class="soft-card top-bar">
+      <a href="#top" class="brand-lock">
+        <div class="brand-orb">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 3 1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">ZHH PromptCraft</div>
+          <div class="brand-tag">AI Prompt Studio</div>
+        </div>
+      </a>
+      <div class="token-pill" id="tokenMeter">0 words | ~0 tokens</div>
+    </header>
+
+    <!-- 5 AI Prompt Engines Ribbon -->
+    <nav class="soft-card engine-ribbon" aria-label="AI Prompt Engines">
+      <button type="button" class="eng-btn active" data-eng="enhance">Enhancer</button>
+      <button type="button" class="eng-btn" data-eng="chat">Chat / LLM</button>
+      <button type="button" class="eng-btn" data-eng="image">Image Gen</button>
+      <button type="button" class="eng-btn" data-eng="video">Video Gen</button>
+      <button type="button" class="eng-btn" data-eng="code">Code AI</button>
+    </nav>
+
+    <main id="top" class="studio-split">
+      <!-- Left: Prompt Builder Form -->
+      <section class="soft-card pad" aria-label="Prompt Controls">
+        <h2 class="sec-title">
+          <span id="builderHeading">Instant Prompt Enhancer &amp; Scorer</span>
+          <button type="button" id="loadSampleBtn" class="tag-chip">Try Example</button>
+        </h2>
+        <div id="builderBody" class="field-stack"></div>
+      </section>
+
+      <!-- Right: Live Compiled Prompt + Quality Meter -->
+      <aside class="soft-card pad" aria-label="Compiled Prompt Output">
+        <h2 class="sec-title">
+          <span>Engineered Prompt Output</span>
+          <span class="token-pill" id="modeBadge">ENHANCER</span>
+        </h2>
+
+        <div class="score-bar-box">
+          <div class="score-circle" id="qualityScore">88</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:700;font-size:0.84rem;" id="qualityLabel">Strong Production Prompt</div>
+            <div style="font-size:0.74rem;color:var(--ink-sec);" id="qualityTip">Includes role, constraints, and clear output format.</div>
+            <div class="meter-track"><div id="qualityBar" class="meter-fill"></div></div>
+          </div>
+        </div>
+
+        <div id="promptOutput" class="output-box" tabindex="0"></div>
+
+        <div class="action-grid">
+          <button type="button" id="copyPromptBtn" class="btn-grad">Copy Prompt</button>
+          <button type="button" id="saveVaultBtn" class="btn-soft">Save to Library</button>
+          <button type="button" id="exportMdBtn" class="btn-soft">Export .MD</button>
+          <button type="button" id="exportJsonBtn" class="btn-soft">Export .JSON</button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Personal Prompt Vault -->
+    <section class="soft-card pad" aria-label="Saved Prompt Library">
+      <h2 class="sec-title">
+        <span>Personal Prompt Vault (<span id="libCount">0</span>)</span>
+        <button type="button" id="clearLibBtn" class="tag-chip">Clear All</button>
+      </h2>
+      <div id="libList" class="lib-list"></div>
+    </section>
+
+    <!-- SEO Features & FAQ -->
+    <section class="soft-card pad" aria-label="About ZHH PromptCraft">
+      <h2 class="sec-title">About ZHH PromptCraft &amp; FAQ</h2>
+      <details class="faq-item" open>
+        <summary>Which AI models work best with ZHH PromptCraft?</summary>
+        <p>PromptCraft builds structured frameworks tailored for Gemini, ChatGPT, and Claude (Role + Context + Objective + Constraints + Output Format), cinematic visual prompts for Midjourney, Imagen, and Flux, motion-first scripts for Veo and Sora, and architecture-aware prompts for coding assistants.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does the 0–100 Prompt Quality Scorer work?</summary>
+        <p>It evaluates five proven prompt-engineering signals locally in your browser: Role/Persona clarity, specific Objective, Audience/Context depth, explicit Constraints, and structured Output Formatting — then upgrades weak 1-line prompts into ready-to-paste expert instructions.</p>
+      </details>
+    </section>
+
+    <footer class="foot">
+      ZHH PromptCraft — Part of <a href="https://zhhtools.pages.dev" target="_blank" rel="noopener noreferrer">ZHH Tools</a>. 100% client-side AI prompt engineering workbench.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      const state = {
+        engine: 'enhance',
+        enhance: { rough: 'write a viral youtube script about AI tools for students', tier: 'pro', audience: 'General / Tech-savvy creators', tone: 'Engaging & Punchy' },
+        chat: { role: 'Senior Product & Content Strategist', goal: 'Design a 7-day launch plan for a free web tools platform', context: 'Target audience is mobile-first freelancers and students', format: 'Numbered action plan + Markdown table', constraints: 'Avoid fluff, give concrete daily milestones, under 500 words', tone: 'Direct & Practical' },
+        image: { subject: 'A floating translucent sapphire-glass hourglass filled with glowing golden stardust', medium: 'Ultra-detailed 3D Octane studio render', lighting: 'Rembrandt chiaroscuro + rim light caustics', lens: '85mm macro lens, shallow depth of field', ratio: '16:9', negative: 'blurry, lowres, watermark, text, deformed, oversaturated' },
+        video: { scene: 'A futuristic neon street food market in Tokyo during light rain, steam rising from ramen bowls', camera: 'Slow cinematic gimbal push-in at eye level', pacing: 'Smooth 24fps filmic motion', lighting: 'Wet asphalt neon reflections, warm amber lantern key light', audio: 'Gentle rain ambiance, distant sizzling wok, lo-fi synth hum' },
+        code: { lang: 'HTML5 / Vanilla JavaScript', mode: 'Build from scratch', task: 'Create a responsive drag-and-drop image compressor with live file-size comparison', rules: 'Zero external dependencies, mobile-first 360px safe, accessible ARIA labels, clean error handling' },
+        library: []
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('irisToast');
+        document.getElementById('irisToastText').textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      async function copyText(txt, label) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(txt);
+          else throw new Error('fallback');
+          showToast((label || 'Prompt') + ' copied to clipboard.');
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); showToast((label || 'Prompt') + ' copied.'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+
+      function compilePrompt() {
+        const e = state.engine;
+        if (e === 'enhance') {
+          const d = state.enhance;
+          const raw = (d.rough || '').trim() || 'Explain quantum computing simply';
+          if (d.tier === 'concise') {
+            return `Act as a domain expert. Fulfill the following request with clarity, concrete examples, and zero filler:\n\nRequest: ${raw}\nTarget Audience: ${d.audience}\nTone: ${d.tone}\nFormat: Crisp bulleted sections with a clear takeaway.`;
+          }
+          if (d.tier === 'expert') {
+            return `# ROLE\nYou are a top-1% specialist and strategic advisor for ${d.audience}.\n\n# PRIMARY OBJECTIVE\n${raw}\n\n# EXECUTION FRAMEWORK\n1. Start with the highest-impact core answer immediately (no generic intro).\n2. Break the solution into actionable, step-by-step components with real-world examples.\n3. Highlight 2–3 common pitfalls and exact ways to avoid them.\n4. Conclude with one sharp next-step checklist.\n\n# STYLE & CONSTRAINTS\n- Tone: ${d.tone}\n- Avoid vague advice, buzzwords, or repetitive summaries.\n- Use clean headings and scannable formatting.`;
+          }
+          return `Role: Experienced specialist creating high-value output for ${d.audience}.\nTask: ${raw}\nTone: ${d.tone}\nRequirements:\n- Lead directly with the strongest hook or core answer.\n- Provide specific, immediately usable details rather than generic theory.\n- Organize the output cleanly with clear sections and actionable takeaways.`;
+        }
+        if (e === 'chat') {
+          const c = state.chat;
+          return `Act as a ${c.role}.\n\nObjective:\n${c.goal}\n\nContext & Audience:\n${c.context}\n\nOutput Format:\n${c.format}\n\nConstraints & Tone:\n- Tone: ${c.tone}\n- Rules: ${c.constraints}`;
+        }
+        if (e === 'image') {
+          const im = state.image;
+          return `${im.subject}, ${im.medium}, ${im.lighting}, shot on ${im.lens}, sharp focus, gallery-grade composition --ar ${im.ratio}` + (im.negative ? `\n\nNegative Prompt: ${im.negative}` : '');
+        }
+        if (e === 'video') {
+          const v = state.video;
+          return `Scene: ${v.scene}.\nCamera Movement: ${v.camera}.\nMotion & Pacing: ${v.pacing}.\nLighting & Color: ${v.lighting}.\nAudio & Ambience: ${v.audio}.`;
+        }
+        const cd = state.code;
+        return `Act as a Principal ${cd.lang} Engineer.\nMode: ${cd.mode}\nTask: ${cd.task}\n\nEngineering Requirements:\n- ${cd.rules}\n- Provide complete, copy-paste-ready code with zero TODO placeholders.\n- Explain any subtle edge cases briefly after the code.`;
+      }
+
+      function evaluatePrompt(text) {
+        let score = 38;
+        if (text.length > 90) score += 12;
+        if (text.length > 220) score += 10;
+        if (/role|act as|engineer|specialist|scene:/i.test(text)) score += 14;
+        if (/format|bullet|table|--ar|camera movement|requirements/i.test(text)) score += 14;
+        if (/avoid|constraint|negative|zero|tone|audio/i.test(text)) score += 12;
+        score = Math.min(99, score);
+        let label = 'Needs More Structure', tip = 'Add a clear role, audience, or output format.';
+        if (score >= 85) { label = 'Elite Production Prompt'; tip = 'High clarity, strong constraints, and model-ready structure.'; }
+        else if (score >= 65) { label = 'Solid Structured Prompt'; tip = 'Good direction; add specific constraints for even sharper results.'; }
+        return { score, label, tip };
+      }
+
+      function updateOutput() {
+        const text = compilePrompt();
+        const out = document.getElementById('promptOutput');
+        out.textContent = text;
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        const tokens = Math.round(words * 1.33);
+        document.getElementById('tokenMeter').textContent = words + ' words | ~' + tokens + ' tokens';
+        document.getElementById('modeBadge').textContent = state.engine.toUpperCase();
+
+        const ev = evaluatePrompt(text);
+        document.getElementById('qualityScore').textContent = String(ev.score);
+        document.getElementById('qualityLabel').textContent = ev.label;
+        document.getElementById('qualityTip').textContent = ev.tip;
+        document.getElementById('qualityBar').style.width = ev.score + '%';
+      }
+
+      function renderBuilder() {
+        const box = document.getElementById('builderBody');
+        const head = document.getElementById('builderHeading');
+        const e = state.engine;
+        if (e === 'enhance') {
+          head.textContent = 'Instant Prompt Enhancer & Scorer';
+          const d = state.enhance;
+          box.innerHTML =
+            '<div class="fld"><label for="p_rough">Your Rough Idea or 1-Line Prompt</label><textarea id="p_rough" class="txa">' + esc(d.rough) + '</textarea></div>' +
+            '<div class="fld"><label>Upgrade Power Tier</label><div class="chip-wrap">' +
+              ['concise','pro','expert'].map(t => '<button type="button" class="tag-chip' + (d.tier === t ? ' active' : '') + '" data-tier="' + t + '">' + (t === 'concise' ? 'Concise Sharp' : (t === 'pro' ? 'Pro Structured' : 'Deep Expert')) + '</button>').join('') +
+            '</div></div>' +
+            '<div class="row-2">' +
+              '<div class="fld"><label for="p_aud">Target Audience</label><input id="p_aud" class="inp" value="' + esc(d.audience) + '"></div>' +
+              '<div class="fld"><label for="p_tone">Desired Tone</label><input id="p_tone" class="inp" value="' + esc(d.tone) + '"></div>' +
+            '</div>';
+          document.getElementById('p_rough').addEventListener('input', ev => { d.rough = ev.target.value; updateOutput(); });
+          document.getElementById('p_aud').addEventListener('input', ev => { d.audience = ev.target.value; updateOutput(); });
+          document.getElementById('p_tone').addEventListener('input', ev => { d.tone = ev.target.value; updateOutput(); });
+          box.querySelectorAll('[data-tier]').forEach(b => b.addEventListener('click', () => {
+            d.tier = b.getAttribute('data-tier'); renderBuilder(); updateOutput();
+          }));
+        } else if (e === 'chat') {
+          head.textContent = 'Chat & Reasoning Architect (Gemini / ChatGPT)';
+          const c = state.chat;
+          box.innerHTML =
+            '<div class="row-2"><div class="fld"><label for="c_role">Expert Role / Persona</label><input id="c_role" class="inp" value="' + esc(c.role) + '"></div>' +
+            '<div class="fld"><label for="c_tone">Tone</label><input id="c_tone" class="inp" value="' + esc(c.tone) + '"></div></div>' +
+            '<div class="fld"><label for="c_goal">Primary Objective</label><textarea id="c_goal" class="txa" style="min-height:72px;">' + esc(c.goal) + '</textarea></div>' +
+            '<div class="fld"><label for="c_ctx">Context &amp; Audience</label><input id="c_ctx" class="inp" value="' + esc(c.context) + '"></div>' +
+            '<div class="row-2"><div class="fld"><label for="c_fmt">Output Format</label><input id="c_fmt" class="inp" value="' + esc(c.format) + '"></div>' +
+            '<div class="fld"><label for="c_con">Constraints</label><input id="c_con" class="inp" value="' + esc(c.constraints) + '"></div></div>';
+          [['c_role','role'],['c_tone','tone'],['c_goal','goal'],['c_ctx','context'],['c_fmt','format'],['c_con','constraints']].forEach(([id, k]) => {
+            document.getElementById(id).addEventListener('input', ev => { c[k] = ev.target.value; updateOutput(); });
+          });
+        } else if (e === 'image') {
+          head.textContent = 'Visual Image Gen Builder (Midjourney / Imagen / Flux)';
+          const im = state.image;
+          box.innerHTML =
+            '<div class="fld"><label for="i_sub">Main Subject &amp; Scene</label><textarea id="i_sub" class="txa" style="min-height:74px;">' + esc(im.subject) + '</textarea></div>' +
+            '<div class="row-2"><div class="fld"><label for="i_med">Art Medium / Render Engine</label><input id="i_med" class="inp" value="' + esc(im.medium) + '"></div>' +
+            '<div class="fld"><label for="i_lit">Lighting Mood</label><input id="i_lit" class="inp" value="' + esc(im.lighting) + '"></div></div>' +
+            '<div class="row-2"><div class="fld"><label for="i_len">Camera &amp; Lens</label><input id="i_len" class="inp" value="' + esc(im.lens) + '"></div>' +
+            '<div class="fld"><label for="i_ar">Aspect Ratio</label><select id="i_ar" class="sel">' + ['16:9','9:16','1:1','4:5','3:2','21:9'].map(r => '<option' + (im.ratio === r ? ' selected' : '') + '>' + r + '</option>').join('') + '</select></div></div>' +
+            '<div class="fld"><label for="i_neg">Negative Prompt (Exclude)</label><input id="i_neg" class="inp" value="' + esc(im.negative) + '"></div>';
+          [['i_sub','subject'],['i_med','medium'],['i_lit','lighting'],['i_len','lens'],['i_ar','ratio'],['i_neg','negative']].forEach(([id, k]) => {
+            document.getElementById(id).addEventListener('input', ev => { im[k] = ev.target.value; updateOutput(); });
+          });
+        } else if (e === 'video') {
+          head.textContent = 'Cinematic Video Gen Builder (Veo / Sora / Runway)';
+          const v = state.video;
+          box.innerHTML =
+            '<div class="fld"><label for="v_sc">Visual Scene &amp; Action</label><textarea id="v_sc" class="txa" style="min-height:74px;">' + esc(v.scene) + '</textarea></div>' +
+            '<div class="row-2"><div class="fld"><label for="v_cam">Camera Movement</label><input id="v_cam" class="inp" value="' + esc(v.camera) + '"></div>' +
+            '<div class="fld"><label for="v_pac">Motion &amp; Pacing</label><input id="v_pac" class="inp" value="' + esc(v.pacing) + '"></div></div>' +
+            '<div class="row-2"><div class="fld"><label for="v_lit">Lighting &amp; Color</label><input id="v_lit" class="inp" value="' + esc(v.lighting) + '"></div>' +
+            '<div class="fld"><label for="v_aud">Audio &amp; Ambience</label><input id="v_aud" class="inp" value="' + esc(v.audio) + '"></div></div>';
+          [['v_sc','scene'],['v_cam','camera'],['v_pac','pacing'],['v_lit','lighting'],['v_aud','audio']].forEach(([id, k]) => {
+            document.getElementById(id).addEventListener('input', ev => { v[k] = ev.target.value; updateOutput(); });
+          });
+        } else {
+          head.textContent = 'Code & Debugging Architect';
+          const cd = state.code;
+          box.innerHTML =
+            '<div class="row-2"><div class="fld"><label for="d_lang">Language / Stack</label><input id="d_lang" class="inp" value="' + esc(cd.lang) + '"></div>' +
+            '<div class="fld"><label for="d_mode">Engineering Mode</label><select id="d_mode" class="sel">' + ['Build from scratch','Debug & Fix','Refactor for Performance','Security Audit','Write Unit Tests'].map(m => '<option' + (cd.mode === m ? ' selected' : '') + '>' + m + '</option>').join('') + '</select></div></div>' +
+            '<div class="fld"><label for="d_task">Technical Task</label><textarea id="d_task" class="txa" style="min-height:74px;">' + esc(cd.task) + '</textarea></div>' +
+            '<div class="fld"><label for="d_rules">Architecture &amp; Quality Constraints</label><input id="d_rules" class="inp" value="' + esc(cd.rules) + '"></div>';
+          [['d_lang','lang'],['d_mode','mode'],['d_task','task'],['d_rules','rules']].forEach(([id, k]) => {
+            document.getElementById(id).addEventListener('input', ev => { cd[k] = ev.target.value; updateOutput(); });
+          });
+        }
+      }
+
+      function loadLibrary() {
+        try { state.library = JSON.parse(localStorage.getItem('zhh_promptcraft_lib') || '[]'); } catch (_) { state.library = []; }
+        renderLibrary();
+      }
+
+      function renderLibrary() {
+        document.getElementById('libCount').textContent = String(state.library.length);
+        const box = document.getElementById('libList');
+        if (!state.library.length) {
+          box.innerHTML = '<div class="lib-item"><div class="lib-meta"><div class="lib-title">Your prompt vault is empty</div><div class="lib-preview">Click "Save to Library" to bookmark your favorite engineered prompts locally.</div></div></div>';
+          return;
+        }
+        box.innerHTML = state.library.map((item, i) =>
+          '<div class="lib-item"><div class="lib-meta"><div class="lib-title">[' + esc(item.engine.toUpperCase()) + '] ' + esc(item.ts) + '</div><div class="lib-preview">' + esc(item.text.slice(0, 140)) + (item.text.length > 140 ? '...' : '') + '</div></div>' +
+          '<div class="lib-btns"><button type="button" class="tag-chip" data-copy-lib="' + i + '">Copy</button><button type="button" class="tag-chip" data-del-lib="' + i + '">Delete</button></div></div>'
+        ).join('');
+        box.querySelectorAll('[data-copy-lib]').forEach(b => b.addEventListener('click', () => copyText(state.library[Number(b.getAttribute('data-copy-lib'))].text, 'Saved Prompt')));
+        box.querySelectorAll('[data-del-lib]').forEach(b => b.addEventListener('click', () => {
+          state.library.splice(Number(b.getAttribute('data-del-lib')), 1);
+          try { localStorage.setItem('zhh_promptcraft_lib', JSON.stringify(state.library)); } catch (_) {}
+          renderLibrary();
+        }));
+      }
+
+      function init() {
+        const veil = document.getElementById('introVeil');
+        const hideIntro = () => { if (veil) veil.classList.add('hidden'); };
+        document.getElementById('skipIntroBtn').addEventListener('click', hideIntro);
+        setTimeout(hideIntro, 1550);
+
+        document.querySelectorAll('[data-eng]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.engine = btn.getAttribute('data-eng');
+            document.querySelectorAll('[data-eng]').forEach(b => b.classList.toggle('active', b === btn));
+            renderBuilder();
+            updateOutput();
+          });
+        });
+
+        document.getElementById('loadSampleBtn').addEventListener('click', () => {
+          state.enhance.rough = 'create a 30-day freelance web developer portfolio plan to land international clients';
+          state.enhance.tier = 'expert';
+          renderBuilder();
+          updateOutput();
+          showToast('Loaded expert example prompt.');
+        });
+
+        document.getElementById('copyPromptBtn').addEventListener('click', () => copyText(compilePrompt(), 'Engineered Prompt'));
+        document.getElementById('saveVaultBtn').addEventListener('click', () => {
+          state.library.unshift({ engine: state.engine, text: compilePrompt(), ts: new Date().toLocaleString() });
+          state.library = state.library.slice(0, 15);
+          try { localStorage.setItem('zhh_promptcraft_lib', JSON.stringify(state.library)); } catch (_) {}
+          renderLibrary();
+          showToast('Saved to personal Prompt Vault.');
+        });
+        document.getElementById('clearLibBtn').addEventListener('click', () => {
+          state.library = [];
+          try { localStorage.removeItem('zhh_promptcraft_lib'); } catch (_) {}
+          renderLibrary();
+          showToast('Prompt Vault cleared.');
+        });
+        document.getElementById('exportMdBtn').addEventListener('click', () => {
+          const blob = new Blob(['# ZHH PromptCraft Export (' + state.engine.toUpperCase() + ')\n\n' + compilePrompt()], { type: 'text/markdown' });
+          const u = URL.createObjectURL(blob); const a = document.createElement('a');
+          a.href = u; a.download = 'zhh-promptcraft-' + state.engine + '.md';
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(u), 1000);
+          showToast('Exported Markdown prompt.');
+        });
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify({ engine: state.engine, prompt: compilePrompt(), library: state.library }, null, 2)], { type: 'application/json' });
+          const u = URL.createObjectURL(blob); const a = document.createElement('a');
+          a.href = u; a.download = 'zhh-promptcraft-pack.json';
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(u), 1000);
+          showToast('Exported JSON prompt pack.');
+        });
+
+        loadLibrary();
+        renderBuilder();
+        updateOutput();
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
 </body>
 </html>

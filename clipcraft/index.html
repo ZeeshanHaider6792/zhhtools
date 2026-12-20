@@ -2,59 +2,569 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#060811">
-  <title>ZHH ClipCraft — ZHH Tools</title>
-  <meta name="description" content="Mirror Teleprompter Studio with Adjustable Speed & Font Size. Free online tool on ZHH Tools by Zeeshan Haider.">
-  <link rel="canonical" href="https://zhhtools.pages.dev/clipcraft/">
-  <link rel="icon" type="image/png" href="/icons/clipcraft.png">
-  <meta property="og:title" content="ZHH ClipCraft — ZHH Tools">
-  <meta property="og:description" content="Mirror Teleprompter Studio with Adjustable Speed & Font Size.">
-  <meta property="og:image" content="https://zhhtools.pages.dev/icons/clipcraft.png">
-  <meta property="og:url" content="https://zhhtools.pages.dev/clipcraft/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ZHH ClipCraft — Browser Teleprompter, Screen &amp; Webcam Recorder Studio</title>
+  <meta name="description" content="Free browser-based auto-scrolling Mirror Teleprompter and 1-click Screen, Webcam &amp; Mic Recorder with WebM video export and local Script Vault. Built for YouTubers and creators by ZHH Tools.">
+  <meta name="keywords" content="online teleprompter, browser screen recorder, webcam recorder webm, mirror teleprompter free, youtube script prompter, zhh clipcraft, zhh tools">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#121316">
+  <link rel="canonical" href="https://zhhtools.pages.dev/clipcraft">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ZHH ClipCraft — Teleprompter &amp; Screen/Webcam Recorder">
+  <meta property="og:description" content="Smooth auto-scrolling mirror teleprompter paired with a zero-watermark browser Screen &amp; Webcam WebM recorder.">
+  <meta property="og:url" content="https://zhhtools.pages.dev/clipcraft">
+  <meta property="og:site_name" content="ZHH Tools">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/clipcraft.png">
+  <meta name="twitter:title" content="ZHH ClipCraft — Creator Teleprompter &amp; Recorder">
+  <meta name="twitter:description" content="Auto-scroll scripts with WPM control, mirror mode, and record Screen/Webcam directly to WebM in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZHH ClipCraft",
+    "url": "https://zhhtools.pages.dev/clipcraft",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Standalone browser-based auto-scrolling Mirror Teleprompter and Screen, Webcam, and Mic WebM Recorder with local Script Vault by ZHH Tools.",
+    "publisher": { "@type": "Organization", "name": "ZHH Tools", "url": "https://zhhtools.pages.dev" }
+  }
+  </script>
   <style>
-:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
-.wrap{max-width:920px;margin:0 auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
-.brand{font-size:13px;color:var(--muted);font-weight:600}
-h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
-label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
-input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
-.stat span{font-size:12px;color:var(--muted)}
-canvas{max-width:100%;border-radius:14px;display:block}
-</style>
+    :root {
+      --bg-slate: #111215;
+      --bg-deck: #191b20;
+      --bg-well: #0d0e11;
+      --border: rgba(255, 255, 255, 0.1);
+      --text-main: #f4f4f6;
+      --text-sec: #a1a5b2;
+      --text-muted: #6c707e;
+      --tally-red: #ef4444;
+      --tally-red-soft: rgba(239, 68, 68, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --mint: #10b981;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: hidden;
+      background-color: var(--bg-slate); color: var(--text-main);
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.5;
+    }
+
+    /* 1.55s Cinema Tally Countdown Intro */
+    .intro-studio {
+      position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 44%, #1f1618 0%, #0d0e11 75%); padding: 24px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .intro-studio.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .tally-lens {
+      width: 84px; height: 84px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2);
+      background: radial-gradient(circle at 35% 35%, #2f333d, #0f1014); display: grid; place-items: center;
+      margin-bottom: 18px; position: relative; box-shadow: 0 0 40px rgba(239, 68, 68, 0.28);
+    }
+    .tally-dot { width: 22px; height: 22px; border-radius: 50%; background: var(--tally-red); animation: recBlink 0.9s ease-in-out infinite; }
+    @keyframes recBlink { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.8); opacity: 0.45; } }
+    .intro-h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); font-weight: 800; margin: 0; letter-spacing: 0.04em; }
+    .intro-h1 span { color: var(--tally-red); }
+    .intro-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--text-sec); letter-spacing: 0.16em; text-transform: uppercase; margin: 8px 0 24px; text-align: center; }
+    .intro-skip {
+      appearance: none; background: rgba(255,255,255,0.08); border: 1px solid var(--border);
+      color: #fff; padding: 10px 22px; border-radius: 999px; font-weight: 600; font-size: 0.82rem; min-height: 44px; cursor: pointer;
+    }
+
+    /* Tally Toast */
+    .tally-toast {
+      position: fixed; top: 16px; right: 16px; z-index: 9500;
+      display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 12px;
+      background: #1d1f26; border: 1px solid var(--border); border-left: 3px solid var(--amber);
+      font-size: 0.82rem; font-weight: 600; max-width: calc(100vw - 32px);
+      transform: translateX(130%); opacity: 0; pointer-events: none; transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tally-toast.show { transform: translateX(0); opacity: 1; }
+
+    .studio-wrap {
+      max-width: 1220px; margin: 0 auto; padding: 14px 12px 52px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    @media (min-width: 720px) { .studio-wrap { padding: 24px 24px 60px; gap: 18px; } }
+
+    .deck {
+      background: var(--bg-deck); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      box-shadow: 0 18px 38px -16px rgba(0,0,0,0.7); min-width: 0; max-width: 100%;
+    }
+
+    .top-deck { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: #fff; }
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 13px; background: var(--tally-red-soft); border: 1px solid rgba(239,68,68,0.4);
+      display: grid; place-items: center; color: var(--tally-red); flex-shrink: 0;
+    }
+    .brand-title { font-size: 1.32rem; font-weight: 800; line-height: 1.05; }
+    .brand-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--amber); text-transform: uppercase; letter-spacing: 0.14em; }
+
+    .tally-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px;
+      background: var(--bg-well); border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 700;
+    }
+    .tally-led { width: 9px; height: 9px; border-radius: 50%; background: var(--mint); }
+    .tally-pill.live .tally-led { background: var(--tally-red); animation: recBlink 0.9s infinite; }
+
+    .mode-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .m-btn {
+      appearance: none; border: 1px solid var(--border); background: var(--bg-deck); color: var(--text-sec);
+      border-radius: 14px; padding: 11px 8px; min-height: 46px; font-weight: 700; font-size: clamp(0.74rem, 2.5vw, 0.86rem); cursor: pointer;
+    }
+    .m-btn.active { background: var(--tally-red); border-color: var(--tally-red); color: #fff; }
+
+    .view { display: none; flex-direction: column; gap: 16px; }
+    .view.active { display: flex; animation: fadeIn 0.28s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Teleprompter Stage */
+    .prompter-stage {
+      position: relative; height: 300px; border-radius: 18px; background: #07080a;
+      border: 1.5px solid var(--border); overflow-y: auto; padding: 110px 20px 180px;
+      scroll-behavior: auto;
+    }
+    @media (min-width: 720px) { .prompter-stage { height: 360px; padding: 130px 44px 220px; } }
+    .prompter-guide {
+      position: sticky; top: 38%; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--tally-red), rgba(239,68,68,0.2), var(--tally-red));
+      pointer-events: none; z-index: 3; margin: 0 -20px;
+    }
+    .prompter-text {
+      font-size: 32px; line-height: 1.48; font-weight: 600; color: #f8fafc;
+      white-space: pre-wrap; word-break: break-word; transition: transform 0.2s ease;
+    }
+    .prompter-text.mirrored { transform: scaleX(-1); }
+
+    .controls-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px;
+    }
+    .btn-rec {
+      appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 10px 18px; border-radius: 13px; border: none;
+      background: var(--tally-red); color: #fff; font-weight: 700; font-size: 0.86rem; cursor: pointer;
+    }
+    .btn-rec.playing { background: var(--amber); color: #111; }
+    .btn-hw {
+      appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 44px; padding: 9px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg-well); color: var(--text-main); font-weight: 600; font-size: 0.8rem; cursor: pointer;
+    }
+    .btn-hw.active { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
+
+    .sliders-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 0 16px 16px; }
+    @media (min-width: 640px) { .sliders-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .sl-box { background: var(--bg-well); border: 1px solid var(--border); border-radius: 13px; padding: 11px 14px; }
+    .sl-head { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-sec); font-weight: 600; margin-bottom: 6px; }
+    .sl-box input[type="range"] { width: 100%; accent-color: var(--amber); cursor: pointer; }
+
+    .pad { padding: 18px 16px; }
+    @media (min-width: 640px) { .pad { padding: 20px; } }
+    .script-area {
+      width: 100%; min-height: 150px; padding: 14px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--bg-well); color: var(--text-main);
+      font-family: inherit; font-size: 0.9rem; line-height: 1.55; resize: vertical; outline: none;
+    }
+    .script-area:focus { border-color: var(--amber); }
+
+    /* Recorder Stage */
+    .video-stage {
+      width: 100%; aspect-ratio: 16 / 9; max-height: 400px; border-radius: 16px;
+      background: #07080a; border: 1px solid var(--border); overflow: hidden; display: grid; place-items: center; position: relative;
+    }
+    .video-stage video { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .video-placeholder { text-align: center; padding: 20px; color: var(--text-sec); font-size: 0.86rem; }
+
+    .vault-list { display: flex; flex-direction: column; gap: 9px; }
+    .vault-row {
+      display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 13px;
+      background: var(--bg-well); border: 1px solid var(--border); min-width: 0;
+    }
+    @media (min-width: 540px) { .vault-row { flex-direction: row; align-items: center; justify-content: space-between; } }
+
+    .faq-item { border-bottom: 1px solid var(--border); padding: 11px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item summary { font-weight: 700; font-size: 0.88rem; cursor: pointer; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item p { margin: 7px 0 0; font-size: 0.82rem; color: var(--text-sec); }
+    .foot { text-align: center; font-size: 0.76rem; color: var(--text-muted); }
+    .foot a { color: var(--amber); text-decoration: none; font-weight: 700; }
+  </style>
+  <!-- Favicon & Social Preview Icon (WhatsApp / OG / Twitter) -->
+  <link rel="icon" type="image/png" href="/icons/clipcraft.png" />
+  <link rel="apple-touch-icon" href="/icons/clipcraft.png" />
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/clipcraft.png" />
+  <meta property="og:image:secure_url" content="https://zhhtools.pages.dev/icons/clipcraft.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="483" />
+  <meta property="og:image:alt" content="ZHH ClipCraft Icon" />
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/clipcraft.png" />
+  <meta name="twitter:image:alt" content="ZHH ClipCraft Icon" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="/">← ZHH Tools</a>
-      <span class="brand">ZHH Tools • Free & Fast</span>
-    </div>
-    <h1>ZHH ClipCraft</h1>
-    <p class="sub">Mirror Teleprompter Studio with Adjustable Speed & Font Size.</p>
-    <div class="card"><textarea id="sc" rows="4">Welcome to ZHH Tools! Paste your video script here and press Start Teleprompter.</textarea><div class="row"><div><label>Speed</label><input type="range" id="sp" min="1" max="10" value="3"></div><div><label>Font Size</label><input type="range" id="fs" min="20" max="56" value="34"></div></div><div class="btns"><button class="btn" id="go">Start / Pause</button><button class="btn sec" id="mir">Mirror Flip</button></div></div><div class="card" id="box" style="height:260px;overflow:hidden;position:relative"><div id="promp" style="font-size:34px;line-height:1.5;font-weight:700;padding-top:120px"></div></div>
+  <div id="introStudio" class="intro-studio" role="dialog" aria-label="ZHH ClipCraft Welcome">
+    <div class="tally-lens"><div class="tally-dot"></div></div>
+    <h1 class="intro-h1">ZHH <span>ClipCraft</span></h1>
+    <p class="intro-sub">Teleprompter &amp; Browser Broadcast Recorder</p>
+    <button type="button" id="skipIntroBtn" class="intro-skip">Skip Intro</button>
   </div>
-  <script>let run=false,y=0,mir=false;const p=document.getElementById('promp'),sc=document.getElementById('sc');
-function sync(){p.textContent=sc.value;p.style.fontSize=document.getElementById('fs').value+'px';}
-sc.oninput=document.getElementById('fs').oninput=sync;
-document.getElementById('mir').onclick=()=>{mir=!mir;p.style.transform=mir?'scaleX(-1)':'none';};
-document.getElementById('go').onclick=()=>{run=!run;if(run)loop();};
-function loop(){if(!run)return;y+=Number(document.getElementById('sp').value)*0.5;document.getElementById('box').scrollTop=y;requestAnimationFrame(loop);}sync();</script>
+
+  <div id="tallyToast" class="tally-toast" role="status" aria-live="polite">
+    <span id="tallyToastText">Studio ready.</span>
+  </div>
+
+  <div class="studio-wrap">
+    <header class="deck top-deck">
+      <a href="#top" class="brand">
+        <div class="brand-badge">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">ZHH ClipCraft</div>
+          <div class="brand-sub">Creator Teleprompter &amp; Recorder</div>
+        </div>
+      </a>
+      <div id="tallyPill" class="tally-pill">
+        <span class="tally-led"></span>
+        <span id="tallyText">STANDBY | 00:00</span>
+      </div>
+    </header>
+
+    <nav class="mode-switch" aria-label="Studio Modes">
+      <button type="button" class="m-btn active" data-view="prompter">Teleprompter</button>
+      <button type="button" class="m-btn" data-view="recorder">Screen &amp; Cam Rec</button>
+      <button type="button" class="m-btn" data-view="scripts">Script Vault (<span id="scriptCount">0</span>)</button>
+    </nav>
+
+    <main id="top">
+      <!-- VIEW 1: TELEPROMPTER -->
+      <section id="view-prompter" class="view active">
+        <article class="deck" style="overflow:hidden;">
+          <div id="prompterStage" class="prompter-stage">
+            <div class="prompter-guide" aria-hidden="true"></div>
+            <div id="prompterDisplay" class="prompter-text"></div>
+          </div>
+
+          <div class="controls-bar">
+            <button type="button" id="playPromptBtn" class="btn-rec">Start Scroll (Space)</button>
+            <button type="button" id="resetScrollBtn" class="btn-hw">Reset Top</button>
+            <button type="button" id="mirrorBtn" class="btn-hw">Mirror Flip</button>
+            <span id="readTimeBadge" style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:0.76rem;color:var(--amber);">Est. Read: 0m 20s</span>
+          </div>
+
+          <div class="sliders-grid">
+            <div class="sl-box">
+              <div class="sl-head"><span>Scroll Speed</span><span id="speedLbl">45 px/s</span></div>
+              <input id="speedSlider" type="range" min="12" max="150" value="45">
+            </div>
+            <div class="sl-box">
+              <div class="sl-head"><span>Font Size</span><span id="fontLbl">32 px</span></div>
+              <input id="fontSlider" type="range" min="18" max="64" value="32">
+            </div>
+          </div>
+        </article>
+
+        <article class="deck pad">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <strong style="font-size:0.92rem;">Edit Your Script</strong>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="saveScriptBtn" class="btn-hw">Save to Vault</button>
+              <button type="button" id="exportTxtBtn" class="btn-hw">Export .TXT</button>
+            </div>
+          </div>
+          <textarea id="scriptInput" class="script-area">Welcome back to the channel! Today we are exploring three free browser tools that save creators hours every single week.
+
+First, keep your eyes locked right on the camera lens while ZHH ClipCraft smoothly glides your talking points upward.
+
+You can adjust the scroll speed on the fly, flip the text horizontally for a glass teleprompter rig, or switch to the Recorder tab to capture your screen and webcam directly in WebM format with zero watermarks.
+
+Hit subscribe if this workflow upgraded your setup, and let us jump straight into the demo!</textarea>
+        </article>
+      </section>
+
+      <!-- VIEW 2: SCREEN & WEBCAM RECORDER -->
+      <section id="view-recorder" class="view">
+        <article class="deck pad">
+          <div class="video-stage">
+            <video id="recPreview" playsinline muted style="display:none;"></video>
+            <div id="recPlaceholder" class="video-placeholder">
+              <strong style="color:#fff;display:block;margin-bottom:6px;">Zero-Watermark Browser Recorder</strong>
+              Choose Screen + Mic or Webcam + Mic below. Recordings stay 100% local on your device and download as WebM video.
+            </div>
+          </div>
+
+          <div class="controls-bar" style="padding:14px 0 0;">
+            <button type="button" id="recScreenBtn" class="btn-rec">Record Screen + Mic</button>
+            <button type="button" id="recCamBtn" class="btn-hw">Record Webcam + Mic</button>
+            <button type="button" id="stopRecBtn" class="btn-hw" disabled>Stop Recording</button>
+            <a id="downloadWebmLink" class="btn-hw" style="display:none;text-decoration:none;border-color:var(--mint);color:var(--mint);" download="zhh-clipcraft-recording.webm">Download WebM</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- VIEW 3: SCRIPT VAULT -->
+      <section id="view-scripts" class="view">
+        <article class="deck pad">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+            <strong style="font-size:0.94rem;">Saved Creator Scripts</strong>
+            <button type="button" id="clearScriptsBtn" class="btn-hw" style="min-height:38px;">Clear All</button>
+          </div>
+          <div id="scriptVaultList" class="vault-list"></div>
+        </article>
+      </section>
+    </main>
+
+    <section class="deck pad" aria-label="FAQ">
+      <strong style="display:block;font-size:0.98rem;margin-bottom:10px;">About ZHH ClipCraft &amp; FAQ</strong>
+      <details class="faq-item" open>
+        <summary>Does ZHH ClipCraft upload my screen or webcam recordings to any server?</summary>
+        <p>No. ClipCraft uses your browser's built-in MediaRecorder API to capture video strictly in local memory and lets you save the WebM file directly to your device.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I use Mirror Flip for a physical teleprompter?</summary>
+        <p>Click "Mirror Flip" in the Teleprompter bar to horizontally reverse the text so it reads normally when reflected off a beam-splitter glass teleprompter.</p>
+      </details>
+    </section>
+
+    <footer class="foot">ZHH ClipCraft — Part of <a href="https://zhhtools.pages.dev" target="_blank" rel="noopener noreferrer">ZHH Tools</a>.</footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      let scrolling = false, rafId = null, lastTs = 0, speedPx = 45;
+      let mediaRecorder = null, activeStream = null, recChunks = [], recSec = 0, recTimer = null;
+      let scripts = [];
+
+      let tmr = null;
+      function toast(m) {
+        const el = document.getElementById('tallyToast');
+        document.getElementById('tallyToastText').textContent = m;
+        el.classList.add('show');
+        clearTimeout(tmr); tmr = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      function syncScript() {
+        const txt = document.getElementById('scriptInput').value;
+        document.getElementById('prompterDisplay').textContent = txt || 'Enter your script below...';
+        const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+        const secs = Math.round((words / 140) * 60);
+        const mm = Math.floor(secs / 60), ss = secs % 60;
+        document.getElementById('readTimeBadge').textContent = 'Est. Read: ' + mm + 'm ' + ss + 's (' + words + 'w)';
+      }
+
+      function stepScroll(ts) {
+        if (!scrolling) return;
+        if (!lastTs) lastTs = ts;
+        const dt = (ts - lastTs) / 1000;
+        lastTs = ts;
+        const stage = document.getElementById('prompterStage');
+        stage.scrollTop += speedPx * dt;
+        if (stage.scrollTop + stage.clientHeight >= stage.scrollHeight - 2) {
+          toggleScroll(false);
+          toast('Reached end of script.');
+          return;
+        }
+        rafId = requestAnimationFrame(stepScroll);
+      }
+
+      function toggleScroll(force) {
+        scrolling = typeof force === 'boolean' ? force : !scrolling;
+        const btn = document.getElementById('playPromptBtn');
+        btn.textContent = scrolling ? 'Pause Scroll (Space)' : 'Start Scroll (Space)';
+        btn.classList.toggle('playing', scrolling);
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        if (scrolling) { lastTs = 0; rafId = requestAnimationFrame(stepScroll); }
+      }
+
+      async function startRecording(mode) {
+        if (!navigator.mediaDevices || !window.MediaRecorder) {
+          toast('MediaRecorder is not supported in this browser.');
+          return;
+        }
+        try {
+          stopRecording();
+          if (mode === 'screen') {
+            if (!navigator.mediaDevices.getDisplayMedia) {
+              toast('Screen capture requires a desktop browser.');
+              return;
+            }
+            activeStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+          } else {
+            activeStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+          }
+          const vid = document.getElementById('recPreview');
+          const ph = document.getElementById('recPlaceholder');
+          vid.srcObject = activeStream;
+          vid.muted = true;
+          vid.style.display = 'block';
+          ph.style.display = 'none';
+          await vid.play();
+
+          recChunks = [];
+          mediaRecorder = new MediaRecorder(activeStream);
+          mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
+          mediaRecorder.onstop = () => {
+            if (recChunks.length) {
+              const blob = new Blob(recChunks, { type: 'video/webm' });
+              const url = URL.createObjectURL(blob);
+              vid.srcObject = null;
+              vid.src = url;
+              vid.muted = false;
+              vid.controls = true;
+              const dl = document.getElementById('downloadWebmLink');
+              dl.href = url;
+              dl.style.display = 'inline-flex';
+              toast('Recording saved! Ready to play or download WebM.');
+            }
+          };
+          mediaRecorder.start();
+          recSec = 0;
+          const pill = document.getElementById('tallyPill');
+          pill.classList.add('live');
+          document.getElementById('stopRecBtn').disabled = false;
+          document.getElementById('downloadWebmLink').style.display = 'none';
+          clearInterval(recTimer);
+          recTimer = setInterval(() => {
+            recSec++;
+            const m = String(Math.floor(recSec / 60)).padStart(2, '0');
+            const s = String(recSec % 60).padStart(2, '0');
+            document.getElementById('tallyText').textContent = 'REC | ' + m + ':' + s;
+          }, 1000);
+          toast('Recording started.');
+        } catch (err) {
+          toast('Permission denied or device unavailable.');
+        }
+      }
+
+      function stopRecording() {
+        clearInterval(recTimer);
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+        if (activeStream) { activeStream.getTracks().forEach(t => t.stop()); activeStream = null; }
+        document.getElementById('tallyPill').classList.remove('live');
+        document.getElementById('tallyText').textContent = 'STANDBY | 00:00';
+        document.getElementById('stopRecBtn').disabled = true;
+      }
+
+      function loadScripts() {
+        try { scripts = JSON.parse(localStorage.getItem('zhh_clipcraft_scripts') || '[]'); } catch (_) { scripts = []; }
+        renderScripts();
+      }
+      function renderScripts() {
+        document.getElementById('scriptCount').textContent = String(scripts.length);
+        const box = document.getElementById('scriptVaultList');
+        if (!scripts.length) {
+          box.innerHTML = '<div class="vault-row"><span style="color:var(--text-sec);font-size:0.82rem;">No saved scripts yet. Click "Save to Vault" in the Teleprompter tab.</span></div>';
+          return;
+        }
+        box.innerHTML = scripts.map((s, i) =>
+          '<div class="vault-row"><div style="min-width:0;flex:1;"><strong style="font-size:0.84rem;">' + esc(s.title) + '</strong><div style="font-size:0.74rem;color:var(--text-sec);margin-top:2px;">' + esc(s.text.slice(0, 110)) + '...</div></div>' +
+          '<div style="display:flex;gap:7px;flex-shrink:0;"><button type="button" class="btn-hw" style="min-height:36px;" data-load-sc="' + i + '">Load</button><button type="button" class="btn-hw" style="min-height:36px;" data-del-sc="' + i + '">Del</button></div></div>'
+        ).join('');
+        box.querySelectorAll('[data-load-sc]').forEach(b => b.addEventListener('click', () => {
+          const it = scripts[Number(b.getAttribute('data-load-sc'))];
+          if (it) {
+            document.getElementById('scriptInput').value = it.text;
+            syncScript();
+            document.querySelector('[data-view="prompter"]').click();
+            toast('Script loaded into teleprompter.');
+          }
+        }));
+        box.querySelectorAll('[data-del-sc]').forEach(b => b.addEventListener('click', () => {
+          scripts.splice(Number(b.getAttribute('data-del-sc')), 1);
+          try { localStorage.setItem('zhh_clipcraft_scripts', JSON.stringify(scripts)); } catch (_) {}
+          renderScripts();
+        }));
+      }
+
+      function init() {
+        const intro = document.getElementById('introStudio');
+        const hideIntro = () => { if (intro) intro.classList.add('hidden'); };
+        document.getElementById('skipIntroBtn').addEventListener('click', hideIntro);
+        setTimeout(hideIntro, 1550);
+
+        document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+          const v = b.getAttribute('data-view');
+          document.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('active', x === b));
+          document.querySelectorAll('.view').forEach(p => p.classList.toggle('active', p.id === 'view-' + v));
+        }));
+
+        document.getElementById('scriptInput').addEventListener('input', syncScript);
+        document.getElementById('playPromptBtn').addEventListener('click', () => toggleScroll());
+        document.getElementById('resetScrollBtn').addEventListener('click', () => {
+          toggleScroll(false);
+          document.getElementById('prompterStage').scrollTop = 0;
+        });
+        document.getElementById('mirrorBtn').addEventListener('click', e => {
+          const d = document.getElementById('prompterDisplay');
+          const on = d.classList.toggle('mirrored');
+          e.currentTarget.classList.toggle('active', on);
+          toast(on ? 'Mirror Flip enabled.' : 'Mirror Flip disabled.');
+        });
+        document.getElementById('speedSlider').addEventListener('input', e => {
+          speedPx = Number(e.target.value);
+          document.getElementById('speedLbl').textContent = speedPx + ' px/s';
+        });
+        document.getElementById('fontSlider').addEventListener('input', e => {
+          const sz = Number(e.target.value);
+          document.getElementById('fontLbl').textContent = sz + ' px';
+          document.getElementById('prompterDisplay').style.fontSize = sz + 'px';
+        });
+
+        document.addEventListener('keydown', e => {
+          if (e.code === 'Space' && document.activeElement.tagName !== 'TEXTAREA' && document.activeElement.tagName !== 'INPUT') {
+            e.preventDefault();
+            toggleScroll();
+          }
+        });
+
+        document.getElementById('recScreenBtn').addEventListener('click', () => startRecording('screen'));
+        document.getElementById('recCamBtn').addEventListener('click', () => startRecording('cam'));
+        document.getElementById('stopRecBtn').addEventListener('click', stopRecording);
+
+        document.getElementById('saveScriptBtn').addEventListener('click', () => {
+          const text = document.getElementById('scriptInput').value.trim();
+          if (!text) return;
+          scripts.unshift({ title: text.split('\n')[0].slice(0, 38) || 'Untitled Script', text });
+          scripts = scripts.slice(0, 15);
+          try { localStorage.setItem('zhh_clipcraft_scripts', JSON.stringify(scripts)); } catch (_) {}
+          renderScripts();
+          toast('Script saved to local Vault.');
+        });
+        document.getElementById('clearScriptsBtn').addEventListener('click', () => {
+          scripts = [];
+          try { localStorage.removeItem('zhh_clipcraft_scripts'); } catch (_) {}
+          renderScripts();
+        });
+        document.getElementById('exportTxtBtn').addEventListener('click', () => {
+          const blob = new Blob([document.getElementById('scriptInput').value], { type: 'text/plain' });
+          const u = URL.createObjectURL(blob); const a = document.createElement('a');
+          a.href = u; a.download = 'zhh-clipcraft-script.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(u), 1000);
+          toast('Script exported as .TXT.');
+        });
+
+        loadScripts();
+        syncScript();
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
 </body>
 </html>

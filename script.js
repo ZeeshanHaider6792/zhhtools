@@ -1092,8 +1092,8 @@ export const TOOLS = [
   }
 ];
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, doc, onSnapshot, setDoc, increment } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBuXTYm0DmtD8JfWZcqHzbD-V4Mxv5wgWA",
@@ -1104,662 +1104,819 @@ const firebaseConfig = {
   appId: "1:701616651215:web:75e5d7571bd1c699cc70ba"
 };
 
-const app = initializeApp(firebaseConfig);
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-const THEME_META_COLORS = {
-  obsidian: "#060811",
-  liquid: "#070d24",
-  soft3d: "#141821",
-  cyber: "#030b0e",
-  hard3d: "#111217"
+// ============================================================================
+// 1. 5 DISTINCT ARCHITECTURAL 3D THEMES & CONDITIONAL TOGGLE METADATA
+// ============================================================================
+const THEME_META = {
+  liquid:   { hasToggle: true,  defaultMode: "dark",  dark: "#090714", light: "#EEF4FF", c1: "56,189,248",  c2: "167,139,250", c3: "125,211,252" },
+  skywhite: { hasToggle: false, defaultMode: "light", dark: "#F3FAFF", light: "#F3FAFF", c1: "14,165,233",  c2: "56,189,248",  c3: "186,230,253" },
+  espresso: { hasToggle: true,  defaultMode: "dark",  dark: "#1B1514", light: "#F3E8E2", c1: "216,180,166", c2: "162,114,100", c3: "122,82,72"   },
+  crimson:  { hasToggle: false, defaultMode: "dark",  dark: "#15070C", light: "#15070C", c1: "232,137,157", c2: "176,63,91",   c3: "112,43,64"   },
+  titanium: { hasToggle: true,  defaultMode: "dark",  dark: "#0A0C12", light: "#E9EEF5", c1: "56,189,248",  c2: "148,163,184", c3: "51,60,82"    }
 };
 
-const DEFAULT_CONFIG = {
-  theme: "obsidian",
+const LEGACY_THEME_MAP = {
+  amethyst: "liquid",
+  sapphire: "skywhite",
+  obsidian: "titanium",
+  emerald: "skywhite",
+  solaris: "espresso",
+  soft3d: "skywhite",
+  cyber: "crimson",
+  hard3d: "titanium"
+};
+
+let liveConfig = {
+  theme: "liquid",
   mashTheme: "none",
+  cardLayout: "vertical",
+  iconShape: "rounded",
+  desktopCols: 6,
+  mobileCols: 2,
   animatedBg: true,
   sfxEnabled: true,
   welcomeSoundEnabled: true,
   welcomeSoundUrl: "/welcome.mp3",
-  cacheVersion: "1",
-  contactEmail: "zeeshan.hackers.hub@gmail.com",
-  maintenance: { enabled: false, title: "We'll Be Right Back", message: "ZHH Tools is updating with new tools.", endTime: 0 },
+  sfxClickUrl: "",
+  sfxOpenUrl: "",
+  sfxToggleUrl: "",
+  cacheVersion: "3",
   badges: {},
   hiddenTools: [],
   customTools: [],
-  popup: { enabled: false, id: "p1", title: "", message: "", url: "", btn1: "Close", btn2: "Open Tool", allowDontShow: true, accent: "#06b6d4" },
-  announcement: { enabled: false, id: "a1", title: "", message: "", continueText: "Continue", continueUrl: "", showCloseX: false, accent: "#7c3aed" }
+  popup: { enabled: false },
+  announcement: { enabled: false },
+  maintenance: { enabled: false }
 };
 
-let liveConfig = structuredClone(DEFAULT_CONFIG);
-let activeView = "all";
-let activeCategory = "All";
-let searchQuery = "";
-let favorites = JSON.parse(localStorage.getItem("zhh_favs") || "[]");
-let recentSearches = JSON.parse(localStorage.getItem("zhh_recent") || "[]");
-let deferredInstallPrompt = null;
-
-// --- 1. THEME-SPECIFIC SFX & RELIABLE WELCOME SOUND ENGINE ---
+let colorMode = localStorage.getItem("zhh_mode") || "dark";
 let audioCtx = null;
 let welcomePlayedThisSession = false;
 
-function getAudioCtx() {
-  if (!audioCtx) {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (Ctx) audioCtx = new Ctx();
-  }
-  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-  return audioCtx;
+function normalizeTheme(name) {
+  if (!name) return "liquid";
+  if (THEME_META[name]) return name;
+  return LEGACY_THEME_MAP[name] || "liquid";
 }
 
-function playThemeTone(kind = "click") {
-  if (!liveConfig.sfxEnabled) return;
-  const ctx = getAudioCtx();
-  if (!ctx) return;
-  const now = ctx.currentTime;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  const theme = liveConfig.theme || "obsidian";
-
-  const profiles = {
-    obsidian: { click: [680, 920, "sine", 0.06], open: [440, 880, "triangle", 0.14], close: [620, 320, "sine", 0.12] },
-    liquid:   { click: [520, 760, "sine", 0.08], open: [360, 720, "sine", 0.18], close: [540, 260, "sine", 0.14] },
-    soft3d:   { click: [320, 420, "triangle", 0.05], open: [280, 520, "triangle", 0.12], close: [420, 220, "triangle", 0.1] },
-    cyber:    { click: [1100, 1480, "square", 0.04], open: [780, 1560, "sawtooth", 0.1], close: [980, 420, "square", 0.08] },
-    hard3d:   { click: [240, 180, "square", 0.04], open: [300, 600, "triangle", 0.1], close: [400, 200, "square", 0.08] }
-  };
-  const p = (profiles[theme] || profiles.obsidian)[kind] || profiles.obsidian.click;
-  osc.type = p[2];
-  osc.frequency.setValueAtTime(p[0], now);
-  osc.frequency.exponentialRampToValueAtTime(p[1], now + p[3]);
-  gain.gain.setValueAtTime(0.06, now);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + p[3]);
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + p[3] + 0.02);
+// ============================================================================
+// 2. THEME-MATCHED SFX ENGINE (zhhtoolssfx.pages.dev + WEB AUDIO SYNTH)
+// ============================================================================
+function playUrlAudio(url, vol = 0.48) {
+  const clean = (url || "").trim();
+  if (!clean || clean === "synth") return false;
+  try {
+    const a = new Audio(clean);
+    a.volume = vol;
+    a.play().catch(() => {});
+    return true;
+  } catch { return false; }
 }
 
-function triggerWelcomeSound() {
-  if (welcomePlayedThisSession || !liveConfig.welcomeSoundEnabled) return;
-  const url = (liveConfig.welcomeSoundUrl || "/welcome.mp3").trim();
-  const audio = new Audio(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now());
-  audio.volume = 0.45;
-  audio.play().then(() => {
-    welcomePlayedThisSession = true;
-  }).catch(() => {
-    // Autoplay blocked by browser: unlock reliably on first user touch/click/key
-    const unlock = () => {
-      if (welcomePlayedThisSession || !liveConfig.welcomeSoundEnabled) return;
-      welcomePlayedThisSession = true;
-      getAudioCtx();
-      const a2 = new Audio(url);
-      a2.volume = 0.45;
-      a2.play().catch(() => playThemeTone("open"));
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
+export function playThemeSFX(kind = "click", themeOverride = null) {
+  if (!liveConfig.sfxEnabled && kind !== "welcome") return;
+  const theme = normalizeTheme(themeOverride || liveConfig.theme);
+
+  if (kind === "click" && liveConfig.sfxClickUrl && playUrlAudio(liveConfig.sfxClickUrl, 0.45)) return;
+  if (kind === "open" && liveConfig.sfxOpenUrl && playUrlAudio(liveConfig.sfxOpenUrl, 0.5)) return;
+  if (kind === "toggle" && liveConfig.sfxToggleUrl && playUrlAudio(liveConfig.sfxToggleUrl, 0.46)) return;
+
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+
+    const tone = (type, f1, f2, dur, gainVal, delay = 0) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(f1, now + delay);
+      if (f2) o.frequency.exponentialRampToValueAtTime(f2, now + delay + dur);
+      g.gain.setValueAtTime(0.0001, now + delay);
+      g.gain.linearRampToValueAtTime(gainVal, now + delay + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + delay + dur);
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      o.start(now + delay);
+      o.stop(now + delay + dur + 0.02);
     };
-    window.addEventListener("pointerdown", unlock, { once: true });
-    window.addEventListener("keydown", unlock, { once: true });
-  });
-}
 
-// --- 2. LIGHTWEIGHT 60FPS MOTION-GRAPHICS CANVAS + BATTERY-SAVER / ZERO-LAG GUARD ---
-let bgRaf = null;
-function startMotionBackground() {
-  const canvas = document.getElementById("bgCanvas");
-  if (!canvas) return;
-  if (bgRaf) cancelAnimationFrame(bgRaf);
-
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const lowCore = navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2;
-
-  if (!liveConfig.animatedBg || reduced) {
-    document.body.classList.add("static-bg");
-    return;
-  }
-  document.body.classList.remove("static-bg");
-
-  const ctx = canvas.getContext("2d", { alpha: true });
-  let w = 0, h = 0, t = 0, slowFrames = 0, lastTs = performance.now();
-  const dpr = Math.min(window.devicePixelRatio || 1, lowCore ? 1 : 1.5);
-
-  function resize() {
-    w = canvas.width = Math.floor(window.innerWidth * dpr);
-    h = canvas.height = Math.floor(window.innerHeight * dpr);
-  }
-  resize();
-  window.addEventListener("resize", resize);
-
-  const palettes = {
-    obsidian: ["#060811", "rgba(124,58,237,0.22)", "rgba(6,182,212,0.18)"],
-    liquid:   ["#070d24", "rgba(56,189,248,0.24)", "rgba(129,140,248,0.22)"],
-    soft3d:   ["#141821", "rgba(16,185,129,0.12)", "rgba(52,211,153,0.09)"],
-    cyber:    ["#030b0e", "rgba(0,229,255,0.16)", "rgba(255,183,3,0.12)"],
-    hard3d:   ["#111217", "rgba(249,115,22,0.15)", "rgba(251,191,36,0.10)"]
-  };
-
-  function frame(now) {
-    const dt = now - lastTs;
-    lastTs = now;
-    // Zero-Lag Guard: if device consistently drops below ~22fps, switch gracefully to static mode
-    if (dt > 48) slowFrames++;
-    else slowFrames = Math.max(0, slowFrames - 1);
-    if (slowFrames > 35) {
-      document.body.classList.add("static-bg");
+    if (kind === "toggle") {
+      tone("sine", colorMode === "dark" ? 660 : 320, colorMode === "dark" ? 300 : 720, 0.16, 0.075, 0);
       return;
     }
 
-    t += 0.008;
-    const pal = palettes[liveConfig.theme] || palettes.obsidian;
-    ctx.fillStyle = pal[0];
-    ctx.fillRect(0, 0, w, h);
-
-    // Smooth silk wave ribbons
-    for (let i = 0; i < 2; i++) {
-      const cx = w * (0.28 + i * 0.44 + Math.sin(t + i * 2) * 0.12);
-      const cy = h * (0.32 + i * 0.32 + Math.cos(t * 0.8 + i) * 0.1);
-      const r = Math.max(w, h) * 0.48;
-      const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, r);
-      g.addColorStop(0, pal[i + 1]);
-      g.addColorStop(1, "transparent");
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
-    }
-
-    ctx.beginPath();
-    ctx.strokeStyle = pal[2];
-    ctx.lineWidth = 1.6 * dpr;
-    for (let x = 0; x <= w; x += Math.max(24, w / 28)) {
-      const y = h * 0.36 + Math.sin(x * 0.003 + t * 1.6) * (h * 0.06) + Math.cos(x * 0.0018 - t) * (h * 0.04);
-      if (x === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-
-    bgRaf = requestAnimationFrame(frame);
-  }
-  bgRaf = requestAnimationFrame(frame);
-}
-
-// --- 3. MERGE TOOLS, CHECK TIMED MULTI-BADGES & STRICT A-Z SORTING ---
-function getActiveBadge(toolId) {
-  const b = (liveConfig.badges || {})[toolId];
-  if (!b || !b.label) return null;
-  if (b.expiresAt && Number(b.expiresAt) > 0 && Date.now() > Number(b.expiresAt)) return null;
-  return b;
-}
-
-function getAllActiveTools() {
-  const hidden = new Set(liveConfig.hiddenTools || []);
-  const combined = new Map();
-  TOOLS.forEach(t => combined.set(t.id, { ...t }));
-  (liveConfig.customTools || []).forEach(ct => {
-    if (ct && ct.id && ct.name && ct.url) {
-      combined.set(ct.id, {
-        id: ct.id,
-        name: ct.name,
-        category: ct.category || "Utilities",
-        url: ct.url,
-        icon: ct.icon || `icons/${ct.id}.png`,
-        fallbackIcon: ct.fallbackIcon || "",
-        offline: Boolean(ct.offline)
-      });
-    }
-  });
-
-  const list = Array.from(combined.values()).filter(t => !hidden.has(t.id));
-  // Strict A-Z alphabetical sort, EXCEPT active badged tools with pinTop = true!
-  list.sort((a, b) => {
-    const ba = getActiveBadge(a.id);
-    const bb = getActiveBadge(b.id);
-    const pa = ba && ba.pinTop ? 1 : 0;
-    const pb = bb && bb.pinTop ? 1 : 0;
-    if (pa !== pb) return pb - pa;
-    return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
-  });
-  return list;
-}
-
-// --- 4. TYPO-TOLERANT FUZZY SEARCH ---
-function levenshtein(a, b) {
-  if (a.length > 24 || b.length > 24) return 99;
-  const m = a.length, n = b.length;
-  const dp = Array.from({ length: m + 1 }, (_, i) => [i]);
-  for (let j = 1; j <= n; j++) dp[0][j] = j;
-  for (let i = 1; i <= m; i++) {
-    for (let j = 1; j <= n; j++) {
-      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    }
-  }
-  return dp[m][n];
-}
-
-function matchesFuzzy(tool, q) {
-  const query = q.trim().toLowerCase();
-  if (!query) return true;
-  const hay = `${tool.name} ${tool.id} ${tool.category}`.toLowerCase();
-  if (hay.includes(query)) return true;
-  const words = hay.split(/[\s\-_&]+/);
-  return query.split(/\s+/).every(tok =>
-    words.some(w => w.includes(tok) || (tok.length >= 3 && levenshtein(tok, w.slice(0, tok.length + 1)) <= (tok.length >= 6 ? 2 : 1)))
-  );
-}
-
-// --- 5. SMART INITIALS FALLBACK FOR ICONS ---
-function getInitials(name, id) {
-  const parts = name.replace(/^ZHH\s+/i, "").trim().split(/[\s\-]+/).filter(Boolean);
-  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-  return (parts[0] || id || "ZT").slice(0, 2).toUpperCase();
-}
-
-// --- 6. RENDER UI ---
-function renderCategories(allTools) {
-  const cats = ["All", ...Array.from(new Set(allTools.map(t => t.category))).sort()];
-  const strip = document.getElementById("catStrip");
-  strip.innerHTML = cats.map(c => `<button type="button" class="cat-pill ${activeCategory === c ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
-  strip.querySelectorAll(".cat-pill").forEach(btn => {
-    btn.onclick = () => {
-      playThemeTone("click");
-      activeCategory = btn.dataset.cat;
-      renderApp();
-    };
-  });
-}
-
-function renderRecentDropdown() {
-  const box = document.getElementById("searchSuggestions");
-  const defaults = ["Image to PDF", "Image Compressor", "AuraMesh", "FileDNA", "SignCraft"];
-  const items = recentSearches.length ? recentSearches : defaults;
-  box.innerHTML = items.slice(0, 8).map(term => `<button type="button" class="dd-chip" data-term="${term.replace(/"/g, "&quot;")}">${term}</button>`).join("");
-  box.querySelectorAll(".dd-chip").forEach(chip => {
-    chip.onclick = () => {
-      playThemeTone("click");
-      const inp = document.getElementById("searchInput");
-      inp.value = chip.dataset.term;
-      searchQuery = chip.dataset.term;
-      document.getElementById("clearSearchBtn").classList.toggle("visible", !!searchQuery);
-      document.getElementById("searchDropdown").classList.remove("open");
-      renderApp();
-    };
-  });
-}
-
-function saveRecentSearch(term) {
-  const clean = term.trim();
-  if (!clean || clean.length < 2) return;
-  recentSearches = [clean, ...recentSearches.filter(x => x.toLowerCase() !== clean.toLowerCase())].slice(0, 8);
-  localStorage.setItem("zhh_recent", JSON.stringify(recentSearches));
-  renderRecentDropdown();
-}
-
-function trackToolClick(tool) {
-  playThemeTone("click");
-  saveRecentSearch(tool.name);
-  if (navigator.onLine) {
-    setDoc(doc(db, "analytics", tool.id), { clicks: increment(1), lastUsed: serverTimestamp() }, { merge: true }).catch(() => {});
-  }
-}
-
-function renderApp() {
-  const allTools = getAllActiveTools();
-  document.getElementById("allCount").textContent = allTools.length;
-  document.getElementById("favCount").textContent = favorites.filter(id => allTools.some(t => t.id === id)).length;
-
-  const catStrip = document.getElementById("catStrip");
-  catStrip.classList.toggle("visible", activeView === "categories");
-  if (activeView === "categories") renderCategories(allTools);
-
-  let filtered = allTools;
-  if (activeView === "favorites") {
-    filtered = filtered.filter(t => favorites.includes(t.id));
-  } else if (activeView === "categories" && activeCategory !== "All") {
-    filtered = filtered.filter(t => t.category === activeCategory);
-  }
-  if (searchQuery.trim()) {
-    filtered = filtered.filter(t => matchesFuzzy(t, searchQuery));
-  }
-
-  const isOffline = !navigator.onLine;
-  document.getElementById("offlineBanner").classList.toggle("visible", isOffline);
-
-  const heading = searchQuery.trim()
-    ? `Search results for "${searchQuery.trim()}"`
-    : activeView === "favorites"
-      ? "Your Favorite Tools"
-      : activeView === "categories"
-        ? `Category: ${activeCategory}`
-        : "All Tools (A–Z)";
-  document.getElementById("viewHeading").textContent = heading;
-  document.getElementById("resultCounter").textContent = `${filtered.length} tools`;
-
-  const grid = document.getElementById("toolsGrid");
-  if (!filtered.length) {
-    grid.innerHTML = `<div class="empty-state">No matching tools found. Try a different search or explore All Tools.</div>`;
-    return;
-  }
-
-  grid.innerHTML = "";
-  const frag = document.createDocumentFragment();
-
-  filtered.forEach((tool, idx) => {
-    const card = document.createElement("a");
-    card.className = "tool-card" + (isOffline && !tool.offline ? " offline-dim" : "");
-    card.href = tool.url;
-    if (tool.url.startsWith("http")) {
-      card.target = "_blank";
-      card.rel = "noopener noreferrer";
-    }
-    card.style.animationDelay = `${Math.min(idx * 14, 240)}ms`;
-
-    const badge = getActiveBadge(tool.id);
-    if (badge) {
-      const bEl = document.createElement("span");
-      const low = badge.label.toLowerCase();
-      bEl.className = "tool-badge" + (low.includes("hot") ? " hot" : low.includes("pop") ? " pop" : "");
-      bEl.textContent = badge.label;
-      card.appendChild(bEl);
-    }
-
-    const iconBox = document.createElement("div");
-    iconBox.className = "tool-icon-box";
-    const img = document.createElement("img");
-    img.loading = "lazy";
-    img.alt = tool.name;
-    img.src = tool.icon;
-    let triedFallback = false;
-    img.onerror = () => {
-      if (!triedFallback && tool.fallbackIcon) {
-        triedFallback = true;
-        img.src = tool.fallbackIcon;
-      } else {
-        iconBox.innerHTML = `<span class="tool-initials">${getInitials(tool.name, tool.id)}</span>`;
-      }
-    };
-    iconBox.appendChild(img);
-
-    const meta = document.createElement("div");
-    meta.className = "tool-meta";
-    meta.innerHTML = `<div class="tool-name">${tool.name}</div><div class="tool-cat"><span>${tool.category}</span>${isOffline && tool.offline ? '<span class="offline-dot">Offline Ready</span>' : ""}</div>`;
-
-    const isFav = favorites.includes(tool.id);
-    const favBtn = document.createElement("button");
-    favBtn.type = "button";
-    favBtn.className = "fav-btn" + (isFav ? " active" : "");
-    favBtn.setAttribute("aria-label", "Toggle favorite");
-    favBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="${isFav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
-    favBtn.onclick = e => {
-      e.preventDefault();
-      e.stopPropagation();
-      playThemeTone("click");
-      if (favorites.includes(tool.id)) favorites = favorites.filter(x => x !== tool.id);
-      else favorites.push(tool.id);
-      localStorage.setItem("zhh_favs", JSON.stringify(favorites));
-      renderApp();
-    };
-
-    card.onclick = () => trackToolClick(tool);
-    card.append(iconBox, meta, favBtn);
-    frag.appendChild(card);
-  });
-  grid.appendChild(frag);
-}
-
-// --- 7. APPLY ADMIN THEME, MAINTENANCE, CACHE-CLEAR POPUP, CUSTOM POPUP & ANNOUNCEMENT ---
-function applyLiveConfig(cfg) {
-  liveConfig = { ...DEFAULT_CONFIG, ...cfg };
-  const theme = liveConfig.theme || "obsidian";
-  document.documentElement.setAttribute("data-theme", theme);
-  if (liveConfig.mashTheme && liveConfig.mashTheme !== "none" && liveConfig.mashTheme !== theme) {
-    document.documentElement.setAttribute("data-mash", liveConfig.mashTheme);
-  } else {
-    document.documentElement.removeAttribute("data-mash");
-  }
-  document.getElementById("themeColorMeta").setAttribute("content", THEME_META_COLORS[theme] || "#060811");
-  startMotionBackground();
-
-  // Maintenance / Updating Mode
-  const m = liveConfig.maintenance || {};
-  const maintOpen = Boolean(m.enabled) && (!m.endTime || Date.now() < Number(m.endTime));
-  const mEl = document.getElementById("maintScreen");
-  mEl.classList.toggle("open", maintOpen);
-  if (maintOpen) {
-    document.getElementById("maintTitle").textContent = m.title || "We'll Be Right Back";
-    document.getElementById("maintMsg").textContent = m.message || "ZHH Tools is updating.";
-    const tEl = document.getElementById("maintTimer");
-    if (m.endTime && Number(m.endTime) > Date.now()) {
-      const tick = () => {
-        const rem = Math.max(0, Math.floor((Number(m.endTime) - Date.now()) / 1000));
-        if (rem <= 0) { location.reload(); return; }
-        const hh = String(Math.floor(rem / 3600)).padStart(2, "0");
-        const mm = String(Math.floor((rem % 3600) / 60)).padStart(2, "0");
-        const ss = String(rem % 60).padStart(2, "0");
-        tEl.textContent = `${hh}:${mm}:${ss}`;
-      };
-      tick();
-      setInterval(tick, 1000);
+    if (theme === "liquid") {
+      if (kind === "click") { tone("sine", 540, 860, 0.085, 0.055); }
+      else if (kind === "open") { tone("sine", 440, 880, 0.16, 0.065); tone("triangle", 660, 1100, 0.18, 0.04, 0.04); }
+      else { tone("sine", 440, 660, 0.25, 0.06, 0); tone("sine", 660, 990, 0.3, 0.055, 0.09); }
+    } else if (theme === "skywhite") {
+      if (kind === "click") { tone("sine", 780, 1040, 0.07, 0.05); }
+      else if (kind === "open") { tone("sine", 587, 880, 0.14, 0.055); tone("sine", 880, 1175, 0.18, 0.045, 0.05); }
+      else { tone("sine", 523, 784, 0.22, 0.055, 0); tone("sine", 784, 1046, 0.28, 0.05, 0.08); }
+    } else if (theme === "espresso") {
+      if (kind === "click") { tone("triangle", 320, 440, 0.08, 0.06); }
+      else if (kind === "open") { tone("triangle", 293, 440, 0.16, 0.065); tone("sine", 440, 587, 0.2, 0.045, 0.05); }
+      else { tone("triangle", 261, 392, 0.26, 0.06, 0); tone("sine", 392, 523, 0.3, 0.05, 0.1); }
+    } else if (theme === "crimson") {
+      if (kind === "click") { tone("triangle", 415, 554, 0.085, 0.055); }
+      else if (kind === "open") { tone("sine", 370, 554, 0.18, 0.06); tone("triangle", 554, 740, 0.2, 0.045, 0.05); }
+      else { tone("sine", 330, 494, 0.25, 0.06, 0); tone("sine", 494, 659, 0.32, 0.05, 0.1); }
     } else {
-      tEl.textContent = "";
+      if (kind === "click") { tone("square", 260, 180, 0.05, 0.03); }
+      else if (kind === "open") { tone("sawtooth", 220, 440, 0.11, 0.035); tone("triangle", 440, 660, 0.14, 0.04, 0.04); }
+      else { tone("triangle", 330, 440, 0.2, 0.05, 0); tone("sine", 440, 660, 0.24, 0.05, 0.08); }
     }
-    return;
-  }
-
-  // Auto Cache-Clear Update Popup
-  const savedVer = localStorage.getItem("zhh_cache_ver");
-  const serverVer = String(liveConfig.cacheVersion || "1");
-  if (savedVer && savedVer !== serverVer) {
-    document.getElementById("updateToast").classList.add("show");
-  } else if (!savedVer) {
-    localStorage.setItem("zhh_cache_ver", serverVer);
-  }
-
-  // Separate Announcement Modal (takes priority if active)
-  const ann = liveConfig.announcement || {};
-  const annDismissed = localStorage.getItem("zhh_ann_seen") === String(ann.id);
-  if (ann.enabled && ann.title && !annDismissed) {
-    openAnnouncement(ann);
-  } else {
-    checkCustomPopup();
-  }
-
-  triggerWelcomeSound();
-  renderApp();
+  } catch {}
 }
 
-function openAnnouncement(ann) {
-  const modal = document.getElementById("announceModal");
-  const card = document.getElementById("announceCard");
-  card.style.setProperty("--modal-accent", ann.accent || "#7c3aed");
-  document.getElementById("announceTitle").textContent = ann.title;
-  document.getElementById("announceMsg").textContent = ann.message || "";
-  const closeX = document.getElementById("announceCloseX");
-  closeX.style.display = ann.showCloseX ? "inline-block" : "none";
-  const btn = document.getElementById("announceContinueBtn");
-  btn.textContent = ann.continueText || "Continue";
-
-  const finish = () => {
-    playThemeTone("close");
-    localStorage.setItem("zhh_ann_seen", String(ann.id));
-    modal.classList.remove("open");
-    checkCustomPopup();
-  };
-
-  closeX.onclick = finish;
-  btn.onclick = () => {
-    if (ann.continueUrl && ann.continueUrl.trim()) {
-      window.open(ann.continueUrl.trim(), "_blank", "noopener");
-    }
-    finish();
-  };
-  playThemeTone("open");
-  modal.classList.add("open");
+function triggerWelcomeOnce() {
+  if (!liveConfig.welcomeSoundEnabled || welcomePlayedThisSession) return;
+  welcomePlayedThisSession = true;
+  const u = (liveConfig.welcomeSoundUrl || "").trim();
+  if (u && u !== "synth") {
+    try {
+      const a = new Audio(u);
+      a.volume = 0.42;
+      a.play().catch(() => playThemeSFX("welcome"));
+      return;
+    } catch {}
+  }
+  playThemeSFX("welcome");
 }
 
-function checkCustomPopup() {
-  const pop = liveConfig.popup || {};
-  if (!pop.enabled || !pop.title) return;
-  if (localStorage.getItem("zhh_popup_dismissed") === String(pop.id)) return;
+// ============================================================================
+// 3. HOMEPAGE ENGINE (GUARDED SO /shani CAN IMPORT TOOLS SAFELY!)
+// ============================================================================
+if (document.getElementById("toolsGrid")) {
+  const toolsGrid = document.getElementById("toolsGrid");
+  const searchBox = document.getElementById("searchBox");
+  const searchTrigger = document.getElementById("searchTrigger");
+  const searchInput = document.getElementById("searchInput");
+  const clearSearchBtn = document.getElementById("clearSearchBtn");
+  const searchDropdown = document.getElementById("searchDropdown");
+  const searchSuggestions = document.getElementById("searchSuggestions");
+  const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+  const catStrip = document.getElementById("catStrip");
+  const viewHeading = document.getElementById("viewHeading");
+  const resultCounter = document.getElementById("resultCounter");
+  const allCount = document.getElementById("allCount");
+  const favCount = document.getElementById("favCount");
+  const floatingDock = document.getElementById("floatingDock");
+  const dockPill = document.getElementById("dockPill");
+  const modeToggle = document.getElementById("modeToggle");
+  const inkWipeLayer = document.getElementById("inkWipeLayer");
+  const offlineBanner = document.getElementById("offlineBanner");
 
-  const modal = document.getElementById("popupModal");
-  const card = document.getElementById("popupCard");
-  card.style.setProperty("--modal-accent", pop.accent || "#06b6d4");
-  document.getElementById("popupTitle").textContent = pop.title;
-  document.getElementById("popupMsg").textContent = pop.message || "";
-  document.getElementById("popupBtn1").textContent = pop.btn1 || "Close";
-  const b2 = document.getElementById("popupBtn2");
-  if (pop.url && pop.url.trim()) {
-    b2.style.display = "inline-flex";
-    b2.textContent = pop.btn2 || "Open Tool";
-    b2.href = pop.url.trim();
-  } else {
-    b2.style.display = "none";
+  let activeView = "all";
+  let activeCategory = "All";
+  let favorites = new Set(JSON.parse(localStorage.getItem("zhh_favs") || "[]"));
+  let recentSearches = JSON.parse(localStorage.getItem("zhh_recent_q") || "[]");
+  let maintTimerInterval = null;
+
+  document.getElementById("yearNow").textContent = String(new Date().getFullYear());
+  window.addEventListener("pointerdown", triggerWelcomeOnce, { once: true });
+
+  // --------------------------------------------------------------------------
+  // 5 DISTINCT GENERATIVE ANIMATED CANVAS ENGINES (ONE PER THEME!)
+  // --------------------------------------------------------------------------
+  const bgCanvas = document.getElementById("bgCanvas");
+  const ctx = bgCanvas.getContext("2d");
+  let cw = 0, ch = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const pointer = { x: 0.5, y: 0.35, tx: 0.5, ty: 0.35 };
+
+  const liquidOrbs = Array.from({ length: 7 }, (_, i) => ({
+    x: (i + 0.5) / 7,
+    y: 0.15 + (i % 3) * 0.28,
+    r: 68 + (i % 4) * 36,
+    sp: 0.35 + i * 0.08,
+    ph: i * 1.1
+  }));
+  const embers = Array.from({ length: 34 }, (_, i) => ({
+    x: Math.random(), y: Math.random(),
+    r: 1.5 + (i % 4) * 1.1,
+    vy: 0.00025 + Math.random() * 0.00045,
+    ph: Math.random() * Math.PI * 2
+  }));
+
+  function resizeCanvas() {
+    cw = window.innerWidth;
+    ch = window.innerHeight;
+    bgCanvas.width = Math.floor(cw * dpr);
+    bgCanvas.height = Math.floor(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  document.getElementById("popupDontShowWrap").style.display = pop.allowDontShow !== false ? "inline-flex" : "none";
-  document.getElementById("popupDontShow").checked = false;
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+  window.addEventListener("pointermove", e => {
+    pointer.tx = e.clientX / Math.max(1, cw);
+    pointer.ty = e.clientY / Math.max(1, ch);
+  }, { passive: true });
 
+  let animTime = 0;
+  function drawBackground() {
+    requestAnimationFrame(drawBackground);
+    ctx.clearRect(0, 0, cw, ch);
+    if (liveConfig.animatedBg === false) return;
+
+    animTime += 0.01;
+    pointer.x += (pointer.tx - pointer.x) * 0.05;
+    pointer.y += (pointer.ty - pointer.y) * 0.05;
+
+    const theme = normalizeTheme(liveConfig.theme);
+    const pal = THEME_META[theme] || THEME_META.liquid;
+    const isLight = colorMode === "light";
+
+    if (theme === "liquid") {
+      // 3D Refractive Liquid Glass Droplets + Flowing Caustic Ribbons
+      liquidOrbs.forEach((o, i) => {
+        const bx = o.x * cw + Math.sin(animTime * o.sp + o.ph) * 65 + (pointer.x - 0.5) * 90;
+        const by = o.y * ch + Math.cos(animTime * o.sp * 0.8 + o.ph) * 55 + (pointer.y - 0.5) * 75;
+        const col = i % 2 === 0 ? pal.c1 : pal.c2;
+        const g = ctx.createRadialGradient(bx - o.r * 0.25, by - o.r * 0.25, o.r * 0.08, bx, by, o.r * 1.45);
+        g.addColorStop(0, `rgba(255,255,255,${isLight ? 0.5 : 0.22})`);
+        g.addColorStop(0.35, `rgba(${col},${isLight ? 0.22 : 0.24})`);
+        g.addColorStop(1, `rgba(${col},0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(bx, by, o.r * 1.45, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      for (let r = 0; r < 5; r++) {
+        ctx.beginPath();
+        const baseY = ch * (0.18 + r * 0.17);
+        for (let x = -20; x <= cw + 20; x += 28) {
+          const y = baseY + Math.sin(x * 0.004 + animTime * 1.1 + r) * 32 + Math.cos(x * 0.0025 - animTime + pointer.x * 3) * 18;
+          if (x === -20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = `rgba(${r % 2 ? pal.c2 : pal.c1},${isLight ? 0.24 : 0.22})`;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+    } else if (theme === "skywhite") {
+      // Airy Sky Blue & Pure White Silk Horizon Waves + Sunlit Glass Rings
+      for (let r = 0; r < 6; r++) {
+        ctx.beginPath();
+        const y0 = ch * (0.12 + r * 0.16);
+        ctx.moveTo(0, ch);
+        for (let x = 0; x <= cw + 24; x += 24) {
+          const y = y0 + Math.sin(x * 0.0032 + animTime * 0.85 + r * 0.9) * 30 + (pointer.y - 0.5) * 28;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(cw, ch);
+        ctx.closePath();
+        const g = ctx.createLinearGradient(0, y0 - 30, 0, y0 + 180);
+        g.addColorStop(0, `rgba(${r % 2 ? pal.c1 : pal.c2}, ${0.06 + r * 0.012})`);
+        g.addColorStop(1, "rgba(243,250,255,0)");
+        ctx.fillStyle = g;
+        ctx.fill();
+      }
+      for (let i = 0; i < 4; i++) {
+        const cx = cw * (0.15 + i * 0.25) + Math.sin(animTime * 0.6 + i) * 36;
+        const cy = ch * (0.2 + (i % 2) * 0.52) + Math.cos(animTime * 0.5 + i) * 28;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 48 + i * 16, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(14,165,233,0.14)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+    } else if (theme === "espresso") {
+      // Warm Satin Bronze Topographic Contours
+      for (let r = 0; r < 8; r++) {
+        ctx.beginPath();
+        const y0 = ch * (0.1 + r * 0.12);
+        for (let x = -20; x <= cw + 20; x += 26) {
+          const y = y0 + Math.sin(x * 0.003 + animTime * 0.7 + r * 0.6) * 26 + Math.sin(x * 0.006 - animTime * 0.5) * 10;
+          if (x === -20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = `rgba(${pal.c1},${isLight ? 0.26 : 0.16})`;
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+      }
+    } else if (theme === "crimson") {
+      // Velvet Diagonal Spotlight Beams + Rose-Gold Bokeh Embers
+      for (let i = 0; i < 3; i++) {
+        const sx = cw * (0.2 + i * 0.32) + Math.sin(animTime * 0.5 + i) * 70;
+        const g = ctx.createLinearGradient(sx - 120, 0, sx + 180, ch);
+        g.addColorStop(0, "rgba(232,137,157,0.12)");
+        g.addColorStop(0.5, "rgba(176,63,91,0.06)");
+        g.addColorStop(1, "rgba(21,7,12,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(sx - 90, 0); ctx.lineTo(sx + 90, 0);
+        ctx.lineTo(sx + 260, ch); ctx.lineTo(sx + 40, ch);
+        ctx.closePath();
+        ctx.fill();
+      }
+      embers.forEach(e => {
+        e.y -= e.vy;
+        if (e.y < -0.05) { e.y = 1.05; e.x = Math.random(); }
+        const ex = e.x * cw + Math.sin(animTime + e.ph) * 18;
+        const ey = e.y * ch;
+        ctx.beginPath();
+        ctx.arc(ex, ey, e.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(244,165,181,0.28)";
+        ctx.fill();
+      });
+    } else {
+      // Titanium Monolith: Precision Architectural Grid + Scanning Pulse
+      const step = 54;
+      const offset = (animTime * 22) % step;
+      ctx.strokeStyle = isLight ? "rgba(15,23,42,0.06)" : "rgba(148,163,184,0.09)";
+      ctx.lineWidth = 1;
+      for (let x = offset; x < cw; x += step) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, ch); ctx.stroke();
+      }
+      for (let y = offset; y < ch; y += step) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cw, y); ctx.stroke();
+      }
+      const scanY = ((animTime * 95) % (ch + 160)) - 80;
+      const sg = ctx.createLinearGradient(0, scanY - 50, 0, scanY + 50);
+      sg.addColorStop(0, "rgba(56,189,248,0)");
+      sg.addColorStop(0.5, isLight ? "rgba(2,132,199,0.14)" : "rgba(56,189,248,0.18)");
+      sg.addColorStop(1, "rgba(56,189,248,0)");
+      ctx.fillStyle = sg;
+      ctx.fillRect(0, scanY - 50, cw, 100);
+    }
+  }
+  requestAnimationFrame(drawBackground);
+
+  // --------------------------------------------------------------------------
+  // DARK / LIGHT MODE INK-SPLASH WIPE + TOGGLE SQUASH (CONDITIONAL BY THEME!)
+  // --------------------------------------------------------------------------
+  function applyColorMode(mode) {
+    const theme = normalizeTheme(liveConfig.theme);
+    const meta = THEME_META[theme] || THEME_META.liquid;
+    const effective = meta.hasToggle ? mode : meta.defaultMode;
+    colorMode = effective;
+    document.documentElement.dataset.hasModeToggle = String(meta.hasToggle);
+    document.documentElement.dataset.mode = effective;
+    if (modeToggle) modeToggle.setAttribute("aria-checked", String(effective === "dark"));
+    const metaEl = document.getElementById("themeColorMeta");
+    if (metaEl) metaEl.content = effective === "light" ? meta.light : meta.dark;
+  }
+
+  if (modeToggle) {
+    modeToggle.addEventListener("click", () => {
+      const theme = normalizeTheme(liveConfig.theme);
+      const meta = THEME_META[theme] || THEME_META.liquid;
+      if (!meta.hasToggle) return;
+
+      const rect = modeToggle.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      document.documentElement.style.setProperty("--wipe-x", `${x}px`);
+      document.documentElement.style.setProperty("--wipe-y", `${y}px`);
+
+      modeToggle.classList.add("squashing");
+      setTimeout(() => modeToggle.classList.remove("squashing"), 240);
+
+      const nextMode = colorMode === "dark" ? "light" : "dark";
+      localStorage.setItem("zhh_mode", nextMode);
+      playThemeSFX("toggle");
+
+      if (document.startViewTransition) {
+        document.startViewTransition(() => applyColorMode(nextMode));
+      } else {
+        inkWipeLayer.style.background = nextMode === "light" ? meta.light : meta.dark;
+        inkWipeLayer.classList.add("wiping");
+        setTimeout(() => applyColorMode(nextMode), 180);
+        setTimeout(() => inkWipeLayer.classList.remove("wiping"), 560);
+      }
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // VIDEO SEARCH EXPAND ORB RIGHT BELOW HEADING
+  // --------------------------------------------------------------------------
+  function openSearch() {
+    searchBox.classList.add("expanded");
+    searchTrigger.setAttribute("aria-expanded", "true");
+    setTimeout(() => searchInput.focus(), 110);
+    renderSuggestions();
+    searchDropdown.classList.add("open");
+  }
+  function closeSearchIfEmpty() {
+    if (!searchInput.value.trim()) {
+      searchBox.classList.remove("expanded");
+      searchTrigger.setAttribute("aria-expanded", "false");
+    }
+    searchDropdown.classList.remove("open");
+  }
+  searchTrigger.addEventListener("click", e => {
+    e.stopPropagation();
+    playThemeSFX("click");
+    if (!searchBox.classList.contains("expanded")) openSearch();
+    else searchInput.focus();
+  });
+  searchBox.addEventListener("click", () => {
+    if (!searchBox.classList.contains("expanded")) {
+      playThemeSFX("click");
+      openSearch();
+    }
+  });
+  searchInput.addEventListener("input", () => {
+    clearSearchBtn.classList.toggle("visible", searchInput.value.length > 0);
+    renderTools();
+  });
+  searchInput.addEventListener("keydown", e => {
+    if (e.key === "Enter" && searchInput.value.trim()) {
+      saveRecentSearch(searchInput.value.trim());
+      searchDropdown.classList.remove("open");
+    } else if (e.key === "Escape") {
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      searchInput.blur();
+      closeSearchIfEmpty();
+      renderTools();
+    }
+  });
+  clearSearchBtn.addEventListener("click", e => {
+    e.stopPropagation();
+    searchInput.value = "";
+    clearSearchBtn.classList.remove("visible");
+    searchInput.focus();
+    renderTools();
+  });
+  document.addEventListener("click", e => {
+    if (!document.getElementById("searchWrap").contains(e.target)) closeSearchIfEmpty();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "/" && document.activeElement !== searchInput) {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+
+  function saveRecentSearch(q) {
+    recentSearches = [q, ...recentSearches.filter(x => x !== q)].slice(0, 6);
+    localStorage.setItem("zhh_recent_q", JSON.stringify(recentSearches));
+  }
+  function renderSuggestions() {
+    const base = recentSearches.length ? recentSearches : ["PDF", "Image", "MockupForge", "QR", "AI", "Downloader"];
+    searchSuggestions.innerHTML = base.map(q => `<button type="button" class="dd-chip" data-q="${q.replace(/"/g, "&quot;")}">${q}</button>`).join("");
+    searchSuggestions.querySelectorAll(".dd-chip").forEach(btn => {
+      btn.onclick = () => {
+        searchInput.value = btn.dataset.q;
+        clearSearchBtn.classList.add("visible");
+        searchDropdown.classList.remove("open");
+        renderTools();
+      };
+    });
+  }
+  clearHistoryBtn.onclick = () => {
+    recentSearches = [];
+    localStorage.removeItem("zhh_recent_q");
+    renderSuggestions();
+  };
+
+  // --------------------------------------------------------------------------
+  // SINGLE FLOATING BOTTOM DOCK + ELASTIC TAB PILL GLIDE
+  // --------------------------------------------------------------------------
+  function moveDockPill(targetBtn) {
+    if (!targetBtn || !dockPill) return;
+    const dockRect = floatingDock.getBoundingClientRect();
+    const btnRect = targetBtn.getBoundingClientRect();
+    const curLeft = parseFloat(dockPill.style.left) || (btnRect.left - dockRect.left);
+    const nextLeft = btnRect.left - dockRect.left;
+    const nextWidth = btnRect.width;
+
+    // Elastic stretch leading edge first, then snap to target width!
+    const stretchLeft = Math.min(curLeft, nextLeft);
+    const stretchWidth = Math.max(curLeft + (parseFloat(dockPill.style.width) || nextWidth), nextLeft + nextWidth) - stretchLeft;
+    dockPill.style.left = `${stretchLeft}px`;
+    dockPill.style.width = `${Math.min(stretchWidth, nextWidth * 1.48)}px`;
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        dockPill.style.left = `${nextLeft}px`;
+        dockPill.style.width = `${nextWidth}px`;
+      }, 95);
+    });
+  }
+
+  floatingDock.querySelectorAll("button.dock-item").forEach(btn => {
+    btn.addEventListener("click", () => {
+      playThemeSFX("click");
+      floatingDock.querySelectorAll(".dock-item").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      moveDockPill(btn);
+      activeView = btn.dataset.view;
+      catStrip.classList.toggle("show", activeView === "categories");
+      renderTools();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+  window.addEventListener("resize", () => {
+    const act = floatingDock.querySelector(".dock-item.active");
+    if (act) moveDockPill(act);
+  });
+
+  // --------------------------------------------------------------------------
+  // TOOL LIST, RENDERING, ORBITAL ICON LOADER + 3D POINTER TILT
+  // --------------------------------------------------------------------------
+  function getAllVisibleTools() {
+    const hidden = new Set(liveConfig.hiddenTools || []);
+    const map = new Map();
+    TOOLS.forEach(t => map.set(t.id, t));
+    (liveConfig.customTools || []).forEach(ct => map.set(ct.id, ct));
+    return Array.from(map.values())
+      .filter(t => !hidden.has(t.id))
+      .sort((a, b) => {
+        const ba = (liveConfig.badges || {})[a.id];
+        const bb = (liveConfig.badges || {})[b.id];
+        const pa = ba && ba.pinTop && (!ba.expiresAt || ba.expiresAt > Date.now()) ? 1 : 0;
+        const pb = bb && bb.pinTop && (!bb.expiresAt || bb.expiresAt > Date.now()) ? 1 : 0;
+        if (pa !== pb) return pb - pa;
+        return a.name.localeCompare(b.name);
+      });
+  }
+
+  function renderCategories(tools) {
+    const cats = ["All", ...Array.from(new Set(tools.map(t => t.category))).sort()];
+    catStrip.innerHTML = cats.map(c =>
+      `<button type="button" class="cat-chip ${c === activeCategory ? "active" : ""}" data-cat="${c}">${c}</button>`
+    ).join("");
+    catStrip.querySelectorAll(".cat-chip").forEach(btn => {
+      btn.onclick = () => {
+        playThemeSFX("click");
+        activeCategory = btn.dataset.cat;
+        renderCategories(tools);
+        renderTools();
+      };
+    });
+  }
+
+  function renderTools() {
+    const all = getAllVisibleTools();
+    allCount.textContent = String(all.length);
+    favCount.textContent = String(favorites.size);
+    if (!catStrip.children.length) renderCategories(all);
+
+    const q = (searchInput.value || "").trim().toLowerCase();
+    let list = all;
+
+    if (activeView === "favorites") {
+      list = list.filter(t => favorites.has(t.id));
+      viewHeading.textContent = "Favorite Tools";
+    } else if (activeView === "categories" && activeCategory !== "All") {
+      list = list.filter(t => t.category === activeCategory);
+      viewHeading.textContent = `${activeCategory} Tools`;
+    } else {
+      viewHeading.textContent = q ? `Search Results for "${searchInput.value.trim()}"` : "All Tools (A–Z)";
+    }
+
+    if (q) {
+      list = list.filter(t =>
+        t.name.toLowerCase().includes(q) ||
+        t.id.toLowerCase().includes(q) ||
+        (t.category || "").toLowerCase().includes(q)
+      );
+    }
+
+    const isOffline = !navigator.onLine;
+    offlineBanner.classList.toggle("show", isOffline);
+    resultCounter.textContent = `${list.length} tools`;
+
+    if (!list.length) {
+      toolsGrid.innerHTML = `<div class="empty-state">${activeView === "favorites" ? "No favorite tools yet — tap the heart icon on any tool card!" : "No tools matched your search."}</div>`;
+      return;
+    }
+
+    const now = Date.now();
+    toolsGrid.innerHTML = list.map((t, idx) => {
+      const b = (liveConfig.badges || {})[t.id];
+      const badgeHtml = b && b.label && (!b.expiresAt || b.expiresAt > now)
+        ? `<span class="tool-badge">${b.label}</span>` : "";
+      const isFav = favorites.has(t.id);
+      const clipId = `hc_${t.id.replace(/[^a-z0-9]/gi, "_")}_${idx}`;
+      const href = t.url.startsWith("http") || t.url.startsWith("/") ? t.url : "/" + t.url;
+      const iconSrc = t.icon ? (t.icon.startsWith("http") || t.icon.startsWith("/") ? t.icon : "/" + t.icon) : "";
+      return `
+        <a class="tool-card ${isOffline && t.offline ? "offline-ready" : ""}" href="${href}" data-id="${t.id}" data-name="${t.name.replace(/"/g, "&quot;")}" style="--i:${idx}">
+          ${badgeHtml}
+          <button type="button" class="fav-btn ${isFav ? "active" : ""}" data-fav="${t.id}" aria-label="Favorite ${t.name}">
+            <svg viewBox="0 0 24 24">
+              <defs>
+                <clipPath id="${clipId}">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                </clipPath>
+              </defs>
+              <g clip-path="url(#${clipId})">
+                <path class="heart-liquid" d="M-6 4 Q0 0 6 4 T18 4 T30 4 L30 28 L-6 28 Z"/>
+              </g>
+              <path class="heart-outline" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+          </button>
+          <div class="tool-icon-box">
+            <span class="tool-icon-loader" aria-hidden="true"></span>
+            <img class="tool-icon-img" src="${iconSrc}" alt="${t.name}" loading="lazy" decoding="async">
+          </div>
+          <div class="tool-meta">
+            <div class="tool-name">${t.name}</div>
+            <div class="tool-cat">${t.category}</div>
+          </div>
+        </a>`;
+    }).join("");
+
+    // Bind Orbital Icon Reveal + Interactive 3D Liquid Tilt + Click Analytics + Liquid Heart
+    toolsGrid.querySelectorAll(".tool-card").forEach(card => {
+      const box = card.querySelector(".tool-icon-box");
+      const img = card.querySelector(".tool-icon-img");
+      const markLoaded = () => box.classList.add("loaded");
+      if (img.complete && img.naturalWidth > 0) {
+        markLoaded();
+      } else {
+        img.addEventListener("load", markLoaded, { once: true });
+        img.addEventListener("error", () => {
+          img.remove();
+          box.classList.add("loaded");
+          const fl = document.createElement("span");
+          fl.className = "tool-fallback-letter";
+          fl.textContent = (card.dataset.name || "Z").charAt(0).toUpperCase();
+          box.appendChild(fl);
+        }, { once: true });
+      }
+
+      // Interactive 3D Liquid Glass Tilt + Caustic Glare
+      card.addEventListener("pointermove", e => {
+        if (normalizeTheme(liveConfig.theme) !== "liquid" && liveConfig.mashTheme !== "liquid") return;
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+        card.style.setProperty("--rx", `${((0.5 - py) * 14).toFixed(2)}deg`);
+        card.style.setProperty("--ry", `${((px - 0.5) * 14).toFixed(2)}deg`);
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      });
+
+      card.addEventListener("click", e => {
+        const favBtn = e.target.closest(".fav-btn");
+        if (favBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          const fid = favBtn.dataset.fav;
+          if (favorites.has(fid)) favorites.delete(fid); else favorites.add(fid);
+          localStorage.setItem("zhh_favs", JSON.stringify(Array.from(favorites)));
+          favBtn.classList.toggle("active", favorites.has(fid));
+          favCount.textContent = String(favorites.size);
+          playThemeSFX("click");
+          if (activeView === "favorites") renderTools();
+          return;
+        }
+        playThemeSFX("open");
+        const tid = card.dataset.id;
+        const tname = card.dataset.name;
+        if (tid && navigator.onLine) {
+          setDoc(doc(db, "analytics", tid), { name: tname, clicks: increment(1) }, { merge: true }).catch(() => {});
+        }
+      });
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // APPLY LIVE FIREBASE CONFIG (THEMES, COLUMNS, LAYOUTS, POPUPS, MAINTENANCE)
+  // --------------------------------------------------------------------------
+  function applyLiveConfig(cfg) {
+    liveConfig = { ...liveConfig, ...cfg };
+    const theme = normalizeTheme(liveConfig.theme);
+    liveConfig.theme = theme;
+
+    const root = document.documentElement;
+    root.dataset.theme = theme;
+    root.dataset.mash = liveConfig.mashTheme && liveConfig.mashTheme !== "none" ? normalizeTheme(liveConfig.mashTheme) : "none";
+    root.dataset.layout = liveConfig.cardLayout || "vertical";
+    root.dataset.iconShape = liveConfig.iconShape || "rounded";
+
+    // Apply Dynamic Vertical Columns from /shani
+    const dCols = Math.min(8, Math.max(3, Number(liveConfig.desktopCols) || 6));
+    const mCols = Math.min(4, Math.max(2, Number(liveConfig.mobileCols) || 2));
+    root.style.setProperty("--grid-cols-desktop", String(dCols));
+    root.style.setProperty("--grid-cols-mobile", String(mCols));
+
+    applyColorMode(colorMode);
+
+    // Cache-Clear Update Banner
+    const savedVer = localStorage.getItem("zhh_cache_ver");
+    if (liveConfig.cacheVersion) {
+      if (savedVer && savedVer !== String(liveConfig.cacheVersion)) {
+        document.getElementById("updateToast").classList.add("show");
+      } else {
+        localStorage.setItem("zhh_cache_ver", String(liveConfig.cacheVersion));
+      }
+    }
+
+    // Maintenance Mode
+    const m = liveConfig.maintenance || {};
+    const maintScreen = document.getElementById("maintScreen");
+    const activeMaint = Boolean(m.enabled) && (!m.endTime || m.endTime > Date.now());
+    maintScreen.classList.toggle("open", activeMaint);
+    if (activeMaint) {
+      document.getElementById("maintTitle").textContent = m.title || "We'll Be Right Back";
+      document.getElementById("maintMsg").textContent = m.message || "ZHH Tools is updating.";
+      clearInterval(maintTimerInterval);
+      const timerEl = document.getElementById("maintTimer");
+      if (m.endTime && m.endTime > Date.now()) {
+        const tick = () => {
+          const left = Math.max(0, m.endTime - Date.now());
+          if (left <= 0) { maintScreen.classList.remove("open"); clearInterval(maintTimerInterval); return; }
+          const mm = Math.floor(left / 60000);
+          const ss = Math.floor((left % 60000) / 1000);
+          timerEl.textContent = `Reopening in ${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`;
+        };
+        tick();
+        maintTimerInterval = setInterval(tick, 1000);
+      } else {
+        timerEl.textContent = "";
+      }
+    }
+
+    // Custom Popup
+    const p = liveConfig.popup || {};
+    if (p.enabled && p.title && localStorage.getItem("zhh_hide_pop_" + (p.id || "p1")) !== "1") {
+      document.getElementById("popupTitle").textContent = p.title;
+      document.getElementById("popupMsg").textContent = p.message || "";
+      document.getElementById("popupBtn1").textContent = p.btn1 || "Close";
+      const b2 = document.getElementById("popupBtn2");
+      b2.textContent = p.btn2 || "Open Tool";
+      b2.href = p.url || "#";
+      b2.style.display = p.url ? "inline-flex" : "none";
+      document.getElementById("popupDontShowWrap").style.display = p.allowDontShow !== false ? "flex" : "none";
+      document.getElementById("popupModal").classList.add("open");
+    }
+
+    // Announcement Modal
+    const a = liveConfig.announcement || {};
+    if (a.enabled && a.title && sessionStorage.getItem("zhh_seen_ann_" + (a.id || "a1")) !== "1") {
+      document.getElementById("announceTitle").textContent = a.title;
+      document.getElementById("announceMsg").textContent = a.message || "";
+      document.getElementById("announceContinueBtn").textContent = a.continueText || "Continue";
+      document.getElementById("announceCloseX").style.display = a.showCloseX ? "grid" : "none";
+      document.getElementById("announceModal").classList.add("open");
+    }
+
+    renderTools();
+  }
+
+  // Modal Close Handlers
   const closePopup = () => {
-    playThemeTone("close");
-    if (document.getElementById("popupDontShow").checked) {
-      localStorage.setItem("zhh_popup_dismissed", String(pop.id));
+    if (document.getElementById("popupDontShow").checked && liveConfig.popup?.id) {
+      localStorage.setItem("zhh_hide_pop_" + liveConfig.popup.id, "1");
     }
-    modal.classList.remove("open");
+    document.getElementById("popupModal").classList.remove("open");
   };
   document.getElementById("popupCloseX").onclick = closePopup;
   document.getElementById("popupBtn1").onclick = closePopup;
-  b2.onclick = () => {
-    localStorage.setItem("zhh_popup_dismissed", String(pop.id));
-    modal.classList.remove("open");
+
+  const closeAnn = () => {
+    if (liveConfig.announcement?.id) sessionStorage.setItem("zhh_seen_ann_" + liveConfig.announcement.id, "1");
+    document.getElementById("announceModal").classList.remove("open");
   };
-  playThemeTone("open");
-  modal.classList.add("open");
-}
+  document.getElementById("announceCloseX").onclick = closeAnn;
+  document.getElementById("announceContinueBtn").onclick = () => {
+    closeAnn();
+    if (liveConfig.announcement?.continueUrl) window.open(liveConfig.announcement.continueUrl, "_blank", "noopener");
+  };
 
-// --- 8. AUTO CACHE-CLEAR RELOAD (Preserves localStorage Favorites/Recent) ---
-if (document.getElementById("toolsGrid")) {
-
-document.getElementById("updateReloadBtn").onclick = async () => {
-  playThemeTone("click");
-  localStorage.setItem("zhh_cache_ver", String(liveConfig.cacheVersion || "1"));
-  try {
+  document.getElementById("updateReloadBtn").onclick = async () => {
+    localStorage.setItem("zhh_cache_ver", String(liveConfig.cacheVersion || Date.now()));
     if ("caches" in window) {
       const keys = await caches.keys();
       await Promise.all(keys.map(k => caches.delete(k)));
     }
-    if ("serviceWorker" in navigator) {
-      const regs = await navigator.serviceWorker.getRegistrations();
-      await Promise.all(regs.map(r => r.unregister()));
-    }
-  } catch (e) {}
-  location.reload(true);
-};
-
-// --- 9. WIRE UP NAVIGATION, SEARCH, SHORTCUTS, PWA & SERVICE WORKER ---
-function setView(v) {
-  playThemeTone("click");
-  activeView = v;
-  document.querySelectorAll(".tab-btn[data-view], .dock-item[data-view]").forEach(el => {
-    el.classList.toggle("active", el.dataset.view === v);
-  });
-  renderApp();
-}
-
-document.querySelectorAll(".tab-btn[data-view], .dock-item[data-view]").forEach(el => {
-  el.onclick = () => setView(el.dataset.view);
-});
-
-const searchInput = document.getElementById("searchInput");
-const searchDropdown = document.getElementById("searchDropdown");
-const clearSearchBtn = document.getElementById("clearSearchBtn");
-
-searchInput.addEventListener("focus", () => {
-  renderRecentDropdown();
-  searchDropdown.classList.add("open");
-});
-
-document.addEventListener("click", e => {
-  if (!document.getElementById("searchWrap").contains(e.target)) {
-    searchDropdown.classList.remove("open");
-  }
-});
-
-searchInput.addEventListener("input", () => {
-  searchQuery = searchInput.value;
-  clearSearchBtn.classList.toggle("visible", !!searchQuery);
-  if (searchQuery.trim()) searchDropdown.classList.remove("open");
-  renderApp();
-});
-
-searchInput.addEventListener("keydown", e => {
-  if (e.key === "Enter" && searchQuery.trim()) {
-    saveRecentSearch(searchQuery);
-    searchDropdown.classList.remove("open");
-  }
-});
-
-clearSearchBtn.onclick = () => {
-  searchInput.value = "";
-  searchQuery = "";
-  clearSearchBtn.classList.remove("visible");
-  renderApp();
-  searchInput.focus();
-};
-
-document.getElementById("clearHistoryBtn").onclick = () => {
-  recentSearches = [];
-  localStorage.removeItem("zhh_recent");
-  renderRecentDropdown();
-};
-
-document.addEventListener("keydown", e => {
-  if (e.key === "/" && document.activeElement !== searchInput && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
-    e.preventDefault();
-    searchInput.focus();
-  }
-});
-
-window.addEventListener("online", renderApp);
-window.addEventListener("offline", renderApp);
-
-window.addEventListener("beforeinstallprompt", e => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  const btn = document.getElementById("installAppBtn");
-  btn.style.display = "inline";
-  btn.onclick = async () => {
-    deferredInstallPrompt.prompt();
-    await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
-    btn.style.display = "none";
+    location.reload();
   };
-});
 
-// URL ?q= support for Google Sitelinks SearchAction
-const urlQ = new URLSearchParams(location.search).get("q");
-if (urlQ) {
-  searchInput.value = urlQ;
-  searchQuery = urlQ;
-  clearSearchBtn.classList.add("visible");
-}
+  // PWA Install + Service Worker
+  let deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    const btn = document.getElementById("installAppBtn");
+    if (btn) {
+      btn.style.display = "inline";
+      btn.onclick = () => { deferredPrompt.prompt(); deferredPrompt = null; btn.style.display = "none"; };
+    }
+  });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
 
-document.getElementById("yearNow").textContent = new Date().getFullYear();
+  window.addEventListener("online", renderTools);
+  window.addEventListener("offline", renderTools);
 
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/sw.js").catch(() => {});
-}
+  // Initial Render + Live Firestore Listener
+  applyColorMode(colorMode);
+  renderTools();
+  requestAnimationFrame(() => moveDockPill(floatingDock.querySelector(".dock-item.active")));
 
-// Render immediately from defaults, then overlay live Firebase config
-renderApp();
-startMotionBackground();
-
-(async () => {
-  try {
-    const snap = await getDoc(doc(db, "site", "config"));
+  onSnapshot(doc(db, "site", "config"), snap => {
     if (snap.exists()) applyLiveConfig(snap.data());
-    else triggerWelcomeSound();
-  } catch (err) {
-    triggerWelcomeSound();
-  }
-})();
-
+  }, () => {});
 }

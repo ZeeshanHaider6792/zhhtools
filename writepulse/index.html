@@ -1,61 +1,1290 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#060811">
-  <title>ZHH WritePulse — ZHH Tools</title>
-  <meta name="description" content="Writing Intelligence, Readability Score, SEO Keywords & De-Fluff Cleaner. Free online tool on ZHH Tools by Zeeshan Haider.">
-  <link rel="canonical" href="https://zhhtools.pages.dev/writepulse/">
-  <link rel="icon" type="image/png" href="/icons/writepulse.png">
-  <meta property="og:title" content="ZHH WritePulse — ZHH Tools">
-  <meta property="og:description" content="Writing Intelligence, Readability Score, SEO Keywords & De-Fluff Cleaner.">
-  <meta property="og:image" content="https://zhhtools.pages.dev/icons/writepulse.png">
-  <meta property="og:url" content="https://zhhtools.pages.dev/writepulse/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/writepulse.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ZHH WritePulse — AI Readability, Style, SEO Keyword &amp; Draft Diff Studio</title>
+  <meta name="description" content="Analyze writing clarity, Flesch-Kincaid grade level, passive voice, filler words, SEO keyword density, tone profile, and draft similarity 100% client-side with ZHH WritePulse." />
+  <meta name="keywords" content="readability checker, Flesch Kincaid calculator, passive voice detector, SEO keyword density analyzer, writing clarity tool, text similarity checker, draft diff comparator, AI writing audit, ZHH Tools, WritePulse" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://zhhtools.pages.dev/writepulse" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ZHH WritePulse — Readability, Style, SEO &amp; Draft Diff Studio" />
+  <meta property="og:description" content="Real-time Flesch-Kincaid readability, live passive-voice &amp; fluff highlighter, 1-click concise cleaner, SEO n-gram density, and side-by-side draft similarity checker." />
+  <meta property="og:url" content="https://zhhtools.pages.dev/writepulse" />
+  <meta property="og:site_name" content="ZHH Tools" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZHH WritePulse — Writing Intelligence &amp; SEO Audit Studio" />
+  <meta name="twitter:description" content="Audit clarity, tone, passive voice, SEO keywords, and draft similarity offline in your browser." />
+  <meta name="theme-color" content="#f9f3ea" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZHH WritePulse",
+    "url": "https://zhhtools.pages.dev/writepulse",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "All",
+    "description": "Standalone browser-based writing intelligence suite with Flesch-Kincaid readability metrics, live style diagnostics, 1-click fluff cleaner, SEO keyword density analysis, and side-by-side draft similarity diff.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "creator": { "@type": "Organization", "name": "ZHH Tools", "url": "https://zhhtools.pages.dev" }
+  }
+  </script>
   <style>
-:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
-.wrap{max-width:920px;margin:0 auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
-.brand{font-size:13px;color:var(--muted);font-weight:600}
-h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
-label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
-input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
-.stat span{font-size:12px;color:var(--muted)}
-canvas{max-width:100%;border-radius:14px;display:block}
-</style>
+    :root {
+      --bg-sand: #f9f3ea;
+      --bg-card: #fffdf9;
+      --bg-tint: #f2e9dc;
+      --ink: #1c1714;
+      --ink-2: #524841;
+      --ink-3: #83766c;
+      --teal: #0d7377;
+      --teal-soft: #d9f2f0;
+      --mint: #14b8a6;
+      --tangelo: #ea580c;
+      --tangelo-soft: #ffedd5;
+      --marigold: #d97706;
+      --marigold-soft: #fef3c7;
+      --plum: #7c3aed;
+      --plum-soft: #ede9fe;
+      --rose: #dc2626;
+      --rose-soft: #fee2e2;
+      --shadow-hard: 4px 4px 0 #1c1714;
+      --shadow-hard-sm: 2.5px 2.5px 0 #1c1714;
+      --radius: 14px;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Instrument Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background-color: var(--bg-sand);
+      background-image:
+        linear-gradient(rgba(28, 23, 20, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(28, 23, 20, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+    }
+
+    /* Animated Intro Curtain (1.5s) */
+    #intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg-sand);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: opacity 0.4s ease, visibility 0.4s;
+    }
+    #intro-curtain.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .intro-block {
+      background: var(--bg-card);
+      border: 2.5px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      border-radius: 18px;
+      padding: 18px 26px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      animation: bounceIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .intro-bars { display: flex; align-items: flex-end; gap: 5px; height: 34px; }
+    .intro-bars span {
+      width: 7px;
+      border-radius: 4px;
+      border: 1.5px solid var(--ink);
+      background: var(--teal);
+      animation: eqPulse 0.7s ease-in-out infinite alternate;
+    }
+    .intro-bars span:nth-child(2) { background: var(--tangelo); animation-delay: 0.14s; }
+    .intro-bars span:nth-child(3) { background: var(--mint); animation-delay: 0.28s; }
+    .intro-bars span:nth-child(4) { background: var(--marigold); animation-delay: 0.42s; }
+    .intro-word {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 4vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .intro-word span { color: var(--teal); }
+    .intro-sub {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink-2);
+    }
+    .intro-skip {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--bg-card);
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-hard-sm);
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    @keyframes bounceIn { from { opacity: 0; transform: translateY(16px) scale(0.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes eqPulse { from { height: 12px; } to { height: 34px; } }
+    @keyframes popIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Editorial Stamp Toast */
+    #toast-wrap {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(340px, calc(100vw - 28px));
+      pointer-events: none;
+    }
+    .stamp-toast {
+      background: var(--ink);
+      color: var(--bg-sand);
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--tangelo);
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+      animation: popIn 0.22s ease-out;
+    }
+
+    /* Sticky Top Ribbon */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(249, 243, 234, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--ink);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--teal);
+      color: #fff;
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-hard-sm);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; line-height: 1.1; }
+    .brand-title span { color: var(--teal); }
+    .brand-sub { font-family: var(--font-mono); font-size: 0.65rem; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.08em; }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: var(--bg-card);
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-hard-sm);
+      border-radius: 99px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Main Shell */
+    .shell {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+    }
+
+    /* Mode Switcher */
+    .mode-bar {
+      display: none;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    @media (min-width: 760px) {
+      .mode-bar { display: flex; }
+      body { padding-bottom: 32px; }
+    }
+    .tactile-btn {
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 11px;
+      border: 2px solid var(--ink);
+      background: var(--bg-card);
+      color: var(--ink);
+      box-shadow: var(--shadow-hard-sm);
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s, background 0.15s;
+      white-space: nowrap;
+    }
+    .tactile-btn:hover { transform: translate(-1px, -1px); box-shadow: 3.5px 3.5px 0 var(--ink); }
+    .tactile-btn:active { transform: translate(2px, 2px); box-shadow: 0.5px 0.5px 0 var(--ink); }
+    .tactile-btn.active, .tactile-btn.primary {
+      background: var(--teal);
+      color: #fff;
+    }
+    .tactile-btn.accent { background: var(--tangelo); color: #fff; }
+    .tactile-btn.sm { min-height: 35px; padding: 0 11px; font-size: 0.76rem; font-family: var(--font-body); }
+
+    /* Views */
+    .view-sec { display: none; animation: popIn 0.22s ease-out; }
+    .view-sec.active { display: block; }
+
+    /* Tactile Card */
+    .card {
+      background: var(--bg-card);
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-hard);
+      border-radius: var(--radius);
+      padding: 16px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Workspace Grid */
+    .work-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (min-width: 920px) {
+      .work-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr); }
+    }
+    .stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+    /* Editor & Highlight Canvas */
+    .editor-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .writer-box {
+      width: 100%;
+      min-height: 280px;
+      padding: 14px;
+      border: 2px solid var(--ink);
+      border-radius: 11px;
+      background: #fff;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      line-height: 1.65;
+      resize: vertical;
+      outline: none;
+    }
+    .writer-box:focus { box-shadow: inset 0 0 0 2px rgba(13, 115, 119, 0.2); }
+
+    /* Live Diagnostic Highlight Layer */
+    .highlight-stage {
+      margin-top: 12px;
+      padding: 14px;
+      border: 2px dashed var(--ink);
+      border-radius: 11px;
+      background: var(--bg-sand);
+      font-size: 0.92rem;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .hl-hard { background: var(--tangelo-soft); border-bottom: 2px solid var(--tangelo); border-radius: 4px; padding: 1px 3px; }
+    .hl-passive { background: var(--plum-soft); border-bottom: 2px solid var(--plum); border-radius: 4px; padding: 1px 3px; }
+    .hl-adverb { background: var(--marigold-soft); border-bottom: 2px solid var(--marigold); border-radius: 4px; padding: 1px 3px; }
+    .hl-fluff { background: var(--rose-soft); border-bottom: 2px solid var(--rose); border-radius: 4px; padding: 1px 3px; }
+
+    /* Filter Pills */
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .diag-pill {
+      padding: 10px 11px;
+      border-radius: 11px;
+      border: 2px solid var(--ink);
+      background: var(--bg-card);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .diag-pill.active { box-shadow: var(--shadow-hard-sm); transform: translate(-1px, -1px); }
+    .diag-pill.c-hard.active { background: var(--tangelo-soft); }
+    .diag-pill.c-passive.active { background: var(--plum-soft); }
+    .diag-pill.c-adverb.active { background: var(--marigold-soft); }
+    .diag-pill.c-fluff.active { background: var(--rose-soft); }
+    .diag-num { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; line-height: 1.1; }
+    .diag-lbl { font-size: 0.74rem; color: var(--ink-2); font-weight: 600; margin-top: 2px; }
+
+    /* Readability Hero */
+    .score-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--teal-soft);
+      border: 2px solid var(--ink);
+      margin-bottom: 12px;
+    }
+    .score-box {
+      min-width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      background: var(--teal);
+      color: #fff;
+      border: 2px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .score-big { font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; line-height: 1; }
+    .score-sub { font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase; }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .stat-cell {
+      background: var(--bg-sand);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .stat-k { font-family: var(--font-mono); font-size: 0.65rem; text-transform: uppercase; color: var(--ink-2); }
+    .stat-v { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+
+    /* SEO & Tone Bars */
+    .kw-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 10px;
+      border-bottom: 1.5px dashed rgba(28, 23, 20, 0.2);
+      font-size: 0.85rem;
+    }
+    .kw-row:last-child { border-bottom: none; }
+    .kw-word { font-weight: 700; overflow-wrap: anywhere; }
+    .kw-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--bg-tint);
+      border: 1.5px solid var(--ink);
+    }
+    .meter-track {
+      height: 10px;
+      border-radius: 99px;
+      border: 1.5px solid var(--ink);
+      background: var(--bg-tint);
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .meter-fill { height: 100%; background: var(--teal); transition: width 0.35s ease; }
+
+    /* Draft Compare */
+    .diff-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 720px) { .diff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .diff-output {
+      padding: 14px;
+      border: 2px solid var(--ink);
+      border-radius: 11px;
+      background: #fff;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      word-break: break-word;
+    }
+    .diff-add { background: #dcfce7; color: #14532d; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+    .diff-del { background: #fee2e2; color: #7f1d1d; padding: 1px 4px; border-radius: 4px; text-decoration: line-through; }
+
+    /* Mobile Dock */
+    .mobile-dock {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 200;
+      background: var(--bg-card);
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-hard);
+      border-radius: 15px;
+      padding: 5px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+    @media (min-width: 760px) { .mobile-dock { display: none; } }
+    .dock-btn {
+      min-height: 46px;
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .dock-btn.active { background: var(--teal); color: #fff; border-color: var(--ink); }
+
+    /* SEO & FAQ */
+    .seo-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    @media (min-width: 820px) { .seo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .faq-q { font-family: var(--font-display); font-size: 0.94rem; font-weight: 700; color: var(--teal); margin: 0 0 4px; }
+    .faq-a { font-size: 0.84rem; color: var(--ink-2); line-height: 1.55; margin: 0 0 11px; }
+    .site-footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 2px solid var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--ink-2);
+    }
+    .site-footer a { color: var(--teal); font-weight: 700; text-decoration: none; }
+
+    @media print {
+      #intro-curtain, .topbar, .mode-bar, .mobile-dock, .editor-toolbar, .seo-grid, #toast-wrap { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card { box-shadow: none; }
+    }
+  </style>
+  <!-- Favicon & Social Preview Icon (WhatsApp / OG / Twitter) -->
+  <link rel="icon" type="image/png" href="/icons/writepulse.png" />
+  <link rel="apple-touch-icon" href="/icons/writepulse.png" />
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/writepulse.png" />
+  <meta property="og:image:secure_url" content="https://zhhtools.pages.dev/icons/writepulse.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="373" />
+  <meta property="og:image:alt" content="ZHH WritePulse Icon" />
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/writepulse.png" />
+  <meta name="twitter:image:alt" content="ZHH WritePulse Icon" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="/">← ZHH Tools</a>
-      <span class="brand">ZHH Tools • Free & Fast</span>
-    </div>
-    <h1>ZHH WritePulse</h1>
-    <p class="sub">Writing Intelligence, Readability Score, SEO Keywords & De-Fluff Cleaner.</p>
-    <div class="card"><textarea id="t" rows="7" placeholder="Paste your article, essay, or copy here..."></textarea><div class="grid" id="st"></div><div class="btns" style="margin-top:12px"><button class="btn" id="clean">Clean Extra Spaces</button></div></div>
-  </div>
-  <script>const t=document.getElementById('t'),st=document.getElementById('st');
-function run(){const s=t.value.trim(),w=s?s.split(/\s+/).length:0,sent=s?s.split(/[.!?]+/).filter(Boolean).length:0,min=Math.max(1,Math.ceil(w/200));
-st.innerHTML=`<div class="stat"><b>${w}</b><span>Words</span></div><div class="stat"><b>${s.length}</b><span>Characters</span></div><div class="stat"><b>${sent}</b><span>Sentences</span></div><div class="stat"><b>${min} min</b><span>Read Time</span></div>`;}
-t.oninput=run;document.getElementById('clean').onclick=()=>{t.value=t.value.replace(/[ 	]+/g,' ').replace(/
-{3,}/g,'
 
-').trim();run();};run();</script>
+  <!-- Animated 1.5s Tactile Intro -->
+  <div id="intro-curtain" role="dialog" aria-label="ZHH WritePulse Intro">
+    <button type="button" class="intro-skip" id="skip-intro-btn">Skip</button>
+    <div class="intro-block">
+      <div class="intro-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="intro-word">ZHH <span>WritePulse</span></div>
+    </div>
+    <div class="intro-sub">Readability &middot; Style &middot; SEO &middot; Diff</div>
+  </div>
+
+  <div id="toast-wrap" aria-live="polite"></div>
+
+  <!-- Top Ribbon -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">ZHH <span>WritePulse</span></div>
+          <div class="brand-sub">Writing Intelligence Studio</div>
+        </div>
+      </div>
+      <div class="live-pill">
+        <span id="top-words">0 words</span>
+        <span>&middot;</span>
+        <span id="top-read">0m read</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Desktop Workspace Switcher -->
+    <nav class="mode-bar" aria-label="Workspace Modes">
+      <button type="button" class="tactile-btn active" data-view="editor">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Editor &amp; Readability
+      </button>
+      <button type="button" class="tactile-btn" data-view="seo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        SEO &amp; Tone Radar
+      </button>
+      <button type="button" class="tactile-btn" data-view="diff">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+        Draft Diff &amp; Similarity
+      </button>
+      <button type="button" class="tactile-btn" data-view="vault">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/></svg>
+        Draft Vault (<span id="vault-count">0</span>)
+      </button>
+    </nav>
+
+    <!-- VIEW 1: EDITOR & READABILITY -->
+    <section id="view-editor" class="view-sec active">
+      <div class="work-grid">
+        <div class="stack">
+          <article class="card">
+            <div class="card-head">
+              <h1 class="card-title">Live Editorial Canvas</h1>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="tactile-btn sm" id="btn-load-sample">Load Sample</button>
+                <button type="button" class="tactile-btn sm" id="btn-clear-text">Clear</button>
+              </div>
+            </div>
+
+            <div class="editor-toolbar">
+              <button type="button" class="tactile-btn sm accent" id="btn-defluff">1-Click De-Fluff</button>
+              <button type="button" class="tactile-btn sm" id="btn-sentence-case">Sentence Case</button>
+              <button type="button" class="tactile-btn sm" id="btn-strip-md">Strip Markdown</button>
+              <button type="button" class="tactile-btn sm" id="btn-undo-clean">Undo Edit</button>
+              <button type="button" class="tactile-btn sm primary" id="btn-copy-text">Copy Text</button>
+            </div>
+
+            <textarea id="main-editor" class="writer-box" aria-label="Writing Editor" placeholder="Paste or write your article, essay, landing page copy, or email here..."></textarea>
+
+            <div class="card-head" style="margin-top:14px; margin-bottom:6px;">
+              <h2 class="card-title" style="font-size:0.9rem;">Live Diagnostic Highlights</h2>
+              <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--ink-2);">Tap cards on right to filter</span>
+            </div>
+            <div id="highlight-stage" class="highlight-stage"></div>
+          </article>
+        </div>
+
+        <div class="stack">
+          <article class="card">
+            <div class="score-banner">
+              <div class="score-box">
+                <div class="score-big" id="flesch-score">68</div>
+                <div class="score-sub">Flesch</div>
+              </div>
+              <div style="min-width:0;">
+                <div style="font-family:var(--font-display); font-weight:700; font-size:1rem;" id="flesch-label">Plain &amp; Crisp English</div>
+                <div style="font-size:0.8rem; color:var(--ink-2); margin-top:2px;" id="grade-summary">Grade 7.8 &middot; Easy for broad web audiences.</div>
+              </div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-cell"><div class="stat-k">Words</div><div class="stat-v" id="st-words">0</div></div>
+              <div class="stat-cell"><div class="stat-k">Characters</div><div class="stat-v" id="st-chars">0</div></div>
+              <div class="stat-cell"><div class="stat-k">Sentences</div><div class="stat-v" id="st-sents">0</div></div>
+              <div class="stat-cell"><div class="stat-k">Paragraphs</div><div class="stat-v" id="st-paras">0</div></div>
+              <div class="stat-cell"><div class="stat-k">Read / Speak</div><div class="stat-v" id="st-times">0m / 0m</div></div>
+              <div class="stat-cell"><div class="stat-k">Lexical Diversity</div><div class="stat-v" id="st-lex">0%</div></div>
+              <div class="stat-cell"><div class="stat-k">Gunning Fog</div><div class="stat-v" id="st-fog">0.0</div></div>
+              <div class="stat-cell"><div class="stat-k">Avg Words/Sent</div><div class="stat-v" id="st-wps">0.0</div></div>
+            </div>
+
+            <div class="diag-grid">
+              <button type="button" class="diag-pill c-hard active" data-hl="hard">
+                <div class="diag-num" id="cnt-hard">0</div>
+                <div class="diag-lbl">Long Sentences (&gt;22w)</div>
+              </button>
+              <button type="button" class="diag-pill c-passive active" data-hl="passive">
+                <div class="diag-num" id="cnt-passive">0</div>
+                <div class="diag-lbl">Passive Voice Hits</div>
+              </button>
+              <button type="button" class="diag-pill c-adverb active" data-hl="adverb">
+                <div class="diag-num" id="cnt-adverb">0</div>
+                <div class="diag-lbl">-ly Adverbs</div>
+              </button>
+              <button type="button" class="diag-pill c-fluff active" data-hl="fluff">
+                <div class="diag-num" id="cnt-fluff">0</div>
+                <div class="diag-lbl">Filler / Fluff Phrases</div>
+              </button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2 class="card-title">Save &amp; Export Audit</h2>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:9px;">
+              <button type="button" class="tactile-btn sm primary" id="btn-save-draft">Save Draft</button>
+              <button type="button" class="tactile-btn sm" id="btn-export-md">Export Report (.MD)</button>
+              <button type="button" class="tactile-btn sm" id="btn-export-json">Export JSON</button>
+              <button type="button" class="tactile-btn sm" id="btn-print-audit">Print Summary</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: SEO & TONE RADAR -->
+    <section id="view-seo" class="view-sec">
+      <div class="work-grid">
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title">SEO Keyword Density (1-Gram &amp; 2-Gram)</h2>
+          </div>
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <input id="target-kw-input" type="text" placeholder="Optional target keyword e.g. solar energy..." style="flex:1; min-width:0; min-height:42px; padding:0 12px; border:2px solid var(--ink); border-radius:10px; font-family:var(--font-body); font-size:0.88rem;" />
+          </div>
+          <div id="target-kw-status" style="margin-bottom:12px; font-size:0.82rem; font-weight:600; color:var(--teal);"></div>
+          <div style="font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; color:var(--ink-2); margin-bottom:6px;">Top Single Keywords</div>
+          <div id="kw-unigrams"></div>
+          <div style="font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; color:var(--ink-2); margin:14px 0 6px;">Top 2-Word Keyphrases</div>
+          <div id="kw-bigrams"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 class="card-title">Tone &amp; Cadence Profile</h2>
+          </div>
+          <div id="tone-bars" style="display:flex; flex-direction:column; gap:14px;"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 3: DRAFT DIFF & SIMILARITY -->
+    <section id="view-diff" class="view-sec">
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">Draft Similarity &amp; Word-Level Diff</h2>
+          <span class="live-pill" id="diff-sim-badge">0% Overlap</span>
+        </div>
+        <div class="diff-grid">
+          <div>
+            <div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; margin-bottom:6px;">ORIGINAL DRAFT A</div>
+            <textarea id="diff-a" class="writer-box" style="min-height:150px;" placeholder="Paste Original Draft A..."></textarea>
+          </div>
+          <div>
+            <div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; margin-bottom:6px;">REVISED DRAFT B</div>
+            <textarea id="diff-b" class="writer-box" style="min-height:150px;" placeholder="Paste Revised Draft B..."></textarea>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <button type="button" class="tactile-btn sm primary" id="btn-run-diff">Compare Drafts</button>
+          <button type="button" class="tactile-btn sm" id="btn-sync-diff-a">Pull Editor into Draft A</button>
+          <button type="button" class="tactile-btn sm" id="btn-load-diff-sample">Load Sample Diff</button>
+        </div>
+        <div id="diff-output" class="diff-output">Click <strong>Compare Drafts</strong> to inspect lexical similarity and word-level additions/removals.</div>
+      </article>
+    </section>
+
+    <!-- VIEW 4: VAULT -->
+    <section id="view-vault" class="view-sec">
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">Local Draft Vault</h2>
+          <button type="button" class="tactile-btn sm" id="btn-clear-vault">Clear All</button>
+        </div>
+        <div id="vault-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </article>
+    </section>
+
+    <!-- SEO & FAQ -->
+    <section class="seo-grid" aria-label="Features and FAQ">
+      <article class="card">
+        <h2 class="card-title" style="margin-bottom:8px;">Client-Side Editorial Intelligence</h2>
+        <p class="faq-a">
+          ZHH WritePulse combines Flesch-Kincaid readability science, live passive-voice and fluff detection, 1-click text cleanup, SEO n-gram keyword density, and Jaccard draft similarity checking in a single zero-upload web studio.
+        </p>
+        <p class="faq-a" style="margin-bottom:0;">
+          Ideal for blog posts, academic essays, landing pages, YouTube scripts, and client proposals — every calculation runs locally on your phone or desktop with instant feedback.
+        </p>
+      </article>
+      <article class="card">
+        <h2 class="card-title" style="margin-bottom:8px;">Frequently Asked Questions</h2>
+        <h3 class="faq-q">What is a good Flesch Reading Ease score for web content?</h3>
+        <p class="faq-a">Scores between 60 and 80 (roughly Grade 6 to Grade 8) are ideal for blogs, marketing pages, and everyday articles because readers can scan them effortlessly on mobile.</p>
+        <h3 class="faq-q">How does the Draft Similarity checker work?</h3>
+        <p class="faq-a" style="margin-bottom:0;">It computes word and 3-gram Jaccard overlap between Draft A and Draft B while rendering an exact word-level diff of additions and deletions.</p>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 ZHH Tools &mdash; Tactile Editorial Utilities</span>
+      <span><a href="https://zhhtools.pages.dev">zhhtools.pages.dev</a> &middot; 100% Browser-Side</span>
+    </footer>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-dock" aria-label="Mobile Navigation">
+    <button type="button" class="dock-btn active" data-view="editor">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      Audit
+    </button>
+    <button type="button" class="dock-btn" data-view="seo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      SEO
+    </button>
+    <button type="button" class="dock-btn" data-view="diff">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/></svg>
+      Diff
+    </button>
+    <button type="button" class="dock-btn" data-view="vault">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/></svg>
+      Vault
+    </button>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const VAULT_KEY = 'zhh_writepulse_vault_v1';
+      const STOP_WORDS = new Set(['the','and','for','that','this','with','from','your','have','are','was','were','been','will','would','could','should','into','about','their','there','what','when','which','while','where','they','them','then','than','also','just','very','really','more','most','some','such','only','over','make','like','each','many','much','even','back','well','being','through','because','after','before','other','these','those','does','doing','done','has','had','can','our','out','not','but','all','any','you','who','how','why','its']);
+      const FLUFF_REGEX = /\b(in order to|due to the fact that|at this point in time|basically|actually|literally|very|really|just|quite|somewhat|needless to say|as a matter of fact)\b/gi;
+      const PASSIVE_REGEX = /\b(am|is|are|was|were|be|been|being)\s+([a-z]+ed|built|made|done|seen|written|given|taken|shown|found|known|sent|kept|held|brought|thought|told|left|felt|put|read|set|cut)\b/gi;
+      const ADVERB_REGEX = /\b[a-z]{3,}ly\b/gi;
+      const ADVERB_EXCEPTIONS = new Set(['only','early','family','daily','weekly','monthly','yearly','friendly','likely','lovely','lonely','ugly','holy','apply','reply','supply','rely','fly','july','italy','emily']);
+
+      const SAMPLE_TEXT =
+        'In order to build a fast mobile website, your layout really needs clear typography and sharp contrast. ' +
+        'When pages are loaded slowly by visitors on cellular networks, a huge percentage of potential readers leave immediately before your headline is even seen.\n\n' +
+        'Actually, concise writing makes digital products dramatically easier to trust. ' +
+        'Replace bloated filler phrases with active verbs, keep paragraphs short, and verify your target keywords naturally so both human readers and search engines understand your core message right away.';
+
+      const filters = { hard: true, passive: true, adverb: true, fluff: true };
+      let undoBuffer = '';
+      let lastStats = null;
+
+      function loadVault() {
+        try {
+          const r = localStorage.getItem(VAULT_KEY);
+          return r ? JSON.parse(r) : [];
+        } catch (e) { return []; }
+      }
+      function saveVault(list) {
+        try { localStorage.setItem(VAULT_KEY, JSON.stringify(list.slice(0, 40))); } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const w = document.getElementById('toast-wrap');
+        const el = document.createElement('div');
+        el.className = 'stamp-toast';
+        el.textContent = msg;
+        w.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s';
+          setTimeout(() => el.remove(), 260);
+        }, 2500);
+      }
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function countSyllables(word) {
+        const w = word.toLowerCase().replace(/[^a-z]/g, '');
+        if (!w) return 0;
+        if (w.length <= 3) return 1;
+        const cleaned = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+        const matches = cleaned.match(/[aeiouy]{1,2}/g);
+        return Math.max(1, matches ? matches.length : 1);
+      }
+
+      function analyze(text) {
+        const trimmed = text.trim();
+        const words = trimmed ? (trimmed.match(/\b[a-zA-Z0-9']+\b/g) || []) : [];
+        const wordCount = words.length;
+        const charCount = text.length;
+        const paras = trimmed ? trimmed.split(/\n\s*\n/).filter(p => p.trim().length > 0).length : 0;
+        const rawSents = trimmed ? trimmed.split(/(?<=[.!?])\s+|\n+/).filter(s => s.trim().length > 0) : [];
+        const sentCount = Math.max(wordCount ? 1 : 0, rawSents.length);
+
+        let syllables = 0;
+        let complexWords = 0;
+        const uniqueWords = new Set();
+        words.forEach(w => {
+          const low = w.toLowerCase();
+          uniqueWords.add(low);
+          const syl = countSyllables(low);
+          syllables += syl;
+          if (syl >= 3 && !/(ed|es|ing)$/.test(low)) complexWords++;
+        });
+
+        const wps = sentCount ? wordCount / sentCount : 0;
+        const spw = wordCount ? syllables / wordCount : 0;
+        const flesch = wordCount ? Math.round(Math.max(0, Math.min(100, 206.835 - 1.015 * wps - 84.6 * spw))) : 0;
+        const fkGrade = wordCount ? Math.max(0, 0.39 * wps + 11.8 * spw - 15.59) : 0;
+        const fog = wordCount ? Math.max(0, 0.4 * (wps + 100 * (complexWords / wordCount))) : 0;
+        const lexDiv = wordCount ? Math.round((uniqueWords.size / wordCount) * 100) : 0;
+
+        // Diagnostics counts
+        let hardCount = 0;
+        rawSents.forEach(s => {
+          const sw = (s.match(/\b[a-zA-Z0-9']+\b/g) || []).length;
+          if (sw > 22) hardCount++;
+        });
+        const passiveHits = (text.match(PASSIVE_REGEX) || []).length;
+        const adverbHits = (text.match(ADVERB_REGEX) || []).filter(w => !ADVERB_EXCEPTIONS.has(w.toLowerCase())).length;
+        const fluffHits = (text.match(FLUFF_REGEX) || []).length;
+
+        const readMin = wordCount ? Math.max(1, Math.ceil(wordCount / 225)) : 0;
+        const speakMin = wordCount ? Math.max(1, Math.ceil(wordCount / 130)) : 0;
+
+        return {
+          wordCount, charCount, sentCount, paras, wps, flesch, fkGrade, fog, lexDiv,
+          hardCount, passiveHits, adverbHits, fluffHits, readMin, speakMin, words
+        };
+      }
+
+      function renderHighlight(text) {
+        const stage = document.getElementById('highlight-stage');
+        if (!text.trim()) {
+          stage.textContent = 'Start typing or paste text above to inspect live readability and style diagnostics.';
+          return;
+        }
+        // Split by paragraphs & sentences while preserving whitespace
+        const parts = text.split(/(\n+)/);
+        const html = parts.map(part => {
+          if (/^\n+$/.test(part)) return part;
+          const sents = part.split(/(?<=[.!?])\s+/);
+          return sents.map(s => {
+            const wc = (s.match(/\b[a-zA-Z0-9']+\b/g) || []).length;
+            let safe = esc(s);
+            if (filters.fluff) {
+              safe = safe.replace(FLUFF_REGEX, m => '<span class="hl-fluff" title="Filler phrase">' + m + '</span>');
+            }
+            if (filters.passive) {
+              safe = safe.replace(PASSIVE_REGEX, m => '<span class="hl-passive" title="Passive voice">' + m + '</span>');
+            }
+            if (filters.adverb) {
+              safe = safe.replace(ADVERB_REGEX, m => ADVERB_EXCEPTIONS.has(m.toLowerCase()) ? m : '<span class="hl-adverb" title="Adverb">' + m + '</span>');
+            }
+            if (filters.hard && wc > 22) {
+              return '<span class="hl-hard" title="Long sentence (' + wc + ' words)">' + safe + '</span>';
+            }
+            return safe;
+          }).join(' ');
+        }).join('');
+        stage.innerHTML = html;
+      }
+
+      function renderSeoAndTone(text, st) {
+        const cleanWords = st.words.map(w => w.toLowerCase().replace(/^'|'$/g, '')).filter(w => w.length > 2 && !STOP_WORDS.has(w));
+        const uni = {};
+        cleanWords.forEach(w => { uni[w] = (uni[w] || 0) + 1; });
+        const topUni = Object.entries(uni).sort((a, b) => b[1] - a[1]).slice(0, 8);
+
+        const bi = {};
+        for (let i = 0; i < cleanWords.length - 1; i++) {
+          const pair = cleanWords[i] + ' ' + cleanWords[i + 1];
+          bi[pair] = (bi[pair] || 0) + 1;
+        }
+        const topBi = Object.entries(bi).filter(x => x[1] >= 1).sort((a, b) => b[1] - a[1]).slice(0, 6);
+
+        const renderList = (elId, items) => {
+          const host = document.getElementById(elId);
+          if (!items.length) { host.innerHTML = '<div style="font-size:0.82rem; color:var(--ink-3);">Add more text to analyze keywords.</div>'; return; }
+          host.innerHTML = items.map(([w, c]) => {
+            const pct = st.wordCount ? ((c / st.wordCount) * 100).toFixed(1) : '0.0';
+            return '<div class="kw-row"><span class="kw-word">' + esc(w) + '</span><span class="kw-badge">' + c + 'x</span><span class="kw-badge">' + pct + '%</span></div>';
+          }).join('');
+        };
+        renderList('kw-unigrams', topUni);
+        renderList('kw-bigrams', topBi);
+
+        // Target Keyword Audit
+        const target = document.getElementById('target-kw-input').value.trim().toLowerCase();
+        const tStatus = document.getElementById('target-kw-status');
+        if (target && st.wordCount > 0) {
+          const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const hits = (text.toLowerCase().match(new RegExp(escaped, 'g')) || []).length;
+          const density = ((hits * target.split(/\s+/).length / st.wordCount) * 100).toFixed(2);
+          const inIntro = text.toLowerCase().slice(0, 450).includes(target);
+          tStatus.textContent = 'Target "' + target + '": ' + hits + ' hit(s) (' + density + '% density) · ' + (inIntro ? 'Present in opening intro.' : 'Consider adding in opening 100 words.');
+        } else {
+          tStatus.textContent = '';
+        }
+
+        // Tone & Cadence Bars
+        const activePct = st.sentCount ? Math.max(0, Math.round(100 - (st.passiveHits / st.sentCount) * 100)) : 100;
+        const conciseness = st.wordCount ? Math.max(0, Math.round(100 - ((st.fluffHits + st.adverbHits) / st.wordCount) * 280)) : 0;
+        const clarity = st.flesch;
+        const energy = Math.min(100, Math.round((activePct * 0.5) + (conciseness * 0.5)));
+
+        const bars = [
+          { label: 'Active Voice Strength', val: activePct, color: '#0d7377' },
+          { label: 'Clarity & Scannability (Flesch)', val: clarity, color: '#14b8a6' },
+          { label: 'Conciseness (Low Fluff)', val: conciseness, color: '#ea580c' },
+          { label: 'Direct Editorial Energy', val: energy, color: '#7c3aed' }
+        ];
+        document.getElementById('tone-bars').innerHTML = bars.map(b =>
+          '<div>' +
+            '<div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:700;"><span>' + b.label + '</span><span style="font-family:var(--font-mono);">' + b.val + '%</span></div>' +
+            '<div class="meter-track"><div class="meter-fill" style="width:' + b.val + '%; background:' + b.color + ';"></div></div>' +
+          '</div>'
+        ).join('');
+      }
+
+      function runAll() {
+        const text = document.getElementById('main-editor').value;
+        const st = analyze(text);
+        lastStats = st;
+
+        document.getElementById('top-words').textContent = st.wordCount + ' words';
+        document.getElementById('top-read').textContent = st.readMin + 'm read';
+
+        document.getElementById('flesch-score').textContent = String(st.flesch);
+        let label = 'No Text Yet';
+        if (st.wordCount) {
+          if (st.flesch >= 80) label = 'Effortless & Conversational';
+          else if (st.flesch >= 60) label = 'Plain & Crisp English';
+          else if (st.flesch >= 45) label = 'Professional / Moderately Dense';
+          else label = 'Academic / Complex Prose';
+        }
+        document.getElementById('flesch-label').textContent = label;
+        document.getElementById('grade-summary').textContent = st.wordCount
+          ? 'Flesch-Kincaid Grade ' + st.fkGrade.toFixed(1) + ' · Fog Index ' + st.fog.toFixed(1)
+          : 'Paste or type text to compute live readability grades.';
+
+        document.getElementById('st-words').textContent = String(st.wordCount);
+        document.getElementById('st-chars').textContent = String(st.charCount);
+        document.getElementById('st-sents').textContent = String(st.sentCount);
+        document.getElementById('st-paras').textContent = String(st.paras);
+        document.getElementById('st-times').textContent = st.readMin + 'm / ' + st.speakMin + 'm';
+        document.getElementById('st-lex').textContent = st.lexDiv + '%';
+        document.getElementById('st-fog').textContent = st.fog.toFixed(1);
+        document.getElementById('st-wps').textContent = st.wps.toFixed(1);
+
+        document.getElementById('cnt-hard').textContent = String(st.hardCount);
+        document.getElementById('cnt-passive').textContent = String(st.passiveHits);
+        document.getElementById('cnt-adverb').textContent = String(st.adverbHits);
+        document.getElementById('cnt-fluff').textContent = String(st.fluffHits);
+
+        renderHighlight(text);
+        renderSeoAndTone(text, st);
+      }
+
+      // Draft Diff & Jaccard Similarity
+      function runDiff() {
+        const aText = document.getElementById('diff-a').value.trim();
+        const bText = document.getElementById('diff-b').value.trim();
+        if (!aText || !bText) {
+          showToast('Enter both Draft A and Draft B to compare');
+          return;
+        }
+        const aWords = aText.split(/\s+/);
+        const bWords = bText.split(/\s+/);
+        const setA = new Set(aWords.map(w => w.toLowerCase().replace(/[^a-z0-9]/g, '')).filter(Boolean));
+        const setB = new Set(bWords.map(w => w.toLowerCase().replace(/[^a-z0-9]/g, '')).filter(Boolean));
+        let inter = 0;
+        setA.forEach(w => { if (setB.has(w)) inter++; });
+        const union = new Set([...setA, ...setB]).size;
+        const sim = union ? Math.round((inter / union) * 100) : 0;
+        document.getElementById('diff-sim-badge').textContent = sim + '% Lexical Overlap';
+
+        // Word-level LCS diff (bounded cleanly for fast browser execution)
+        const maxN = 260;
+        const A = aWords.slice(0, maxN);
+        const B = bWords.slice(0, maxN);
+        const dp = Array.from({ length: A.length + 1 }, () => new Uint16Array(B.length + 1));
+        for (let i = A.length - 1; i >= 0; i--) {
+          for (let j = B.length - 1; j >= 0; j--) {
+            if (A[i] === B[j]) dp[i][j] = dp[i + 1][j + 1] + 1;
+            else dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+          }
+        }
+        let i = 0, j = 0;
+        const out = [];
+        while (i < A.length && j < B.length) {
+          if (A[i] === B[j]) { out.push(esc(A[i])); i++; j++; }
+          else if (dp[i + 1][j] >= dp[i][j + 1]) { out.push('<span class="diff-del">' + esc(A[i]) + '</span>'); i++; }
+          else { out.push('<span class="diff-add">' + esc(B[j]) + '</span>'); j++; }
+        }
+        while (i < A.length) { out.push('<span class="diff-del">' + esc(A[i++]) + '</span>'); }
+        while (j < B.length) { out.push('<span class="diff-add">' + esc(B[j++]) + '</span>'); }
+        document.getElementById('diff-output').innerHTML = out.join(' ');
+        showToast('Comparison complete: ' + sim + '% overlap');
+      }
+
+      function renderVault() {
+        const list = loadVault();
+        document.getElementById('vault-count').textContent = String(list.length);
+        const host = document.getElementById('vault-list');
+        if (!list.length) {
+          host.innerHTML = '<div style="text-align:center; padding:26px; color:var(--ink-3); font-size:0.86rem;">No saved drafts yet. Click <strong>Save Draft</strong> in the Editor to store versions locally.</div>';
+          return;
+        }
+        host.innerHTML = '';
+        list.forEach((d, idx) => {
+          const item = document.createElement('div');
+          item.style.cssText = 'display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:12px; border:1.5px solid var(--ink); border-radius:11px; background:var(--bg-sand);';
+          item.innerHTML =
+            '<div style="min-width:0; flex:1;">' +
+              '<div style="font-weight:700; font-size:0.88rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></div>' +
+              '<div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-2); margin-top:2px;"></div>' +
+            '</div>' +
+            '<div style="display:flex; gap:7px;">' +
+              '<button type="button" class="tactile-btn sm primary btn-open">Open</button>' +
+              '<button type="button" class="tactile-btn sm btn-rm">Delete</button>' +
+            '</div>';
+          item.querySelector('div div').textContent = d.preview;
+          item.querySelectorAll('div')[2].textContent = d.words + ' words · Flesch ' + d.flesch + ' · ' + d.date;
+          item.querySelector('.btn-open').addEventListener('click', () => {
+            document.getElementById('main-editor').value = d.text;
+            runAll();
+            switchView('editor');
+            showToast('Draft loaded into editor');
+          });
+          item.querySelector('.btn-rm').addEventListener('click', () => {
+            const upd = loadVault();
+            upd.splice(idx, 1);
+            saveVault(upd);
+            renderVault();
+            showToast('Draft removed');
+          });
+          host.appendChild(item);
+        });
+      }
+
+      function switchView(v) {
+        document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+        document.querySelectorAll('.view-sec').forEach(s => s.classList.toggle('active', s.id === 'view-' + v));
+      }
+
+      function downloadFile(name, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function init() {
+        const curtain = document.getElementById('intro-curtain');
+        const hideIntro = () => curtain.classList.add('hidden');
+        document.getElementById('skip-intro-btn').addEventListener('click', hideIntro);
+        setTimeout(hideIntro, 1500);
+
+        document.getElementById('main-editor').value = SAMPLE_TEXT;
+        renderVault();
+        runAll();
+
+        document.getElementById('main-editor').addEventListener('input', runAll);
+        document.getElementById('target-kw-input').addEventListener('input', runAll);
+
+        document.querySelectorAll('[data-view]').forEach(btn => {
+          btn.addEventListener('click', () => switchView(btn.dataset.view));
+        });
+
+        document.querySelectorAll('.diag-pill').forEach(pill => {
+          pill.addEventListener('click', () => {
+            const key = pill.dataset.hl;
+            filters[key] = !filters[key];
+            pill.classList.toggle('active', filters[key]);
+            renderHighlight(document.getElementById('main-editor').value);
+          });
+        });
+
+        // Cleaning actions
+        document.getElementById('btn-defluff').addEventListener('click', () => {
+          const ed = document.getElementById('main-editor');
+          undoBuffer = ed.value;
+          const cleaned = ed.value
+            .replace(/\bin order to\b/gi, 'to')
+            .replace(/\bdue to the fact that\b/gi, 'because')
+            .replace(/\bat this point in time\b/gi, 'now')
+            .replace(/\b(basically|actually|literally|very|really|just|quite|needless to say|as a matter of fact)\b,?\s*/gi, '')
+            .replace(/[ \t]{2,}/g, ' ')
+            .replace(/\s+([.,!?;:])/g, '$1');
+          ed.value = cleaned.trim();
+          runAll();
+          showToast('Filler phrases trimmed — Undo available');
+        });
+
+        document.getElementById('btn-sentence-case').addEventListener('click', () => {
+          const ed = document.getElementById('main-editor');
+          undoBuffer = ed.value;
+          ed.value = ed.value.replace(/(^\s*\w|[.!?]\s+\w)/g, c => c.toUpperCase());
+          runAll();
+          showToast('Applied clean Sentence Case');
+        });
+
+        document.getElementById('btn-strip-md').addEventListener('click', () => {
+          const ed = document.getElementById('main-editor');
+          undoBuffer = ed.value;
+          ed.value = ed.value
+            .replace(/^#{1,6}\s+/gm, '')
+            .replace(/\*\*(.*?)\*\*/g, '$1')
+            .replace(/\*(.*?)\*/g, '$1')
+            .replace(/`([^`]+)`/g, '$1')
+            .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+          runAll();
+          showToast('Markdown syntax stripped');
+        });
+
+        document.getElementById('btn-undo-clean').addEventListener('click', () => {
+          if (!undoBuffer) { showToast('Nothing to undo yet'); return; }
+          document.getElementById('main-editor').value = undoBuffer;
+          undoBuffer = '';
+          runAll();
+          showToast('Restored previous text');
+        });
+
+        document.getElementById('btn-copy-text').addEventListener('click', () => {
+          const txt = document.getElementById('main-editor').value;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(() => showToast('Text copied to clipboard')).catch(() => showToast('Copy failed'));
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = txt; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast('Text copied to clipboard'); } catch (e) {}
+            ta.remove();
+          }
+        });
+
+        document.getElementById('btn-load-sample').addEventListener('click', () => {
+          document.getElementById('main-editor').value = SAMPLE_TEXT;
+          runAll();
+          showToast('Sample editorial text loaded');
+        });
+        document.getElementById('btn-clear-text').addEventListener('click', () => {
+          undoBuffer = document.getElementById('main-editor').value;
+          document.getElementById('main-editor').value = '';
+          runAll();
+          showToast('Editor cleared');
+        });
+
+        // Save Draft & Exports
+        document.getElementById('btn-save-draft').addEventListener('click', () => {
+          const txt = document.getElementById('main-editor').value.trim();
+          if (!txt) { showToast('Write something before saving'); return; }
+          const list = loadVault();
+          list.unshift({
+            preview: txt.slice(0, 68) + (txt.length > 68 ? '...' : ''),
+            text: txt,
+            words: lastStats ? lastStats.wordCount : 0,
+            flesch: lastStats ? lastStats.flesch : 0,
+            date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+          });
+          saveVault(list);
+          renderVault();
+          showToast('Draft saved to local Vault');
+        });
+        document.getElementById('btn-clear-vault').addEventListener('click', () => {
+          saveVault([]);
+          renderVault();
+          showToast('Draft Vault cleared');
+        });
+
+        document.getElementById('btn-export-md').addEventListener('click', () => {
+          if (!lastStats) return;
+          const md = [
+            '# ZHH WritePulse Editorial Audit',
+            '',
+            '- **Flesch Reading Ease:** ' + lastStats.flesch + '/100',
+            '- **Flesch-Kincaid Grade:** ' + lastStats.fkGrade.toFixed(1),
+            '- **Gunning Fog Index:** ' + lastStats.fog.toFixed(1),
+            '- **Words / Sentences:** ' + lastStats.wordCount + ' / ' + lastStats.sentCount,
+            '- **Read / Speak Time:** ' + lastStats.readMin + 'm / ' + lastStats.speakMin + 'm',
+            '- **Long Sentences (>22w):** ' + lastStats.hardCount,
+            '- **Passive Voice Hits:** ' + lastStats.passiveHits,
+            '- **Filler / Fluff Hits:** ' + lastStats.fluffHits
+          ].join('\n');
+          downloadFile('zhh-writepulse-audit.md', md, 'text/markdown');
+          showToast('Markdown audit exported');
+        });
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+          if (!lastStats) return;
+          const payload = { ...lastStats, words: undefined, text: document.getElementById('main-editor').value };
+          downloadFile('zhh-writepulse-audit.json', JSON.stringify(payload, null, 2), 'application/json');
+          showToast('JSON audit exported');
+        });
+        document.getElementById('btn-print-audit').addEventListener('click', () => window.print());
+
+        // Diff Controls
+        document.getElementById('btn-run-diff').addEventListener('click', runDiff);
+        document.getElementById('btn-sync-diff-a').addEventListener('click', () => {
+          document.getElementById('diff-a').value = document.getElementById('main-editor').value;
+          showToast('Synced Editor text into Draft A');
+        });
+        document.getElementById('btn-load-diff-sample').addEventListener('click', () => {
+          document.getElementById('diff-a').value = 'In order to build a fast mobile website, your layout really needs clear typography and sharp contrast.';
+          document.getElementById('diff-b').value = 'To build a fast mobile website, your layout needs crisp typography, balanced spacing, and sharp contrast.';
+          runDiff();
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
 </body>
 </html>

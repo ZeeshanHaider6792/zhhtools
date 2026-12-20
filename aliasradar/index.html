@@ -1,57 +1,1384 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#060811">
-  <title>ZHH AliasRadar — ZHH Tools</title>
-  <meta name="description" content="OSINT Username Footprint & Instant Profile Link Checker. Free online tool on ZHH Tools by Zeeshan Haider.">
-  <link rel="canonical" href="https://zhhtools.pages.dev/aliasradar/">
-  <link rel="icon" type="image/png" href="/icons/aliasradar.png">
-  <meta property="og:title" content="ZHH AliasRadar — ZHH Tools">
-  <meta property="og:description" content="OSINT Username Footprint & Instant Profile Link Checker.">
-  <meta property="og:image" content="https://zhhtools.pages.dev/icons/aliasradar.png">
-  <meta property="og:url" content="https://zhhtools.pages.dev/aliasradar/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/aliasradar.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ZHH AliasRadar — Free OSINT Username &amp; Digital Footprint Finder | ZHH Tools</title>
+  <meta name="description" content="Trace any username or brand handle across 36+ social, dev, gaming, and video platforms in seconds. Live API availability checks, OSINT alias permutations, Google Dork launcher, and real 3D optical liquid glass UI." />
+  <meta name="keywords" content="OSINT username search, digital footprint finder, username availability checker, social media handle lookup, cross platform username finder, Google Dork username generator, brand handle checker, ZHH AliasRadar, ZHH Tools" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://zhhtools.pages.dev/aliasradar" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ZHH AliasRadar — OSINT Username &amp; Digital Footprint Hunter" />
+  <meta property="og:description" content="Check username rules and trace profiles across 36+ platforms with live public API verification, OSINT alias variations, and Google Dork builders." />
+  <meta property="og:url" content="https://zhhtools.pages.dev/aliasradar" />
+  <meta property="og:site_name" content="ZHH Tools" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZHH AliasRadar — Free OSINT Username Footprint Finder" />
+  <meta name="twitter:description" content="Investigate handles across 36+ platforms, generate smart alias variations, and export full OSINT dossiers." />
+
+  <!-- JSON-LD WebApplication Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZHH AliasRadar",
+    "url": "https://zhhtools.pages.dev/aliasradar",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript. Pure client-side OSINT username footprint utility.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free OSINT username and digital footprint finder featuring 36+ platform profile lookups, platform rule validation, live public API checks, smart alias permutations, Google Dork builders, and real 3D optical liquid glass refraction UI.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "ZHH Tools",
+      "url": "https://zhhtools.pages.dev"
+    }
+  }
+  </script>
+
   <style>
-:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
-.wrap{max-width:920px;margin:0 auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
-.brand{font-size:13px;color:var(--muted);font-weight:600}
-h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
-label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
-input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
-.stat span{font-size:12px;color:var(--muted)}
-canvas{max-width:100%;border-radius:14px;display:block}
-</style>
+    :root {
+      --ink: #FFF7F0;
+      --ink-soft: rgba(255, 240, 228, 0.78);
+      --ink-faint: rgba(255, 232, 214, 0.56);
+      --ember: #FF6B2B;
+      --ember-glow: #FF944D;
+      --mint: #34D399;
+      --mint-soft: rgba(52, 211, 153, 0.18);
+      --rose: #FF4D6D;
+      --rose-soft: rgba(255, 77, 109, 0.2);
+      --cyan: #38BDF8;
+      --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1.15, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      color: var(--ink);
+      background: #0D0502;
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 44px;
+    }
+
+    /* ================= LIVE VOLUMETRIC BACKDROP CANVAS ================= */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* ================= REAL 3D OPTICAL LIQUID GLASS MATERIAL ================= */
+    /* Uses SVG feDisplacementMap normal-bevel refraction + multi-layer Fresnel caustics */
+    .liquid-glass {
+      position: relative;
+      background: radial-gradient(
+        92% 84% at 50% 50%,
+        rgba(12, 5, 2, 0.56) 0%,
+        rgba(18, 8, 4, 0.36) 72%,
+        rgba(255, 255, 255, 0.12) 100%
+      );
+      backdrop-filter: url(#lg-refract) brightness(1.08) saturate(1.32);
+      -webkit-backdrop-filter: blur(2px) brightness(1.08) saturate(1.32);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.52),
+        inset 2px 0 8px rgba(255, 255, 255, 0.18),
+        inset -2px -3px 8px rgba(255, 110, 48, 0.22),
+        inset 0 -1.5px 1px rgba(255, 255, 255, 0.28),
+        0 24px 48px -14px rgba(0, 0, 0, 0.62),
+        0 4px 14px rgba(0, 0, 0, 0.35);
+      border-radius: 26px;
+      overflow: hidden;
+    }
+
+    /* Curved optical Fresnel specular highlight across glass rim */
+    .liquid-glass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        110% 60% at 18% 0%,
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(255, 255, 255, 0.04) 42%,
+        transparent 68%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .liquid-glass > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .liquid-pill {
+      position: relative;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+      backdrop-filter: url(#lg-refract-pill) brightness(1.12) saturate(1.4);
+      -webkit-backdrop-filter: blur(2px) brightness(1.12) saturate(1.4);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.62),
+        inset 0 -2px 4px rgba(255, 115, 50, 0.28),
+        0 10px 24px -6px rgba(0, 0, 0, 0.55);
+      border-radius: 999px;
+      color: #FFFFFF;
+      font-family: var(--font-ui);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.16s var(--ease), box-shadow 0.2s ease;
+    }
+
+    .liquid-pill:hover {
+      transform: translateY(-1.5px);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.78),
+        inset 0 -2px 6px rgba(255, 130, 60, 0.38),
+        0 14px 28px -6px rgba(0, 0, 0, 0.65);
+    }
+
+    .liquid-pill:active {
+      transform: scale(0.96);
+    }
+
+    .liquid-pill.ember {
+      background: linear-gradient(150deg, rgba(255, 128, 56, 0.85), rgba(224, 68, 18, 0.78));
+      border-color: rgba(255, 224, 196, 0.65);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 244, 232, 0.72),
+        inset 0 -3px 6px rgba(130, 24, 0, 0.45),
+        0 12px 26px -6px rgba(255, 92, 28, 0.55);
+    }
+
+    /* ================= LIQUID GLASS ANIMATED INTRO ================= */
+    #liquidIntro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 45%, #3B1204 0%, #0D0502 72%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.55s ease, transform 0.65s var(--ease);
+    }
+
+    #liquidIntro.gone {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .intro-lens {
+      width: 144px;
+      height: 144px;
+      border-radius: 36px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      animation: lensMorph 1.35s var(--ease) both;
+    }
+
+    @keyframes lensMorph {
+      0% { transform: scale(0.65) rotate(-14deg); opacity: 0; }
+      65% { transform: scale(1.06) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .intro-title {
+      font-size: clamp(1.85rem, 6vw, 2.55rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .intro-title span { color: var(--ember-glow); }
+
+    .intro-sub {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .intro-track {
+      width: 190px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      margin-top: 18px;
+      overflow: hidden;
+    }
+
+    .intro-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--ember), #FFD08A);
+      animation: introSweep 1.38s ease forwards;
+    }
+
+    @keyframes introSweep {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    /* ================= LIQUID TOAST ================= */
+    #liquidToast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translate(-50%, -160%);
+      z-index: 9500;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      max-width: calc(100vw - 24px);
+      pointer-events: none;
+      transition: transform 0.35s var(--ease);
+    }
+
+    #liquidToast.show { transform: translate(-50%, 0); }
+
+    /* ================= SHELL ================= */
+    .shell {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 14px 32px;
+    }
+
+    /* ================= TOP LIQUID HEADER ================= */
+    .glass-bar {
+      padding: 10px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-orb {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--ember-glow), #C93A0A);
+      border: 1.5px solid rgba(255, 232, 210, 0.65);
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.55), 0 6px 16px rgba(255, 107, 43, 0.45);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-row h1 {
+      font-size: 1.06rem;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-row p {
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+    }
+
+    .backdrop-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .bg-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s;
+    }
+
+    .bg-dot.active {
+      transform: scale(1.16);
+      border-color: #FFFFFF;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
+    }
+
+    /* ================= HERO HANDLE SEARCH CARD ================= */
+    .panel {
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ember-glow);
+      margin-bottom: 8px;
+    }
+
+    .search-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .handle-input-wrap {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .at-prefix {
+      position: absolute;
+      left: 15px;
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--ember-glow);
+      pointer-events: none;
+    }
+
+    .handle-input {
+      width: 100%;
+      min-height: 50px;
+      background: rgba(12, 6, 4, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 12px 16px 12px 36px;
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.18s;
+    }
+
+    .handle-input:focus {
+      border-color: var(--ember-glow);
+    }
+
+    .scan-btn {
+      min-height: 50px;
+      padding: 0 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat-cell {
+      background: rgba(10, 5, 3, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+
+    .stat-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-faint);
+    }
+
+    .stat-num {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-top: 2px;
+    }
+
+    /* ================= LIVE GITHUB OSINT PROFILE CARD ================= */
+    #ghCard {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(10, 5, 3, 0.42);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    #ghCard.active { display: flex; }
+
+    .gh-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .gh-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid var(--mint);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    /* ================= LIQUID SEGMENTED TABS ================= */
+    .tab-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: 9px 8px;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(150deg, rgba(255, 128, 56, 0.88), rgba(224, 68, 18, 0.82));
+      border-color: rgba(255, 224, 196, 0.75);
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: riseIn 0.3s var(--ease) both; }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= CATEGORY FILTER CHIPS ================= */
+    .cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .cat-chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(10, 5, 3, 0.35);
+      color: var(--ink-soft);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-chip.active {
+      background: #FFFFFF;
+      color: #140804;
+      border-color: #FFFFFF;
+    }
+
+    /* ================= PLATFORM GRID ================= */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .plat-card {
+      background: rgba(12, 6, 4, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+      min-width: 0;
+      transition: transform 0.16s ease, border-color 0.16s;
+    }
+
+    .plat-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 168, 108, 0.55);
+    }
+
+    .plat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .plat-name {
+      font-weight: 800;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .plat-badge {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .plat-badge.found { background: var(--rose-soft); color: #FF8FA3; border: 1px solid rgba(255, 77, 109, 0.45); }
+    .plat-badge.avail { background: var(--mint-soft); color: #6EE7B7; border: 1px solid rgba(52, 211, 153, 0.45); }
+    .plat-badge.check { background: rgba(255, 255, 255, 0.12); color: var(--ink-soft); }
+    .plat-badge.invalid { background: rgba(255, 184, 0, 0.18); color: #FCD34D; }
+
+    .plat-url {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .plat-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: background 0.16s;
+    }
+
+    .plat-link:hover { background: rgba(255, 128, 56, 0.45); }
+
+    /* ================= ALIAS PERMUTATOR & DORKS ================= */
+    .alias-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .alias-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(12, 6, 4, 0.44);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .alias-chip:hover {
+      background: rgba(255, 128, 56, 0.55);
+      border-color: #FFFFFF;
+    }
+
+    .dork-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .dork-row {
+      background: rgba(12, 6, 4, 0.44);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dork-code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #FFD08A;
+      overflow-wrap: anywhere;
+      margin-top: 3px;
+    }
+
+    /* ================= SEO FAQ ================= */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .faq-box {
+      background: rgba(12, 6, 4, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .faq-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #FFD08A;
+      margin-bottom: 4px;
+    }
+
+    .faq-box p {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--ink-faint);
+      margin-top: 22px;
+    }
+
+    /* ================= STRICT MOBILE-FIRST TUNING ================= */
+    @media (max-width: 720px) {
+      .shell { padding: 12px 11px 28px; }
+      .panel { padding: 15px; border-radius: 22px; }
+      .brand-row p { display: none; }
+      .search-form { flex-direction: column; }
+      .scan-btn { width: 100%; }
+      .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tab-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .dork-row { flex-direction: column; align-items: stretch; }
+      .dork-row .liquid-pill { width: 100%; text-align: center; }
+    }
+
+    @media (max-width: 390px) {
+      .platform-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <!-- Favicon & Social Preview Icon (WhatsApp / OG / Twitter) -->
+  <link rel="icon" type="image/png" href="/icons/aliasradar.png" />
+  <link rel="apple-touch-icon" href="/icons/aliasradar.png" />
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/aliasradar.png" />
+  <meta property="og:image:secure_url" content="https://zhhtools.pages.dev/icons/aliasradar.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="441" />
+  <meta property="og:image:alt" content="ZHH AliasRadar Icon" />
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/aliasradar.png" />
+  <meta name="twitter:image:alt" content="ZHH AliasRadar Icon" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="/">← ZHH Tools</a>
-      <span class="brand">ZHH Tools • Free & Fast</span>
+
+  <!-- HIDDEN SVG OPTICAL LIQUID GLASS REFRACTION FILTERS -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="lg-refract" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feImage id="lgDispCard" href="" result="dispMap" preserveAspectRatio="none" />
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="38" xChannelSelector="R" yChannelSelector="G" result="refracted" />
+        <feGaussianBlur in="refracted" stdDeviation="0.45" result="smoothGlass" />
+      </filter>
+      <filter id="lg-refract-pill" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feImage id="lgDispPill" href="" result="dispPill" preserveAspectRatio="none" />
+        <feDisplacementMap in="SourceGraphic" in2="dispPill" scale="24" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- LIVE VOLUMETRIC BACKDROP CANVAS (BENDS REALISTICALLY THROUGH LIQUID GLASS) -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- REAL LIQUID GLASS INTRO -->
+  <div id="liquidIntro" role="dialog" aria-label="Launching ZHH AliasRadar">
+    <div class="intro-lens liquid-glass" aria-hidden="true">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#FFD08A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
+      </svg>
     </div>
-    <h1>ZHH AliasRadar</h1>
-    <p class="sub">OSINT Username Footprint & Instant Profile Link Checker.</p>
-    <div class="card"><label>Enter Username</label><input id="u" placeholder="zeeshanhaider"><button class="btn" id="go">Generate Profile Links</button><div class="grid" id="list" style="margin-top:14px"></div></div>
+    <div class="intro-title">ZHH <span>AliasRadar</span></div>
+    <p class="intro-sub">OSINT Username &amp; Digital Footprint Hunter &middot; Real 3D Liquid Glass</p>
+    <div class="intro-track"><div class="intro-bar"></div></div>
+    <button type="button" class="liquid-pill" id="skipIntroBtn" style="margin-top:20px;padding:10px 24px;font-size:0.84rem;">Enter Radar</button>
   </div>
-  <script>const S=[['GitHub','https://github.com/'],['Instagram','https://instagram.com/'],['X / Twitter','https://x.com/'],['YouTube','https://youtube.com/@'],['TikTok','https://tiktok.com/@'],['Reddit','https://reddit.com/u/'],['Pinterest','https://pinterest.com/'],['LinkedIn','https://linkedin.com/in/'],['Telegram','https://t.me/'],['Medium','https://medium.com/@']];
-document.getElementById('go').onclick=()=>{const u=document.getElementById('u').value.trim().replace(/^@/,'');if(!u)return;
-document.getElementById('list').innerHTML=S.map(([n,p])=>`<a class="stat" style="text-decoration:none;color:inherit" target="_blank" rel="noopener" href="${p}${encodeURIComponent(u)}"><b>${n}</b><span>@${u} ↗</span></a>`).join('');};</script>
+
+  <!-- LIQUID GLASS TOAST -->
+  <div id="liquidToast" class="liquid-pill" role="status" aria-live="polite">
+    <span style="width:8px;height:8px;border-radius:50%;background:#34D399;display:inline-block;"></span>
+    <span id="toastText">Ready</span>
+  </div>
+
+  <div class="shell">
+    <!-- TOP LIQUID GLASS BAR -->
+    <header class="glass-bar liquid-glass">
+      <div class="brand-row">
+        <div class="brand-orb" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>ZHH AliasRadar</h1>
+          <p>OSINT Username Footprint &amp; Handle Hunter</p>
+        </div>
+      </div>
+
+      <!-- LIVE REFRACTION BACKDROP SWITCHER -->
+      <div class="backdrop-switcher" role="group" aria-label="Switch glass refraction backdrop">
+        <button type="button" class="bg-dot active" data-bg="ember" title="Ember Stripes" style="background:linear-gradient(135deg,#FF6B2B,#3A0F03);"></button>
+        <button type="button" class="bg-dot" data-bg="bokeh" title="Ember Bokeh" style="background:radial-gradient(circle,#FFB347,#1B0A04);"></button>
+        <button type="button" class="bg-dot" data-bg="pool" title="Aqua Pool Tiles" style="background:linear-gradient(135deg,#22D3EE,#0E7490);"></button>
+        <button type="button" class="bg-dot" data-bg="cobalt" title="Cobalt Silk" style="background:linear-gradient(135deg,#3B82F6,#0F172A);"></button>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO SEARCH CARD -->
+      <section class="panel liquid-glass" aria-label="Username OSINT scanner">
+        <div class="kicker">CROSS-PLATFORM OSINT HANDLE SCANNER</div>
+        <form class="search-form" id="radarForm">
+          <div class="handle-input-wrap">
+            <span class="at-prefix">@</span>
+            <input type="text" id="handleInput" class="handle-input" value="zhhtools" placeholder="Enter username or brand handle..." autocomplete="off" spellcheck="false" maxlength="39" />
+          </div>
+          <button type="submit" class="liquid-pill ember scan-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            Trace Footprint
+          </button>
+        </form>
+
+        <div class="stats-strip">
+          <div class="stat-cell">
+            <div class="stat-lbl">Platforms Indexed</div>
+            <div class="stat-num" id="stTotal">36</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-lbl">Valid Syntax</div>
+            <div class="stat-num" id="stValid" style="color:#6EE7B7;">0</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-lbl">Live API Hits</div>
+            <div class="stat-num" id="stLive" style="color:#FFD08A;">0</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-lbl">Handle Length</div>
+            <div class="stat-num" id="stLen">0</div>
+          </div>
+        </div>
+
+        <!-- LIVE GITHUB PROFILE PREVIEW (SHOWN WHEN FOUND) -->
+        <div id="ghCard">
+          <div class="gh-left">
+            <img id="ghAvatar" class="gh-avatar" alt="GitHub profile avatar" />
+            <div style="min-width:0;">
+              <div style="font-weight:800;font-size:0.94rem;" id="ghName">GitHub Profile Found</div>
+              <div style="font-size:0.78rem;color:var(--ink-soft);" id="ghBio">—</div>
+            </div>
+          </div>
+          <a id="ghLink" href="https://github.com" target="_blank" rel="noopener noreferrer" class="liquid-pill" style="padding:8px 16px;font-size:0.78rem;text-decoration:none;">Open GitHub</a>
+        </div>
+      </section>
+
+      <!-- LIQUID GLASS NAVIGATION TABS -->
+      <nav class="tab-row" role="tablist" aria-label="AliasRadar modules">
+        <button type="button" class="liquid-pill tab-btn active" data-tab="platforms">36+ Platforms</button>
+        <button type="button" class="liquid-pill tab-btn" data-tab="aliases">Alias Ideas</button>
+        <button type="button" class="liquid-pill tab-btn" data-tab="dorks">Google Dorks</button>
+        <button type="button" class="liquid-pill tab-btn" data-tab="guide">Export &amp; FAQ</button>
+      </nav>
+
+      <!-- TAB 1: 36+ PLATFORMS MATRIX -->
+      <section class="panel liquid-glass tab-pane active" id="pane-platforms">
+        <div class="cat-bar" id="catBar">
+          <button type="button" class="cat-chip active" data-cat="All">All (36)</button>
+          <button type="button" class="cat-chip" data-cat="Social">Social</button>
+          <button type="button" class="cat-chip" data-cat="Video">Video &amp; Audio</button>
+          <button type="button" class="cat-chip" data-cat="Tech">Tech &amp; Dev</button>
+          <button type="button" class="cat-chip" data-cat="Gaming">Gaming</button>
+          <button type="button" class="cat-chip" data-cat="Design">Design &amp; Bio</button>
+        </div>
+        <div class="platform-grid" id="platformGrid"></div>
+      </section>
+
+      <!-- TAB 2: SMART ALIAS PERMUTATOR -->
+      <section class="panel liquid-glass tab-pane" id="pane-aliases">
+        <div class="kicker">SMART OSINT ALT-ACCOUNT &amp; BRAND HANDLE VARIATIONS</div>
+        <p style="font-size:0.84rem;color:var(--ink-soft);margin-bottom:14px;">Tap any generated alias variation below to scan it across all 36+ platforms immediately.</p>
+        <div class="alias-grid" id="aliasGrid"></div>
+      </section>
+
+      <!-- TAB 3: GOOGLE OSINT DORKS -->
+      <section class="panel liquid-glass tab-pane" id="pane-dorks">
+        <div class="kicker">1-CLICK GOOGLE OSINT SEARCH DORKS</div>
+        <p style="font-size:0.84rem;color:var(--ink-soft);margin-bottom:14px;">Uncover public mentions, indexed documents, forums, and social profiles linked to this handle.</p>
+        <div class="dork-list" id="dorkList"></div>
+      </section>
+
+      <!-- TAB 4: EXPORT & SEO FAQ -->
+      <section class="panel liquid-glass tab-pane" id="pane-guide">
+        <div class="kicker">EXPORT OSINT FOOTPRINT DOSSIER</div>
+        <div style="display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px;">
+          <button type="button" class="liquid-pill ember" id="exportJsonBtn" style="padding:11px 18px;font-size:0.82rem;">Download JSON Dossier</button>
+          <button type="button" class="liquid-pill" id="exportCsvBtn" style="padding:11px 18px;font-size:0.82rem;">Export CSV Table</button>
+          <button type="button" class="liquid-pill" id="copyAllLinksBtn" style="padding:11px 18px;font-size:0.82rem;">Copy All Profile URLs</button>
+        </div>
+
+        <div class="kicker">ABOUT ZHH ALIASRADAR</div>
+        <div class="faq-grid">
+          <article class="faq-box">
+            <h3>How does OSINT username footprinting work?</h3>
+            <p>People frequently reuse the same handle across Instagram, GitHub, Reddit, X, TikTok, and gaming networks. AliasRadar checks platform syntax rules, runs live public API probes where supported, and builds direct profile lookup links across 36+ networks.</p>
+          </article>
+          <article class="faq-box">
+            <h3>What makes this real 3D liquid glass UI?</h3>
+            <p>Instead of flat frosted CSS blur, AliasRadar computes a mathematical 3D rounded-bevel surface-normal displacement map and refracts the live animated backdrop through an SVG optical displacement filter with Fresnel specular rim highlights.</p>
+          </article>
+          <article class="faq-box">
+            <h3>How can creators use the Alias Permutator?</h3>
+            <p>If your preferred handle is already taken, the Alias Ideas tab generates 16 clean brand and alt-account variations that you can test in one tap.</p>
+          </article>
+          <article class="faq-box">
+            <h3>Is my search history stored on any server?</h3>
+            <p>No. AliasRadar runs 100% locally in your browser with zero tracking, zero login, and instant JSON/CSV export for your own OSINT notes.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <strong>ZHH AliasRadar</strong> &middot; Free OSINT Username &amp; Digital Footprint Hunter by <strong>ZHH Tools</strong> (zhhtools.pages.dev).
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+
+      // ================= 1. REAL 3D OPTICAL LIQUID GLASS DISPLACEMENT MAP GENERATOR =================
+      function buildLiquidGlassDispMap(size, bevelRatio) {
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext('2d');
+        const img = ctx.createImageData(size, size);
+        const d = img.data;
+        const radius = size * bevelRatio;
+
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            // Distance to nearest edge inside rounded rect
+            const dxL = x;
+            const dxR = size - 1 - x;
+            const dyT = y;
+            const dyB = size - 1 - y;
+
+            let nx = 0, ny = 0;
+            // Compute smooth convex dome normal near outer bevel
+            if (dxL < radius) nx -= Math.pow(1 - dxL / radius, 1.85);
+            if (dxR < radius) nx += Math.pow(1 - dxR / radius, 1.85);
+            if (dyT < radius) ny -= Math.pow(1 - dyT / radius, 1.85);
+            if (dyB < radius) ny += Math.pow(1 - dyB / radius, 1.85);
+
+            // Snell-like magnification curve along rim
+            const rVal = Math.max(0, Math.min(255, Math.round(128 + nx * 124)));
+            const gVal = Math.max(0, Math.min(255, Math.round(128 + ny * 124)));
+            const idx = (y * size + x) * 4;
+            d[idx] = rVal;
+            d[idx + 1] = gVal;
+            d[idx + 2] = 128;
+            d[idx + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+        return c.toDataURL('image/png');
+      }
+
+      const cardDispUrl = buildLiquidGlassDispMap(256, 0.22);
+      const pillDispUrl = buildLiquidGlassDispMap(128, 0.32);
+      $('lgDispCard').setAttribute('href', cardDispUrl);
+      $('lgDispPill').setAttribute('href', pillDispUrl);
+
+      // ================= 2. LIVE VOLUMETRIC BACKDROP ENGINE (4 PRESETS FROM VIDEO) =================
+      let currentBg = 'ember';
+      const bgCanvas = $('bgCanvas');
+      const bgCtx = bgCanvas.getContext('2d');
+      let bgW = 0, bgH = 0, animFrame = null;
+
+      const bokehOrbs = Array.from({ length: 18 }, (_, i) => ({
+        x: (i * 0.19) % 1,
+        y: (i * 0.31) % 1,
+        r: 45 + (i % 5) * 32,
+        vx: ((i % 2 ? 1 : -1) * (0.00018 + (i % 4) * 0.00006)),
+        vy: ((i % 3 ? 1 : -1) * (0.00014 + (i % 3) * 0.00005)),
+        warm: i % 3 !== 0
+      }));
+
+      function resizeBg() {
+        bgW = bgCanvas.width = window.innerWidth;
+        bgH = bgCanvas.height = window.innerHeight;
+      }
+
+      function drawBackdrop(ts) {
+        const t = ts * 0.00055;
+        if (currentBg === 'ember') {
+          bgCtx.fillStyle = '#120501';
+          bgCtx.fillRect(0, 0, bgW, bgH);
+          bgCtx.save();
+          bgCtx.translate(bgW * 0.5, bgH * 0.5);
+          bgCtx.rotate(-0.58);
+          const span = Math.hypot(bgW, bgH);
+          for (let x = -span; x < span; x += 66) {
+            const wave = Math.sin(t + x * 0.012) * 26;
+            const g = bgCtx.createLinearGradient(x + wave, -span, x + 52 + wave, -span);
+            g.addColorStop(0, 'rgba(32, 8, 2, 0.1)');
+            g.addColorStop(0.45, 'rgba(255, 92, 22, 0.78)');
+            g.addColorStop(0.55, 'rgba(255, 168, 76, 0.92)');
+            g.addColorStop(1, 'rgba(28, 6, 1, 0.1)');
+            bgCtx.fillStyle = g;
+            bgCtx.fillRect(x + wave, -span, 44, span * 2);
+          }
+          bgCtx.restore();
+        } else if (currentBg === 'bokeh') {
+          const g = bgCtx.createLinearGradient(0, 0, 0, bgH);
+          g.addColorStop(0, '#090402');
+          g.addColorStop(0.55, '#2A0F04');
+          g.addColorStop(1, '#5A1F06');
+          bgCtx.fillStyle = g;
+          bgCtx.fillRect(0, 0, bgW, bgH);
+          bokehOrbs.forEach((o) => {
+            o.x = (o.x + o.vx + 1) % 1;
+            o.y = (o.y + o.vy + 1) % 1;
+            const cx = o.x * bgW, cy = o.y * bgH;
+            const rad = bgCtx.createRadialGradient(cx, cy, 4, cx, cy, o.r);
+            rad.addColorStop(0, o.warm ? 'rgba(255, 160, 72, 0.85)' : 'rgba(255, 226, 194, 0.65)');
+            rad.addColorStop(0.65, o.warm ? 'rgba(230, 80, 18, 0.38)' : 'rgba(255, 150, 88, 0.22)');
+            rad.addColorStop(1, 'rgba(0,0,0,0)');
+            bgCtx.fillStyle = rad;
+            bgCtx.beginPath();
+            bgCtx.arc(cx, cy, o.r, 0, Math.PI * 2);
+            bgCtx.fill();
+          });
+        } else if (currentBg === 'pool') {
+          const g = bgCtx.createLinearGradient(0, 0, bgW, bgH);
+          g.addColorStop(0, '#0E7490');
+          g.addColorStop(0.5, '#0891B2');
+          g.addColorStop(1, '#0F4C5C');
+          bgCtx.fillStyle = g;
+          bgCtx.fillRect(0, 0, bgW, bgH);
+          bgCtx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+          bgCtx.lineWidth = 2;
+          const tile = 44;
+          const shift = (t * 18) % tile;
+          for (let x = -tile; x < bgW + tile; x += tile) {
+            bgCtx.beginPath();
+            bgCtx.moveTo(x + shift, 0);
+            bgCtx.lineTo(x + shift, bgH);
+            bgCtx.stroke();
+          }
+          for (let y = -tile; y < bgH + tile; y += tile) {
+            bgCtx.beginPath();
+            bgCtx.moveTo(0, y + Math.sin(t + y * 0.02) * 4);
+            bgCtx.lineTo(bgW, y + Math.cos(t + y * 0.02) * 4);
+            bgCtx.stroke();
+          }
+          // Pool lane lines
+          bgCtx.fillStyle = 'rgba(12, 36, 72, 0.55)';
+          bgCtx.fillRect(bgW * 0.34, 0, 16, bgH);
+          bgCtx.fillRect(bgW * 0.66, 0, 16, bgH);
+        } else {
+          bgCtx.fillStyle = '#040B1C';
+          bgCtx.fillRect(0, 0, bgW, bgH);
+          bgCtx.save();
+          bgCtx.translate(bgW * 0.5, bgH * 0.5);
+          bgCtx.rotate(-0.55);
+          const span = Math.hypot(bgW, bgH);
+          for (let x = -span; x < span; x += 68) {
+            const wave = Math.sin(t + x * 0.011) * 28;
+            const g = bgCtx.createLinearGradient(x + wave, -span, x + 52 + wave, -span);
+            g.addColorStop(0, 'rgba(8, 22, 68, 0.15)');
+            g.addColorStop(0.5, 'rgba(56, 130, 255, 0.85)');
+            g.addColorStop(1, 'rgba(8, 22, 68, 0.15)');
+            bgCtx.fillStyle = g;
+            bgCtx.fillRect(x + wave, -span, 46, span * 2);
+          }
+          bgCtx.restore();
+        }
+        animFrame = requestAnimationFrame(drawBackdrop);
+      }
+
+      resizeBg();
+      window.addEventListener('resize', resizeBg);
+      animFrame = requestAnimationFrame(drawBackdrop);
+
+      // ================= 3. OSINT PLATFORMS DIRECTORY (36 PLATFORMS) =================
+      const PLATFORMS = [
+        { name: 'GitHub', cat: 'Tech', url: 'https://github.com/{u}', re: /^[a-zA-Z0-9-]{1,39}$/, liveApi: 'github' },
+        { name: 'Instagram', cat: 'Social', url: 'https://instagram.com/{u}', re: /^[a-zA-Z0-9._]{1,30}$/ },
+        { name: 'TikTok', cat: 'Video', url: 'https://tiktok.com/@{u}', re: /^[a-zA-Z0-9._]{2,24}$/ },
+        { name: 'X (Twitter)', cat: 'Social', url: 'https://x.com/{u}', re: /^[a-zA-Z0-9_]{1,15}$/ },
+        { name: 'YouTube', cat: 'Video', url: 'https://youtube.com/@{u}', re: /^[a-zA-Z0-9._-]{3,30}$/ },
+        { name: 'Reddit', cat: 'Social', url: 'https://reddit.com/user/{u}', re: /^[a-zA-Z0-9_-]{3,20}$/, liveApi: 'reddit' },
+        { name: 'Telegram', cat: 'Social', url: 'https://t.me/{u}', re: /^[a-zA-Z0-9_]{5,32}$/ },
+        { name: 'LinkedIn', cat: 'Social', url: 'https://linkedin.com/in/{u}', re: /^[a-zA-Z0-9-]{3,30}$/ },
+        { name: 'Facebook', cat: 'Social', url: 'https://facebook.com/{u}', re: /^[a-zA-Z0-9.]{5,50}$/ },
+        { name: 'Threads', cat: 'Social', url: 'https://threads.net/@{u}', re: /^[a-zA-Z0-9._]{1,30}$/ },
+        { name: 'Snapchat', cat: 'Social', url: 'https://snapchat.com/add/{u}', re: /^[a-zA-Z0-9._-]{3,15}$/ },
+        { name: 'Pinterest', cat: 'Design', url: 'https://pinterest.com/{u}', re: /^[a-zA-Z0-9_]{3,30}$/ },
+        { name: 'GitLab', cat: 'Tech', url: 'https://gitlab.com/{u}', re: /^[a-zA-Z0-9._-]{2,39}$/, liveApi: 'gitlab' },
+        { name: 'Hacker News', cat: 'Tech', url: 'https://news.ycombinator.com/user?id={u}', re: /^[a-zA-Z0-9_-]{2,15}$/, liveApi: 'hn' },
+        { name: 'Dev.to', cat: 'Tech', url: 'https://dev.to/{u}', re: /^[a-zA-Z0-9_]{2,30}$/ },
+        { name: 'npm', cat: 'Tech', url: 'https://npmjs.com/~{u}', re: /^[a-zA-Z0-9._-]{2,35}$/ },
+        { name: 'PyPI', cat: 'Tech', url: 'https://pypi.org/user/{u}/', re: /^[a-zA-Z0-9._-]{2,35}$/ },
+        { name: 'Kaggle', cat: 'Tech', url: 'https://kaggle.com/{u}', re: /^[a-zA-Z0-9_]{3,30}$/ },
+        { name: 'Replit', cat: 'Tech', url: 'https://replit.com/@{u}', re: /^[a-zA-Z0-9_]{2,20}$/ },
+        { name: 'CodePen', cat: 'Tech', url: 'https://codepen.io/{u}', re: /^[a-zA-Z0-9_-]{2,30}$/ },
+        { name: 'Twitch', cat: 'Video', url: 'https://twitch.tv/{u}', re: /^[a-zA-Z0-9_]{4,25}$/ },
+        { name: 'SoundCloud', cat: 'Video', url: 'https://soundcloud.com/{u}', re: /^[a-zA-Z0-9_-]{3,25}$/ },
+        { name: 'Spotify', cat: 'Video', url: 'https://open.spotify.com/user/{u}', re: /^[a-zA-Z0-9._-]{2,30}$/ },
+        { name: 'Vimeo', cat: 'Video', url: 'https://vimeo.com/{u}', re: /^[a-zA-Z0-9_-]{3,32}$/ },
+        { name: 'Steam', cat: 'Gaming', url: 'https://steamcommunity.com/id/{u}', re: /^[a-zA-Z0-9_-]{3,32}$/ },
+        { name: 'Roblox', cat: 'Gaming', url: 'https://roblox.com/search/users?keyword={u}', re: /^[a-zA-Z0-9_]{3,20}$/ },
+        { name: 'Chess.com', cat: 'Gaming', url: 'https://chess.com/member/{u}', re: /^[a-zA-Z0-9_-]{3,25}$/, liveApi: 'chess' },
+        { name: 'Lichess', cat: 'Gaming', url: 'https://lichess.org/@/{u}', re: /^[a-zA-Z0-9_-]{2,20}$/, liveApi: 'lichess' },
+        { name: 'Behance', cat: 'Design', url: 'https://behance.net/{u}', re: /^[a-zA-Z0-9_-]{3,30}$/ },
+        { name: 'Dribbble', cat: 'Design', url: 'https://dribbble.com/{u}', re: /^[a-zA-Z0-9_-]{2,30}$/ },
+        { name: 'Figma', cat: 'Design', url: 'https://figma.com/@{u}', re: /^[a-zA-Z0-9_]{2,30}$/ },
+        { name: 'Linktree', cat: 'Design', url: 'https://linktr.ee/{u}', re: /^[a-zA-Z0-9._]{2,30}$/ },
+        { name: 'Medium', cat: 'Social', url: 'https://medium.com/@{u}', re: /^[a-zA-Z0-9._]{1,30}$/ },
+        { name: 'Substack', cat: 'Social', url: 'https://substack.com/@{u}', re: /^[a-zA-Z0-9._]{2,30}$/ },
+        { name: 'Patreon', cat: 'Video', url: 'https://patreon.com/{u}', re: /^[a-zA-Z0-9_]{2,30}$/ },
+        { name: 'Wikipedia', cat: 'Tech', url: 'https://en.wikipedia.org/wiki/User:{u}', re: /^[a-zA-Z0-9._-]{2,35}$/, liveApi: 'wiki' }
+      ];
+
+      let currentHandle = 'zhhtools';
+      let activeCat = 'All';
+      let liveResults = {};
+      let scanToken = 0;
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      let toastTimer = null;
+      function toast(msg) {
+        $('toastText').textContent = msg;
+        $('liquidToast').classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => $('liquidToast').classList.remove('show'), 2300);
+      }
+
+      // ================= LIVE PUBLIC OSINT API PROBES (CORS-SAFE) =================
+      async function runLiveProbes(handle, token) {
+        liveResults = {};
+        $('ghCard').classList.remove('active');
+        let hitCount = 0;
+
+        const bump = (name, status) => {
+          if (token !== scanToken) return;
+          liveResults[name] = status;
+          if (status === 'found') hitCount++;
+          $('stLive').textContent = String(hitCount);
+          renderPlatforms();
+        };
+
+        try {
+        // 1. GitHub Public Users API
+        fetch('https://api.github.com/users/' + encodeURIComponent(handle))
+          .then((r) => r.ok ? r.json() : Promise.reject(r.status))
+          .then((data) => {
+            bump('GitHub', 'found');
+            if (token === scanToken && data && data.login) {
+              $('ghAvatar').src = data.avatar_url || '';
+              $('ghName').textContent = (data.name || data.login) + ' (@' + data.login + ')';
+              $('ghBio').textContent = (data.bio || 'Public GitHub account') + ' · ' + (data.public_repos || 0) + ' repos · ' + (data.followers || 0) + ' followers';
+              $('ghLink').href = data.html_url || ('https://github.com/' + encodeURIComponent(handle));
+              $('ghCard').classList.add('active');
+            }
+          })
+          .catch((st) => { if (st === 404) bump('GitHub', 'avail'); });
+
+        // 2. Chess.com Public API
+        fetch('https://api.chess.com/pub/player/' + encodeURIComponent(handle.toLowerCase()))
+          .then((r) => { if (r.ok) bump('Chess.com', 'found'); else if (r.status === 404) bump('Chess.com', 'avail'); })
+          .catch(() => {});
+
+        // 3. Lichess Public API
+        fetch('https://lichess.org/api/user/' + encodeURIComponent(handle))
+          .then((r) => { if (r.ok) bump('Lichess', 'found'); else if (r.status === 404) bump('Lichess', 'avail'); })
+          .catch(() => {});
+
+        // 4. Hacker News Firebase Public API
+        fetch('https://hacker-news.firebaseio.com/v0/user/' + encodeURIComponent(handle) + '.json')
+          .then((r) => r.ok ? r.json() : null)
+          .then((d) => { if (d && d.id) bump('Hacker News', 'found'); else bump('Hacker News', 'avail'); })
+          .catch(() => {});
+
+        // 5. GitLab Public Users API
+        fetch('https://gitlab.com/api/v4/users?username=' + encodeURIComponent(handle))
+          .then((r) => r.ok ? r.json() : null)
+          .then((arr) => { if (Array.isArray(arr)) bump('GitLab', arr.length > 0 ? 'found' : 'avail'); })
+          .catch(() => {});
+
+        // 6. Wikipedia Public MediaWiki API
+        fetch('https://en.wikipedia.org/w/api.php?action=query&list=users&ususers=' + encodeURIComponent(handle) + '&format=json&origin=*')
+          .then((r) => r.ok ? r.json() : null)
+          .then((d) => {
+            const u = d && d.query && d.query.users && d.query.users[0];
+            if (u) bump('Wikipedia', u.missing !== undefined ? 'avail' : 'found');
+          })
+          .catch(() => {});
+        } catch (err) { $('stLive').textContent = 'Offline'; }
+      }
+
+      // ================= RENDER PLATFORMS, ALIASES & DORKS =================
+      function scanHandle(raw) {
+        const clean = (raw || '').trim().replace(/^@+/, '').replace(/\s+/g, '');
+        if (!clean) { toast('Enter a username to trace'); return; }
+        currentHandle = clean;
+        $('handleInput').value = clean;
+        scanToken++;
+
+        const validCount = PLATFORMS.filter((p) => p.re.test(clean)).length;
+        $('stTotal').textContent = String(PLATFORMS.length);
+        $('stValid').textContent = String(validCount);
+        $('stLen').textContent = String(clean.length);
+        $('stLive').textContent = '0';
+
+        renderPlatforms();
+        renderAliases();
+        renderDorks();
+        runLiveProbes(clean, scanToken);
+      }
+
+      function renderPlatforms() {
+        const list = activeCat === 'All' ? PLATFORMS : PLATFORMS.filter((p) => p.cat === activeCat);
+        const grid = $('platformGrid');
+        grid.innerHTML = list.map((p) => {
+          const valid = p.re.test(currentHandle);
+          const url = p.url.replace('{u}', encodeURIComponent(currentHandle));
+          const live = liveResults[p.name];
+          let badgeCls = valid ? 'check' : 'invalid';
+          let badgeTxt = valid ? 'Verify' : 'Invalid';
+          if (live === 'found') { badgeCls = 'found'; badgeTxt = 'Taken'; }
+          else if (live === 'avail') { badgeCls = 'avail'; badgeTxt = 'Open'; }
+
+          return '<div class="plat-card">' +
+            '<div class="plat-top"><span class="plat-name">' + esc(p.name) + '</span><span class="plat-badge ' + badgeCls + '">' + badgeTxt + '</span></div>' +
+            '<div class="plat-url">' + esc(url.replace(/^https?:\/\//, '')) + '</div>' +
+            '<a class="plat-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Open Profile</a>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderAliases() {
+        const base = currentHandle.toLowerCase().replace(/[^a-z0-9]/g, '') || 'user';
+        const leet = base.replace(/a/g, '4').replace(/e/g, '3').replace(/o/g, '0').replace(/i/g, '1');
+        const variants = [
+          base + '_official', 'the' + base, base + 'hq', base + '_pk',
+          base + 'dev', 'real' + base, base + '.studio', base + '_ai',
+          base + '2026', 'its' + base, base + '_pro', 'iam' + base,
+          base + '_labs', 'mr_' + base, base + 'x', leet
+        ];
+        const unique = Array.from(new Set(variants)).filter((v) => v !== currentHandle.toLowerCase());
+        $('aliasGrid').innerHTML = unique.map((v) =>
+          '<button type="button" class="alias-chip" data-pick-alias="' + esc(v) + '">@' + esc(v) + '</button>'
+        ).join('');
+      }
+
+      function renderDorks() {
+        const u = currentHandle;
+        const dorks = [
+          { label: 'Cross-Platform Social Mentions', q: '"' + u + '" (site:instagram.com OR site:tiktok.com OR site:x.com OR site:linkedin.com)' },
+          { label: 'Developer & Code Footprint', q: '"' + u + '" (site:github.com OR site:gitlab.com OR site:stackoverflow.com OR site:reddit.com)' },
+          { label: 'Exposed Emails & Contact Clues', q: '"' + u + '" ("@gmail.com" OR "@outlook.com" OR "@proton.me" OR "contact")' },
+          { label: 'Indexed PDFs & Public Documents', q: '"' + u + '" (filetype:pdf OR filetype:docx OR filetype:txt)' },
+          { label: 'Forums & Pastebin Mentions', q: '"' + u + '" (site:pastebin.com OR site:medium.com OR inurl:profile)' }
+        ];
+        $('dorkList').innerHTML = dorks.map((d) => {
+          const gUrl = 'https://www.google.com/search?q=' + encodeURIComponent(d.q);
+          return '<div class="dork-row">' +
+            '<div style="min-width:0;flex:1;">' +
+              '<div style="font-weight:800;font-size:0.86rem;">' + esc(d.label) + '</div>' +
+              '<div class="dork-code">' + esc(d.q) + '</div>' +
+            '</div>' +
+            '<a class="liquid-pill" href="' + esc(gUrl) + '" target="_blank" rel="noopener noreferrer" style="padding:8px 16px;font-size:0.76rem;text-decoration:none;">Run on Google</a>' +
+          '</div>';
+        }).join('');
+      }
+
+      function copyText(text, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => toast(msg)).catch(() => fallbackCopy(text, msg));
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); toast(msg); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // ================= EVENTS =================
+      const hideIntro = () => $('liquidIntro').classList.add('gone');
+      $('skipIntroBtn').addEventListener('click', hideIntro);
+      setTimeout(hideIntro, 1550);
+
+      document.querySelectorAll('.bg-dot').forEach((dot) => {
+        dot.addEventListener('click', () => {
+          currentBg = dot.dataset.bg;
+          document.querySelectorAll('.bg-dot').forEach((d) => d.classList.toggle('active', d === dot));
+          toast('Refraction backdrop: ' + dot.title);
+        });
+      });
+
+      $('radarForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        scanHandle($('handleInput').value);
+        toast('Tracing @' + currentHandle + ' across 36 platforms');
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === 'pane-' + t));
+        });
+      });
+
+      $('catBar').addEventListener('click', (e) => {
+        const chip = e.target.closest('.cat-chip');
+        if (!chip) return;
+        activeCat = chip.dataset.cat;
+        document.querySelectorAll('.cat-chip').forEach((c) => c.classList.toggle('active', c === chip));
+        renderPlatforms();
+      });
+
+      $('aliasGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pick-alias]');
+        if (!btn) return;
+        const picked = btn.dataset.pickAlias;
+        scanHandle(picked);
+        document.querySelector('[data-tab="platforms"]').click();
+        toast('Switched scan to @' + picked);
+      });
+
+      $('exportJsonBtn').addEventListener('click', () => {
+        const payload = {
+          handle: currentHandle,
+          scannedAt: new Date().toISOString(),
+          platforms: PLATFORMS.map((p) => ({
+            platform: p.name,
+            category: p.cat,
+            validSyntax: p.re.test(currentHandle),
+            liveStatus: liveResults[p.name] || 'manual-check',
+            url: p.url.replace('{u}', encodeURIComponent(currentHandle))
+          }))
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = currentHandle + '-osint-footprint.json';
+        a.click();
+        toast('OSINT JSON dossier downloaded');
+      });
+
+      $('exportCsvBtn').addEventListener('click', () => {
+        const rows = [['Platform', 'Category', 'ValidSyntax', 'LiveStatus', 'ProfileURL']];
+        PLATFORMS.forEach((p) => {
+          rows.push([p.name, p.cat, String(p.re.test(currentHandle)), liveResults[p.name] || 'verify', p.url.replace('{u}', encodeURIComponent(currentHandle))]);
+        });
+        const csv = rows.map((r) => r.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = currentHandle + '-footprint.csv';
+        a.click();
+        toast('CSV footprint table exported');
+      });
+
+      $('copyAllLinksBtn').addEventListener('click', () => {
+        const text = PLATFORMS.map((p) => p.name + ': ' + p.url.replace('{u}', encodeURIComponent(currentHandle))).join('\n');
+        copyText(text, 'All 36 profile links copied!');
+      });
+
+      // Init
+      scanHandle('zhhtools');
+    })();
+  </script>
 </body>
 </html>

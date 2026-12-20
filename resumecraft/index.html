@@ -1,57 +1,1602 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#060811">
-  <title>ZHH ResumeCraft — ZHH Tools</title>
-  <meta name="description" content="ATS-Ready Clean Resume & CV Studio with Instant Print/PDF Export. Free online tool on ZHH Tools by Zeeshan Haider.">
-  <link rel="canonical" href="https://zhhtools.pages.dev/resumecraft/">
-  <link rel="icon" type="image/png" href="/icons/resumecraft.png">
-  <meta property="og:title" content="ZHH ResumeCraft — ZHH Tools">
-  <meta property="og:description" content="ATS-Ready Clean Resume & CV Studio with Instant Print/PDF Export.">
-  <meta property="og:image" content="https://zhhtools.pages.dev/icons/resumecraft.png">
-  <meta property="og:url" content="https://zhhtools.pages.dev/resumecraft/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/resumecraft.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ZHH ResumeCraft — ATS-Ready Interactive Resume &amp; CV Builder</title>
+  <meta name="description" content="Create ATS-friendly, executive-grade resumes and CVs for free with ZHH ResumeCraft. Switch between 4 designer templates, run a live ATS score audit, upload a photo, auto-save locally, and export crisp A4 PDFs with zero watermarks." />
+  <meta name="keywords" content="free resume builder, ATS CV maker, online resume studio, modern CV templates, PDF resume exporter, ATS score checker, no signup resume builder, ZHH Tools, ResumeCraft" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://zhhtools.pages.dev/resumecraft" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ZHH ResumeCraft — ATS-Ready Interactive Resume &amp; CV Studio" />
+  <meta property="og:description" content="Build polished, ATS-verified resumes with 4 editorial templates, live A4 preview, real-time ATS scoring, and clean PDF export." />
+  <meta property="og:url" content="https://zhhtools.pages.dev/resumecraft" />
+  <meta property="og:site_name" content="ZHH Tools" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZHH ResumeCraft — Free ATS Resume &amp; CV Studio" />
+  <meta name="twitter:description" content="4 executive templates, live ATS score auditor, and crisp A4 PDF print export — 100% browser-based." />
+  <meta name="theme-color" content="#f6f4ee" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZHH ResumeCraft",
+    "url": "https://zhhtools.pages.dev/resumecraft",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "description": "Free standalone browser-based ATS resume and CV builder with 4 editorial templates, live ATS readability auditor, JSON backup, and clean A4 PDF export.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "creator": { "@type": "Organization", "name": "ZHH Tools", "url": "https://zhhtools.pages.dev" }
+  }
+  </script>
   <style>
-:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
-.wrap{max-width:920px;margin:0 auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
-.brand{font-size:13px;color:var(--muted);font-weight:600}
-h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
-label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
-input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
-.stat span{font-size:12px;color:var(--muted)}
-canvas{max-width:100%;border-radius:14px;display:block}
-</style>
+    :root {
+      --bg-linen: #f6f4ee;
+      --bg-paper: #ffffff;
+      --bg-soft: #efece3;
+      --cobalt: #1b3b6f;
+      --cobalt-mid: #2c5cc5;
+      --gold: #c98a2c;
+      --sage: #1d7a5f;
+      --crimson: #b83240;
+      --ink-1: #161b26;
+      --ink-2: #4b5568;
+      --ink-3: #7a8394;
+      --border: #e2ddd0;
+      --border-strong: #c9c1ae;
+      --cv-accent: #1b3b6f;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow-paper: 0 14px 36px -14px rgba(27, 59, 111, 0.14);
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--ink-1);
+      background-color: var(--bg-linen);
+      background-image:
+        radial-gradient(ellipse 65% 45% at 0% 0%, rgba(27, 59, 111, 0.06), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 100% 0%, rgba(201, 138, 44, 0.07), transparent 55%),
+        radial-gradient(rgba(27, 59, 111, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+    }
+
+    /* Animated Intro Curtain (1.5s) */
+    #intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(155deg, #f9f7f2 0%, #ede8db 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s;
+    }
+    #intro-curtain.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .intro-sheet {
+      width: 78px;
+      height: 98px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px solid #d7cfbe;
+      box-shadow: 0 18px 40px rgba(27, 59, 111, 0.16);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      animation: sheetFloat 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .intro-line { height: 5px; border-radius: 99px; background: #e6e1d5; }
+    .intro-line.accent { width: 62%; background: var(--cobalt); }
+    .intro-line.gold { width: 44%; background: var(--gold); }
+    .intro-seal {
+      position: absolute;
+      right: -11px;
+      bottom: -11px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--cobalt);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(27, 59, 111, 0.35);
+      transform: scale(0);
+      animation: sealPop 0.45s 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .intro-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 4vw, 1.95rem);
+      font-weight: 800;
+      color: var(--cobalt);
+      letter-spacing: -0.01em;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeUp 0.5s 0.25s forwards;
+    }
+    .intro-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      opacity: 0;
+      animation: fadeUp 0.5s 0.42s forwards;
+    }
+    .intro-skip {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-2);
+      border-radius: 99px;
+      padding: 7px 15px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .intro-skip:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    @keyframes sheetFloat { from { opacity: 0; transform: translateY(18px) rotate(-4deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
+    @keyframes sealPop { to { transform: scale(1); } }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Archival Ribbon Toast */
+    #toast-wrap {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      width: min(340px, calc(100vw - 28px));
+    }
+    @media (min-width: 900px) { #toast-wrap { bottom: 24px; } }
+    .ribbon-toast {
+      background: var(--cobalt);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 12px 28px rgba(27, 59, 111, 0.32);
+      animation: slideIn 0.24s ease-out;
+    }
+    .ribbon-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(246, 244, 238, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--cobalt);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink-1);
+      line-height: 1.1;
+    }
+    .brand-title span { color: var(--cobalt); }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ats-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--sage);
+      cursor: pointer;
+    }
+    .btn-primary {
+      min-height: 40px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--cobalt);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: #142d56; transform: translateY(-1px); }
+    .btn-outline {
+      min-height: 38px;
+      padding: 0 13px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-1);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+    .btn-outline:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    .btn-danger { color: var(--crimson); border-color: rgba(184, 50, 64, 0.3); }
+    .btn-danger:hover { background: rgba(184, 50, 64, 0.08); border-color: var(--crimson); color: var(--crimson); }
+
+    /* Main Split Workbench */
+    .workbench {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (min-width: 980px) {
+      body { padding-bottom: 32px; }
+      .workbench { grid-template-columns: minmax(0, 470px) minmax(0, 1fr); }
+    }
+
+    /* Mobile Visibility Control */
+    .pane-editor, .pane-preview, .pane-ats { min-width: 0; max-width: 100%; }
+    @media (max-width: 979px) {
+      .pane-hidden-mobile { display: none !important; }
+    }
+    @media (min-width: 980px) {
+      .pane-ats-standalone { display: none; }
+    }
+
+    /* Editor Card */
+    .studio-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-paper);
+      margin-bottom: 14px;
+      min-width: 0;
+    }
+    .section-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .section-pills::-webkit-scrollbar { display: none; }
+    .pill-tab {
+      min-height: 38px;
+      padding: 0 13px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink-2);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s;
+    }
+    .pill-tab.active { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+
+    .ed-panel { display: none; animation: slideIn 0.22s ease-out; }
+    .ed-panel.active { display: block; }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 11px;
+    }
+    @media (min-width: 480px) {
+      .field-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .field-group { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .field-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-2);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .inp, .txt {
+      width: 100%;
+      min-width: 0;
+      min-height: 42px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #fdfcf9;
+      color: var(--ink-1);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .txt { min-height: 86px; resize: vertical; line-height: 1.5; }
+    .inp:focus, .txt:focus {
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 3px rgba(27, 59, 111, 0.12);
+      background: #fff;
+    }
+
+    /* Repeater Items */
+    .entry-box {
+      border: 1px solid var(--border);
+      background: #faf9f5;
+      border-radius: var(--radius-md);
+      padding: 13px;
+      margin-bottom: 11px;
+    }
+    .entry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .entry-title { font-weight: 700; font-size: 0.84rem; color: var(--cobalt); }
+
+    /* Skill Chips */
+    .skill-input-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .skill-cloud { display: flex; flex-wrap: wrap; gap: 7px; }
+    .skill-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 99px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-1);
+    }
+    .skill-chip button {
+      border: none;
+      background: transparent;
+      color: var(--ink-3);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+    .skill-chip button:hover { color: var(--crimson); }
+
+    /* Design Controls */
+    .tpl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .tpl-btn {
+      padding: 11px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: #faf9f5;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .tpl-btn.active { border-color: var(--cobalt); background: rgba(27, 59, 111, 0.06); }
+    .tpl-name { font-weight: 700; font-size: 0.84rem; color: var(--ink-1); }
+    .tpl-sub { font-size: 0.72rem; color: var(--ink-3); margin-top: 2px; }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 14px; }
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid #fff;
+      box-shadow: 0 0 0 1.5px var(--border-strong);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .swatch.active { box-shadow: 0 0 0 2.5px var(--ink-1); transform: scale(1.08); }
+
+    /* ATS Score Card */
+    .ats-header { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+    .ats-ring-box { width: 68px; height: 68px; position: relative; display: grid; place-items: center; flex-shrink: 0; }
+    .ats-ring-svg { width: 68px; height: 68px; transform: rotate(-90deg); }
+    .ats-ring-bg { fill: none; stroke: #e6e1d5; stroke-width: 6; }
+    .ats-ring-fg { fill: none; stroke: var(--sage); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 176; stroke-dashoffset: 176; transition: stroke-dashoffset 0.6s ease; }
+    .ats-ring-num { position: absolute; font-family: var(--font-mono); font-weight: 700; font-size: 1rem; color: var(--ink-1); }
+    .ats-checks { display: flex; flex-direction: column; gap: 7px; }
+    .ats-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--ink-2);
+      line-height: 1.4;
+    }
+    .ats-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+    .ats-dot.pass { background: var(--sage); }
+    .ats-dot.warn { background: var(--gold); }
+
+    /* Right Sticky Preview Stage */
+    .preview-stage {
+      position: sticky;
+      top: 74px;
+    }
+    .preview-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .sample-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .a4-frame {
+      background: #e9e5da;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      overflow: hidden;
+    }
+
+    /* Live A4 Resume Sheet */
+    #cv-sheet {
+      background: #ffffff;
+      color: #161b26;
+      border-radius: 6px;
+      box-shadow: 0 12px 34px rgba(15, 23, 42, 0.14);
+      padding: clamp(18px, 3.8vw, 38px);
+      min-height: 680px;
+      width: 100%;
+      line-height: 1.48;
+      font-family: var(--font-sans);
+      transition: all 0.25s ease;
+    }
+    .cv-photo {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--cv-accent);
+      flex-shrink: 0;
+    }
+    .cv-name { margin: 0; font-size: clamp(1.35rem, 3vw, 1.9rem); line-height: 1.15; color: #111827; }
+    .cv-role { font-size: 0.96rem; font-weight: 600; color: var(--cv-accent); margin-top: 3px; }
+    .cv-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 0.78rem;
+      color: #4b5568;
+      margin-top: 8px;
+    }
+    .cv-sec { margin-top: 18px; }
+    .cv-sec-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cv-accent);
+      border-bottom: 1.5px solid var(--cv-accent);
+      padding-bottom: 4px;
+      margin: 0 0 10px;
+    }
+    .cv-summary { font-size: 0.85rem; color: #334155; margin: 0; }
+    .cv-item { margin-bottom: 12px; }
+    .cv-item:last-child { margin-bottom: 0; }
+    .cv-item-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 12px;
+      align-items: baseline;
+    }
+    .cv-item-role { font-weight: 700; font-size: 0.9rem; color: #111827; }
+    .cv-item-org { font-weight: 600; font-size: 0.84rem; color: var(--cv-accent); }
+    .cv-item-date { font-family: var(--font-mono); font-size: 0.74rem; color: #64748b; }
+    .cv-bullets { margin: 5px 0 0; padding-left: 17px; font-size: 0.82rem; color: #334155; }
+    .cv-bullets li { margin-bottom: 3px; }
+    .cv-skills-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cv-skill-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Template 1: Nordic Editorial */
+    #cv-sheet.tpl-nordic .cv-name { font-family: var(--font-serif); }
+    #cv-sheet.tpl-nordic .cv-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 2px solid var(--cv-accent);
+      padding-bottom: 14px;
+    }
+
+    /* Template 2: Executive Split */
+    #cv-sheet.tpl-split { padding: 0; overflow: hidden; }
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    @media (min-width: 580px) {
+      .split-layout { grid-template-columns: 210px minmax(0, 1fr); }
+    }
+    .split-side {
+      background: var(--cv-accent);
+      color: #f8fafc;
+      padding: 24px 18px;
+    }
+    .split-side .cv-name { color: #fff; font-size: 1.32rem; }
+    .split-side .cv-role { color: #e2e8f0; font-size: 0.84rem; }
+    .split-side .cv-contact { color: #e2e8f0; flex-direction: column; gap: 5px; margin-top: 14px; }
+    .split-side .cv-sec-title { color: #f3c98b; border-bottom-color: rgba(255, 255, 255, 0.25); }
+    .split-side .cv-skill-tag { background: rgba(255, 255, 255, 0.14); color: #fff; border-color: rgba(255, 255, 255, 0.22); }
+    .split-main { padding: 24px 22px; }
+
+    /* Template 3: Swiss Minimalist */
+    #cv-sheet.tpl-swiss .cv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid #161b26; }
+    #cv-sheet.tpl-swiss .cv-name { font-weight: 800; letter-spacing: -0.03em; text-transform: uppercase; }
+    #cv-sheet.tpl-swiss .cv-sec-title { color: #111827; border-bottom: 1px solid #cbd5e1; }
+
+    /* Template 4: Modern Tech Mono */
+    #cv-sheet.tpl-tech { border-top: 6px solid var(--cv-accent); }
+    #cv-sheet.tpl-tech .cv-head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+    #cv-sheet.tpl-tech .cv-sec-title { font-family: var(--font-mono); border-bottom: 1px dashed var(--cv-accent); }
+    #cv-sheet.tpl-tech .cv-skill-tag { font-family: var(--font-mono); font-size: 0.72rem; border-color: var(--cv-accent); color: var(--cv-accent); background: #fff; }
+
+    /* Mobile Bottom Navigation Dock */
+    .mobile-dock {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 200;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      box-shadow: 0 10px 28px rgba(27, 59, 111, 0.16);
+    }
+    @media (min-width: 980px) { .mobile-dock { display: none; } }
+    .dock-btn {
+      min-height: 46px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--ink-3);
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .dock-btn.active { background: rgba(27, 59, 111, 0.1); color: var(--cobalt); }
+
+    /* SEO & FAQ */
+    .seo-wrap {
+      max-width: 1360px;
+      margin: 8px auto 0;
+      padding: 0 16px 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    @media (min-width: 820px) { .seo-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .faq-q { font-family: var(--font-serif); font-size: 0.98rem; color: var(--cobalt); margin: 0 0 4px; }
+    .faq-a { font-size: 0.84rem; color: var(--ink-2); margin: 0 0 12px; line-height: 1.55; }
+    .site-footer {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 16px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--ink-3);
+    }
+    .site-footer a { color: var(--cobalt); text-decoration: none; font-weight: 600; }
+
+    /* Crisp A4 Print / PDF Export */
+    @media print {
+      @page { size: A4; margin: 10mm; }
+      #intro-curtain, .topbar, .pane-editor, .preview-bar, .mobile-dock, .seo-wrap, .site-footer, #toast-wrap, .pane-ats-standalone { display: none !important; }
+      body { background: #fff !important; padding: 0 !important; }
+      .workbench { display: block !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+      .pane-preview { display: block !important; }
+      .a4-frame { background: transparent !important; border: none !important; padding: 0 !important; }
+      #cv-sheet { box-shadow: none !important; border-radius: 0 !important; min-height: auto !important; padding: 0 !important; }
+      #cv-sheet.tpl-split { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+  <!-- Favicon & Social Preview Icon (WhatsApp / OG / Twitter) -->
+  <link rel="icon" type="image/png" href="/icons/resumecraft.png" />
+  <link rel="apple-touch-icon" href="/icons/resumecraft.png" />
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/resumecraft.png" />
+  <meta property="og:image:secure_url" content="https://zhhtools.pages.dev/icons/resumecraft.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="455" />
+  <meta property="og:image:alt" content="ZHH ResumeCraft Icon" />
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/resumecraft.png" />
+  <meta name="twitter:image:alt" content="ZHH ResumeCraft Icon" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="/">← ZHH Tools</a>
-      <span class="brand">ZHH Tools • Free & Fast</span>
+
+  <!-- Animated 1.5s Intro Curtain -->
+  <div id="intro-curtain" role="dialog" aria-label="ZHH ResumeCraft Intro">
+    <button type="button" class="intro-skip" id="skip-intro-btn">Skip</button>
+    <div class="intro-sheet" aria-hidden="true">
+      <div class="intro-line accent"></div>
+      <div class="intro-line gold"></div>
+      <div class="intro-line"></div>
+      <div class="intro-line"></div>
+      <div class="intro-line" style="width:72%;"></div>
+      <div class="intro-seal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
     </div>
-    <h1>ZHH ResumeCraft</h1>
-    <p class="sub">ATS-Ready Clean Resume & CV Studio with Instant Print/PDF Export.</p>
-    <div class="card"><div class="row"><div><label>Full Name</label><input id="n" value="Zeeshan Haider"></div><div><label>Role / Headline</label><input id="r" value="Web Developer & UI Designer"></div></div><div class="row"><div><label>Email</label><input id="e" value="email@example.com"></div><div><label>Skills (comma separated)</label><input id="sk" value="HTML5, CSS3, JavaScript, Firebase, UI/UX"></div></div><label>Experience & Summary</label><textarea id="ex" rows="4">Built 120+ free browser-based web tools at ZHH Tools.</textarea><div class="btns"><button class="btn" onclick="window.print()">Print / Save PDF</button></div></div><div class="card" id="prev" style="background:#fff;color:#0f172a"></div>
+    <div class="intro-title">ZHH ResumeCraft</div>
+    <div class="intro-sub">ATS Editorial CV Atelier</div>
   </div>
-  <script>const ids=['n','r','e','sk','ex'].map(i=>document.getElementById(i));
-function up(){document.getElementById('prev').innerHTML=`<h2 style="margin-bottom:4px">${ids[0].value}</h2><p style="color:#475569;margin-bottom:10px">${ids[1].value} • ${ids[2].value}</p><h4 style="margin-bottom:4px">Skills</h4><p style="margin-bottom:10px">${ids[3].value}</p><h4 style="margin-bottom:4px">Summary & Experience</h4><p style="white-space:pre-line">${ids[4].value}</p>`;}
-ids.forEach(i=>i.oninput=up);up();</script>
+
+  <div id="toast-wrap" aria-live="polite"></div>
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">ZHH <span>ResumeCraft</span></div>
+          <div class="brand-sub">ATS Resume &amp; CV Studio</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="ats-mini" id="top-ats-btn" title="View Live ATS Score">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+          ATS <span id="top-ats-score">92</span>/100
+        </button>
+        <button type="button" class="btn-primary" id="btn-export-pdf">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workbench">
+    <!-- LEFT PANE: EDITOR -->
+    <section class="pane-editor" id="pane-editor" aria-label="Resume Editor">
+      <div class="studio-card">
+        <div class="section-pills" role="tablist">
+          <button type="button" class="pill-tab active" data-ed="identity">Identity</button>
+          <button type="button" class="pill-tab" data-ed="experience">Experience</button>
+          <button type="button" class="pill-tab" data-ed="education">Education</button>
+          <button type="button" class="pill-tab" data-ed="projects">Projects</button>
+          <button type="button" class="pill-tab" data-ed="skills">Skills</button>
+          <button type="button" class="pill-tab" data-ed="design">Design</button>
+        </div>
+
+        <!-- Identity -->
+        <div class="ed-panel active" id="ed-identity">
+          <div class="field-grid two">
+            <div class="field-group">
+              <label class="field-label" for="f-name">Full Name</label>
+              <input id="f-name" class="inp" type="text" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="f-role">Professional Title</label>
+              <input id="f-role" class="inp" type="text" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="f-email">Email Address</label>
+              <input id="f-email" class="inp" type="email" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="f-phone">Phone Number</label>
+              <input id="f-phone" class="inp" type="tel" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="f-location">Location</label>
+              <input id="f-location" class="inp" type="text" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="f-website">Portfolio / LinkedIn</label>
+              <input id="f-website" class="inp" type="text" />
+            </div>
+          </div>
+          <div class="field-group" style="margin-top:11px;">
+            <label class="field-label" for="f-summary">Executive Summary</label>
+            <textarea id="f-summary" class="txt"></textarea>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center;">
+            <label class="btn-outline" style="cursor:pointer;">
+              <input type="file" id="f-photo" accept="image/*" style="display:none;" />
+              Upload Photo
+            </label>
+            <button type="button" class="btn-outline btn-danger" id="btn-remove-photo">Remove Photo</button>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="ed-panel" id="ed-experience">
+          <div id="exp-list"></div>
+          <button type="button" class="btn-outline" id="btn-add-exp" style="width:100%;">+ Add Work Experience</button>
+        </div>
+
+        <!-- Education -->
+        <div class="ed-panel" id="ed-education">
+          <div id="edu-list"></div>
+          <button type="button" class="btn-outline" id="btn-add-edu" style="width:100%;">+ Add Education</button>
+        </div>
+
+        <!-- Projects -->
+        <div class="ed-panel" id="ed-projects">
+          <div id="proj-list"></div>
+          <button type="button" class="btn-outline" id="btn-add-proj" style="width:100%;">+ Add Project</button>
+        </div>
+
+        <!-- Skills -->
+        <div class="ed-panel" id="ed-skills">
+          <div class="skill-input-row">
+            <input id="f-skill-input" class="inp" type="text" placeholder="Type a skill e.g. React, UI/UX, SEO..." />
+            <button type="button" class="btn-primary" id="btn-add-skill">Add</button>
+          </div>
+          <div class="skill-cloud" id="skill-cloud"></div>
+        </div>
+
+        <!-- Design & Backup -->
+        <div class="ed-panel" id="ed-design">
+          <div class="field-label" style="margin-bottom:8px;">Resume Template</div>
+          <div class="tpl-grid">
+            <button type="button" class="tpl-btn active" data-tpl="nordic">
+              <div class="tpl-name">Nordic Editorial</div>
+              <div class="tpl-sub">Serif classic &middot; Peak ATS</div>
+            </button>
+            <button type="button" class="tpl-btn" data-tpl="split">
+              <div class="tpl-name">Executive Split</div>
+              <div class="tpl-sub">Two-column sidebar</div>
+            </button>
+            <button type="button" class="tpl-btn" data-tpl="swiss">
+              <div class="tpl-name">Swiss Minimalist</div>
+              <div class="tpl-sub">Bold uppercase grid</div>
+            </button>
+            <button type="button" class="tpl-btn" data-tpl="tech">
+              <div class="tpl-name">Modern Tech</div>
+              <div class="tpl-sub">Mono accents &amp; tags</div>
+            </button>
+          </div>
+
+          <div class="field-label" style="margin-bottom:8px;">Accent Palette</div>
+          <div class="swatch-row">
+            <button type="button" class="swatch active" data-color="#1b3b6f" style="background:#1b3b6f;" aria-label="Prussian Cobalt"></button>
+            <button type="button" class="swatch" data-color="#165b49" style="background:#165b49;" aria-label="Deep Emerald"></button>
+            <button type="button" class="swatch" data-color="#7a2039" style="background:#7a2039;" aria-label="Burgundy Wine"></button>
+            <button type="button" class="swatch" data-color="#1f2937" style="background:#1f2937;" aria-label="Obsidian Slate"></button>
+            <button type="button" class="swatch" data-color="#8c5222" style="background:#8c5222;" aria-label="Burnished Bronze"></button>
+          </div>
+
+          <div class="field-label" style="margin-bottom:8px;">Backup &amp; Restore</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn-outline" id="btn-export-json">Download JSON</button>
+            <label class="btn-outline" style="cursor:pointer;">
+              <input type="file" id="f-import-json" accept="application/json" style="display:none;" />
+              Import JSON
+            </label>
+            <button type="button" class="btn-outline btn-danger" id="btn-reset-cv">Reset Sample</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live ATS Audit Card (Desktop inline) -->
+      <div class="studio-card" id="ats-desktop-card">
+        <div class="ats-header">
+          <div class="ats-ring-box">
+            <svg class="ats-ring-svg" viewBox="0 0 68 68">
+              <circle class="ats-ring-bg" cx="34" cy="34" r="28"></circle>
+              <circle class="ats-ring-fg" id="ats-ring-fg" cx="34" cy="34" r="28"></circle>
+            </svg>
+            <div class="ats-ring-num" id="ats-score-big">92</div>
+          </div>
+          <div>
+            <div style="font-weight:800; font-size:0.96rem; color:var(--ink-1);">Live ATS Readiness Audit</div>
+            <div style="font-size:0.78rem; color:var(--ink-2);" id="ats-verdict">Strong ATS structure and quantified impact.</div>
+          </div>
+        </div>
+        <div class="ats-checks" id="ats-checks-list"></div>
+      </div>
+    </section>
+
+    <!-- MOBILE-ONLY ATS PANE -->
+    <section class="pane-ats pane-ats-standalone pane-hidden-mobile" id="pane-ats">
+      <div class="studio-card" id="ats-mobile-host"></div>
+    </section>
+
+    <!-- RIGHT PANE: LIVE A4 PREVIEW -->
+    <section class="pane-preview pane-hidden-mobile" id="pane-preview" aria-label="Live A4 Resume Preview">
+      <div class="preview-stage">
+        <div class="preview-bar">
+          <div class="sample-pills">
+            <button type="button" class="btn-outline" data-preset="engineer">Software Dev Sample</button>
+            <button type="button" class="btn-outline" data-preset="designer">UI/UX Sample</button>
+            <button type="button" class="btn-outline" data-preset="marketer">Marketing Sample</button>
+          </div>
+          <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-3);">A4 Live Preview &middot; Auto-Saved</span>
+        </div>
+        <div class="a4-frame">
+          <article id="cv-sheet" class="tpl-nordic"></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SEO Features & FAQ -->
+  <section class="seo-wrap" aria-label="About ZHH ResumeCraft and FAQ">
+    <div class="studio-card" style="margin-bottom:0;">
+      <h1 style="font-family:var(--font-serif); font-size:1.25rem; color:var(--cobalt); margin:0 0 8px;">Build ATS-Approved Resumes Without Signups or Watermarks</h1>
+      <p class="faq-a">
+        ZHH ResumeCraft is a standalone, privacy-first CV atelier engineered for job seekers, freelancers, students, and executives. Edit your experience, projects, education, and skills side-by-side with a live A4 canvas, switch between 4 refined layouts, and audit your resume against real Applicant Tracking System (ATS) heuristics before downloading a print-ready PDF.
+      </p>
+      <p class="faq-a" style="margin-bottom:0;">
+        Everything stays 100% inside your browser using local storage and portable JSON backups — your personal phone number, email, and work history are never uploaded to external servers.
+      </p>
+    </div>
+    <div class="studio-card" style="margin-bottom:0;">
+      <h2 style="font-family:var(--font-serif); font-size:1.15rem; color:var(--cobalt); margin:0 0 10px;">Frequently Asked Questions</h2>
+      <h3 class="faq-q">How do I save my resume as a crisp PDF?</h3>
+      <p class="faq-a">Click Export PDF in the top bar (or bottom dock on mobile) and choose "Save as PDF" in your browser print dialog. Enable "Background graphics" if you use the Executive Split sidebar template.</p>
+      <h3 class="faq-q">Which template is best for strict ATS screening?</h3>
+      <p class="faq-a" style="margin-bottom:0;">Nordic Editorial and Swiss Minimalist use a clean single-column hierarchy that parses reliably across Taleo, Workday, Greenhouse, and Lever.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 ZHH Tools &mdash; Archival Web Utilities</span>
+    <span><a href="https://zhhtools.pages.dev">zhhtools.pages.dev</a> &middot; 100% Private Local Storage</span>
+  </footer>
+
+  <!-- Mobile Bottom Dock -->
+  <nav class="mobile-dock" aria-label="Mobile Studio Controls">
+    <button type="button" class="dock-btn active" data-mob="editor">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      Edit
+    </button>
+    <button type="button" class="dock-btn" data-mob="preview">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      Preview
+    </button>
+    <button type="button" class="dock-btn" data-mob="ats">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      ATS Audit
+    </button>
+    <button type="button" class="dock-btn" data-mob="pdf">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      PDF
+    </button>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'zhh_resumecraft_state_v1';
+
+      const PRESETS = {
+        engineer: {
+          template: 'nordic',
+          accent: '#1b3b6f',
+          photo: '',
+          name: 'Hamza Tariq',
+          role: 'Full-Stack Web Developer',
+          email: 'hamza.tariq@example.com',
+          phone: '+92 300 4128901',
+          location: 'Lahore, Pakistan',
+          website: 'github.com/hamzatariq',
+          summary: 'Results-driven Full-Stack Web Developer with 4+ years of experience building fast, mobile-first SaaS applications and Cloudflare edge tools. Engineered high-traffic client portals that reduced page load latency by 48% and increased organic conversion rates by 31%.',
+          experience: [
+            {
+              role: 'Senior Frontend Engineer',
+              org: 'Crescent Cloud Labs',
+              dates: '2024 - Present',
+              location: 'Lahore / Remote',
+              bullets: 'Architected a modular design system used across 14 web apps, cutting UI delivery time by 35%.\nOptimized Core Web Vitals (LCP under 1.2s) for 180,000+ monthly active users.\nMentored 3 junior engineers on accessibility, TypeScript, and clean state management.'
+            },
+            {
+              role: 'Web Application Developer',
+              org: 'Indus Digital Studio',
+              dates: '2022 - 2024',
+              location: 'Islamabad, PK',
+              bullets: 'Developed 12 responsive client dashboards and e-commerce storefronts with 99.9% uptime.\nAutomated CI/CD deployments on Cloudflare Pages, reducing release friction by 60%.'
+            }
+          ],
+          education: [
+            { degree: 'BS Computer Science', org: 'University of the Punjab', dates: '2018 - 2022', details: 'CGPA 3.68 / 4.00 · Dean Honor List' }
+          ],
+          projects: [
+            { name: 'EdgeMetrics Analytics', meta: 'TypeScript · Cloudflare Workers', desc: 'Built a privacy-first real-time web analytics tracker handling 50k+ daily events with zero cookies.' }
+          ],
+          skills: ['JavaScript (ES6+)', 'TypeScript', 'React', 'HTML5 & CSS3', 'Cloudflare Workers', 'Node.js', 'REST APIs', 'UI/UX Systems', 'Git & CI/CD']
+        },
+        designer: {
+          template: 'split',
+          accent: '#165b49',
+          photo: '',
+          name: 'Ayesha Kamran',
+          role: 'Senior Product & UI/UX Designer',
+          email: 'ayesha.design@example.com',
+          phone: '+971 50 784 2219',
+          location: 'Dubai, UAE',
+          website: 'dribbble.com/ayeshakamran',
+          summary: 'Product designer specializing in mobile-first fintech and productivity ecosystems. Led end-to-end redesigns for consumer apps serving 450,000+ users, improving onboarding completion by 42% through clear visual hierarchy and rapid prototyping.',
+          experience: [
+            {
+              role: 'Lead UI/UX Designer',
+              org: 'NoorPay Financial',
+              dates: '2023 - Present',
+              location: 'Dubai, UAE',
+              bullets: 'Redesigned mobile wallet checkout flow, lifting transaction success rate by 28%.\nCreated a 240-component Figma token library synced directly with engineering.'
+            }
+          ],
+          education: [
+            { degree: 'BFA Communication Design', org: 'National College of Arts (NCA)', dates: '2017 - 2021', details: 'Graduated with Distinction' }
+          ],
+          projects: [
+            { name: 'Atelier Design Tokens', meta: 'Figma · Accessibility', desc: 'Published an open-source WCAG AA light/dark color system downloaded 14,000+ times.' }
+          ],
+          skills: ['Figma', 'Design Systems', 'Prototyping', 'User Research', 'WCAG Accessibility', 'Mobile UI', 'Wireframing', 'Motion Specs']
+        },
+        marketer: {
+          template: 'swiss',
+          accent: '#7a2039',
+          photo: '',
+          name: 'Bilal Mansoor',
+          role: 'Growth & Technical SEO Strategist',
+          email: 'bilal.seo@example.com',
+          phone: '+44 7700 900412',
+          location: 'London, UK',
+          website: 'linkedin.com/in/bilalmansoor',
+          summary: 'Data-focused Growth & Technical SEO Strategist with 5+ years scaling SaaS and utility websites from zero to 500k+ monthly organic visits. Specialized in programmatic SEO, structured JSON-LD schema, and conversion-rate optimization.',
+          experience: [
+            {
+              role: 'Head of Organic Growth',
+              org: 'RankForge Media',
+              dates: '2023 - Present',
+              location: 'London, UK',
+              bullets: 'Scaled organic traffic by 310% in 12 months across 45 high-intent tool landing pages.\nManaged $25,000/month paid acquisition experiments with a 3.8x blended ROAS.'
+            }
+          ],
+          education: [
+            { degree: 'MBA Digital Marketing', org: 'University of Westminster', dates: '2019 - 2021', details: 'Merit Award' }
+          ],
+          projects: [
+            { name: 'SchemaPulse Playbook', meta: 'Technical SEO · GA4', desc: 'Engineered automated internal-linking and rich-snippet frameworks across 120+ pages.' }
+          ],
+          skills: ['Technical SEO', 'Google Search Console', 'GA4 Analytics', 'Content Strategy', 'CRO Testing', 'Schema JSON-LD', 'Paid Search', 'Copywriting']
+        }
+      };
+
+      const ACTION_VERBS = ['built', 'led', 'designed', 'engineered', 'architected', 'developed', 'launched', 'scaled', 'managed', 'created', 'optimized', 'increased', 'reduced', 'improved', 'automated', 'delivered', 'redesigned', 'published', 'mentored', 'spearheaded', 'drove', 'streamlined'];
+
+      let state = loadState();
+
+      function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed.name === 'string') return parsed;
+          }
+        } catch (e) {}
+        return clone(PRESETS.engineer);
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const wrap = document.getElementById('toast-wrap');
+        const el = document.createElement('div');
+        el.className = 'ribbon-toast';
+        el.innerHTML = '<span class="ribbon-dot"></span><span></span>';
+        el.querySelectorAll('span')[1].textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s';
+          setTimeout(() => el.remove(), 260);
+        }, 2500);
+      }
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Populate Identity Form
+      function syncIdentityInputs() {
+        document.getElementById('f-name').value = state.name || '';
+        document.getElementById('f-role').value = state.role || '';
+        document.getElementById('f-email').value = state.email || '';
+        document.getElementById('f-phone').value = state.phone || '';
+        document.getElementById('f-location').value = state.location || '';
+        document.getElementById('f-website').value = state.website || '';
+        document.getElementById('f-summary').value = state.summary || '';
+
+        document.querySelectorAll('.tpl-btn').forEach(b => b.classList.toggle('active', b.dataset.tpl === state.template));
+        document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('active', s.dataset.color === state.accent));
+      }
+
+      // Render Dynamic Editor Lists
+      function renderExpEditor() {
+        const host = document.getElementById('exp-list');
+        host.innerHTML = '';
+        (state.experience || []).forEach((item, idx) => {
+          const box = document.createElement('div');
+          box.className = 'entry-box';
+          box.innerHTML =
+            '<div class="entry-head">' +
+              '<span class="entry-title">Experience #' + (idx + 1) + '</span>' +
+              '<button type="button" class="btn-outline btn-danger" style="min-height:30px; padding:0 10px; font-size:0.74rem;">Remove</button>' +
+            '</div>' +
+            '<div class="field-grid two">' +
+              '<input class="inp" data-k="role" placeholder="Job Title" />' +
+              '<input class="inp" data-k="org" placeholder="Company" />' +
+              '<input class="inp" data-k="dates" placeholder="e.g. 2023 - Present" />' +
+              '<input class="inp" data-k="location" placeholder="City / Remote" />' +
+            '</div>' +
+            '<textarea class="txt" data-k="bullets" placeholder="One achievement per line (include numbers or %)" style="margin-top:8px; min-height:76px;"></textarea>';
+
+          box.querySelector('[data-k="role"]').value = item.role || '';
+          box.querySelector('[data-k="org"]').value = item.org || '';
+          box.querySelector('[data-k="dates"]').value = item.dates || '';
+          box.querySelector('[data-k="location"]').value = item.location || '';
+          box.querySelector('[data-k="bullets"]').value = item.bullets || '';
+
+          box.querySelectorAll('[data-k]').forEach(inp => {
+            inp.addEventListener('input', () => {
+              state.experience[idx][inp.dataset.k] = inp.value;
+              updateAll();
+            });
+          });
+          box.querySelector('.btn-danger').addEventListener('click', () => {
+            state.experience.splice(idx, 1);
+            renderExpEditor();
+            updateAll();
+          });
+          host.appendChild(box);
+        });
+      }
+
+      function renderEduEditor() {
+        const host = document.getElementById('edu-list');
+        host.innerHTML = '';
+        (state.education || []).forEach((item, idx) => {
+          const box = document.createElement('div');
+          box.className = 'entry-box';
+          box.innerHTML =
+            '<div class="entry-head">' +
+              '<span class="entry-title">Education #' + (idx + 1) + '</span>' +
+              '<button type="button" class="btn-outline btn-danger" style="min-height:30px; padding:0 10px; font-size:0.74rem;">Remove</button>' +
+            '</div>' +
+            '<div class="field-grid two">' +
+              '<input class="inp" data-k="degree" placeholder="Degree / Diploma" />' +
+              '<input class="inp" data-k="org" placeholder="University / School" />' +
+              '<input class="inp" data-k="dates" placeholder="2018 - 2022" />' +
+              '<input class="inp" data-k="details" placeholder="CGPA / Honors" />' +
+            '</div>';
+
+          box.querySelector('[data-k="degree"]').value = item.degree || '';
+          box.querySelector('[data-k="org"]').value = item.org || '';
+          box.querySelector('[data-k="dates"]').value = item.dates || '';
+          box.querySelector('[data-k="details"]').value = item.details || '';
+
+          box.querySelectorAll('[data-k]').forEach(inp => {
+            inp.addEventListener('input', () => {
+              state.education[idx][inp.dataset.k] = inp.value;
+              updateAll();
+            });
+          });
+          box.querySelector('.btn-danger').addEventListener('click', () => {
+            state.education.splice(idx, 1);
+            renderEduEditor();
+            updateAll();
+          });
+          host.appendChild(box);
+        });
+      }
+
+      function renderProjEditor() {
+        const host = document.getElementById('proj-list');
+        host.innerHTML = '';
+        (state.projects || []).forEach((item, idx) => {
+          const box = document.createElement('div');
+          box.className = 'entry-box';
+          box.innerHTML =
+            '<div class="entry-head">' +
+              '<span class="entry-title">Project #' + (idx + 1) + '</span>' +
+              '<button type="button" class="btn-outline btn-danger" style="min-height:30px; padding:0 10px; font-size:0.74rem;">Remove</button>' +
+            '</div>' +
+            '<div class="field-grid two">' +
+              '<input class="inp" data-k="name" placeholder="Project Name" />' +
+              '<input class="inp" data-k="meta" placeholder="Tech Stack or URL" />' +
+            '</div>' +
+            '<textarea class="txt" data-k="desc" placeholder="Describe what you built and its measurable result..." style="margin-top:8px; min-height:66px;"></textarea>';
+
+          box.querySelector('[data-k="name"]').value = item.name || '';
+          box.querySelector('[data-k="meta"]').value = item.meta || '';
+          box.querySelector('[data-k="desc"]').value = item.desc || '';
+
+          box.querySelectorAll('[data-k]').forEach(inp => {
+            inp.addEventListener('input', () => {
+              state.projects[idx][inp.dataset.k] = inp.value;
+              updateAll();
+            });
+          });
+          box.querySelector('.btn-danger').addEventListener('click', () => {
+            state.projects.splice(idx, 1);
+            renderProjEditor();
+            updateAll();
+          });
+          host.appendChild(box);
+        });
+      }
+
+      function renderSkillsEditor() {
+        const host = document.getElementById('skill-cloud');
+        host.innerHTML = '';
+        (state.skills || []).forEach((sk, idx) => {
+          const chip = document.createElement('span');
+          chip.className = 'skill-chip';
+          chip.innerHTML = '<span></span><button type="button" aria-label="Remove skill">&times;</button>';
+          chip.querySelector('span').textContent = sk;
+          chip.querySelector('button').addEventListener('click', () => {
+            state.skills.splice(idx, 1);
+            renderSkillsEditor();
+            updateAll();
+          });
+          host.appendChild(chip);
+        });
+      }
+
+      // Render Live A4 Sheet
+      function renderPreview() {
+        const sheet = document.getElementById('cv-sheet');
+        document.documentElement.style.setProperty('--cv-accent', state.accent || '#1b3b6f');
+        sheet.className = 'tpl-' + (state.template || 'nordic');
+
+        const contacts = [state.email, state.phone, state.location, state.website].filter(Boolean);
+        const photoHtml = state.photo ? '<img class="cv-photo" src="' + esc(state.photo) + '" alt="Profile Photo" />' : '';
+
+        const expHtml = (state.experience || []).length ? (
+          '<section class="cv-sec"><h2 class="cv-sec-title">Experience</h2>' +
+          state.experience.map(e => {
+            const lines = String(e.bullets || '').split('\n').map(l => l.trim()).filter(Boolean);
+            return '<div class="cv-item">' +
+              '<div class="cv-item-top"><div><span class="cv-item-role">' + esc(e.role) + '</span>' +
+              (e.org ? ' &middot; <span class="cv-item-org">' + esc(e.org) + '</span>' : '') + '</div>' +
+              '<span class="cv-item-date">' + esc(e.dates) + (e.location ? ' | ' + esc(e.location) : '') + '</span></div>' +
+              (lines.length ? '<ul class="cv-bullets">' + lines.map(l => '<li>' + esc(l) + '</li>').join('') + '</ul>' : '') +
+            '</div>';
+          }).join('') + '</section>'
+        ) : '';
+
+        const projHtml = (state.projects || []).length ? (
+          '<section class="cv-sec"><h2 class="cv-sec-title">Key Projects</h2>' +
+          state.projects.map(p => (
+            '<div class="cv-item">' +
+              '<div class="cv-item-top"><span class="cv-item-role">' + esc(p.name) + '</span>' +
+              '<span class="cv-item-date">' + esc(p.meta) + '</span></div>' +
+              (p.desc ? '<p class="cv-summary" style="margin-top:3px;">' + esc(p.desc) + '</p>' : '') +
+            '</div>'
+          )).join('') + '</section>'
+        ) : '';
+
+        const eduHtml = (state.education || []).length ? (
+          '<section class="cv-sec"><h2 class="cv-sec-title">Education</h2>' +
+          state.education.map(ed => (
+            '<div class="cv-item">' +
+              '<div class="cv-item-top"><div><span class="cv-item-role">' + esc(ed.degree) + '</span>' +
+              (ed.org ? ' &middot; <span class="cv-item-org">' + esc(ed.org) + '</span>' : '') + '</div>' +
+              '<span class="cv-item-date">' + esc(ed.dates) + '</span></div>' +
+              (ed.details ? '<div style="font-size:0.8rem; color:#475569; margin-top:2px;">' + esc(ed.details) + '</div>' : '') +
+            '</div>'
+          )).join('') + '</section>'
+        ) : '';
+
+        const skillsHtml = (state.skills || []).length ? (
+          '<section class="cv-sec"><h2 class="cv-sec-title">Core Skills</h2>' +
+          '<div class="cv-skills-list">' + state.skills.map(s => '<span class="cv-skill-tag">' + esc(s) + '</span>').join('') + '</div></section>'
+        ) : '';
+
+        const sumHtml = state.summary ? (
+          '<section class="cv-sec"><h2 class="cv-sec-title">Profile Summary</h2><p class="cv-summary">' + esc(state.summary) + '</p></section>'
+        ) : '';
+
+        if (state.template === 'split') {
+          sheet.innerHTML =
+            '<div class="split-layout">' +
+              '<aside class="split-side">' +
+                (photoHtml ? '<div style="margin-bottom:12px;">' + photoHtml + '</div>' : '') +
+                '<h1 class="cv-name">' + esc(state.name || 'Your Name') + '</h1>' +
+                '<div class="cv-role">' + esc(state.role || 'Professional Title') + '</div>' +
+                '<div class="cv-contact">' + contacts.map(c => '<span>' + esc(c) + '</span>').join('') + '</div>' +
+                skillsHtml +
+              '</aside>' +
+              '<div class="split-main">' +
+                sumHtml + expHtml + projHtml + eduHtml +
+              '</div>' +
+            '</div>';
+        } else {
+          sheet.innerHTML =
+            '<header class="cv-head">' +
+              photoHtml +
+              '<div style="min-width:0; flex:1;">' +
+                '<h1 class="cv-name">' + esc(state.name || 'Your Name') + '</h1>' +
+                '<div class="cv-role">' + esc(state.role || 'Professional Title') + '</div>' +
+                '<div class="cv-contact">' + contacts.map(c => '<span>' + esc(c) + '</span>').join('') + '</div>' +
+              '</div>' +
+            '</header>' +
+            sumHtml + expHtml + projHtml + eduHtml + skillsHtml;
+        }
+      }
+
+      // Live ATS Readability & Impact Auditor
+      function runAtsAudit() {
+        const checks = [];
+        let score = 0;
+
+        const hasContact = Boolean(state.name && state.email && state.phone);
+        score += hasContact ? 18 : 6;
+        checks.push({ pass: hasContact, text: hasContact ? 'Complete header contact details (Name, Email, Phone).' : 'Add Full Name, Email, and Phone for recruiter reachability.' });
+
+        const sumWords = String(state.summary || '').trim().split(/\s+/).filter(Boolean).length;
+        const goodSum = sumWords >= 22 && sumWords <= 85;
+        score += goodSum ? 18 : (sumWords > 0 ? 9 : 0);
+        checks.push({ pass: goodSum, text: goodSum ? 'Executive summary length is ideal (' + sumWords + ' words).' : 'Aim for a 25-75 word summary (currently ' + sumWords + ' words).' });
+
+        const allBullets = (state.experience || []).map(e => e.bullets || '').join(' ') + ' ' + (state.projects || []).map(p => p.desc || '').join(' ');
+        const hasMetrics = /(\d+%|\$\d+|\d+\+|\d+x|\d{2,})/.test(allBullets + ' ' + (state.summary || ''));
+        score += hasMetrics ? 22 : 6;
+        checks.push({ pass: hasMetrics, text: hasMetrics ? 'Quantified achievements detected (%, numbers, or scale).' : 'Add measurable numbers or percentages (e.g., "cut latency by 35%").' });
+
+        const lowerText = (allBullets + ' ' + (state.summary || '')).toLowerCase();
+        const verbHits = ACTION_VERBS.filter(v => new RegExp('\\b' + v + '\\b').test(lowerText)).length;
+        const goodVerbs = verbHits >= 3;
+        score += goodVerbs ? 18 : Math.min(12, verbHits * 4);
+        checks.push({ pass: goodVerbs, text: goodVerbs ? 'Strong action verbs used (' + verbHits + ' leadership/impact verbs).' : 'Start experience bullets with strong action verbs (Built, Led, Optimized).' });
+
+        const skillCount = (state.skills || []).length;
+        const goodSkills = skillCount >= 6;
+        score += goodSkills ? 14 : Math.min(10, skillCount * 2);
+        checks.push({ pass: goodSkills, text: goodSkills ? 'Healthy keyword skill density (' + skillCount + ' skills listed).' : 'Add at least 6 relevant skills for ATS keyword matching.' });
+
+        const hasSections = (state.experience || []).length > 0 && (state.education || []).length > 0;
+        score += hasSections ? 10 : 4;
+        checks.push({ pass: hasSections, text: hasSections ? 'Balanced Experience and Education sections present.' : 'Include both Experience and Education sections.' });
+
+        score = Math.min(100, score);
+        document.getElementById('top-ats-score').textContent = String(score);
+        document.getElementById('ats-score-big').textContent = String(score);
+        const circ = 176;
+        const fg = document.getElementById('ats-ring-fg');
+        fg.style.strokeDashoffset = (circ - (circ * score) / 100).toFixed(1);
+        fg.style.stroke = score >= 80 ? '#1d7a5f' : score >= 55 ? '#c98a2c' : '#b83240';
+
+        document.getElementById('ats-verdict').textContent =
+          score >= 85 ? 'Excellent ATS readiness — recruiter and parser friendly.' :
+          score >= 65 ? 'Good structure — tighten a couple of impact metrics.' :
+          'Needs stronger summary, quantified metrics, and skills.';
+
+        const list = document.getElementById('ats-checks-list');
+        list.innerHTML = '';
+        checks.forEach(c => {
+          const row = document.createElement('div');
+          row.className = 'ats-item';
+          row.innerHTML = '<span class="ats-dot ' + (c.pass ? 'pass' : 'warn') + '"></span><span></span>';
+          row.querySelectorAll('span')[1].textContent = c.text;
+          list.appendChild(row);
+        });
+
+        // Mirror ATS card into mobile ATS host
+        const mobHost = document.getElementById('ats-mobile-host');
+        mobHost.innerHTML = document.getElementById('ats-desktop-card').innerHTML;
+      }
+
+      function updateAll() {
+        saveState();
+        renderPreview();
+        runAtsAudit();
+      }
+
+      // Mobile Pane Switcher
+      function switchMobilePane(mode) {
+        if (mode === 'pdf') {
+          window.print();
+          return;
+        }
+        document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.mob === mode));
+        document.getElementById('pane-editor').classList.toggle('pane-hidden-mobile', mode !== 'editor');
+        document.getElementById('pane-preview').classList.toggle('pane-hidden-mobile', mode !== 'preview');
+        document.getElementById('pane-ats').classList.toggle('pane-hidden-mobile', mode !== 'ats');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function init() {
+        // Intro Dismissal
+        const curtain = document.getElementById('intro-curtain');
+        const hideIntro = () => curtain.classList.add('hidden');
+        document.getElementById('skip-intro-btn').addEventListener('click', hideIntro);
+        setTimeout(hideIntro, 1500);
+
+        syncIdentityInputs();
+        renderExpEditor();
+        renderEduEditor();
+        renderProjEditor();
+        renderSkillsEditor();
+        updateAll();
+
+        // Editor Section Tabs
+        document.querySelectorAll('.pill-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.pill-tab').forEach(b => b.classList.toggle('active', b === btn));
+            document.querySelectorAll('.ed-panel').forEach(p => p.classList.toggle('active', p.id === 'ed-' + btn.dataset.ed));
+          });
+        });
+
+        // Identity Live Bindings
+        const idMap = {
+          'f-name': 'name', 'f-role': 'role', 'f-email': 'email',
+          'f-phone': 'phone', 'f-location': 'location', 'f-website': 'website', 'f-summary': 'summary'
+        };
+        Object.keys(idMap).forEach(id => {
+          document.getElementById(id).addEventListener('input', e => {
+            state[idMap[id]] = e.target.value;
+            updateAll();
+          });
+        });
+
+        // Photo Upload
+        document.getElementById('f-photo').addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            state.photo = String(reader.result || '');
+            updateAll();
+            showToast('Profile photo added');
+          };
+          reader.readAsDataURL(file);
+        });
+        document.getElementById('btn-remove-photo').addEventListener('click', () => {
+          state.photo = '';
+          updateAll();
+          showToast('Profile photo removed');
+        });
+
+        // Add Buttons
+        document.getElementById('btn-add-exp').addEventListener('click', () => {
+          state.experience.push({ role: 'New Role', org: 'Company Name', dates: '2025 - Present', location: 'Remote', bullets: 'Delivered measurable results across core projects.' });
+          renderExpEditor();
+          updateAll();
+        });
+        document.getElementById('btn-add-edu').addEventListener('click', () => {
+          state.education.push({ degree: 'Degree Title', org: 'Institution', dates: '2020 - 2024', details: 'Key honors or coursework' });
+          renderEduEditor();
+          updateAll();
+        });
+        document.getElementById('btn-add-proj').addEventListener('click', () => {
+          state.projects.push({ name: 'Featured Project', meta: 'Stack / Link', desc: 'Built and launched a high-impact solution.' });
+          renderProjEditor();
+          updateAll();
+        });
+
+        // Add Skill
+        const addSkill = () => {
+          const inp = document.getElementById('f-skill-input');
+          const val = inp.value.trim();
+          if (!val) return;
+          if (!state.skills.includes(val)) {
+            state.skills.push(val);
+            inp.value = '';
+            renderSkillsEditor();
+            updateAll();
+          }
+        };
+        document.getElementById('btn-add-skill').addEventListener('click', addSkill);
+        document.getElementById('f-skill-input').addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); addSkill(); }
+        });
+
+        // Templates & Swatches
+        document.querySelectorAll('.tpl-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.template = btn.dataset.tpl;
+            document.querySelectorAll('.tpl-btn').forEach(b => b.classList.toggle('active', b === btn));
+            updateAll();
+            showToast('Template: ' + btn.querySelector('.tpl-name').textContent);
+          });
+        });
+        document.querySelectorAll('.swatch').forEach(sw => {
+          sw.addEventListener('click', () => {
+            state.accent = sw.dataset.color;
+            document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('active', s === sw));
+            updateAll();
+          });
+        });
+
+        // Sample Presets
+        document.querySelectorAll('[data-preset]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = PRESETS[btn.dataset.preset];
+            if (!p) return;
+            state = clone(p);
+            syncIdentityInputs();
+            renderExpEditor();
+            renderEduEditor();
+            renderProjEditor();
+            renderSkillsEditor();
+            updateAll();
+            showToast('Loaded ' + btn.textContent);
+          });
+        });
+
+        // JSON Backup & Import
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'zhh-resumecraft-backup.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('JSON backup downloaded');
+        });
+        document.getElementById('f-import-json').addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || ''));
+              if (parsed && typeof parsed.name === 'string') {
+                state = parsed;
+                syncIdentityInputs();
+                renderExpEditor();
+                renderEduEditor();
+                renderProjEditor();
+                renderSkillsEditor();
+                updateAll();
+                showToast('Resume JSON restored');
+              } else {
+                showToast('Invalid resume JSON file');
+              }
+            } catch (err) {
+              showToast('Could not parse JSON file');
+            }
+          };
+          reader.readAsText(file);
+        });
+        document.getElementById('btn-reset-cv').addEventListener('click', () => {
+          state = clone(PRESETS.engineer);
+          syncIdentityInputs();
+          renderExpEditor();
+          renderEduEditor();
+          renderProjEditor();
+          renderSkillsEditor();
+          updateAll();
+          showToast('Reset to default sample');
+        });
+
+        // Export PDF & ATS Jump
+        document.getElementById('btn-export-pdf').addEventListener('click', () => window.print());
+        document.getElementById('top-ats-btn').addEventListener('click', () => {
+          if (window.innerWidth < 980) {
+            switchMobilePane('ats');
+          } else {
+            document.getElementById('ats-desktop-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+
+        // Mobile Dock
+        document.querySelectorAll('.dock-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchMobilePane(btn.dataset.mob));
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
 </body>
 </html>

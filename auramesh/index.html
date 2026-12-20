@@ -1,65 +1,1623 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#060811">
-  <title>ZHH AuraMesh — ZHH Tools</title>
-  <meta name="description" content="4K Liquid Mesh Gradient Wallpaper, CSS & SVG Studio — 100% offline. Free online tool on ZHH Tools by Zeeshan Haider.">
-  <link rel="canonical" href="https://zhhtools.pages.dev/auramesh/">
-  <link rel="icon" type="image/png" href="/icons/auramesh.png">
-  <meta property="og:title" content="ZHH AuraMesh — ZHH Tools">
-  <meta property="og:description" content="4K Liquid Mesh Gradient Wallpaper, CSS & SVG Studio — 100% offline.">
-  <meta property="og:image" content="https://zhhtools.pages.dev/icons/auramesh.png">
-  <meta property="og:url" content="https://zhhtools.pages.dev/auramesh/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/auramesh.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ZHH AuraMesh — Free 4K Liquid Mesh Gradient, Animated Wallpaper &amp; CSS Studio</title>
+  <meta name="description" content="Sculpt interactive 4K liquid mesh gradients and animated wallpapers directly in your browser with ZHH AuraMesh. Drag color orbs, extract palettes from photos, add film grain, and export 4K PNG, 60fps WebM video loops, or pure CSS/SVG code." />
+  <meta name="keywords" content="mesh gradient generator, 4k wallpaper maker, animated gradient background, css mesh gradient tool, svg mesh generator, fluid gradient studio, film grain wallpaper, color palette extractor, zhh tools" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Zeeshan Haider — ZHH Tools" />
+  <meta name="theme-color" content="#f5f3ee" />
+  <link rel="canonical" href="https://zhhtools.pages.dev/auramesh" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ZHH AuraMesh — Interactive 4K Liquid Mesh Gradient &amp; Wallpaper Studio" />
+  <meta property="og:description" content="Drag glowing color orbs to sculpt 4K liquid mesh wallpapers, record 60fps WebM video loops, or copy pure CSS &amp; SVG gradient code 100% offline." />
+  <meta property="og:url" content="https://zhhtools.pages.dev/auramesh" />
+  <meta property="og:site_name" content="ZHH Tools" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZHH AuraMesh — 4K Liquid Mesh Gradient &amp; Motion Wallpaper Studio" />
+  <meta name="twitter:description" content="Create studio-grade fluid mesh gradients, 4K phone/desktop wallpapers, animated WebM loops, and pure CSS/SVG code free in your browser." />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZHH AuraMesh",
+    "url": "https://zhhtools.pages.dev/auramesh",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Zeeshan Haider",
+      "url": "https://zhhtools.pages.dev"
+    },
+    "description": "Free interactive 4K liquid mesh gradient and animated wallpaper studio featuring touch-draggable color orbs, real-time organic motion physics, tactile film grain, photo palette extraction, 4K PNG export, 60fps WebM video loop recording, and pure CSS/SVG code generation.",
+    "featureList": [
+      "Touch and Mouse Draggable Liquid Mesh Color Orbs",
+      "Real-Time 60fps Fluid Motion Physics & Film Grain Texture",
+      "8 Curated Designer Palettes + Harmonic Color Randomizer",
+      "Photo Color DNA Extractor (Turn Any Image Into a Mesh Wallpaper)",
+      "4K Ultra-HD PNG Export for Phone, Desktop & Social Formats",
+      "5-Second 60fps Animated WebM Video Loop Recorder",
+      "One-Click Pure CSS & Vector SVG Mesh Code Export"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
-:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
-.wrap{max-width:920px;margin:0 auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
-.brand{font-size:13px;color:var(--muted);font-weight:600}
-h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
-label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
-input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
-.stat span{font-size:12px;color:var(--muted)}
-canvas{max-width:100%;border-radius:14px;display:block}
-</style>
+    :root {
+      --studio-bg: #f4f2ec;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --ink: #121318;
+      --ink-mid: #4e5361;
+      --ink-dim: #7f8594;
+      --line: rgba(18, 19, 24, 0.1);
+      --line-strong: rgba(18, 19, 24, 0.18);
+      --cobalt: #2952ff;
+      --tangerine: #ff5a1f;
+      --mint: #00b87c;
+      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius-stage: 28px;
+      --radius-pill: 999px;
+      --shadow-float: 0 14px 36px rgba(18, 19, 24, 0.1), 0 2px 6px rgba(18, 19, 24, 0.05);
+      --shadow-press: 0 3px 0 rgba(18, 19, 24, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--studio-bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 90, 31, 0.07), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(41, 82, 255, 0.07), transparent 40%),
+        var(--studio-bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    /* ================= 1.5s LIQUID ORB INTRO ================= */
+    #introOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background: #0d0e14;
+      color: #ffffff;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+      overflow: hidden;
+    }
+    #introOverlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intro-orbs {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      filter: blur(0.2px);
+    }
+    .i-orb {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      mix-blend-mode: screen;
+      filter: blur(6px);
+    }
+    .i-orb-1 {
+      background: radial-gradient(circle, #ff6b35, #ff2e63);
+      top: 8px; left: 8px;
+      animation: orbMerge1 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .i-orb-2 {
+      background: radial-gradient(circle, #38bdf8, #2952ff);
+      bottom: 8px; right: 8px;
+      animation: orbMerge2 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .i-orb-3 {
+      background: radial-gradient(circle, #fde047, #f97316);
+      top: 26px; right: 12px;
+      width: 52px; height: 52px;
+      animation: orbMerge3 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes orbMerge1 {
+      0% { transform: translate(-26px, -16px) scale(0.7); }
+      60% { transform: translate(18px, 16px) scale(1.15); }
+      100% { transform: translate(12px, 10px) scale(1); }
+    }
+    @keyframes orbMerge2 {
+      0% { transform: translate(26px, 16px) scale(0.7); }
+      60% { transform: translate(-18px, -16px) scale(1.15); }
+      100% { transform: translate(-12px, -10px) scale(1); }
+    }
+    @keyframes orbMerge3 {
+      0% { transform: translate(16px, -28px) scale(0.6); }
+      100% { transform: translate(-6px, 10px) scale(1.05); }
+    }
+    .intro-brand {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: introUp 0.55s 0.22s forwards;
+    }
+    .intro-brand span {
+      background: linear-gradient(90deg, #ff7a45, #fbbf24, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .intro-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+      opacity: 0;
+      animation: introUp 0.55s 0.38s forwards;
+    }
+    .intro-skip {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .intro-skip:hover { background: rgba(255, 255, 255, 0.22); }
+    @keyframes introUp { to { opacity: 1; transform: translateY(0); } }
+
+    /* ================= VIEWPORT-FIRST STUDIO FRAME ================= */
+    .studio-wrap {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 12px 44px;
+    }
+
+    /* Frameless Hero Canvas Stage with Floating Overlay Pills */
+    .stage-container {
+      position: relative;
+      width: 100%;
+      min-height: 410px;
+      height: clamp(410px, 58vh, 620px);
+      border-radius: var(--radius-stage);
+      overflow: hidden;
+      background: #101218;
+      box-shadow: 0 24px 64px rgba(18, 19, 24, 0.18), 0 0 0 1px rgba(18, 19, 24, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: none;
+    }
+
+    /* Aspect-Ratio Canvas Frame inside Stage */
+    .canvas-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.35s ease;
+      overflow: hidden;
+    }
+    .canvas-frame.framed {
+      border-radius: 20px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45), 0 0 0 1.5px rgba(255, 255, 255, 0.24);
+    }
+    #meshCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    #meshCanvas:active { cursor: grabbing; }
+
+    /* Interactive Draggable Orb Handles Layer */
+    .orb-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .orb-layer.hidden { opacity: 0; }
+    .orb-handle {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      margin-left: -15px;
+      margin-top: -15px;
+      border-radius: 50%;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38), inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+      pointer-events: auto;
+      cursor: grab;
+      touch-action: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: grid;
+      place-items: center;
+    }
+    .orb-handle::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+    }
+    .orb-handle:hover, .orb-handle.dragging {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.28), 0 8px 20px rgba(0, 0, 0, 0.45);
+      cursor: grabbing;
+    }
+
+    /* Floating Overlay Pills inside Stage (No Boxy Topbar!) */
+    .stage-pill-tl {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px 7px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: var(--shadow-float);
+    }
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: conic-gradient(from 40deg, #ff5a1f, #ffb703, #2952ff, #ec4899, #ff5a1f);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .brand-name span { color: var(--cobalt); }
+
+    .stage-pill-tr {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .stage-pill-bl {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .stage-pill-br {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .float-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-float);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease;
+      white-space: nowrap;
+    }
+    .float-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .float-btn:hover { transform: translateY(-1.5px); background: #ffffff; }
+    .float-btn:active { transform: translateY(1px) scale(0.97); }
+    .float-btn.dark {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .float-btn.dark:hover { background: #222531; }
+    .float-btn.pop {
+      background: linear-gradient(135deg, var(--tangerine), #ff3d68);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .float-btn.icon-only {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+    }
+    .float-btn.active-toggle {
+      background: var(--cobalt);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff3b30;
+      display: inline-block;
+    }
+    .recording .rec-dot {
+      background: #ffffff;
+      animation: blinkRec 0.7s infinite;
+    }
+    @keyframes blinkRec { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    /* ================= TACTILE FLOATING STUDIO TRAY ================= */
+    .studio-tray {
+      margin-top: 14px;
+      background: var(--surface);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow-float);
+      padding: 14px;
+    }
+
+    /* Segmented Pill Tab Strip */
+    .tray-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .tray-tabs::-webkit-scrollbar { display: none; }
+    .tray-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-mid);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .tray-tab svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .tray-tab:hover { color: var(--ink); background: rgba(18, 19, 24, 0.05); }
+    .tray-tab.active {
+      background: var(--ink);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(18, 19, 24, 0.2);
+    }
+
+    .tray-pane {
+      display: none;
+      animation: panePop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tray-pane.active { display: block; }
+    @keyframes panePop {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Preset Strip */
+    .preset-strip {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 2px 12px;
+    }
+    .preset-strip::-webkit-scrollbar { display: none; }
+    .preset-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 6px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--line);
+      background: var(--surface-solid);
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      transition: all 0.18s ease;
+    }
+    .preset-pill:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+    .preset-pill.active {
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 3px rgba(41, 82, 255, 0.14);
+    }
+    .preset-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Color Swatch Editor Row */
+    .orb-editor-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .orb-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: var(--surface-solid);
+      border: 1px solid var(--line);
+    }
+    .color-well {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+    }
+    .color-well input[type="color"] {
+      position: absolute;
+      inset: -6px;
+      width: 44px;
+      height: 44px;
+      border: none;
+      cursor: pointer;
+      background: transparent;
+    }
+    .orb-chip-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .orb-chip-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .orb-chip-hex {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Sliders Grid */
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .slider-card {
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: var(--surface-solid);
+      border: 1px solid var(--line);
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--cobalt);
+      background: rgba(41, 82, 255, 0.08);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: #e5e3dc;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.14); }
+
+    /* Aspect Ratio Cards */
+    .ratio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+    }
+    .ratio-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-solid);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+    .ratio-btn:hover { border-color: var(--ink); }
+    .ratio-btn.active {
+      border-color: var(--cobalt);
+      background: rgba(41, 82, 255, 0.05);
+    }
+    .ratio-name {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .ratio-dim {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-dim);
+    }
+
+    /* Photo Palette Dropzone */
+    .photo-drop {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px;
+      border-radius: 18px;
+      border: 1.5px dashed rgba(41, 82, 255, 0.35);
+      background: rgba(41, 82, 255, 0.03);
+      cursor: pointer;
+    }
+    .photo-drop input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .photo-drop-text h3 {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+    .photo-drop-text p {
+      font-size: 0.8rem;
+      color: var(--ink-mid);
+      margin-top: 2px;
+    }
+
+    /* Code Export Box */
+    .code-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .action-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--surface-solid);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .action-pill:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .action-pill.primary {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #ffffff;
+    }
+    .action-pill.primary:hover { background: #1e42e0; }
+    .code-preview {
+      background: #12131a;
+      color: #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      max-height: 220px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* SEO Editorial Showcase & FAQ */
+    .editorial-section {
+      margin-top: 28px;
+    }
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .ed-card {
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .ed-card h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .ed-card p {
+      font-size: 0.83rem;
+      color: var(--ink-mid);
+    }
+    .faq-box {
+      padding: 18px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .faq-box h2 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item summary {
+      list-style: none;
+      padding: 12px 2px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: '+';
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      color: var(--cobalt);
+    }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item p {
+      padding: 0 2px 13px;
+      font-size: 0.83rem;
+      color: var(--ink-mid);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+    }
+    .footer a { color: var(--cobalt); font-weight: 600; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    /* Custom Floating Shimmer Toast */
+    #toastWrap {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 400;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      width: min(92vw, 360px);
+      align-items: center;
+    }
+    .aura-toast {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background: #121318;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 14px 34px rgba(18, 19, 24, 0.28);
+      border: 1.5px solid transparent;
+      background-image: linear-gradient(#121318, #121318), linear-gradient(90deg, #ff5a1f, #ffb703, #2952ff);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      animation: toastDrop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes toastDrop {
+      from { opacity: 0; transform: translateY(-12px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 520px) {
+      .hide-sm { display: none; }
+      .stage-container {
+        min-height: 360px;
+        height: 50vh;
+        border-radius: 22px;
+      }
+      .studio-tray {
+        border-radius: 22px;
+        padding: 12px;
+      }
+    }
+  </style>
+  <!-- Favicon & Social Preview Icon (WhatsApp / OG / Twitter) -->
+  <link rel="icon" type="image/png" href="/icons/auramesh.png" />
+  <link rel="apple-touch-icon" href="/icons/auramesh.png" />
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/auramesh.png" />
+  <meta property="og:image:secure_url" content="https://zhhtools.pages.dev/icons/auramesh.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="290" />
+  <meta property="og:image:alt" content="ZHH AuraMesh Icon" />
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/auramesh.png" />
+  <meta name="twitter:image:alt" content="ZHH AuraMesh Icon" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="/">← ZHH Tools</a>
-      <span class="brand">ZHH Tools • Free & Fast</span>
+  <!-- 1.5s Liquid Orb Intro -->
+  <div id="introOverlay" role="dialog" aria-label="ZHH AuraMesh Loading Intro">
+    <button type="button" class="intro-skip" id="skipIntroBtn">Skip</button>
+    <div class="intro-orbs" aria-hidden="true">
+      <div class="i-orb i-orb-1"></div>
+      <div class="i-orb i-orb-2"></div>
+      <div class="i-orb i-orb-3"></div>
     </div>
-    <h1>ZHH AuraMesh</h1>
-    <p class="sub">4K Liquid Mesh Gradient Wallpaper, CSS & SVG Studio — 100% offline.</p>
-    <div class="card"><canvas id="c" width="1280" height="720" style="width:100%;aspect-ratio:16/9;margin-bottom:14px"></canvas><div class="row"><div><label>Color 1</label><input id="c1" type="color" value="#2952ff"></div><div><label>Color 2</label><input id="c2" type="color" value="#ff5a1f"></div><div><label>Color 3</label><input id="c3" type="color" value="#06b6d4"></div><div><label>Base</label><input id="bg" type="color" value="#080b18"></div></div><div class="btns"><button class="btn" id="rnd">Randomize Aura</button><button class="btn sec" id="dl">Download HD PNG</button><button class="btn sec" id="css">Copy CSS</button></div><div class="out" id="code" style="margin-top:12px"></div></div>
+    <div class="intro-brand">ZHH <span>AuraMesh</span></div>
+    <div class="intro-tag">4K Liquid Mesh &amp; Motion Studio</div>
   </div>
-  <script>const c=document.getElementById('c'),x=c.getContext('2d'),ids=['c1','c2','c3','bg'].map(id=>document.getElementById(id));
-let pts=[[.22,.28,.55],[.78,.24,.52],[.52,.78,.58]];
-function draw(){const [a,b,d,bg]=ids.map(i=>i.value);x.fillStyle=bg;x.fillRect(0,0,c.width,c.height);
-[a,b,d].forEach((col,i)=>{const [px,py,r]=pts[i];const g=x.createRadialGradient(px*c.width,py*c.height,10,px*c.width,py*c.height,r*c.width);g.addColorStop(0,col);g.addColorStop(1,'transparent');x.globalCompositeOperation='screen';x.fillStyle=g;x.fillRect(0,0,c.width,c.height);});
-x.globalCompositeOperation='source-over';
-document.getElementById('code').textContent=`background: radial-gradient(circle at ${Math.round(pts[0][0]*100)}% ${Math.round(pts[0][1]*100)}%, ${a}, transparent 55%), radial-gradient(circle at ${Math.round(pts[1][0]*100)}% ${Math.round(pts[1][1]*100)}%, ${b}, transparent 55%), radial-gradient(circle at ${Math.round(pts[2][0]*100)}% ${Math.round(pts[2][1]*100)}%, ${d}, transparent 58%), ${bg};`;}
-ids.forEach(i=>i.oninput=draw);
-document.getElementById('rnd').onclick=()=>{const rc=()=>'#'+Math.floor(Math.random()*0xffffff).toString(16).padStart(6,'0');ids[0].value=rc();ids[1].value=rc();ids[2].value=rc();pts=pts.map(()=>[0.15+Math.random()*0.7,0.15+Math.random()*0.7,0.45+Math.random()*0.25]);draw();};
-document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.download='zhh-auramesh.png';a.href=c.toDataURL('image/png');a.click();};
-document.getElementById('css').onclick=()=>navigator.clipboard.writeText(document.getElementById('code').textContent);
-draw();</script>
+
+  <div id="toastWrap" aria-live="polite"></div>
+
+  <main class="studio-wrap">
+    <!-- HERO INTERACTIVE LIQUID MESH STAGE -->
+    <section class="stage-container" id="stageContainer" aria-label="Interactive Liquid Mesh Gradient Canvas">
+      <!-- Floating Top-Left Brand Pill -->
+      <div class="stage-pill-tl">
+        <div class="brand-dot" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+        </div>
+        <h1 class="brand-name">ZHH <span>AuraMesh</span></h1>
+      </div>
+
+      <!-- Floating Top-Right Quick Actions -->
+      <div class="stage-pill-tr">
+        <button type="button" class="float-btn" id="shuffleBtn" title="Generate Harmonic Palette">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          <span class="hide-sm">Surprise</span>
+        </button>
+        <button type="button" class="float-btn dark" id="exportPngBtn" title="Download 4K PNG Wallpaper">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>4K PNG</span>
+        </button>
+      </div>
+
+      <!-- Live Canvas + Draggable Orbs -->
+      <div class="canvas-frame" id="canvasFrame">
+        <canvas id="meshCanvas"></canvas>
+        <div class="orb-layer" id="orbLayer"></div>
+      </div>
+
+      <!-- Floating Bottom-Left Motion & Handle Toggles -->
+      <div class="stage-pill-bl">
+        <button type="button" class="float-btn active-toggle" id="playMotionBtn" title="Toggle Live Fluid Motion">
+          <svg id="playIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          <span class="hide-sm" id="playLabel">Motion On</span>
+        </button>
+        <button type="button" class="float-btn icon-only active-toggle" id="toggleOrbsBtn" title="Show or Hide Draggable Color Orbs" aria-label="Toggle Color Orb Handles">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/></svg>
+        </button>
+      </div>
+
+      <!-- Floating Bottom-Right Record Video Loop -->
+      <div class="stage-pill-br">
+        <button type="button" class="float-btn pop" id="recordVideoBtn" title="Record 5-Second 60fps Animated WebM Loop">
+          <span class="rec-dot"></span>
+          <span id="recordLabel">5s Video</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- TACTILE FLOATING STUDIO CONTROL TRAY -->
+    <section class="studio-tray" aria-label="AuraMesh Controls">
+      <div class="tray-tabs" role="tablist">
+        <button type="button" class="tray-tab active" data-pane="palette" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          <span>Palette &amp; Orbs</span>
+        </button>
+        <button type="button" class="tray-tab" data-pane="motion" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          <span>Motion &amp; Grain</span>
+        </button>
+        <button type="button" class="tray-tab" data-pane="size" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+          <span>Wallpaper Size</span>
+        </button>
+        <button type="button" class="tray-tab" data-pane="photo" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Photo DNA</span>
+        </button>
+        <button type="button" class="tray-tab" data-pane="code" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>CSS &amp; SVG</span>
+        </button>
+      </div>
+
+      <!-- PANE 1: PALETTE & ORBS -->
+      <div class="tray-pane active" id="pane-palette">
+        <div class="preset-strip" id="presetStrip"></div>
+        <div class="orb-editor-row" id="orbEditorRow"></div>
+      </div>
+
+      <!-- PANE 2: MOTION & GRAIN -->
+      <div class="tray-pane" id="pane-motion">
+        <div class="sliders-grid">
+          <div class="slider-card">
+            <div class="slider-head">
+              <span>Flow Speed</span>
+              <span class="slider-val" id="valSpeed">1.0x</span>
+            </div>
+            <input type="range" id="rangeSpeed" min="0" max="2.5" step="0.1" value="1.0" />
+          </div>
+          <div class="slider-card">
+            <div class="slider-head">
+              <span>Silk Softness (Blur)</span>
+              <span class="slider-val" id="valBlur">68%</span>
+            </div>
+            <input type="range" id="rangeBlur" min="25" max="100" step="1" value="68" />
+          </div>
+          <div class="slider-card">
+            <div class="slider-head">
+              <span>Orb Scale</span>
+              <span class="slider-val" id="valScale">100%</span>
+            </div>
+            <input type="range" id="rangeScale" min="60" max="155" step="1" value="100" />
+          </div>
+          <div class="slider-card">
+            <div class="slider-head">
+              <span>Tactile Film Grain</span>
+              <span class="slider-val" id="valGrain">14%</span>
+            </div>
+            <input type="range" id="rangeGrain" min="0" max="45" step="1" value="14" />
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 3: WALLPAPER SIZE -->
+      <div class="tray-pane" id="pane-size">
+        <div class="ratio-grid" id="ratioGrid">
+          <button type="button" class="ratio-btn active" data-ratio="desktop" data-w="3840" data-h="2160">
+            <span class="ratio-name">Desktop 4K (16:9)</span>
+            <span class="ratio-dim">3840 &times; 2160 px</span>
+          </button>
+          <button type="button" class="ratio-btn" data-ratio="phone" data-w="2160" data-h="3840">
+            <span class="ratio-name">Phone 4K (9:16)</span>
+            <span class="ratio-dim">2160 &times; 3840 px</span>
+          </button>
+          <button type="button" class="ratio-btn" data-ratio="square" data-w="2160" data-h="2160">
+            <span class="ratio-name">Square Post (1:1)</span>
+            <span class="ratio-dim">2160 &times; 2160 px</span>
+          </button>
+          <button type="button" class="ratio-btn" data-ratio="portrait" data-w="2160" data-h="2700">
+            <span class="ratio-name">Portrait (4:5)</span>
+            <span class="ratio-dim">2160 &times; 2700 px</span>
+          </button>
+          <button type="button" class="ratio-btn" data-ratio="banner" data-w="3000" data-h="1000">
+            <span class="ratio-name">Ultra Banner (3:1)</span>
+            <span class="ratio-dim">3000 &times; 1000 px</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PANE 4: PHOTO COLOR DNA -->
+      <div class="tray-pane" id="pane-photo">
+        <div class="photo-drop" id="photoDrop">
+          <input type="file" id="photoInput" accept="image/*" aria-label="Upload an image to extract its color palette" />
+          <div class="photo-drop-text">
+            <h3>Turn any photo into a 4K liquid mesh wallpaper</h3>
+            <p>Upload any picture — AuraMesh samples its 5 richest aesthetic hues locally in your browser.</p>
+          </div>
+          <span class="action-pill primary">Choose Photo</span>
+        </div>
+      </div>
+
+      <!-- PANE 5: CSS & SVG CODE -->
+      <div class="tray-pane" id="pane-code">
+        <div class="code-actions">
+          <button type="button" class="action-pill primary" id="copyCssBtn">Copy Pure CSS</button>
+          <button type="button" class="action-pill" id="downloadSvgBtn">Download Vector .SVG</button>
+        </div>
+        <pre class="code-preview" id="codePreview"></pre>
+      </div>
+    </section>
+
+    <!-- SEO FEATURES & FAQ -->
+    <section class="editorial-section" aria-label="ZHH AuraMesh Features and Frequently Asked Questions">
+      <div class="editorial-grid">
+        <article class="ed-card">
+          <h3>Touch-Draggable Liquid Orbs</h3>
+          <p>Sculpt organic gradients directly on canvas by dragging 5 luminous color orbs with your finger or mouse, complete with real-time fluid wave physics.</p>
+        </article>
+        <article class="ed-card">
+          <h3>4K PNG &amp; 60fps Video Loops</h3>
+          <p>Export crisp 3840&times;2160 desktop or phone wallpapers with subtle analog film grain, or record a 5-second animated WebM video loop for Reels and hero headers.</p>
+        </article>
+        <article class="ed-card">
+          <h3>Photo Color DNA &amp; Clean CSS</h3>
+          <p>Extract harmonious 5-color mesh palettes from any uploaded photograph and copy production-ready layered radial-gradient CSS or scalable SVG markup.</p>
+        </article>
+      </div>
+
+      <div class="faq-box">
+        <h2>Frequently Asked Questions</h2>
+        <details class="faq-item" open>
+          <summary>Can I use ZHH AuraMesh wallpapers and CSS backgrounds commercially?</summary>
+          <p>Yes. Every 4K PNG wallpaper, animated WebM video loop, SVG vector, and CSS snippet you sculpt in ZHH AuraMesh is 100% royalty-free for personal and commercial websites, apps, thumbnails, and client work.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does the 5-Second Animated Video Loop export work?</summary>
+          <p>AuraMesh uses your browser's native Canvas capture stream and MediaRecorder API to record 5 seconds of live fluid motion directly into a lightweight WebM video file without uploading anything to a server.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does Photo DNA upload my images anywhere?</summary>
+          <p>Never. When you pick a photo to extract its color palette, AuraMesh draws a tiny 48&times;48 thumbnail in local browser memory, samples dominant colors offline, and immediately discards the image data.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Crafted by <a href="https://zhhtools.pages.dev" target="_blank" rel="noopener noreferrer">Zeeshan Haider &mdash; ZHH Tools</a> &bull; 100% Free Client-Side Creative Studio
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ================= 1. INTRO & TOAST ================= */
+      const introOverlay = document.getElementById('introOverlay');
+      const dismissIntro = () => introOverlay.classList.add('hidden');
+      document.getElementById('skipIntroBtn').addEventListener('click', dismissIntro);
+      setTimeout(dismissIntro, 1500);
+
+      const toastWrap = document.getElementById('toastWrap');
+      function showToast(msg) {
+        const el = document.createElement('div');
+        el.className = 'aura-toast';
+        el.textContent = msg;
+        toastWrap.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-8px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2500);
+      }
+
+      /* ================= 2. CURATED PRESETS ================= */
+      const PRESETS = [
+        { name: 'Solaris Pop', bg: '#11101d', colors: ['#ff5a1f', '#ffb703', '#2952ff', '#ff2e93', '#38bdf8'] },
+        { name: 'Kyoto Sakura', bg: '#1b1122', colors: ['#ff7597', '#ffd6a5', '#c77dff', '#ff4d6d', '#90e0ef'] },
+        { name: 'Electric Cobalt', bg: '#050b1e', colors: ['#2952ff', '#00f5d4', '#7209b7', '#4cc9f0', '#f72585'] },
+        { name: 'Terracotta Sun', bg: '#22120c', colors: ['#e76f51', '#f4a261', '#e9c46a', '#2a9d8f', '#d62828'] },
+        { name: 'Opal Silk', bg: '#f3f0ea', colors: ['#a5b4fc', '#fbcfe8', '#fde68a', '#99f6e4', '#c4b5fd'] },
+        { name: 'Northern Aurora', bg: '#041219', colors: ['#10b981', '#06b6d4', '#6366f1', '#22d3ee', '#34d399'] },
+        { name: 'Cyber Peach', bg: '#190d1a', colors: ['#ff9e7d', '#ff3cac', '#784ba0', '#2b86c5', '#ffd166'] },
+        { name: 'Velvet Espresso', bg: '#140c08', colors: ['#d97706', '#9a3412', '#f59e0b', '#78350f', '#fbbf24'] }
+      ];
+
+      /* ================= 3. STUDIO STATE ================= */
+      let state = {
+        presetIdx: 0,
+        bg: PRESETS[0].bg,
+        orbs: [
+          { x: 0.22, y: 0.28, r: 0.56, color: PRESETS[0].colors[0], phase: 0.4, speed: 0.7 },
+          { x: 0.78, y: 0.25, r: 0.54, color: PRESETS[0].colors[1], phase: 1.7, speed: 0.85 },
+          { x: 0.74, y: 0.76, r: 0.58, color: PRESETS[0].colors[2], phase: 3.1, speed: 0.65 },
+          { x: 0.28, y: 0.78, r: 0.52, color: PRESETS[0].colors[3], phase: 4.5, speed: 0.9 },
+          { x: 0.50, y: 0.50, r: 0.48, color: PRESETS[0].colors[4], phase: 5.4, speed: 0.75 }
+        ],
+        motion: true,
+        showOrbs: true,
+        speed: 1.0,
+        blur: 68,
+        scale: 100,
+        grain: 14,
+        exportW: 3840,
+        exportH: 2160,
+        ratioKey: 'desktop'
+      };
+
+      const stageContainer = document.getElementById('stageContainer');
+      const canvasFrame = document.getElementById('canvasFrame');
+      const canvas = document.getElementById('meshCanvas');
+      const ctx = canvas.getContext('2d');
+      const orbLayer = document.getElementById('orbLayer');
+      const presetStrip = document.getElementById('presetStrip');
+      const orbEditorRow = document.getElementById('orbEditorRow');
+      const codePreview = document.getElementById('codePreview');
+
+      // Pre-generate tileable grain pattern canvas for silky 60fps performance
+      const grainTile = document.createElement('canvas');
+      grainTile.width = 160;
+      grainTile.height = 160;
+      const gCtx = grainTile.getContext('2d');
+      const gImg = gCtx.createImageData(160, 160);
+      for (let i = 0; i < gImg.data.length; i += 4) {
+        const v = Math.random() * 255;
+        gImg.data[i] = v;
+        gImg.data[i + 1] = v;
+        gImg.data[i + 2] = v;
+        gImg.data[i + 3] = 255;
+      }
+      gCtx.putImageData(gImg, 0, 0);
+
+      /* ================= 4. CANVAS SIZING & RENDER ENGINE ================= */
+      function fitCanvasFrame() {
+        const box = stageContainer.getBoundingClientRect();
+        if (state.ratioKey === 'desktop') {
+          canvasFrame.style.width = '100%';
+          canvasFrame.style.height = '100%';
+          canvasFrame.classList.remove('framed');
+        } else {
+          const targetAspect = state.exportW / state.exportH;
+          const availW = box.width - 28;
+          const availH = box.height - 28;
+          let w = availW, h = w / targetAspect;
+          if (h > availH) {
+            h = availH;
+            w = h * targetAspect;
+          }
+          canvasFrame.style.width = `${Math.round(w)}px`;
+          canvasFrame.style.height = `${Math.round(h)}px`;
+          canvasFrame.classList.add('framed');
+        }
+        setTimeout(resizeCanvas, 60);
+      }
+
+      function resizeCanvas() {
+        const rect = canvasFrame.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(2, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(2, Math.floor(rect.height * dpr));
+      }
+
+      let simTime = 0;
+      let lastTs = performance.now();
+      let draggingIdx = -1;
+
+      function getOrbPos(orb, idx, t) {
+        if (!state.motion || state.speed === 0 || draggingIdx === idx) {
+          return { x: orb.x, y: orb.y };
+        }
+        const amp = 0.085;
+        const dx = Math.sin(t * orb.speed + orb.phase) * amp;
+        const dy = Math.cos(t * orb.speed * 0.82 + orb.phase * 1.3) * amp;
+        return {
+          x: Math.min(0.96, Math.max(0.04, orb.x + dx)),
+          y: Math.min(0.96, Math.max(0.04, orb.y + dy))
+        };
+      }
+
+      function renderMeshToContext(targetCtx, W, H, t) {
+        targetCtx.save();
+        targetCtx.globalCompositeOperation = 'source-over';
+        targetCtx.fillStyle = state.bg;
+        targetCtx.fillRect(0, 0, W, H);
+
+        const maxDim = Math.max(W, H);
+        const scaleMul = state.scale / 100;
+        const softStop = 0.25 + (state.blur / 100) * 0.55;
+
+        // Draw layered luminous radial orbs
+        state.orbs.forEach((orb, idx) => {
+          const p = getOrbPos(orb, idx, t);
+          const cx = p.x * W;
+          const cy = p.y * H;
+          const rad = orb.r * maxDim * scaleMul;
+
+          const grad = targetCtx.createRadialGradient(cx, cy, rad * 0.03, cx, cy, rad);
+          grad.addColorStop(0, orb.color);
+          grad.addColorStop(softStop, hexToRgba(orb.color, 0.52));
+          grad.addColorStop(1, hexToRgba(orb.color, 0));
+
+          targetCtx.fillStyle = grad;
+          targetCtx.fillRect(0, 0, W, H);
+        });
+
+        // Subtle analog film grain overlay
+        if (state.grain > 0) {
+          targetCtx.globalAlpha = (state.grain / 100) * 0.28;
+          targetCtx.globalCompositeOperation = 'overlay';
+          const pat = targetCtx.createPattern(grainTile, 'repeat');
+          targetCtx.fillStyle = pat;
+          targetCtx.fillRect(0, 0, W, H);
+        }
+        targetCtx.restore();
+      }
+
+      function hexToRgba(hex, alpha) {
+        const clean = hex.replace('#', '');
+        const r = parseInt(clean.substring(0, 2), 16) || 0;
+        const g = parseInt(clean.substring(2, 4), 16) || 0;
+        const b = parseInt(clean.substring(4, 6), 16) || 0;
+        return `rgba(${r},${g},${b},${alpha})`;
+      }
+
+      const handleEls = [];
+      function buildOrbHandles() {
+        orbLayer.innerHTML = '';
+        handleEls.length = 0;
+        state.orbs.forEach((orb, idx) => {
+          const h = document.createElement('div');
+          h.className = 'orb-handle';
+          h.style.background = orb.color;
+          h.setAttribute('aria-label', `Drag Color Orb ${idx + 1}`);
+          h.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            draggingIdx = idx;
+            h.classList.add('dragging');
+            h.setPointerCapture(e.pointerId);
+          });
+          h.addEventListener('pointermove', (e) => {
+            if (draggingIdx !== idx) return;
+            const rect = canvasFrame.getBoundingClientRect();
+            orb.x = Math.min(0.96, Math.max(0.04, (e.clientX - rect.left) / rect.width));
+            orb.y = Math.min(0.96, Math.max(0.04, (e.clientY - rect.top) / rect.height));
+            updateCodePreview();
+          });
+          const endDrag = () => {
+            if (draggingIdx === idx) {
+              draggingIdx = -1;
+              h.classList.remove('dragging');
+            }
+          };
+          h.addEventListener('pointerup', endDrag);
+          h.addEventListener('pointercancel', endDrag);
+          orbLayer.appendChild(h);
+          handleEls.push(h);
+        });
+      }
+
+      function animate(now) {
+        const dt = Math.min(0.05, (now - lastTs) / 1000);
+        lastTs = now;
+        if (state.motion) simTime += dt * state.speed;
+
+        renderMeshToContext(ctx, canvas.width, canvas.height, simTime);
+
+        // Sync draggable handle positions
+        if (state.showOrbs) {
+          state.orbs.forEach((orb, idx) => {
+            const p = getOrbPos(orb, idx, simTime);
+            const el = handleEls[idx];
+            if (el) {
+              el.style.left = `${(p.x * 100).toFixed(2)}%`;
+              el.style.top = `${(p.y * 100).toFixed(2)}%`;
+            }
+          });
+        }
+        requestAnimationFrame(animate);
+      }
+
+      /* ================= 5. UI CONTROLS BUILDERS ================= */
+      function renderPresets() {
+        presetStrip.innerHTML = '';
+        PRESETS.forEach((p, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'preset-pill' + (state.presetIdx === i ? ' active' : '');
+          btn.innerHTML = `<span class="preset-swatch" style="background:linear-gradient(135deg, ${p.colors[0]}, ${p.colors[1]}, ${p.colors[2]})"></span><span>${p.name}</span>`;
+          btn.addEventListener('click', () => applyPreset(i));
+          presetStrip.appendChild(btn);
+        });
+      }
+
+      function applyPreset(idx) {
+        state.presetIdx = idx;
+        const p = PRESETS[idx];
+        state.bg = p.bg;
+        state.orbs.forEach((o, i) => {
+          o.color = p.colors[i % p.colors.length];
+          if (handleEls[i]) handleEls[i].style.background = o.color;
+        });
+        renderPresets();
+        renderOrbEditors();
+        updateCodePreview();
+        showToast(`Applied ${p.name} palette`);
+      }
+
+      function renderOrbEditors() {
+        orbEditorRow.innerHTML = '';
+        // Base Canvas BG color chip
+        const bgChip = document.createElement('div');
+        bgChip.className = 'orb-chip';
+        bgChip.innerHTML = `<div class="color-well" style="background:${state.bg}"><input type="color" value="${state.bg}" aria-label="Base background color" /></div><div class="orb-chip-meta"><div class="orb-chip-label">Base</div><div class="orb-chip-hex">${state.bg.toUpperCase()}</div></div>`;
+        const bgInp = bgChip.querySelector('input');
+        bgInp.addEventListener('input', () => {
+          state.bg = bgInp.value;
+          state.presetIdx = -1;
+          bgChip.querySelector('.color-well').style.background = state.bg;
+          bgChip.querySelector('.orb-chip-hex').textContent = state.bg.toUpperCase();
+          updateCodePreview();
+        });
+        orbEditorRow.appendChild(bgChip);
+
+        // 5 Orbs
+        state.orbs.forEach((orb, idx) => {
+          const chip = document.createElement('div');
+          chip.className = 'orb-chip';
+          chip.innerHTML = `<div class="color-well" style="background:${orb.color}"><input type="color" value="${orb.color}" aria-label="Orb ${idx + 1} color" /></div><div class="orb-chip-meta"><div class="orb-chip-label">Orb ${idx + 1}</div><div class="orb-chip-hex">${orb.color.toUpperCase()}</div></div>`;
+          const inp = chip.querySelector('input');
+          inp.addEventListener('input', () => {
+            orb.color = inp.value;
+            state.presetIdx = -1;
+            chip.querySelector('.color-well').style.background = orb.color;
+            chip.querySelector('.orb-chip-hex').textContent = orb.color.toUpperCase();
+            if (handleEls[idx]) handleEls[idx].style.background = orb.color;
+            updateCodePreview();
+          });
+          orbEditorRow.appendChild(chip);
+        });
+      }
+
+      function hslToHex(h, s, l) {
+        s /= 100; l /= 100;
+        const k = n => (n + h / 30) % 12;
+        const a = s * Math.min(l, 1 - l);
+        const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+        const toHex = x => Math.round(255 * x).toString(16).padStart(2, '0');
+        return `#${toHex(f(0))}${toHex(f(8))}${toHex(f(4))}`;
+      }
+
+      function generateHarmonicSurprise() {
+        const baseHue = Math.floor(Math.random() * 360);
+        const isLight = Math.random() > 0.72;
+        state.bg = isLight ? hslToHex(baseHue, 24, 94) : hslToHex(baseHue, 32, 8);
+        const offsets = [0, 38, 155, 210, 295];
+        state.orbs.forEach((o, i) => {
+          const h = (baseHue + offsets[i] + Math.floor(Math.random() * 18 - 9) + 360) % 360;
+          const s = isLight ? 72 + Math.random() * 20 : 78 + Math.random() * 18;
+          const l = isLight ? 68 + Math.random() * 14 : 50 + Math.random() * 18;
+          o.color = hslToHex(h, s, l);
+          o.x = 0.16 + Math.random() * 0.68;
+          o.y = 0.16 + Math.random() * 0.68;
+          if (handleEls[i]) handleEls[i].style.background = o.color;
+        });
+        state.presetIdx = -1;
+        renderPresets();
+        renderOrbEditors();
+        updateCodePreview();
+        showToast('Sculpted a fresh harmonic mesh');
+      }
+
+      /* ================= 6. CSS & SVG GENERATORS ================= */
+      function buildCssCode() {
+        const layers = state.orbs.map(o => {
+          const x = Math.round(o.x * 100);
+          const y = Math.round(o.y * 100);
+          return `  radial-gradient(at ${x}% ${y}%, ${o.color} 0px, transparent 58%)`;
+        }).join(',\n');
+        return `.auramesh-bg {\n  background-color: ${state.bg};\n  background-image:\n${layers};\n}`;
+      }
+
+      function buildSvgCode() {
+        const W = 1920, H = 1080;
+        const defs = state.orbs.map((o, i) => `    <radialGradient id="g${i}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="${o.color}" stop-opacity="1"/>
+      <stop offset="55%" stop-color="${o.color}" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="${o.color}" stop-opacity="0"/>
+    </radialGradient>`).join('\n');
+        const circles = state.orbs.map((o, i) => {
+          const cx = Math.round(o.x * W);
+          const cy = Math.round(o.y * H);
+          const r = Math.round(o.r * W * (state.scale / 100));
+          return `  <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#g${i})"/>`;
+        }).join('\n');
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">\n  <defs>\n${defs}\n  </defs>\n  <rect width="100%" height="100%" fill="${state.bg}"/>\n${circles}\n</svg>`;
+      }
+
+      function updateCodePreview() {
+        codePreview.textContent = buildCssCode();
+      }
+
+      /* ================= 7. PHOTO COLOR DNA EXTRACTOR ================= */
+      document.getElementById('photoInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = 48; c.height = 48;
+          const cx = c.getContext('2d');
+          cx.drawImage(img, 0, 0, 48, 48);
+          const data = cx.getImageData(0, 0, 48, 48).data;
+          URL.revokeObjectURL(url);
+
+          // Sample 5 distinct spatial regions + average dark/light base
+          const pts = [[8, 8], [40, 8], [40, 40], [8, 40], [24, 24]];
+          let sumL = 0;
+          const extracted = pts.map(([px, py]) => {
+            const idx = (py * 48 + px) * 4;
+            const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+            sumL += (r * 0.299 + g * 0.587 + b * 0.114);
+            return `#${[r, g, b].map(v => v.toString(16).padStart(2, '0')).join('')}`;
+          });
+          state.bg = (sumL / 5) > 165 ? '#f5f3ef' : '#0c0d14';
+          state.orbs.forEach((o, i) => {
+            o.color = extracted[i];
+            if (handleEls[i]) handleEls[i].style.background = o.color;
+          });
+          state.presetIdx = -1;
+          renderPresets();
+          renderOrbEditors();
+          updateCodePreview();
+          showToast('Extracted 5-color Photo DNA into mesh!');
+        };
+        img.src = url;
+      });
+
+      /* ================= 8. EXPORTS (4K PNG & 5s WEBM VIDEO) ================= */
+      document.getElementById('exportPngBtn').addEventListener('click', () => {
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = state.exportW;
+        outCanvas.height = state.exportH;
+        const outCtx = outCanvas.getContext('2d');
+        renderMeshToContext(outCtx, state.exportW, state.exportH, simTime);
+        outCanvas.toBlob((blob) => {
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `zhh-auramesh-${state.exportW}x${state.exportH}.png`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast(`Saved ${state.exportW}×${state.exportH} PNG wallpaper!`);
+        }, 'image/png');
+      });
+
+      const recordBtn = document.getElementById('recordVideoBtn');
+      const recordLabel = document.getElementById('recordLabel');
+      let isRecording = false;
+      recordBtn.addEventListener('click', () => {
+        if (isRecording) return;
+        if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+          showToast('Video recording is not supported in this browser.');
+          return;
+        }
+        isRecording = true;
+        const prevMotion = state.motion;
+        state.motion = true;
+        recordBtn.classList.add('recording');
+        recordLabel.textContent = 'Recording 5s...';
+        showToast('Recording 5-second 60fps loop...');
+
+        const stream = canvas.captureStream(60);
+        const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+        const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+        const chunks = [];
+        recorder.ondataavailable = (ev) => { if (ev.data.size > 0) chunks.push(ev.data); };
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `zhh-auramesh-loop.webm`;
+          a.click();
+          URL.revokeObjectURL(url);
+          isRecording = false;
+          state.motion = prevMotion;
+          recordBtn.classList.remove('recording');
+          recordLabel.textContent = '5s Video';
+          showToast('5-second WebM video loop downloaded!');
+        };
+        recorder.start();
+        setTimeout(() => { if (recorder.state === 'recording') recorder.stop(); }, 5000);
+      });
+
+      /* ================= 9. EVENT LISTENERS ================= */
+      document.getElementById('shuffleBtn').addEventListener('click', generateHarmonicSurprise);
+
+      const playMotionBtn = document.getElementById('playMotionBtn');
+      const playLabel = document.getElementById('playLabel');
+      const playIcon = document.getElementById('playIcon');
+      playMotionBtn.addEventListener('click', () => {
+        state.motion = !state.motion;
+        playMotionBtn.classList.toggle('active-toggle', state.motion);
+        playLabel.textContent = state.motion ? 'Motion On' : 'Paused';
+        playIcon.innerHTML = state.motion
+          ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+          : '<polygon points="5 3 19 12 5 21 5 3"/>';
+      });
+
+      const toggleOrbsBtn = document.getElementById('toggleOrbsBtn');
+      toggleOrbsBtn.addEventListener('click', () => {
+        state.showOrbs = !state.showOrbs;
+        toggleOrbsBtn.classList.toggle('active-toggle', state.showOrbs);
+        orbLayer.classList.toggle('hidden', !state.showOrbs);
+      });
+
+      // Tabs
+      document.querySelectorAll('.tray-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.tray-tab').forEach(t => {
+            t.classList.toggle('active', t === tab);
+            t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+          });
+          document.querySelectorAll('.tray-pane').forEach(p => {
+            p.classList.toggle('active', p.id === `pane-${tab.dataset.pane}`);
+          });
+        });
+      });
+
+      // Sliders
+      const bindRange = (id, valId, key, suffix) => {
+        const inp = document.getElementById(id);
+        const out = document.getElementById(valId);
+        inp.addEventListener('input', () => {
+          state[key] = parseFloat(inp.value);
+          out.textContent = `${inp.value}${suffix}`;
+        });
+      };
+      bindRange('rangeSpeed', 'valSpeed', 'speed', 'x');
+      bindRange('rangeBlur', 'valBlur', 'blur', '%');
+      bindRange('rangeScale', 'valScale', 'scale', '%');
+      bindRange('rangeGrain', 'valGrain', 'grain', '%');
+
+      // Aspect Ratios
+      document.querySelectorAll('.ratio-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.ratio-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.ratioKey = btn.dataset.ratio;
+          state.exportW = parseInt(btn.dataset.w, 10);
+          state.exportH = parseInt(btn.dataset.h, 10);
+          fitCanvasFrame();
+          showToast(`Canvas locked to ${btn.querySelector('.ratio-name').textContent}`);
+        });
+      });
+
+      // Copy CSS & Download SVG
+      document.getElementById('copyCssBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(buildCssCode());
+          showToast('Pure CSS gradient copied!');
+        } catch {
+          showToast('Select the CSS code manually to copy.');
+        }
+      });
+
+      document.getElementById('downloadSvgBtn').addEventListener('click', () => {
+        const blob = new Blob([buildSvgCode()], { type: 'image/svg+xml' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'zhh-auramesh-gradient.svg';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Vector .SVG mesh downloaded!');
+      });
+
+      // Init
+      buildOrbHandles();
+      renderPresets();
+      renderOrbEditors();
+      updateCodePreview();
+      fitCanvasFrame();
+      window.addEventListener('resize', fitCanvasFrame);
+      requestAnimationFrame(animate);
+    })();
+  </script>
 </body>
 </html>

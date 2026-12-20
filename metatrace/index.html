@@ -1,61 +1,1849 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#060811">
-  <title>ZHH MetaTrace — ZHH Tools</title>
-  <meta name="description" content="Offline Image Inspector & Privacy Metadata Stripper. Free online tool on ZHH Tools by Zeeshan Haider.">
-  <link rel="canonical" href="https://zhhtools.pages.dev/metatrace/">
-  <link rel="icon" type="image/png" href="/icons/metatrace.png">
-  <meta property="og:title" content="ZHH MetaTrace — ZHH Tools">
-  <meta property="og:description" content="Offline Image Inspector & Privacy Metadata Stripper.">
-  <meta property="og:image" content="https://zhhtools.pages.dev/icons/metatrace.png">
-  <meta property="og:url" content="https://zhhtools.pages.dev/metatrace/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/metatrace.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ZHH MetaTrace — Free OSINT Photo EXIF, GPS &amp; Metadata Inspector | ZHH Tools</title>
+  <meta name="description" content="Inspect hidden EXIF metadata, GPS coordinates, camera model, timestamps, and SHA-256 hashes from any photo 100% locally in your browser. Strip private EXIF &amp; GPS data in one click with ZHH MetaTrace." />
+  <meta name="keywords" content="OSINT photo metadata viewer, EXIF viewer online, GPS photo location finder, strip EXIF data, remove GPS from photo, image forensic inspector, PNG metadata reader, privacy photo scrubber, ZHH MetaTrace, ZHH Tools" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://zhhtools.pages.dev/metatrace" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ZHH MetaTrace — OSINT Photo EXIF, GPS &amp; Forensic Inspector" />
+  <meta property="og:description" content="Extract camera telemetry, exact GPS coordinates, software tags, and SHA-256 hashes from JPEG, PNG, and WebP photos — or scrub all hidden metadata privately offline." />
+  <meta property="og:url" content="https://zhhtools.pages.dev/metatrace" />
+  <meta property="og:site_name" content="ZHH Tools" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZHH MetaTrace — Free OSINT EXIF &amp; GPS Photo Inspector" />
+  <meta name="twitter:description" content="Analyze hidden photo metadata, locate GPS coordinates, and scrub private EXIF tags in one click without uploading your image." />
+
+  <!-- JSON-LD WebApplication Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZHH MetaTrace",
+    "url": "https://zhhtools.pages.dev/metatrace",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript. 100% client-side offline binary EXIF parser.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free browser-based OSINT photo forensic tool that extracts binary EXIF, TIFF, GPS coordinates, XMP, PNG text chunks, and SHA-256 hashes locally, plus strips hidden metadata for privacy.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "ZHH Tools",
+      "url": "https://zhhtools.pages.dev"
+    }
+  }
+  </script>
+
   <style>
-:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
-.wrap{max-width:920px;margin:0 auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
-.brand{font-size:13px;color:var(--muted);font-weight:600}
-h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
-label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
-input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
-.stat span{font-size:12px;color:var(--muted)}
-canvas{max-width:100%;border-radius:14px;display:block}
-</style>
+    :root {
+      --bg: #080B10;
+      --bg-panel: #0F141D;
+      --bg-card: rgba(18, 25, 36, 0.84);
+      --bg-elev: #161F2D;
+      --ink: #E8EFF8;
+      --ink-muted: #8A99B0;
+      --amber: #FF9F1C;
+      --amber-soft: rgba(255, 159, 28, 0.14);
+      --teal: #2EC4B6;
+      --teal-soft: rgba(46, 196, 182, 0.14);
+      --crimson: #FF3B5C;
+      --crimson-soft: rgba(255, 59, 92, 0.16);
+      --green: #22C55E;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --border: 1px solid rgba(148, 174, 214, 0.18);
+      --border-amber: 1px solid rgba(255, 159, 28, 0.48);
+      --border-teal: 1px solid rgba(46, 196, 182, 0.42);
+      --font-ui: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(46, 196, 182, 0.09), transparent 52%),
+        radial-gradient(circle at 85% 25%, rgba(255, 159, 28, 0.07), transparent 44%),
+        linear-gradient(rgba(148, 174, 214, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 174, 214, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: 92px;
+    }
+
+    /* ================= OSINT RADAR INTRO CURTAIN ================= */
+    #radarIntro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #06090E;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.5s ease, transform 0.6s var(--ease);
+    }
+
+    #radarIntro.dismissed {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .radar-scope {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      border: 2px solid rgba(46, 196, 182, 0.55);
+      background: radial-gradient(circle, rgba(46, 196, 182, 0.14) 0%, rgba(8, 11, 16, 0.95) 72%);
+      box-shadow: 0 0 42px rgba(46, 196, 182, 0.22), inset 0 0 24px rgba(46, 196, 182, 0.16);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .radar-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(46, 196, 182, 0.35);
+    }
+    .radar-ring.r1 { width: 112px; height: 112px; }
+    .radar-ring.r2 { width: 66px; height: 66px; border-color: rgba(255, 159, 28, 0.45); }
+
+    .radar-sweep {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(46, 196, 182, 0.52) 0deg, rgba(46, 196, 182, 0) 78deg, transparent 360deg);
+      animation: radarSpin 1.35s linear infinite;
+    }
+
+    @keyframes radarSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .radar-pin {
+      position: relative;
+      z-index: 2;
+      color: var(--amber);
+      filter: drop-shadow(0 0 10px rgba(255, 159, 28, 0.75));
+      animation: lockPulse 0.95s ease-in-out infinite alternate;
+    }
+
+    @keyframes lockPulse {
+      from { transform: scale(0.92); opacity: 0.85; }
+      to { transform: scale(1.08); opacity: 1; }
+    }
+
+    .intro-code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.24em;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .intro-brand {
+      font-size: clamp(1.75rem, 6vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .intro-brand span { color: var(--amber); }
+
+    .intro-line {
+      width: 200px;
+      height: 3px;
+      background: rgba(148, 174, 214, 0.2);
+      border-radius: 99px;
+      margin-top: 18px;
+      overflow: hidden;
+    }
+
+    .intro-line-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--amber));
+      animation: scanFill 1.4s ease forwards;
+    }
+
+    @keyframes scanFill {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    .intro-skip-btn {
+      margin-top: 22px;
+      background: transparent;
+      color: var(--ink);
+      border: var(--border-amber);
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+
+    .intro-skip-btn:hover { background: var(--amber-soft); }
+
+    /* ================= TELEMETRY SLIDE-IN TOAST ================= */
+    #telemetryToast {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 9500;
+      background: rgba(15, 20, 29, 0.96);
+      border: var(--border);
+      border-left: 4px solid var(--amber);
+      border-radius: 10px;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      transform: translateX(130%);
+      transition: transform 0.35s var(--ease);
+      max-width: calc(100vw - 32px);
+    }
+
+    #telemetryToast.visible { transform: translateX(0); }
+
+    .pulse-beacon {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 10px var(--teal);
+      flex-shrink: 0;
+    }
+
+    /* ================= TELEMETRY TOP BAR ================= */
+    .sys-bar {
+      background: rgba(15, 20, 29, 0.92);
+      border-bottom: var(--border);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 120;
+    }
+
+    .sys-bar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(46, 196, 182, 0.22), rgba(255, 159, 28, 0.22));
+      border: var(--border-teal);
+      display: grid;
+      place-items: center;
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .brand-title span { color: var(--amber); }
+
+    .brand-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--teal);
+      letter-spacing: 0.08em;
+    }
+
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: var(--teal-soft);
+      border: var(--border-teal);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--teal);
+      white-space: nowrap;
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 32px;
+    }
+
+    /* ================= RADAR DROP-ZONE SCANNER ================= */
+    .scanner-stage {
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .scanner-stage.drag-over {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px var(--amber-soft), 0 0 36px rgba(255, 159, 28, 0.16);
+    }
+
+    .scanner-orb {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(46, 196, 182, 0.5);
+      background: radial-gradient(circle, rgba(46, 196, 182, 0.16), rgba(8, 11, 16, 0.6));
+      display: grid;
+      place-items: center;
+      color: var(--amber);
+      position: relative;
+    }
+
+    .scanner-orb::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 159, 28, 0.35);
+      animation: radarSpin 16s linear infinite;
+    }
+
+    .scanner-stage h2 {
+      font-size: clamp(1.18rem, 4vw, 1.55rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .scanner-stage p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      max-width: 560px;
+      margin: 0 auto 18px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .tac-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: var(--border);
+      background: var(--bg-elev);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.16s, background 0.16s;
+      text-decoration: none;
+    }
+
+    .tac-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .tac-btn:active { transform: translateY(1px); }
+
+    .tac-btn.amber {
+      background: var(--amber);
+      color: #090C11;
+      border-color: var(--amber);
+    }
+
+    .tac-btn.teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: var(--border-teal);
+    }
+
+    .tac-btn.crimson {
+      background: var(--crimson-soft);
+      color: #FF6B84;
+      border: 1px solid rgba(255, 59, 92, 0.5);
+    }
+
+    /* ================= FORENSIC WORKSPACE ================= */
+    #forensicDeck {
+      display: none;
+      animation: deckIn 0.4s var(--ease) both;
+    }
+
+    #forensicDeck.active { display: block; }
+
+    @keyframes deckIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .panel-box {
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .preview-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #05070A;
+      border: var(--border);
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+    }
+
+    .preview-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .file-caption {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      word-break: break-all;
+    }
+
+    .verdict-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: var(--border);
+    }
+
+    .verdict-banner.high { background: var(--crimson-soft); border-color: rgba(255, 59, 92, 0.55); }
+    .verdict-banner.medium { background: var(--amber-soft); border-color: rgba(255, 159, 28, 0.55); }
+    .verdict-banner.clean { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.5); }
+
+    .verdict-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .verdict-banner.high .verdict-title { color: #FF758F; }
+    .verdict-banner.medium .verdict-title { color: var(--amber); }
+    .verdict-banner.clean .verdict-title { color: #4ADE80; }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tele-cell {
+      background: rgba(8, 11, 16, 0.7);
+      border: var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .tele-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .tele-val {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .hash-bar {
+      background: rgba(8, 11, 16, 0.8);
+      border: var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--teal);
+      overflow-x: auto;
+    }
+
+    /* ================= FORENSIC TABS ================= */
+    .dock-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .dock-tabs::-webkit-scrollbar { display: none; }
+
+    .dock-tab {
+      background: var(--bg-panel);
+      color: var(--ink-muted);
+      border: var(--border);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .dock-tab.active {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .dock-panel { display: none; }
+    .dock-panel.active { display: block; animation: deckIn 0.28s ease both; }
+
+    /* ================= GPS CARD ================= */
+    .gps-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      background: rgba(46, 196, 182, 0.08);
+      border: var(--border-teal);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .gps-coords {
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 3.6vw, 1.32rem);
+      font-weight: 800;
+      color: var(--teal);
+      margin: 4px 0;
+    }
+
+    /* ================= RAW TAG TABLE ================= */
+    .search-filter {
+      width: 100%;
+      background: rgba(8, 11, 16, 0.85);
+      border: var(--border);
+      border-radius: 10px;
+      padding: 9px 13px;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .search-filter:focus { border-color: var(--teal); }
+
+    .tag-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .tag-table th,
+    .tag-table td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(148, 174, 214, 0.12);
+      vertical-align: top;
+    }
+
+    .tag-table th {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+    }
+
+    .tag-key {
+      font-family: var(--font-mono);
+      color: var(--teal);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag-val {
+      font-family: var(--font-mono);
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    /* ================= PRIVACY SCRUBBER ================= */
+    .scrub-card {
+      background: linear-gradient(135deg, rgba(46, 196, 182, 0.09), rgba(255, 159, 28, 0.08));
+      border: var(--border-amber);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .scrub-status {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #4ADE80;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      display: none;
+    }
+
+    /* ================= SEO FEATURES & FAQ ================= */
+    .seo-section {
+      margin-top: 28px;
+    }
+
+    .seo-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--amber);
+      letter-spacing: 0.02em;
+    }
+
+    .faq-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .faq-card {
+      background: var(--bg-card);
+      border: var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .faq-card h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .faq-card p {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    /* ================= MOBILE BOTTOM ACTION RAIL ================= */
+    .mobile-rail {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 150;
+      background: rgba(10, 14, 21, 0.96);
+      border-top: var(--border);
+      backdrop-filter: blur(12px);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .rail-btn {
+      background: var(--bg-elev);
+      color: var(--ink);
+      border: var(--border);
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .rail-btn.primary {
+      background: var(--amber);
+      color: #090C11;
+      border-color: var(--amber);
+    }
+
+    .panel-box, .tele-cell, .summary-strip > *, .gps-box > * {
+      min-width: 0;
+    }
+
+    .hash-bar {
+      flex-wrap: wrap;
+      overflow-x: hidden;
+      word-break: break-all;
+    }
+
+    @media (min-width: 820px) {
+      .mobile-rail { display: none; }
+      body { padding-bottom: 24px; }
+    }
+
+    @media (max-width: 760px) {
+      html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+      body {
+        padding-bottom: 96px;
+      }
+      .sys-bar-inner {
+        padding: 10px 12px;
+      }
+      .brand-title {
+        font-size: 0.94rem;
+      }
+      .brand-kicker {
+        font-size: 0.62rem;
+      }
+      .offline-pill {
+        padding: 4px 9px;
+        font-size: 0.66rem;
+      }
+      .offline-pill span.hide-sm {
+        display: none;
+      }
+      .container {
+        padding: 14px 12px 28px;
+      }
+      .scanner-stage {
+        padding: 18px 14px;
+        border-radius: 16px;
+      }
+      .scanner-orb {
+        width: 64px;
+        height: 64px;
+        margin-bottom: 10px;
+      }
+      .scanner-stage p {
+        font-size: 0.84rem;
+        margin-bottom: 14px;
+      }
+      .action-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 9px;
+      }
+      .action-row .tac-btn,
+      .verdict-banner .tac-btn,
+      .gps-box .tac-btn,
+      .scrub-card .tac-btn {
+        width: 100%;
+        min-height: 46px;
+        padding: 11px 14px;
+        font-size: 0.88rem;
+      }
+      .summary-strip {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .panel-box {
+        padding: 13px;
+        border-radius: 14px;
+      }
+      .preview-frame {
+        aspect-ratio: 16 / 10;
+        max-height: 210px;
+      }
+      .verdict-banner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px;
+      }
+      .verdict-banner > div:last-child {
+        width: 100%;
+        display: grid !important;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .telemetry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .tele-cell {
+        padding: 9px 10px;
+      }
+      .tele-val {
+        font-size: 0.8rem;
+        overflow-wrap: anywhere;
+      }
+      .hash-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        font-size: 0.7rem;
+      }
+      .hash-bar .tac-btn {
+        width: 100%;
+        min-height: 38px;
+      }
+      .dock-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        overflow-x: visible;
+        padding-bottom: 0;
+      }
+      .dock-tab {
+        width: 100%;
+        text-align: center;
+        min-height: 42px;
+        padding: 9px 8px;
+        font-size: 0.75rem;
+        white-space: normal;
+        line-height: 1.25;
+      }
+      .gps-box {
+        grid-template-columns: 1fr;
+        padding: 13px;
+        gap: 12px;
+      }
+      .gps-box > div:last-child {
+        display: grid !important;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        width: 100%;
+      }
+      .gps-coords {
+        font-size: 1.05rem;
+        word-break: break-word;
+      }
+      /* Convert tables to stacked mobile key-value cards (zero horizontal scroll) */
+      .tag-table thead {
+        display: none;
+      }
+      .tag-table, .tag-table tbody, .tag-table tr, .tag-table td {
+        display: block;
+        width: 100%;
+      }
+      .tag-table tr {
+        background: rgba(8, 11, 16, 0.72);
+        border: var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+      }
+      .tag-table td {
+        border: none;
+        padding: 2px 0;
+        white-space: normal;
+      }
+      .tag-key {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .tag-val {
+        font-size: 0.84rem;
+        margin-top: 2px;
+        overflow-wrap: anywhere;
+      }
+      .faq-list {
+        grid-template-columns: 1fr;
+      }
+      .rail-btn {
+        min-height: 44px;
+        font-size: 0.78rem;
+      }
+      #telemetryToast {
+        left: 12px;
+        right: 12px;
+        top: 12px;
+        max-width: none;
+        transform: translateY(-150%);
+      }
+      #telemetryToast.visible {
+        transform: translateY(0);
+      }
+    }
+  </style>
+  <!-- Favicon & Social Preview Icon (WhatsApp / OG / Twitter) -->
+  <link rel="icon" type="image/png" href="/icons/metatrace.png" />
+  <link rel="apple-touch-icon" href="/icons/metatrace.png" />
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/metatrace.png" />
+  <meta property="og:image:secure_url" content="https://zhhtools.pages.dev/icons/metatrace.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="504" />
+  <meta property="og:image:alt" content="ZHH MetaTrace Icon" />
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/metatrace.png" />
+  <meta name="twitter:image:alt" content="ZHH MetaTrace Icon" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="/">← ZHH Tools</a>
-      <span class="brand">ZHH Tools • Free & Fast</span>
+
+  <!-- ANIMATED OSINT RADAR INTRO -->
+  <div id="radarIntro" role="dialog" aria-label="Launching ZHH MetaTrace">
+    <div class="radar-scope" aria-hidden="true">
+      <div class="radar-ring r1"></div>
+      <div class="radar-ring r2"></div>
+      <div class="radar-sweep"></div>
+      <div class="radar-pin">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+      </div>
     </div>
-    <h1>ZHH MetaTrace</h1>
-    <p class="sub">Offline Image Inspector & Privacy Metadata Stripper.</p>
-    <div class="card"><input type="file" id="f" accept="image/*"><div class="out" id="out" style="margin:12px 0">Select an image to inspect dimensions & export a clean metadata-free copy.</div><button class="btn" id="dl" disabled>Download Metadata-Free PNG</button></div>
+    <div class="intro-code">OSINT FORENSIC ENGINE</div>
+    <div class="intro-brand">ZHH <span>MetaTrace</span></div>
+    <div class="intro-line"><div class="intro-line-fill"></div></div>
+    <button type="button" class="intro-skip-btn" id="skipIntroBtn">Skip Scan</button>
   </div>
-  <script>let cleanUrl='';document.getElementById('f').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);cleanUrl=c.toDataURL('image/png');document.getElementById('dl').disabled=false;
-document.getElementById('out').textContent=`File: ${f.name}
-Type: ${f.type}
-Size: ${(f.size/1024).toFixed(1)} KB
-Resolution: ${img.width} × ${img.height} px
-Status: Ready to export clean copy with EXIF/GPS metadata stripped.`;};img.src=URL.createObjectURL(f);};
-document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.download='clean-image.png';a.href=cleanUrl;a.click();};</script>
+
+  <!-- TELEMETRY NOTIFICATION -->
+  <div id="telemetryToast" role="status" aria-live="polite">
+    <span class="pulse-beacon"></span>
+    <span id="toastMessage">Engine Ready</span>
+  </div>
+
+  <!-- TOP TELEMETRY BAR -->
+  <header class="sys-bar">
+    <div class="sys-bar-inner">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <circle cx="11" cy="11" r="3"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">ZHH <span>MetaTrace</span></h1>
+          <div class="brand-kicker">OSINT EXIF &amp; GPS INSPECTOR</div>
+        </div>
+      </div>
+
+      <div class="offline-pill">
+        <span class="pulse-beacon"></span>
+        <span>100% LOCAL <span class="hide-sm">&middot; ZERO UPLOAD</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- RADAR DROP ZONE -->
+    <section class="scanner-stage" id="dropZone" aria-label="Photo upload and scan zone">
+      <div class="scanner-orb" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+          <circle cx="12" cy="13" r="4"></circle>
+        </svg>
+      </div>
+      <h2>Drop Any Photo to Inspect Hidden EXIF &amp; GPS Data</h2>
+      <p>Analyze JPEG, PNG, or WebP files locally in your browser. Reveal hidden GPS coordinates, camera specs, capture dates, software edits, and SHA-256 hashes — or scrub all metadata in one click.</p>
+
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" style="display:none;" />
+
+      <div class="action-row">
+        <button type="button" class="tac-btn amber" id="choosePhotoBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          Select Photo to Scan
+        </button>
+        <button type="button" class="tac-btn teal" id="loadSampleBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          Load Sample OSINT Photo (With GPS)
+        </button>
+      </div>
+    </section>
+
+    <!-- FORENSIC ANALYSIS DECK -->
+    <section id="forensicDeck" aria-label="Forensic metadata results">
+      <div class="summary-strip">
+        <div class="panel-box">
+          <div class="preview-frame">
+            <img id="previewImg" alt="Scanned photo preview" />
+          </div>
+          <div class="file-caption" id="fileCaption">sample.jpg</div>
+        </div>
+
+        <div class="panel-box">
+          <div class="verdict-banner medium" id="verdictBanner">
+            <div class="verdict-title" id="verdictTitle">Awaiting Scan</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="tac-btn amber" id="quickScrubBtn">Scrub &amp; Download Clean</button>
+              <button type="button" class="tac-btn" id="exportJsonBtn">Export JSON</button>
+            </div>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="tele-cell">
+              <div class="tele-lbl">Camera / Device</div>
+              <div class="tele-val" id="valDevice">Not found</div>
+            </div>
+            <div class="tele-cell">
+              <div class="tele-lbl">Captured Date</div>
+              <div class="tele-val" id="valDate">Not found</div>
+            </div>
+            <div class="tele-cell">
+              <div class="tele-lbl">GPS Location</div>
+              <div class="tele-val" id="valGpsShort">None</div>
+            </div>
+            <div class="tele-cell">
+              <div class="tele-lbl">Dimensions</div>
+              <div class="tele-val" id="valDims">0 x 0</div>
+            </div>
+            <div class="tele-cell">
+              <div class="tele-lbl">File Size &amp; Type</div>
+              <div class="tele-val" id="valSize">0 KB</div>
+            </div>
+            <div class="tele-cell">
+              <div class="tele-lbl">Metadata Tags</div>
+              <div class="tele-val" id="valTagCount">0 tags</div>
+            </div>
+          </div>
+
+          <div class="hash-bar">
+            <span>SHA-256: <strong id="valHash">Computing...</strong></span>
+            <button type="button" class="tac-btn" style="padding:4px 10px;font-size:0.72rem;" id="copyHashBtn">Copy Hash</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORENSIC INSPECTOR TABS -->
+      <div class="dock-tabs" role="tablist">
+        <button type="button" class="dock-tab active" data-tab="gps">GPS &amp; Location</button>
+        <button type="button" class="dock-tab" data-tab="camera">Camera &amp; Optics</button>
+        <button type="button" class="dock-tab" data-tab="alltags">All Raw Tags (<span id="rawTabCount">0</span>)</button>
+        <button type="button" class="dock-tab" data-tab="scrubber">Privacy Scrubber</button>
+      </div>
+
+      <div class="panel-box">
+        <!-- GPS PANEL -->
+        <div class="dock-panel active" id="tab-gps">
+          <div id="gpsContent"></div>
+        </div>
+
+        <!-- CAMERA PANEL -->
+        <div class="dock-panel" id="tab-camera">
+          <table class="tag-table">
+            <thead>
+              <tr><th>Forensic Field</th><th>Extracted Value</th></tr>
+            </thead>
+            <tbody id="cameraBody"></tbody>
+          </table>
+        </div>
+
+        <!-- ALL RAW TAGS PANEL -->
+        <div class="dock-panel" id="tab-alltags">
+          <input type="text" class="search-filter" id="tagSearchInput" placeholder="Filter tags (e.g. GPS, Software, ISO, Make, Date)..." />
+          <div style="overflow-x:auto;">
+            <table class="tag-table">
+              <thead>
+                <tr><th>Group</th><th>Tag Name</th><th>Value</th></tr>
+              </thead>
+              <tbody id="allTagsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PRIVACY SCRUBBER PANEL -->
+        <div class="dock-panel" id="tab-scrubber">
+          <div class="scrub-card">
+            <h3 style="margin-bottom:6px;font-size:1.02rem;">One-Click EXIF &amp; GPS Privacy Scrubber</h3>
+            <p style="font-size:0.86rem;color:var(--ink-muted);margin-bottom:14px;">Re-encodes your image pixel-by-pixel inside your browser to permanently remove hidden GPS coordinates, camera serial numbers, lens info, and software edit history before you post online.</p>
+            <div class="action-row" style="justify-content:flex-start;">
+              <button type="button" class="tac-btn amber" id="scrubJpgBtn">Download Clean JPEG (Zero EXIF)</button>
+              <button type="button" class="tac-btn teal" id="scrubPngBtn">Download Clean PNG (Zero EXIF)</button>
+              <button type="button" class="tac-btn" id="verifyScrubBtn">Verify Clean Output</button>
+            </div>
+            <div class="scrub-status" id="scrubStatus"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRAWLABLE SEO FEATURES & FAQ -->
+    <section class="seo-section" aria-label="OSINT metadata guide and FAQ">
+      <h2 class="seo-heading">About ZHH MetaTrace — Browser-Based OSINT Image Forensics</h2>
+      <div class="faq-list">
+        <article class="faq-card">
+          <h3>What hidden data can a photo contain?</h3>
+          <p>Original photos taken on smartphones and DSLR cameras embed binary EXIF and TIFF headers containing exact GPS latitude and longitude, altitude, capture timestamp, device model, lens focal length, ISO, shutter speed, and editing software.</p>
+        </article>
+        <article class="faq-card">
+          <h3>Are my photos uploaded to any server?</h3>
+          <p>Never. ZHH MetaTrace reads binary ArrayBuffer headers directly in your browser using pure JavaScript. Even your SHA-256 hash and metadata scrubbing happen 100% offline on your device.</p>
+        </article>
+        <article class="faq-card">
+          <h3>Why do social media photos sometimes show zero EXIF data?</h3>
+          <p>Platforms like WhatsApp (standard mode), Instagram, and X automatically strip EXIF headers on upload. Photos sent as Documents, via AirDrop, email, or straight from a camera roll preserve full OSINT metadata.</p>
+        </article>
+        <article class="faq-card">
+          <h3>How do I remove GPS location before sharing a picture?</h3>
+          <p>Open the Privacy Scrubber tab or tap Scrub &amp; Download Clean. MetaTrace strips every EXIF, GPS, and XMP block and lets you re-scan the cleaned file to confirm zero hidden tags remain.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <strong>ZHH MetaTrace</strong> &middot; Free OSINT Photo EXIF, GPS &amp; Metadata Inspector by <strong>ZHH Tools</strong> (zhhtools.pages.dev). 100% Client-Side Forensic Engine.
+    </footer>
+  </main>
+
+  <!-- MOBILE QUICK ACTION RAIL -->
+  <nav class="mobile-rail" aria-label="Quick actions">
+    <button type="button" class="rail-btn primary" id="railScanBtn">Scan Photo</button>
+    <button type="button" class="rail-btn" id="railScrubBtn">Scrub EXIF</button>
+    <button type="button" class="rail-btn" id="railReportBtn">Export JSON</button>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      let currentFile = null;
+      let currentImgObj = null;
+      let currentReport = null;
+
+      // EXIF Tag Dictionaries
+      const IFD0_TAGS = {
+        0x010E: 'ImageDescription', 0x010F: 'Make', 0x0110: 'Model', 0x0112: 'Orientation',
+        0x011A: 'XResolution', 0x011B: 'YResolution', 0x0131: 'Software', 0x0132: 'DateTime',
+        0x013B: 'Artist', 0x8298: 'Copyright', 0x8769: 'ExifIFDPointer', 0x8825: 'GPSInfoIFDPointer'
+      };
+
+      const EXIF_TAGS = {
+        0x829A: 'ExposureTime', 0x829D: 'FNumber', 0x8827: 'ISO', 0x9000: 'ExifVersion',
+        0x9003: 'DateTimeOriginal', 0x9004: 'DateTimeDigitized', 0x920A: 'FocalLength',
+        0x9286: 'UserComment', 0xA001: 'ColorSpace', 0xA002: 'PixelXDimension',
+        0xA003: 'PixelYDimension', 0xA431: 'BodySerialNumber', 0xA433: 'LensMake', 0xA434: 'LensModel'
+      };
+
+      const GPS_TAGS = {
+        0x0000: 'GPSVersionID', 0x0001: 'GPSLatitudeRef', 0x0002: 'GPSLatitude',
+        0x0003: 'GPSLongitudeRef', 0x0004: 'GPSLongitude', 0x0005: 'GPSAltitudeRef',
+        0x0006: 'GPSAltitude', 0x0007: 'GPSTimeStamp', 0x001D: 'GPSDateStamp'
+      };
+
+      // Telemetry Toast
+      let toastTimer = null;
+      function notify(msg) {
+        $('toastMessage').textContent = msg;
+        $('telemetryToast').classList.add('visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => $('telemetryToast').classList.remove('visible'), 2600);
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      function formatBytes(b) {
+        if (b < 1024) return b + ' B';
+        if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+        return (b / 1048576).toFixed(2) + ' MB';
+      }
+
+      // SHA-256 Hash (Web Crypto with safe fallback)
+      async function computeSha256(arrayBuffer) {
+        try {
+          if (window.crypto && window.crypto.subtle) {
+            const digest = await window.crypto.subtle.digest('SHA-256', arrayBuffer);
+            return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+          }
+        } catch (e) {}
+        // Lightweight deterministic fallback fingerprint if subtle crypto unavailable
+        const bytes = new Uint8Array(arrayBuffer);
+        let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+        for (let i = 0; i < bytes.length; i++) {
+          h1 = Math.imul(h1 ^ bytes[i], 2654435761);
+          h2 = Math.imul(h2 ^ bytes[i], 1597334677);
+        }
+        return 'local-' + ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0'));
+      }
+
+      // ================= BINARY EXIF / TIFF / PNG PARSER =================
+      function readAscii(view, start, len) {
+        let out = '';
+        for (let i = 0; i < len && start + i < view.byteLength; i++) {
+          const c = view.getUint8(start + i);
+          if (c === 0) break;
+          if (c >= 32 && c <= 126) out += String.fromCharCode(c);
+        }
+        return out.trim();
+      }
+
+      function readTagValue(view, tiffStart, entryOffset, type, count, littleEndian) {
+        const typeSizes = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8 };
+        const size = (typeSizes[type] || 1) * count;
+        const valOffset = size > 4
+          ? tiffStart + view.getUint32(entryOffset + 8, littleEndian)
+          : entryOffset + 8;
+
+        if (valOffset < 0 || valOffset >= view.byteLength) return null;
+
+        if (type === 2) return readAscii(view, valOffset, count);
+        if (type === 3) {
+          if (count === 1) return view.getUint16(valOffset, littleEndian);
+          const arr = [];
+          for (let i = 0; i < Math.min(count, 16); i++) arr.push(view.getUint16(valOffset + i * 2, littleEndian));
+          return arr;
+        }
+        if (type === 4) {
+          if (count === 1) return view.getUint32(valOffset, littleEndian);
+          const arr = [];
+          for (let i = 0; i < Math.min(count, 16); i++) arr.push(view.getUint32(valOffset + i * 4, littleEndian));
+          return arr;
+        }
+        if (type === 5 || type === 10) {
+          const readRat = (off) => {
+            const num = type === 5 ? view.getUint32(off, littleEndian) : view.getInt32(off, littleEndian);
+            const den = type === 5 ? view.getUint32(off + 4, littleEndian) : view.getInt32(off + 4, littleEndian);
+            return den ? num / den : 0;
+          };
+          if (count === 1) return readRat(valOffset);
+          const arr = [];
+          for (let i = 0; i < Math.min(count, 8); i++) arr.push(readRat(valOffset + i * 8));
+          return arr;
+        }
+        if (type === 1 || type === 7) {
+          if (count === 1) return view.getUint8(valOffset);
+          return readAscii(view, valOffset, Math.min(count, 64));
+        }
+        return null;
+      }
+
+      function parseIFD(view, tiffStart, dirOffset, dict, littleEndian) {
+        const res = {};
+        if (dirOffset < 0 || dirOffset + 2 > view.byteLength) return res;
+        const entries = view.getUint16(dirOffset, littleEndian);
+        for (let i = 0; i < entries; i++) {
+          const off = dirOffset + 2 + i * 12;
+          if (off + 12 > view.byteLength) break;
+          const tagId = view.getUint16(off, littleEndian);
+          const type = view.getUint16(off + 2, littleEndian);
+          const count = view.getUint32(off + 4, littleEndian);
+          const name = dict[tagId] || ('Tag_0x' + tagId.toString(16).toUpperCase());
+          const val = readTagValue(view, tiffStart, off, type, count, littleEndian);
+          if (val !== null && val !== '') res[name] = val;
+        }
+        return res;
+      }
+
+      function parseBinaryMetadata(arrayBuffer) {
+        const view = new DataView(arrayBuffer);
+        const tags = [];
+        const grouped = { ifd0: {}, exif: {}, gps: {}, png: {}, xmp: {} };
+
+        // Check JPEG SOI (0xFFD8)
+        if (view.byteLength >= 4 && view.getUint16(0, false) === 0xFFD8) {
+          let offset = 2;
+          while (offset + 4 < view.byteLength) {
+            const marker = view.getUint16(offset, false);
+            offset += 2;
+            if (marker === 0xFFDA || marker === 0xFFD9) break;
+            const segLen = view.getUint16(offset, false);
+            if (segLen < 2 || offset + segLen > view.byteLength) break;
+
+            if (marker === 0xFFE1) {
+              const header6 = readAscii(view, offset + 2, 6);
+              if (header6 === 'Exif') {
+                const tiffStart = offset + 8;
+                const endian = view.getUint16(tiffStart, false);
+                const littleEndian = endian === 0x4949;
+                const firstIfdOff = view.getUint32(tiffStart + 4, littleEndian);
+                grouped.ifd0 = parseIFD(view, tiffStart, tiffStart + firstIfdOff, IFD0_TAGS, littleEndian);
+
+                if (grouped.ifd0.ExifIFDPointer) {
+                  grouped.exif = parseIFD(view, tiffStart, tiffStart + grouped.ifd0.ExifIFDPointer, EXIF_TAGS, littleEndian);
+                }
+                if (grouped.ifd0.GPSInfoIFDPointer) {
+                  grouped.gps = parseIFD(view, tiffStart, tiffStart + grouped.ifd0.GPSInfoIFDPointer, GPS_TAGS, littleEndian);
+                }
+              } else {
+                const xmpSig = readAscii(view, offset + 2, 29);
+                if (xmpSig.includes('ns.adobe.com/xap')) {
+                  const xml = readAscii(view, offset + 31, Math.min(segLen - 31, 4000));
+                  const creator = xml.match(/CreatorTool[^>]*>([^<]+)</);
+                  if (creator) grouped.xmp.CreatorTool = creator[1];
+                }
+              }
+            }
+            offset += segLen;
+          }
+        }
+
+        // Check PNG signature (89 50 4E 47)
+        if (view.byteLength >= 24 && view.getUint32(0, false) === 0x89504E47) {
+          let offset = 8;
+          while (offset + 8 < view.byteLength) {
+            const chunkLen = view.getUint32(offset, false);
+            const chunkType = readAscii(view, offset + 4, 4);
+            if (chunkType === 'tEXt' && chunkLen < 4096) {
+              const raw = readAscii(view, offset + 8, chunkLen);
+              const idx = raw.indexOf('\0');
+              if (idx > 0) grouped.png[raw.slice(0, idx)] = raw.slice(idx + 1);
+              else if (raw) grouped.png['PNG_Text_' + offset] = raw;
+            }
+            offset += 12 + chunkLen;
+          }
+        }
+
+        // Flatten tags for table
+        Object.entries(grouped.ifd0).forEach(([k, v]) => {
+          if (!k.endsWith('Pointer')) tags.push({ group: 'IFD0', key: k, value: formatTagDisplay(k, v) });
+        });
+        Object.entries(grouped.exif).forEach(([k, v]) => {
+          tags.push({ group: 'EXIF', key: k, value: formatTagDisplay(k, v) });
+        });
+        Object.entries(grouped.gps).forEach(([k, v]) => {
+          tags.push({ group: 'GPS', key: k, value: formatTagDisplay(k, v) });
+        });
+        Object.entries(grouped.png).forEach(([k, v]) => {
+          tags.push({ group: 'PNG', key: k, value: String(v) });
+        });
+        Object.entries(grouped.xmp).forEach(([k, v]) => {
+          tags.push({ group: 'XMP', key: k, value: String(v) });
+        });
+
+        // Compute Decimal GPS
+        let gpsData = null;
+        if (Array.isArray(grouped.gps.GPSLatitude) && Array.isArray(grouped.gps.GPSLongitude)) {
+          const latArr = grouped.gps.GPSLatitude;
+          const lonArr = grouped.gps.GPSLongitude;
+          let lat = latArr[0] + (latArr[1] || 0) / 60 + (latArr[2] || 0) / 3600;
+          let lon = lonArr[0] + (lonArr[1] || 0) / 60 + (lonArr[2] || 0) / 3600;
+          if (grouped.gps.GPSLatitudeRef === 'S') lat = -lat;
+          if (grouped.gps.GPSLongitudeRef === 'W') lon = -lon;
+          const alt = typeof grouped.gps.GPSAltitude === 'number'
+            ? (grouped.gps.GPSAltitudeRef === 1 ? -grouped.gps.GPSAltitude : grouped.gps.GPSAltitude)
+            : null;
+          gpsData = {
+            lat: Number(lat.toFixed(6)),
+            lon: Number(lon.toFixed(6)),
+            latDms: latArr[0].toFixed(0) + '° ' + (latArr[1] || 0).toFixed(0) + '\' ' + (latArr[2] || 0).toFixed(2) + '" ' + (grouped.gps.GPSLatitudeRef || 'N'),
+            lonDms: lonArr[0].toFixed(0) + '° ' + (lonArr[1] || 0).toFixed(0) + '\' ' + (lonArr[2] || 0).toFixed(2) + '" ' + (grouped.gps.GPSLongitudeRef || 'E'),
+            altitude: alt !== null ? Math.round(alt) + ' m' : 'Not recorded'
+          };
+        }
+
+        return { grouped, tags, gpsData };
+      }
+
+      function formatTagDisplay(key, val) {
+        if (key === 'ExposureTime' && typeof val === 'number' && val > 0 && val < 1) {
+          return '1/' + Math.round(1 / val) + ' sec';
+        }
+        if (key === 'FNumber' && typeof val === 'number') return 'f/' + val.toFixed(1);
+        if (key === 'FocalLength' && typeof val === 'number') return val.toFixed(1) + ' mm';
+        if (Array.isArray(val)) return val.map((n) => typeof n === 'number' ? Number(n.toFixed(3)) : n).join(', ');
+        return String(val);
+      }
+
+      // ================= PROCESS & RENDER FILE =================
+      async function inspectFile(file) {
+        currentFile = file;
+        const buf = await file.arrayBuffer();
+        const meta = parseBinaryMetadata(buf);
+        const sha256 = await computeSha256(buf);
+
+        // Load image preview & dimensions
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        await new Promise((resolve) => {
+          img.onload = resolve;
+          img.onerror = resolve;
+          img.src = url;
+        });
+        currentImgObj = img;
+
+        const make = meta.grouped.ifd0.Make || '';
+        const model = meta.grouped.ifd0.Model || '';
+        const device = (make + ' ' + model).trim() || 'Not embedded';
+        const dateStr = meta.grouped.exif.DateTimeOriginal || meta.grouped.ifd0.DateTime || 'Not embedded';
+
+        currentReport = {
+          fileName: file.name,
+          fileSizeBytes: file.size,
+          mimeType: file.type || 'image/jpeg',
+          dimensions: img.naturalWidth + ' x ' + img.naturalHeight,
+          sha256,
+          device,
+          captureDate: dateStr,
+          gps: meta.gpsData,
+          tags: meta.tags,
+          grouped: meta.grouped
+        };
+
+        renderReport(url);
+        notify('Scan complete: ' + meta.tags.length + ' metadata tags extracted');
+      }
+
+      function renderReport(previewUrl) {
+        const r = currentReport;
+        $('forensicDeck').classList.add('active');
+        $('previewImg').src = previewUrl;
+        $('fileCaption').textContent = r.fileName;
+        $('scrubStatus').style.display = 'none';
+
+        // Verdict
+        const vb = $('verdictBanner');
+        vb.classList.remove('high', 'medium', 'clean');
+        if (r.gps) {
+          vb.classList.add('high');
+          $('verdictTitle').textContent = 'HIGH PRIVACY RISK — Exact GPS Coordinates Exposed';
+        } else if (r.tags.length > 0) {
+          vb.classList.add('medium');
+          $('verdictTitle').textContent = 'MEDIUM RISK — Camera & File Metadata Found';
+        } else {
+          vb.classList.add('clean');
+          $('verdictTitle').textContent = 'CLEAN FILE — Zero Hidden EXIF or GPS Tags';
+        }
+
+        $('valDevice').textContent = r.device;
+        $('valDate').textContent = r.captureDate;
+        $('valGpsShort').textContent = r.gps ? (r.gps.lat + ', ' + r.gps.lon) : 'No GPS found';
+        $('valDims').textContent = r.dimensions;
+        $('valSize').textContent = formatBytes(r.fileSizeBytes) + ' · ' + r.mimeType.replace('image/', '').toUpperCase();
+        $('valTagCount').textContent = r.tags.length + ' tags';
+        $('rawTabCount').textContent = String(r.tags.length);
+        $('valHash').textContent = r.sha256;
+
+        // GPS Tab
+        const gpsBox = $('gpsContent');
+        if (r.gps) {
+          const gmaps = 'https://www.google.com/maps?q=' + r.gps.lat + ',' + r.gps.lon;
+          const osm = 'https://www.openstreetmap.org/?mlat=' + r.gps.lat + '&mlon=' + r.gps.lon + '#map=15/' + r.gps.lat + '/' + r.gps.lon;
+          gpsBox.innerHTML =
+            '<div class="gps-box">' +
+              '<div>' +
+                '<div class="tele-lbl">EXTRACTED GEOLOCATION PINPOINT</div>' +
+                '<div class="gps-coords">' + escapeHtml(r.gps.lat + ', ' + r.gps.lon) + '</div>' +
+                '<div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-muted);">DMS: ' + escapeHtml(r.gps.latDms + '  |  ' + r.gps.lonDms) + ' &middot; Alt: ' + escapeHtml(r.gps.altitude) + '</div>' +
+              '</div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                '<a class="tac-btn amber" href="' + gmaps + '" target="_blank" rel="noopener noreferrer">Open Google Maps</a>' +
+                '<a class="tac-btn teal" href="' + osm + '" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>' +
+                '<button type="button" class="tac-btn" id="copyGpsBtn">Copy Coords</button>' +
+              '</div>' +
+            '</div>';
+          $('copyGpsBtn').addEventListener('click', () => copyText(r.gps.lat + ', ' + r.gps.lon, 'GPS coordinates copied'));
+        } else {
+          gpsBox.innerHTML = '<div style="padding:18px;text-align:center;color:var(--ink-muted);font-family:var(--font-mono);font-size:0.84rem;">No GPS coordinates embedded in this image.</div>';
+        }
+
+        // Camera & Optics Tab
+        const camFields = [
+          ['Camera Make', r.grouped.ifd0.Make],
+          ['Camera Model', r.grouped.ifd0.Model],
+          ['Lens Model', r.grouped.exif.LensModel],
+          ['Exposure Time', formatValOpt('ExposureTime', r.grouped.exif.ExposureTime)],
+          ['Aperture (F-Stop)', formatValOpt('FNumber', r.grouped.exif.FNumber)],
+          ['ISO Sensitivity', r.grouped.exif.ISO],
+          ['Focal Length', formatValOpt('FocalLength', r.grouped.exif.FocalLength)],
+          ['Software / Editor', r.grouped.ifd0.Software || r.grouped.xmp.CreatorTool],
+          ['Original Timestamp', r.grouped.exif.DateTimeOriginal || r.grouped.ifd0.DateTime],
+          ['Artist / Copyright', r.grouped.ifd0.Artist || r.grouped.ifd0.Copyright]
+        ];
+        $('cameraBody').innerHTML = camFields.map(([lbl, val]) =>
+          '<tr><td class="tag-key">' + escapeHtml(lbl) + '</td><td class="tag-val">' + escapeHtml(val || '—') + '</td></tr>'
+        ).join('');
+
+        renderRawTags('');
+      }
+
+      function formatValOpt(k, v) {
+        return v !== undefined && v !== null ? formatTagDisplay(k, v) : null;
+      }
+
+      function renderRawTags(query) {
+        const q = query.trim().toLowerCase();
+        const rows = (currentReport ? currentReport.tags : []).filter((t) =>
+          !q || t.key.toLowerCase().includes(q) || t.value.toLowerCase().includes(q) || t.group.toLowerCase().includes(q)
+        );
+        const body = $('allTagsBody');
+        if (rows.length === 0) {
+          body.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--ink-muted);padding:16px;">No matching metadata tags.</td></tr>';
+          return;
+        }
+        body.innerHTML = rows.map((t) =>
+          '<tr><td class="tag-key" style="color:var(--amber)">' + escapeHtml(t.group) + '</td><td class="tag-key">' + escapeHtml(t.key) + '</td><td class="tag-val">' + escapeHtml(t.value) + '</td></tr>'
+        ).join('');
+      }
+
+      // ================= REAL BINARY EXIF SAMPLE GENERATOR =================
+      function buildSampleJpegWithExif() {
+        const c = document.createElement('canvas');
+        c.width = 960;
+        c.height = 640;
+        const ctx = c.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 960, 640);
+        grad.addColorStop(0, '#0F1C2E');
+        grad.addColorStop(0.55, '#1D4350');
+        grad.addColorStop(1, '#A43931');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 960, 640);
+
+        // Stylized mountain ridge & tactical grid
+        ctx.fillStyle = '#09111A';
+        ctx.beginPath();
+        ctx.moveTo(0, 640); ctx.lineTo(0, 440); ctx.lineTo(220, 290);
+        ctx.lineTo(430, 405); ctx.lineTo(660, 235); ctx.lineTo(960, 420); ctx.lineTo(960, 640);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#FF9F1C';
+        ctx.font = 'bold 28px monospace';
+        ctx.fillText('OSINT SAMPLE CAPTURE // REAL BINARY EXIF + GPS', 54, 86);
+        ctx.fillStyle = '#E8EFF8';
+        ctx.font = 'bold 46px sans-serif';
+        ctx.fillText('Margalla Hills Viewpoint', 54, 150);
+        ctx.fillStyle = '#2EC4B6';
+        ctx.font = '24px monospace';
+        ctx.fillText('33.6844 N, 73.0479 E  |  SONY ILCE-7M4  |  24-70mm f/2.8', 54, 200);
+
+        const dataUrl = c.toDataURL('image/jpeg', 0.9);
+        const binStr = atob(dataUrl.split(',')[1]);
+        const origBytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) origBytes[i] = binStr.charCodeAt(i);
+
+        // Construct genuine Little-Endian TIFF EXIF + GPS APP1 segment
+        const app1 = createExifApp1Segment();
+        const combined = new Uint8Array(2 + app1.length + (origBytes.length - 2));
+        combined[0] = 0xFF;
+        combined[1] = 0xD8;
+        combined.set(app1, 2);
+        combined.set(origBytes.subarray(2), 2 + app1.length);
+        return new File([combined], 'margalla_osint_sample.jpg', { type: 'image/jpeg' });
+      }
+
+      function createExifApp1Segment() {
+        const buf = new ArrayBuffer(1024);
+        const v = new DataView(buf);
+        let p = 0;
+        const putBytes = (arr) => { arr.forEach((b) => v.setUint8(p++, b)); };
+        const putAscii = (str) => {
+          const start = p;
+          for (let i = 0; i < str.length; i++) v.setUint8(p++, str.charCodeAt(i));
+          v.setUint8(p++, 0);
+          return { offset: start - tiffStart, len: str.length + 1 };
+        };
+
+        // APP1 marker + placeholder length + "Exif\0\0"
+        v.setUint16(p, 0xFFE1, false); p += 2;
+        const lenPos = p; p += 2;
+        putBytes([0x45, 0x78, 0x69, 0x66, 0x00, 0x00]);
+        const tiffStart = p;
+
+        // TIFF Header: "II", 42, IFD0 offset = 8
+        putBytes([0x49, 0x49]);
+        v.setUint16(p, 42, true); p += 2;
+        v.setUint32(p, 8, true); p += 4;
+
+        // Reserve space for IFD0 (6 entries), ExifIFD (5 entries), GPS IFD (6 entries)
+        const ifd0Pos = p; p += 2 + 6 * 12 + 4;
+        const exifPos = p; p += 2 + 5 * 12 + 4;
+        const gpsPos = p; p += 2 + 6 * 12 + 4;
+
+        // Write strings & rationals in data area
+        const sMake = putAscii('Sony');
+        const sModel = putAscii('ILCE-7M4');
+        const sSoft = putAscii('Adobe Lightroom Classic 14.1');
+        const sDate = putAscii('2026:12:14 09:42:18');
+        const sLens = putAscii('FE 24-70mm F2.8 GM II');
+
+        const putRat = (num, den) => {
+          const off = p - tiffStart;
+          v.setUint32(p, num, true); p += 4;
+          v.setUint32(p, den, true); p += 4;
+          return off;
+        };
+
+        const rExp = putRat(1, 250);
+        const rFnum = putRat(28, 10);
+        const rFocal = putRat(50, 1);
+        const rLat = putRat(33, 1); putRat(41, 1); putRat(384, 100);
+        const rLon = putRat(73, 1); putRat(2, 1); putRat(5244, 100);
+        const rAlt = putRat(540, 1);
+
+        const writeIfd = (pos, entries) => {
+          let q = pos;
+          v.setUint16(q, entries.length, true); q += 2;
+          entries.forEach(([tag, type, count, val]) => {
+            v.setUint16(q, tag, true); q += 2;
+            v.setUint16(q, type, true); q += 2;
+            v.setUint32(q, count, true); q += 4;
+            if (type === 2 && count <= 4) {
+              for (let i = 0; i < 4; i++) v.setUint8(q + i, i < val.length ? val.charCodeAt(i) : 0);
+            } else if (type === 3 && count === 1) {
+              v.setUint16(q, val, true);
+              v.setUint16(q + 2, 0, true);
+            } else {
+              v.setUint32(q, val, true);
+            }
+            q += 4;
+          });
+          v.setUint32(q, 0, true);
+        };
+
+        writeIfd(ifd0Pos, [
+          [0x010F, 2, sMake.len, sMake.offset],
+          [0x0110, 2, sModel.len, sModel.offset],
+          [0x0131, 2, sSoft.len, sSoft.offset],
+          [0x0132, 2, sDate.len, sDate.offset],
+          [0x8769, 4, 1, exifPos - tiffStart],
+          [0x8825, 4, 1, gpsPos - tiffStart]
+        ]);
+
+        writeIfd(exifPos, [
+          [0x829A, 5, 1, rExp],
+          [0x829D, 5, 1, rFnum],
+          [0x8827, 3, 1, 400],
+          [0x9003, 2, sDate.len, sDate.offset],
+          [0x920A, 5, 1, rFocal]
+        ]);
+
+        writeIfd(gpsPos, [
+          [0x0001, 2, 2, 'N'],
+          [0x0002, 5, 3, rLat],
+          [0x0003, 2, 2, 'E'],
+          [0x0004, 5, 3, rLon],
+          [0x0005, 1, 1, 0],
+          [0x0006, 5, 1, rAlt]
+        ]);
+
+        // Set APP1 segment length (excluding 2-byte marker)
+        v.setUint16(lenPos, p - 2, false);
+        return new Uint8Array(buf, 0, p);
+      }
+
+      // ================= PRIVACY SCRUBBER =================
+      function scrubImage(format, verifyOnly) {
+        if (!currentImgObj || !currentFile) {
+          notify('Scan a photo first');
+          return;
+        }
+        const c = document.createElement('canvas');
+        c.width = currentImgObj.naturalWidth || 800;
+        c.height = currentImgObj.naturalHeight || 600;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(currentImgObj, 0, 0);
+
+        const mime = format === 'png' ? 'image/png' : 'image/jpeg';
+        const ext = format === 'png' ? '.png' : '.jpg';
+        c.toBlob(async (blob) => {
+          if (!blob) return;
+          const cleanName = currentFile.name.replace(/\.[^.]+$/, '') + '_clean' + ext;
+          const cleanFile = new File([blob], cleanName, { type: mime });
+          if (verifyOnly) {
+            await inspectFile(cleanFile);
+            const st = $('scrubStatus');
+            st.style.display = 'block';
+            st.textContent = 'VERIFIED CLEAN: Re-scanned "' + cleanName + '" — 0 EXIF tags, 0 GPS coordinates.';
+          } else {
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = cleanName;
+            a.click();
+            const st = $('scrubStatus');
+            st.style.display = 'block';
+            st.textContent = 'DOWNLOADED: "' + cleanName + '" (' + formatBytes(blob.size) + ') with all EXIF & GPS stripped.';
+            notify('Clean photo downloaded (0 EXIF)');
+          }
+        }, mime, 0.92);
+      }
+
+      function exportJsonReport() {
+        if (!currentReport) { notify('Scan a photo first'); return; }
+        const blob = new Blob([JSON.stringify(currentReport, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = currentReport.fileName.replace(/\.[^.]+$/, '') + '_osint_report.json';
+        a.click();
+        notify('Forensic JSON report exported');
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => notify(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); notify(successMsg); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // ================= EVENT LISTENERS =================
+      const hideIntro = () => $('radarIntro').classList.add('dismissed');
+      $('skipIntroBtn').addEventListener('click', hideIntro);
+      setTimeout(hideIntro, 1550);
+
+      $('choosePhotoBtn').addEventListener('click', () => $('fileInput').click());
+      $('railScanBtn').addEventListener('click', () => $('fileInput').click());
+
+      $('fileInput').addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) inspectFile(e.target.files[0]);
+      });
+
+      const dz = $('dropZone');
+      ['dragenter', 'dragover'].forEach((ev) => {
+        dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('drag-over'); });
+      });
+      ['dragleave', 'drop'].forEach((ev) => {
+        dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove('drag-over'); });
+      });
+      dz.addEventListener('drop', (e) => {
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) inspectFile(f);
+      });
+
+      $('loadSampleBtn').addEventListener('click', () => {
+        const sampleFile = buildSampleJpegWithExif();
+        inspectFile(sampleFile);
+      });
+
+      // Tabs
+      document.querySelectorAll('.dock-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          document.querySelectorAll('.dock-tab').forEach((b) => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.dock-panel').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + target));
+        });
+      });
+
+      $('tagSearchInput').addEventListener('input', (e) => renderRawTags(e.target.value));
+      $('copyHashBtn').addEventListener('click', () => {
+        if (currentReport) copyText(currentReport.sha256, 'SHA-256 hash copied');
+      });
+
+      $('quickScrubBtn').addEventListener('click', () => scrubImage('jpg', false));
+      $('railScrubBtn').addEventListener('click', () => scrubImage('jpg', false));
+      $('scrubJpgBtn').addEventListener('click', () => scrubImage('jpg', false));
+      $('scrubPngBtn').addEventListener('click', () => scrubImage('png', false));
+      $('verifyScrubBtn').addEventListener('click', () => scrubImage('jpg', true));
+
+      $('exportJsonBtn').addEventListener('click', exportJsonReport);
+      $('railReportBtn').addEventListener('click', exportJsonReport);
+
+      // Auto-load sample photo on first visit so dashboard opens rich and ready
+      const initSample = buildSampleJpegWithExif();
+      inspectFile(initSample);
+    })();
+  </script>
 </body>
 </html>

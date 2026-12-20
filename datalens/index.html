@@ -1,62 +1,1175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#060811">
-  <title>ZHH DataLens — ZHH Tools</title>
-  <meta name="description" content="Instant Offline CSV & JSON Table Inspector. Free online tool on ZHH Tools by Zeeshan Haider.">
-  <link rel="canonical" href="https://zhhtools.pages.dev/datalens/">
-  <link rel="icon" type="image/png" href="/icons/datalens.png">
-  <meta property="og:title" content="ZHH DataLens — ZHH Tools">
-  <meta property="og:description" content="Instant Offline CSV & JSON Table Inspector.">
-  <meta property="og:image" content="https://zhhtools.pages.dev/icons/datalens.png">
-  <meta property="og:url" content="https://zhhtools.pages.dev/datalens/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/datalens.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ZHH DataLens — Free JSON Formatter, Tree Explorer, CSV/YAML Converter &amp; Diff | ZHH Tools</title>
+  <meta name="description" content="Format, validate, minify, explore as an interactive JSONPath tree, convert between JSON, CSV, and YAML, and diff data 100% locally in your browser with ZHH DataLens." />
+  <meta name="keywords" content="json formatter online, json validator, json tree viewer, json to csv converter, csv to json online, json to yaml converter, json diff checker, jsonpath finder, minify json, zhh tools, datalens" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="ZHH Tools" />
+  <meta name="theme-color" content="#071821" />
+  <link rel="canonical" href="https://zhhtools.pages.dev/datalens" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZHH Tools" />
+  <meta property="og:title" content="ZHH DataLens — JSON Formatter, Visual Tree, CSV/YAML Converter &amp; Diff" />
+  <meta property="og:description" content="Validate, beautify, inspect interactive JSON trees, convert JSON/CSV/YAML, and compare diffs 100% privately in your browser." />
+  <meta property="og:url" content="https://zhhtools.pages.dev/datalens" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZHH DataLens — Free Browser JSON, CSV &amp; YAML Developer Suite" />
+  <meta name="twitter:description" content="Fast, 100% client-side JSON formatter, interactive tree explorer, CSV/YAML converter, and diff studio by ZHH Tools." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "ZHH DataLens",
+        "url": "https://zhhtools.pages.dev/datalens",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "browserRequirements": "Requires HTML5 and JavaScript",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free 100% client-side JSON formatter, syntax validator, interactive collapsible JSONPath tree explorer, JSON/CSV/YAML converter, and line-by-line diff comparator.",
+        "featureList": [
+          "Instant JSON formatter, validator, minifier, and alphabetical key sorter",
+          "Interactive collapsible visual JSON tree with JSONPath click-to-copy",
+          "Bidirectional JSON, CSV, and YAML converter with file download",
+          "Line-by-line JSON and text diff comparator with add/remove counts",
+          "100% local browser execution with zero server uploads"
+        ],
+        "creator": { "@type": "Organization", "name": "ZHH Tools", "url": "https://zhhtools.pages.dev" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is my JSON, CSV, or YAML data sent to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ZHH DataLens parses, formats, converts, and compares all data 100% locally inside your browser. Sensitive API payloads and config files never leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I copy the JSONPath of a nested property?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Switch to the Tree tab and tap or click any key or value node. DataLens immediately copies its exact JSONPath expression (such as $.users[0].role) to your clipboard."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
-:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
-.wrap{max-width:920px;margin:0 auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
-.brand{font-size:13px;color:var(--muted);font-weight:600}
-h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
-label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
-input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
-.stat span{font-size:12px;color:var(--muted)}
-canvas{max-width:100%;border-radius:14px;display:block}
-</style>
+    :root {
+      --bg: #071821;
+      --bg-grid: rgba(34, 211, 238, 0.06);
+      --glass: rgba(11, 33, 45, 0.78);
+      --glass-hi: rgba(16, 46, 62, 0.88);
+      --glass-deep: rgba(5, 16, 23, 0.88);
+      --border: rgba(34, 211, 238, 0.22);
+      --border-soft: rgba(148, 226, 240, 0.14);
+      --ink: #ecfeff;
+      --ink-soft: #94bac7;
+      --ink-muted: #5e8492;
+      --cyan: #22d3ee;
+      --cyan-deep: #0891b2;
+      --mint: #34d399;
+      --coral: #fb7185;
+      --amber: #fbbf24;
+      --shadow-glass:
+        0 22px 48px -20px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(34, 211, 238, 0.25);
+      --radius-xl: 22px;
+      --radius-lg: 15px;
+      --radius-md: 11px;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px),
+        radial-gradient(circle at 14% 12%, rgba(34, 211, 238, 0.16), transparent 36%),
+        radial-gradient(circle at 86% 20%, rgba(52, 211, 153, 0.12), transparent 38%);
+      background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+      padding-bottom: 86px;
+    }
+
+    @media (min-width: 960px) { body { padding-bottom: 40px; } }
+
+    /* ==================== UNIQUE MATRIX NODE GRID LOADER ==================== */
+    .matrix-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(7, 24, 33, 0.95);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: opacity 0.4s var(--spring), visibility 0.4s ease;
+    }
+
+    .matrix-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .node-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 18px);
+      gap: 8px;
+    }
+
+    .node-cell {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      background: var(--cyan);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.65);
+      animation: nodeWave 1.15s ease-in-out infinite;
+    }
+
+    .node-cell:nth-child(2), .node-cell:nth-child(4) { animation-delay: 0.12s; background: var(--mint); }
+    .node-cell:nth-child(3), .node-cell:nth-child(5), .node-cell:nth-child(7) { animation-delay: 0.24s; }
+    .node-cell:nth-child(6), .node-cell:nth-child(8) { animation-delay: 0.36s; background: var(--mint); }
+    .node-cell:nth-child(9) { animation-delay: 0.48s; }
+
+    @keyframes nodeWave {
+      0%, 100% { transform: scale(0.55); opacity: 0.35; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .loader-cap {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    /* ==================== UNIQUE TELEMETRY BLUEPRINT TOASTS ==================== */
+    .bp-toasts {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 85;
+      width: min(350px, calc(100vw - 24px));
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      pointer-events: none;
+    }
+
+    @media (min-width: 720px) {
+      .bp-toasts { top: auto; bottom: 20px; left: 20px; transform: none; }
+    }
+
+    .bp-toast {
+      pointer-events: auto;
+      position: relative;
+      overflow: hidden;
+      background: rgba(9, 28, 38, 0.95);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--cyan);
+      border-radius: 12px;
+      padding: 11px 14px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.75);
+      animation: bpIn 0.34s var(--spring) forwards;
+    }
+
+    .bp-toast.err { border-left-color: var(--coral); }
+    .bp-toast.out { animation: bpOut 0.24s ease forwards; }
+
+    .bp-toast-msg { font-size: 0.83rem; font-weight: 700; color: var(--ink); }
+
+    .bp-laser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--cyan), var(--mint));
+      transform-origin: left;
+      animation: laserShrink 2.6s linear forwards;
+    }
+
+    .bp-toast.err .bp-laser { background: var(--coral); }
+
+    @keyframes bpIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes bpOut { to { opacity: 0; transform: translateY(10px); } }
+    @keyframes laserShrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+    /* ==================== LAYOUT ==================== */
+    .shell { max-width: 1240px; margin: 0 auto; padding: 12px 12px 24px; }
+    @media (min-width: 640px) { .shell { padding: 20px 24px 40px; } }
+
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-glass);
+      animation: revealUp 0.5s var(--spring) both;
+    }
+
+    @keyframes revealUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 15px;
+      margin-bottom: 16px;
+      border-radius: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 1.02rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.25), rgba(52, 211, 153, 0.25));
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--cyan);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .nav-row { display: flex; align-items: center; gap: 8px; }
+    .nav-a {
+      display: none;
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 9px;
+    }
+    .nav-a:hover { color: var(--cyan); background: rgba(34, 211, 238, 0.08); }
+    @media (min-width: 720px) { .nav-a { display: inline-block; } }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--mint);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero { margin-bottom: 16px; padding: 2px 4px; }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.42rem, 4.5vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    .hero h1 span { color: var(--cyan); }
+    .hero p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); max-width: 620px; }
+
+    /* Mode Tabs */
+    .mode-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 600px) { .mode-bar { grid-template-columns: repeat(4, 1fr); } }
+
+    .mode-tab {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--glass);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.22s var(--spring);
+    }
+
+    .mode-tab:hover { color: var(--ink); border-color: var(--border); }
+
+    .mode-tab.active {
+      color: #071821;
+      background: linear-gradient(135deg, var(--cyan), var(--mint));
+      border-color: transparent;
+      box-shadow: 0 10px 22px -10px rgba(34, 211, 238, 0.65);
+    }
+
+    .pane { display: none; animation: revealUp 0.28s var(--spring) both; }
+    .pane.active { display: block; }
+    .panel { padding: 15px; }
+    @media (min-width: 640px) { .panel { padding: 22px; } }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-soft);
+      background: rgba(34, 211, 238, 0.08);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.16s var(--spring), background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { border-color: var(--cyan); background: rgba(34, 211, 238, 0.16); transform: translateY(-1px); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-cyan {
+      color: #071821;
+      background: linear-gradient(135deg, var(--cyan), var(--mint));
+      border-color: transparent;
+    }
+
+    .btn-cyan:hover { filter: brightness(1.06); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    /* Telemetry Strip */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 640px) { .stats-row { grid-template-columns: repeat(4, 1fr); } }
+
+    .stat-cell {
+      background: var(--glass-deep);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      padding: 8px 11px;
+    }
+
+    .stat-k { font-size: 0.67rem; font-weight: 800; text-transform: uppercase; color: var(--ink-muted); }
+    .stat-v { font-family: var(--font-mono); font-size: 0.86rem; font-weight: 800; color: var(--cyan); margin-top: 2px; }
+    .stat-v.bad { color: var(--coral); }
+    .stat-v.ok { color: var(--mint); }
+
+    /* Code Editors */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 820px) { .split-2 { grid-template-columns: 1fr 1fr; } }
+
+    .code-area {
+      width: 100%;
+      min-height: 290px;
+      padding: 13px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: var(--glass-deep);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+    }
+
+    .code-area:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14); }
+
+    .error-banner {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 11px;
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #fecdd3;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .error-banner.show { display: block; }
+
+    /* Interactive Visual Tree */
+    .search-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--glass-deep);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .search-input:focus { border-color: var(--cyan); }
+
+    .tree-box {
+      background: var(--glass-deep);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+      max-height: 420px;
+      overflow: auto;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .t-node { margin-left: 16px; border-left: 1px dashed rgba(34, 211, 238, 0.22); padding-left: 10px; }
+    .t-root { margin-left: 0; border-left: none; padding-left: 0; }
+    .t-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .t-line:hover { background: rgba(34, 211, 238, 0.12); }
+    .t-toggle {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--cyan);
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .t-key { color: var(--cyan); font-weight: 700; }
+    .t-str { color: var(--mint); }
+    .t-num { color: var(--amber); }
+    .t-bool { color: var(--coral); }
+    .t-meta { color: var(--ink-muted); font-size: 0.74rem; }
+    .t-children.collapsed { display: none; }
+
+    /* Diff Output */
+    .diff-out {
+      margin-top: 12px;
+      background: var(--glass-deep);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px;
+      max-height: 360px;
+      overflow: auto;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .d-line { padding: 3px 8px; border-radius: 6px; white-space: pre-wrap; word-break: break-all; }
+    .d-add { background: rgba(52, 211, 153, 0.16); color: #a7f3d0; }
+    .d-del { background: rgba(251, 113, 133, 0.16); color: #fecdd3; }
+    .d-same { color: var(--ink-soft); }
+
+    /* Mobile Dock */
+    .mob-dock {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      z-index: 60;
+      background: rgba(7, 24, 33, 0.94);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 960px) { .mob-dock { display: none; } }
+
+    /* SEO */
+    .seo-card { margin-top: 24px; padding: 22px 16px; }
+    @media (min-width: 768px) { .seo-card { padding: 28px 30px; } }
+    .seo-card h2 { margin: 0 0 6px; font-size: clamp(1.2rem, 3vw, 1.56rem); font-weight: 900; }
+    .seo-lead { margin: 0 0 18px; font-size: 0.89rem; color: var(--ink-soft); }
+    .feat-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .feat-grid { grid-template-columns: repeat(3, 1fr); } }
+    .feat-box { background: var(--glass-deep); border: 1px solid var(--border-soft); border-radius: 14px; padding: 15px; }
+    .feat-box h3 { margin: 0 0 5px; font-size: 0.95rem; color: var(--cyan); }
+    .feat-box p { margin: 0; font-size: 0.84rem; color: var(--ink-soft); }
+
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item { background: var(--glass-deep); border: 1px solid var(--border-soft); border-radius: 13px; overflow: hidden; }
+    .faq-btn {
+      width: 100%; border: none; background: transparent; color: var(--ink);
+      font-family: inherit; font-size: 0.9rem; font-weight: 800; text-align: left;
+      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer;
+    }
+    .faq-ans { max-height: 0; overflow: hidden; transition: max-height 0.28s var(--spring); }
+    .faq-ans p { margin: 0; padding: 0 16px 14px; font-size: 0.85rem; color: var(--ink-soft); }
+
+    .footer { margin-top: 24px; text-align: center; font-size: 0.82rem; color: var(--ink-muted); }
+    .footer a { color: var(--cyan); text-decoration: none; font-weight: 700; }
+  </style>
+  <!-- Favicon & Social Preview Icon (WhatsApp / OG / Twitter) -->
+  <link rel="icon" type="image/png" href="/icons/datalens.png" />
+  <link rel="apple-touch-icon" href="/icons/datalens.png" />
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/datalens.png" />
+  <meta property="og:image:secure_url" content="https://zhhtools.pages.dev/icons/datalens.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="ZHH DataLens Icon" />
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/datalens.png" />
+  <meta name="twitter:image:alt" content="ZHH DataLens Icon" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="/">← ZHH Tools</a>
-      <span class="brand">ZHH Tools • Free & Fast</span>
+  <div id="matrixLoader" class="matrix-loader" aria-live="polite">
+    <div class="node-grid" aria-hidden="true">
+      <div class="node-cell"></div><div class="node-cell"></div><div class="node-cell"></div>
+      <div class="node-cell"></div><div class="node-cell"></div><div class="node-cell"></div>
+      <div class="node-cell"></div><div class="node-cell"></div><div class="node-cell"></div>
     </div>
-    <h1>ZHH DataLens</h1>
-    <p class="sub">Instant Offline CSV & JSON Table Inspector.</p>
-    <div class="card"><label>Paste CSV or JSON Array</label><textarea id="d" rows="5">Name,Category,Status
-AuraMesh,Design,Active
-FileDNA,OSINT,Active</textarea><button class="btn" id="go">Inspect Data</button><div id="tbl" style="overflow-x:auto;margin-top:14px"></div></div>
+    <div class="loader-cap">Mounting DataLens Parser</div>
   </div>
-  <script>document.getElementById('go').onclick=()=>{const raw=document.getElementById('d').value.trim();let rows=[];
-try{if(raw.startsWith('[')){const arr=JSON.parse(raw);const ks=Object.keys(arr[0]||{});rows=[ks,...arr.map(o=>ks.map(k=>o[k]??''))];}
-else{rows=raw.split(/?
-/).filter(Boolean).map(l=>l.split(','));}
-document.getElementById('tbl').innerHTML='<table style="width:100%;border-collapse:collapse;font-size:13px">'+rows.map((r,i)=>'<tr>'+r.map(c=>`<${i?'td':'th'} style="border:1px solid rgba(255,255,255,.15);padding:8px;text-align:left">${c}</${i?'td':'th'}>`).join('')+'</tr>').join('')+'</table>';}catch(e){document.getElementById('tbl').textContent='Parse error: '+e.message;}};
-document.getElementById('go').click();</script>
+
+  <div id="bpToasts" class="bp-toasts" aria-live="polite"></div>
+
+  <div class="shell">
+    <header class="glass-card topbar">
+      <a href="#studio" class="brand">
+        <span class="brand-ico" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="8 6 2 12 8 18"></polyline>
+            <polyline points="16 6 22 12 16 18"></polyline>
+            <line x1="14" y1="4" x2="10" y2="20"></line>
+          </svg>
+        </span>
+        <span>DataLens</span>
+        <span class="brand-tag">ZHH</span>
+      </a>
+      <nav class="nav-row" aria-label="Primary navigation">
+        <a href="#studio" class="nav-a">Studio</a>
+        <a href="#features" class="nav-a">Features</a>
+        <a href="#faq" class="nav-a">FAQ</a>
+        <span class="status-chip">100% Local</span>
+      </nav>
+    </header>
+
+    <main id="studio">
+      <section class="hero">
+        <h1>JSON, CSV &amp; YAML <span>DataLens</span> Studio</h1>
+        <p>Format, validate, inspect interactive JSONPath trees, convert between JSON, CSV, and YAML, and diff payloads instantly in your browser.</p>
+      </section>
+
+      <div class="mode-bar" role="tablist" aria-label="DataLens modes">
+        <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="format">Format &amp; Validate</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="tree">Tree Explorer</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="convert">JSON / CSV / YAML</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="diff">Diff Compare</button>
+      </div>
+
+      <!-- Mode 1: Format & Validate -->
+      <section id="pane-format" class="glass-card panel pane active" role="tabpanel">
+        <div class="toolbar">
+          <button type="button" id="beautifyBtn" class="btn btn-cyan">Beautify (2sp)</button>
+          <button type="button" id="minifyBtn" class="btn">Minify</button>
+          <button type="button" id="sortKeysBtn" class="btn">Sort Keys</button>
+          <button type="button" id="copyJsonBtn" class="btn">Copy</button>
+          <button type="button" id="dlJsonBtn" class="btn">Download .json</button>
+          <button type="button" id="sampleJsonBtn" class="btn">Load Sample</button>
+        </div>
+
+        <div class="stats-row" aria-live="polite">
+          <div class="stat-cell"><div class="stat-k">Status</div><div id="stStatus" class="stat-v ok">Valid JSON</div></div>
+          <div class="stat-cell"><div class="stat-k">Size</div><div id="stBytes" class="stat-v">—</div></div>
+          <div class="stat-cell"><div class="stat-k">Keys / Items</div><div id="stNodes" class="stat-v">—</div></div>
+          <div class="stat-cell"><div class="stat-k">Max Depth</div><div id="stDepth" class="stat-v">—</div></div>
+        </div>
+
+        <textarea id="jsonInput" class="code-area" spellcheck="false" aria-label="JSON input editor"></textarea>
+        <div id="jsonError" class="error-banner" role="alert"></div>
+      </section>
+
+      <!-- Mode 2: Interactive JSON Tree -->
+      <section id="pane-tree" class="glass-card panel pane" role="tabpanel">
+        <div class="toolbar">
+          <button type="button" id="expandAllBtn" class="btn btn-cyan">Expand All</button>
+          <button type="button" id="collapseAllBtn" class="btn">Collapse All</button>
+          <span style="font-size:0.78rem;color:var(--ink-soft);">Tap any row to copy its JSONPath</span>
+        </div>
+        <input id="treeSearch" type="text" class="search-input" placeholder="Filter keys or values (e.g. role, active, cloudflare)..." />
+        <div id="treeContainer" class="tree-box" aria-live="polite"></div>
+      </section>
+
+      <!-- Mode 3: Bidirectional Converter -->
+      <section id="pane-convert" class="glass-card panel pane" role="tabpanel">
+        <div class="toolbar">
+          <button type="button" id="toCsvBtn" class="btn btn-cyan">JSON to CSV</button>
+          <button type="button" id="toYamlBtn" class="btn btn-cyan">JSON to YAML</button>
+          <button type="button" id="csvToJsonBtn" class="btn">CSV to JSON</button>
+          <button type="button" id="copyConvBtn" class="btn">Copy Output</button>
+          <button type="button" id="dlConvBtn" class="btn">Download</button>
+        </div>
+        <div class="split-2">
+          <div>
+            <div style="font-size:0.78rem;font-weight:800;color:var(--ink-soft);margin-bottom:6px;">Source Input (JSON or CSV)</div>
+            <textarea id="convIn" class="code-area" spellcheck="false"></textarea>
+          </div>
+          <div>
+            <div style="font-size:0.78rem;font-weight:800;color:var(--cyan);margin-bottom:6px;">Converted Output (<span id="convExtLabel">csv</span>)</div>
+            <textarea id="convOut" class="code-area" readonly spellcheck="false"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mode 4: Diff Compare -->
+      <section id="pane-diff" class="glass-card panel pane" role="tabpanel">
+        <div class="toolbar">
+          <button type="button" id="runDiffBtn" class="btn btn-cyan">Compare Diff</button>
+          <span id="diffSummary" style="font-family:var(--font-mono);font-size:0.79rem;color:var(--mint);">Ready to compare</span>
+        </div>
+        <div class="split-2">
+          <div>
+            <div style="font-size:0.78rem;font-weight:800;color:var(--ink-soft);margin-bottom:6px;">Original Payload (A)</div>
+            <textarea id="diffA" class="code-area" style="min-height:190px;" spellcheck="false"></textarea>
+          </div>
+          <div>
+            <div style="font-size:0.78rem;font-weight:800;color:var(--ink-soft);margin-bottom:6px;">Modified Payload (B)</div>
+            <textarea id="diffB" class="code-area" style="min-height:190px;" spellcheck="false"></textarea>
+          </div>
+        </div>
+        <div id="diffOutput" class="diff-out" aria-live="polite"></div>
+      </section>
+
+      <!-- SEO Features -->
+      <section id="features" class="glass-card seo-card">
+        <h2>Fast Client-Side Data Engineering Toolkit</h2>
+        <p class="seo-lead">Inspect API responses, clean messy JSON, transform CSV tables, and compare config diffs privately with zero server uploads.</p>
+        <div class="feat-grid">
+          <article class="feat-box"><h3>Live Validation &amp; Key Sorting</h3><p>Pinpoints syntax issues instantly, calculates node counts and nesting depth, and sorts object keys alphabetically for clean diffs.</p></article>
+          <article class="feat-box"><h3>Click-to-Copy JSONPath Tree</h3><p>Navigate deeply nested payloads visually, filter keys in real time, and copy exact JSONPath selectors in one tap.</p></article>
+          <article class="feat-box"><h3>JSON, CSV &amp; YAML Bridge</h3><p>Convert arrays of objects into clean CSV spreadsheets, export readable YAML configs, or parse CSV back into structured JSON.</p></article>
+        </div>
+      </section>
+
+      <!-- SEO FAQ -->
+      <section id="faq" class="glass-card seo-card">
+        <h2>Frequently Asked Questions</h2>
+        <p class="seo-lead">Quick details about privacy and supported data formats.</p>
+        <div class="faq-list">
+          <article class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Does ZHH DataLens upload my JSON or CSV files to a server?</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-ans"><p>No. Every parse, format, conversion, and diff operation runs 100% inside your browser so API tokens and private data never leave your machine.</p></div>
+          </article>
+          <article class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>How do I copy a JSONPath expression from a nested object?</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-ans"><p>Open the Tree Explorer tab and click or tap any key/value line. DataLens automatically copies the exact JSONPath (for example, $.tools[0].slug) to your clipboard.</p></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">Crafted for <a href="https://zhhtools.pages.dev" rel="noopener">ZHH Tools</a> • ZHH DataLens processes all data 100% locally.</footer>
+  </div>
+
+  <div class="mob-dock" aria-label="Quick mobile data actions">
+    <button type="button" id="mobFmtBtn" class="btn btn-cyan">Beautify</button>
+    <button type="button" id="mobCopyBtn" class="btn">Copy Output</button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SAMPLE = {
+        platform: 'ZHH Tools',
+        host: 'zhhtools.pages.dev',
+        version: '6.0',
+        localOnly: true,
+        tools: [
+          { name: 'PixelForge', slug: '/pixelforge', category: 'Image', rating: 4.9 },
+          { name: 'SonicLab', slug: '/soniclab', category: 'Audio', rating: 4.9 },
+          { name: 'VaultKey', slug: '/vaultkey', category: 'Security', rating: 5.0 },
+          { name: 'DataLens', slug: '/datalens', category: 'Developer', rating: 5.0 }
+        ]
+      };
+
+      const $ = (id) => document.getElementById(id);
+      let activeMode = 'format';
+      let convExt = 'csv';
+
+      function notify(msg, isErr) {
+        const d = document.createElement('div');
+        d.className = 'bp-toast' + (isErr ? ' err' : '');
+        d.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${isErr ? '#fb7185' : '#22d3ee'}" stroke-width="2.6" aria-hidden="true">${isErr ? '<circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>' : '<polyline points="20 6 9 17 4 12"></polyline>'}</svg><div class="bp-toast-msg">${msg}</div><div class="bp-laser"></div>`;
+        $('bpToasts').appendChild(d);
+        while ($('bpToasts').children.length > 3) $('bpToasts').firstChild.remove();
+        setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 250); }, 2600);
+      }
+
+      function copyText(str, label) {
+        if (!str) return;
+        const done = () => notify(label || 'Copied to clipboard');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(str).then(done).catch(() => { fbCopy(str); done(); });
+        } else { fbCopy(str); done(); }
+      }
+
+      function fbCopy(t) {
+        const ta = document.createElement('textarea');
+        ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        ta.remove();
+      }
+
+      function downloadText(content, filename, mime) {
+        const blob = new Blob([content], { type: mime || 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function measureTree(obj, depth) {
+        if (obj === null || typeof obj !== 'object') return { nodes: 1, depth };
+        const vals = Array.isArray(obj) ? obj : Object.values(obj);
+        let nodes = 1, maxD = depth;
+        for (const v of vals) {
+          const r = measureTree(v, depth + 1);
+          nodes += r.nodes;
+          if (r.depth > maxD) maxD = r.depth;
+        }
+        return { nodes, depth: maxD };
+      }
+
+      function sortObj(val) {
+        if (Array.isArray(val)) return val.map(sortObj);
+        if (val && typeof val === 'object') {
+          const out = {};
+          Object.keys(val).sort().forEach((k) => { out[k] = sortObj(val[k]); });
+          return out;
+        }
+        return val;
+      }
+
+      function validateAndSync() {
+        const raw = $('jsonInput').value;
+        $('stBytes').textContent = new Blob([raw]).size + ' B';
+        try {
+          const parsed = JSON.parse(raw);
+          const m = measureTree(parsed, 1);
+          $('stStatus').textContent = 'Valid JSON';
+          $('stStatus').className = 'stat-v ok';
+          $('stNodes').textContent = String(m.nodes);
+          $('stDepth').textContent = String(m.depth);
+          $('jsonError').classList.remove('show');
+          renderTree(parsed, $('treeSearch').value.trim().toLowerCase());
+          return parsed;
+        } catch (e) {
+          $('stStatus').textContent = 'Invalid';
+          $('stStatus').className = 'stat-v bad';
+          $('stNodes').textContent = '—';
+          $('stDepth').textContent = '—';
+          $('jsonError').textContent = 'Syntax Error: ' + e.message;
+          $('jsonError').classList.add('show');
+          return null;
+        }
+      }
+
+      /* Interactive Tree Renderer */
+      function buildTreeEl(val, keyName, path, filter, isRoot) {
+        const wrap = document.createElement('div');
+        wrap.className = isRoot ? 't-node t-root' : 't-node';
+
+        const isObj = val !== null && typeof val === 'object';
+        const line = document.createElement('div');
+        line.className = 't-line';
+
+        if (isObj) {
+          const isArr = Array.isArray(val);
+          const entries = isArr ? val.map((v, i) => [i, v]) : Object.entries(val);
+          const toggle = document.createElement('button');
+          toggle.type = 'button';
+          toggle.className = 't-toggle';
+          toggle.textContent = '-';
+          line.appendChild(toggle);
+
+          if (keyName !== null) {
+            const k = document.createElement('span');
+            k.className = 't-key';
+            k.textContent = keyName + ':';
+            line.appendChild(k);
+          }
+
+          const meta = document.createElement('span');
+          meta.className = 't-meta';
+          meta.textContent = isArr ? `[${entries.length} items]` : `{${entries.length} keys}`;
+          line.appendChild(meta);
+
+          const kids = document.createElement('div');
+          kids.className = 't-children';
+          entries.forEach(([k, v]) => {
+            const childPath = isArr ? `${path}[${k}]` : `${path}.${k}`;
+            const childEl = buildTreeEl(v, String(k), childPath, filter, false);
+            if (childEl) kids.appendChild(childEl);
+          });
+
+          if (filter && !kids.children.length && !(String(keyName || '').toLowerCase().includes(filter))) {
+            return null;
+          }
+
+          toggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const collapsed = kids.classList.toggle('collapsed');
+            toggle.textContent = collapsed ? '+' : '-';
+          });
+          line.addEventListener('click', () => copyText(path, `Copied ${path}`));
+          wrap.appendChild(line);
+          wrap.appendChild(kids);
+          return wrap;
+        }
+
+        const strVal = typeof val === 'string' ? `"${val}"` : String(val);
+        if (filter && !String(keyName || '').toLowerCase().includes(filter) && !strVal.toLowerCase().includes(filter)) {
+          return null;
+        }
+
+        if (keyName !== null) {
+          const k = document.createElement('span');
+          k.className = 't-key';
+          k.textContent = keyName + ':';
+          line.appendChild(k);
+        }
+        const vSpan = document.createElement('span');
+        vSpan.className = typeof val === 'string' ? 't-str' : typeof val === 'number' ? 't-num' : 't-bool';
+        vSpan.textContent = strVal;
+        line.appendChild(vSpan);
+        line.addEventListener('click', () => copyText(path, `Copied ${path}`));
+        wrap.appendChild(line);
+        return wrap;
+      }
+
+      function renderTree(data, filter) {
+        const box = $('treeContainer');
+        box.innerHTML = '';
+        const root = buildTreeEl(data, '$', '$', filter, true);
+        if (root) box.appendChild(root);
+        else box.textContent = 'No matching nodes found.';
+      }
+
+      /* JSON <-> CSV / YAML Converters */
+      function flattenObj(obj, prefix, out) {
+        for (const [k, v] of Object.entries(obj || {})) {
+          const key = prefix ? `${prefix}.${k}` : k;
+          if (v && typeof v === 'object' && !Array.isArray(v)) flattenObj(v, key, out);
+          else out[key] = Array.isArray(v) ? JSON.stringify(v) : v;
+        }
+        return out;
+      }
+
+      function jsonToCsv(data) {
+        const arr = Array.isArray(data) ? data : (Array.isArray(data.tools) ? data.tools : [data]);
+        const flat = arr.map((item) => (item && typeof item === 'object' ? flattenObj(item, '', {}) : { value: item }));
+        const cols = Array.from(new Set(flat.flatMap((r) => Object.keys(r))));
+        const esc = (v) => {
+          const s = v === undefined || v === null ? '' : String(v);
+          return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+        };
+        return [cols.map(esc).join(','), ...flat.map((r) => cols.map((c) => esc(r[c])).join(','))].join('\n');
+      }
+
+      function jsonToYaml(val, indent) {
+        const pad = '  '.repeat(indent);
+        if (val === null) return 'null';
+        if (typeof val !== 'object') return typeof val === 'string' && /[:#\n]/.test(val) ? JSON.stringify(val) : String(val);
+        if (Array.isArray(val)) {
+          if (!val.length) return '[]';
+          return val.map((item) => {
+            if (item && typeof item === 'object') {
+              const sub = jsonToYaml(item, indent + 1);
+              return `${pad}- ${sub.trimStart()}`;
+            }
+            return `${pad}- ${jsonToYaml(item, indent + 1)}`;
+          }).join('\n');
+        }
+        const entries = Object.entries(val);
+        if (!entries.length) return '{}';
+        return entries.map(([k, v]) => {
+          if (v && typeof v === 'object') return `${pad}${k}:\n${jsonToYaml(v, indent + 1)}`;
+          return `${pad}${k}: ${jsonToYaml(v, indent + 1)}`;
+        }).join('\n');
+      }
+
+      function csvToJson(csv) {
+        const lines = csv.trim().split(/\r?\n/).filter(Boolean);
+        if (lines.length < 2) return [];
+        const parseRow = (line) => {
+          const cells = []; let cur = ''; let inQ = false;
+          for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+            else if (ch === '"') inQ = !inQ;
+            else if (ch === ',' && !inQ) { cells.push(cur.trim()); cur = ''; }
+            else cur += ch;
+          }
+          cells.push(cur.trim());
+          return cells;
+        };
+        const headers = parseRow(lines[0]);
+        return lines.slice(1).map((l) => {
+          const vals = parseRow(l);
+          const obj = {};
+          headers.forEach((h, i) => {
+            const raw = vals[i] ?? '';
+            if (raw === 'true') obj[h] = true;
+            else if (raw === 'false') obj[h] = false;
+            else if (raw !== '' && !Number.isNaN(Number(raw))) obj[h] = Number(raw);
+            else obj[h] = raw;
+          });
+          return obj;
+        });
+      }
+
+      /* Line Diff Comparator */
+      function runDiff() {
+        const aLines = $('diffA').value.split('\n');
+        const bLines = $('diffB').value.split('\n');
+        const max = Math.max(aLines.length, bLines.length);
+        const out = $('diffOutput');
+        out.innerHTML = '';
+        let added = 0, removed = 0;
+
+        for (let i = 0; i < max; i++) {
+          const a = aLines[i];
+          const b = bLines[i];
+          if (a === b) {
+            const d = document.createElement('div');
+            d.className = 'd-line d-same';
+            d.textContent = '  ' + (a ?? '');
+            out.appendChild(d);
+          } else {
+            if (a !== undefined) {
+              removed++;
+              const d1 = document.createElement('div');
+              d1.className = 'd-line d-del';
+              d1.textContent = '- ' + a;
+              out.appendChild(d1);
+            }
+            if (b !== undefined) {
+              added++;
+              const d2 = document.createElement('div');
+              d2.className = 'd-line d-add';
+              d2.textContent = '+ ' + b;
+              out.appendChild(d2);
+            }
+          }
+        }
+        $('diffSummary').textContent = `+${added} added / -${removed} removed`;
+      }
+
+      /* Event Wiring */
+      document.querySelectorAll('.mode-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeMode = btn.dataset.mode;
+          document.querySelectorAll('.mode-tab').forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', String(on));
+          });
+          document.querySelectorAll('.pane').forEach((p) => p.classList.toggle('active', p.id === `pane-${activeMode}`));
+          if (activeMode === 'tree') validateAndSync();
+          if (activeMode === 'diff') runDiff();
+        });
+      });
+
+      $('jsonInput').addEventListener('input', validateAndSync);
+      $('treeSearch').addEventListener('input', validateAndSync);
+
+      $('beautifyBtn').addEventListener('click', () => {
+        const p = validateAndSync();
+        if (!p) { notify('Fix JSON syntax error first', true); return; }
+        $('jsonInput').value = JSON.stringify(p, null, 2);
+        validateAndSync();
+        notify('JSON formatted cleanly');
+      });
+
+      $('minifyBtn').addEventListener('click', () => {
+        const p = validateAndSync();
+        if (!p) { notify('Fix JSON syntax error first', true); return; }
+        $('jsonInput').value = JSON.stringify(p);
+        validateAndSync();
+        notify('JSON minified');
+      });
+
+      $('sortKeysBtn').addEventListener('click', () => {
+        const p = validateAndSync();
+        if (!p) { notify('Fix JSON syntax error first', true); return; }
+        $('jsonInput').value = JSON.stringify(sortObj(p), null, 2);
+        validateAndSync();
+        notify('Object keys sorted A–Z');
+      });
+
+      $('copyJsonBtn').addEventListener('click', () => copyText($('jsonInput').value, 'JSON copied'));
+      $('dlJsonBtn').addEventListener('click', () => { downloadText($('jsonInput').value, 'datalens-formatted.json', 'application/json'); notify('Downloaded JSON file'); });
+      $('sampleJsonBtn').addEventListener('click', () => { $('jsonInput').value = JSON.stringify(SAMPLE, null, 2); validateAndSync(); notify('Sample JSON loaded'); });
+
+      $('expandAllBtn').addEventListener('click', () => {
+        document.querySelectorAll('.t-children').forEach((c) => c.classList.remove('collapsed'));
+        document.querySelectorAll('.t-toggle').forEach((t) => (t.textContent = '-'));
+      });
+      $('collapseAllBtn').addEventListener('click', () => {
+        document.querySelectorAll('.t-children').forEach((c, idx) => { if (idx > 0) c.classList.add('collapsed'); });
+        document.querySelectorAll('.t-toggle').forEach((t, idx) => { if (idx > 0) t.textContent = '+'; });
+      });
+
+      $('toCsvBtn').addEventListener('click', () => {
+        try {
+          const data = JSON.parse($('convIn').value);
+          $('convOut').value = jsonToCsv(data);
+          convExt = 'csv'; $('convExtLabel').textContent = 'csv';
+          notify('Converted JSON to CSV');
+        } catch (_) { notify('Enter valid JSON in Source Input', true); }
+      });
+
+      $('toYamlBtn').addEventListener('click', () => {
+        try {
+          const data = JSON.parse($('convIn').value);
+          $('convOut').value = jsonToYaml(data, 0);
+          convExt = 'yaml'; $('convExtLabel').textContent = 'yaml';
+          notify('Converted JSON to YAML');
+        } catch (_) { notify('Enter valid JSON in Source Input', true); }
+      });
+
+      $('csvToJsonBtn').addEventListener('click', () => {
+        try {
+          const out = csvToJson($('convIn').value);
+          $('convOut').value = JSON.stringify(out, null, 2);
+          convExt = 'json'; $('convExtLabel').textContent = 'json';
+          notify('Converted CSV to JSON');
+        } catch (_) { notify('Could not parse CSV input', true); }
+      });
+
+      $('copyConvBtn').addEventListener('click', () => copyText($('convOut').value, 'Converted output copied'));
+      $('dlConvBtn').addEventListener('click', () => {
+        if (!$('convOut').value) return;
+        downloadText($('convOut').value, `datalens-export.${convExt}`, 'text/plain');
+        notify(`Downloaded .${convExt} file`);
+      });
+
+      $('runDiffBtn').addEventListener('click', () => { runDiff(); notify('Diff comparison updated'); });
+
+      $('mobFmtBtn').addEventListener('click', () => $('beautifyBtn').click());
+      $('mobCopyBtn').addEventListener('click', () => {
+        if (activeMode === 'convert') copyText($('convOut').value, 'Converted output copied');
+        else copyText($('jsonInput').value, 'JSON copied');
+      });
+
+      document.querySelectorAll('.faq-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const ans = btn.closest('.faq-item').querySelector('.faq-ans');
+          const open = btn.getAttribute('aria-expanded') !== 'true';
+          btn.setAttribute('aria-expanded', String(open));
+          ans.style.maxHeight = open ? ans.scrollHeight + 'px' : '0px';
+        });
+      });
+
+      /* Seed rich initial states */
+      const pretty = JSON.stringify(SAMPLE, null, 2);
+      $('jsonInput').value = pretty;
+      $('convIn').value = JSON.stringify(SAMPLE.tools, null, 2);
+      $('convOut').value = jsonToCsv(SAMPLE.tools);
+      $('diffA').value = pretty;
+      $('diffB').value = JSON.stringify({ ...SAMPLE, version: '6.1', seoReady: true }, null, 2);
+      validateAndSync();
+      runDiff();
+      setTimeout(() => $('matrixLoader').classList.add('hidden'), 460);
+    })();
+  </script>
 </body>
 </html>

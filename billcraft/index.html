@@ -1,58 +1,1364 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#060811">
-  <title>ZHH BillCraft — ZHH Tools</title>
-  <meta name="description" content="Clean Invoice & Estimate Builder with Print/PDF Export. Free online tool on ZHH Tools by Zeeshan Haider.">
-  <link rel="canonical" href="https://zhhtools.pages.dev/billcraft/">
-  <link rel="icon" type="image/png" href="/icons/billcraft.png">
-  <meta property="og:title" content="ZHH BillCraft — ZHH Tools">
-  <meta property="og:description" content="Clean Invoice & Estimate Builder with Print/PDF Export.">
-  <meta property="og:image" content="https://zhhtools.pages.dev/icons/billcraft.png">
-  <meta property="og:url" content="https://zhhtools.pages.dev/billcraft/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/billcraft.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ZHH BillCraft — Free Online Invoice, Shop Receipt &amp; Quote Maker | ZHH Tools</title>
+  <meta name="description" content="Create professional invoices, shop receipts, and price quotes in seconds with ZHH BillCraft. Add your signature, choose 3 styles, stamp Paid/Unpaid, and download HD PNG or Print PDF 100% free." />
+  <meta name="keywords" content="free invoice generator, online receipt maker, shop bill maker, pdf invoice maker free, freelance invoice creator, thermal receipt generator, invoice with signature, zhh tools, billcraft" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="ZHH Tools" />
+  <meta name="theme-color" content="#133c33" />
+  <link rel="canonical" href="https://zhhtools.pages.dev/billcraft" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZHH Tools" />
+  <meta property="og:title" content="ZHH BillCraft — Free Invoice, Shop Receipt &amp; Quote Maker" />
+  <meta property="og:description" content="Craft clean invoices and receipts on your phone or desktop with live preview, finger signature pad, Paid stamp, and instant HD PNG or PDF print." />
+  <meta property="og:url" content="https://zhhtools.pages.dev/billcraft" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZHH BillCraft — Free Online Invoice &amp; Receipt Maker" />
+  <meta name="twitter:description" content="Instant mobile-friendly invoice and shop receipt generator with signature pad, 3 templates, and PNG/PDF export by ZHH Tools." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "ZHH BillCraft",
+        "url": "https://zhhtools.pages.dev/billcraft",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "browserRequirements": "Requires HTML5 Canvas and JavaScript",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free 100% client-side invoice, shop receipt, and quote maker with 3 live visual templates, touch signature pad, multi-currency support, animated Paid/Unpaid stamp, and HD PNG or PDF print export.",
+        "featureList": [
+          "Live invoice and thermal shop receipt builder with 3 visual styles",
+          "Multi-currency support (PKR, USD, GBP, EUR, AED, INR)",
+          "Automatic subtotal, discount, tax, and grand total calculation",
+          "Built-in touch and mouse signature pad embedded on the bill",
+          "Animated Paid, Unpaid, and Quote rubber stamp selector",
+          "Instant High-Res PNG download and clean PDF print layout"
+        ],
+        "creator": { "@type": "Organization", "name": "ZHH Tools", "url": "https://zhhtools.pages.dev" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is ZHH BillCraft free to use without watermarks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. ZHH BillCraft is 100% free with zero watermarks, zero sign-up, and unlimited invoices or shop receipts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I download my invoice as an image or PDF on my phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Tap Save PNG to download a crisp high-resolution image directly to your gallery, or tap Print / PDF to save a clean PDF document."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
-:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
-.wrap{max-width:920px;margin:0 auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
-.brand{font-size:13px;color:var(--muted);font-weight:600}
-h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
-label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
-input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
-.stat span{font-size:12px;color:var(--muted)}
-canvas{max-width:100%;border-radius:14px;display:block}
-</style>
+    :root {
+      --bg: #f6f3ec;
+      --paper: #ffffff;
+      --cream: #efe9dc;
+      --forest: #133c33;
+      --forest-mid: #1d574a;
+      --copper: #c86d44;
+      --copper-hi: #e08458;
+      --ink: #1b2421;
+      --ink-soft: #54635d;
+      --ink-muted: #7c8a84;
+      --line: rgba(19, 60, 51, 0.14);
+      --shadow-paper: 0 28px 60px -24px rgba(19, 60, 51, 0.28), 0 4px 12px -4px rgba(19, 60, 51, 0.08);
+      --shadow-card: 0 14px 32px -18px rgba(19, 60, 51, 0.22);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(200, 109, 68, 0.12), transparent 36%),
+        radial-gradient(circle at 92% 85%, rgba(19, 60, 51, 0.1), transparent 38%),
+        var(--bg);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 86px;
+    }
+
+    @media (min-width: 960px) { body { padding-bottom: 36px; } }
+
+    /* ==================== CINEMATIC ANIMATED INTRO CURTAIN ==================== */
+    .intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at 50% 35%, #1d574a 0%, #133c33 58%, #0b241e 100%);
+      color: #f6f3ec;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      text-align: center;
+      transition: transform 0.72s var(--smooth), opacity 0.55s ease;
+    }
+
+    .intro-curtain.lifted {
+      transform: translateY(-104%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .intro-bill-stage {
+      width: 96px;
+      height: 106px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .intro-paper {
+      width: 72px;
+      height: 86px;
+      background: #fffdf8;
+      border-radius: 12px;
+      box-shadow: 0 20px 38px rgba(0, 0, 0, 0.4);
+      padding: 14px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      animation: paperRollIn 0.85s var(--spring) both;
+    }
+
+    .intro-line {
+      height: 5px;
+      border-radius: 99px;
+      background: #d5cfc1;
+      transform-origin: left;
+      animation: lineDraw 0.6s var(--smooth) both;
+    }
+    .intro-line:nth-child(1) { width: 65%; background: var(--forest); animation-delay: 0.25s; }
+    .intro-line:nth-child(2) { width: 100%; animation-delay: 0.38s; }
+    .intro-line:nth-child(3) { width: 82%; animation-delay: 0.48s; }
+    .intro-line:nth-child(4) { width: 55%; background: var(--copper); animation-delay: 0.58s; }
+
+    .intro-seal {
+      position: absolute;
+      right: 2px;
+      bottom: 2px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--copper-hi), var(--copper));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      animation: sealSlam 0.55s 0.62s var(--spring) both;
+    }
+
+    @keyframes paperRollIn {
+      from { opacity: 0; transform: translateY(34px) scale(0.8) rotate(-8deg); }
+      to { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    }
+
+    @keyframes lineDraw {
+      from { transform: scaleX(0); opacity: 0; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+
+    @keyframes sealSlam {
+      0% { opacity: 0; transform: scale(2.4) rotate(-25deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .intro-brand {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 6vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      animation: introTextUp 0.65s 0.2s var(--smooth) both;
+    }
+
+    .intro-brand span { color: var(--copper-hi); font-style: italic; }
+
+    .intro-sub {
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(246, 243, 236, 0.78);
+      margin: 0;
+      animation: introTextUp 0.65s 0.35s var(--smooth) both;
+    }
+
+    @keyframes introTextUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .skip-intro {
+      margin-top: 8px;
+      border: 1px solid rgba(246, 243, 236, 0.32);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f6f3ec;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* ==================== WAX-SEAL STAMP NOTIFICATIONS ==================== */
+    .seal-toasts {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      width: min(340px, calc(100vw - 24px));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .seal-toast {
+      pointer-events: auto;
+      position: relative;
+      overflow: hidden;
+      background: var(--forest);
+      color: #f6f3ec;
+      border-radius: 16px;
+      padding: 11px 14px 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      box-shadow: 0 18px 34px -12px rgba(19, 60, 51, 0.55);
+      animation: toastDrop 0.4s var(--spring) forwards;
+    }
+
+    .seal-toast.out { animation: toastLift 0.25s ease forwards; }
+
+    .seal-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--copper);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .seal-msg { font-size: 0.83rem; font-weight: 700; }
+
+    .seal-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--copper-hi), #fde68a);
+      transform-origin: left;
+      animation: barRun 2.6s linear forwards;
+    }
+
+    @keyframes toastDrop { from { opacity: 0; transform: translateY(-20px) scale(0.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes toastLift { to { opacity: 0; transform: translateY(-12px) scale(0.94); } }
+    @keyframes barRun { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+    /* ==================== ATELIER APP SHELL (COMPLETELY NEW LAYOUT) ==================== */
+    .atelier-bar {
+      background: var(--forest);
+      color: #f6f3ec;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .atelier-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #f6f3ec;
+      text-decoration: none;
+    }
+
+    .atelier-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--copper);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .atelier-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .atelier-sub {
+      font-size: 0.68rem;
+      color: rgba(246, 243, 236, 0.72);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .atelier-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-top {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(246, 243, 236, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #f6f3ec;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 750;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.18s var(--spring), background 0.2s ease;
+    }
+
+    .btn-top:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
+    .btn-top.copper { background: var(--copper); border-color: transparent; color: #fff; }
+    .btn-top.copper:hover { background: var(--copper-hi); }
+
+    @media (max-width: 560px) {
+      .hide-xs { display: none; }
+    }
+
+    /* Main Split Atelier Workspace */
+    .atelier-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px 12px 24px;
+    }
+
+    @media (min-width: 768px) { .atelier-wrap { padding: 22px 24px 40px; } }
+
+    .workspace-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .workspace-split {
+        grid-template-columns: minmax(380px, 0.95fr) minmax(0, 1.15fr);
+        gap: 26px;
+      }
+    }
+
+    /* Mobile View Switching (Editor vs Preview vs Style) */
+    @media (max-width: 959px) {
+      .mob-view-hidden { display: none !important; }
+    }
+
+    /* Editorial Bento Editor Cards */
+    .bento-stack { display: grid; gap: 14px; }
+
+    .bento-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      animation: bentoIn 0.5s var(--smooth) both;
+    }
+
+    @keyframes bentoIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    .bento-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bento-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      color: var(--forest);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) { .field-grid.cols-2 { grid-template-columns: 1fr 1fr; } }
+
+    .f-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .f-input, .f-select {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--line);
+      background: #fbfaf7;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 650;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .f-input:focus, .f-select:focus { border-color: var(--forest); background: #fff; }
+
+    /* Line Items */
+    .items-list { display: grid; gap: 9px; margin-bottom: 12px; }
+
+    .item-row {
+      display: grid;
+      grid-template-columns: 1fr 68px 92px 34px;
+      gap: 7px;
+      align-items: center;
+      background: #fbfaf7;
+      border: 1px solid var(--line);
+      padding: 8px;
+      border-radius: 13px;
+      animation: bentoIn 0.28s var(--spring) both;
+    }
+
+    @media (max-width: 420px) {
+      .item-row { grid-template-columns: 1fr 56px 76px 32px; gap: 5px; }
+    }
+
+    .item-row input {
+      min-height: 36px;
+      padding: 6px 8px;
+      font-size: 0.82rem;
+    }
+
+    .del-item {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--copper);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .del-item:hover { background: var(--copper); color: #fff; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 9px 15px;
+      border-radius: 12px;
+      border: none;
+      background: var(--forest);
+      color: #f6f3ec;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.18s var(--spring), background 0.2s ease;
+    }
+
+    .btn-primary:hover { background: var(--forest-mid); transform: translateY(-1px); }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-copper { background: var(--copper); color: #fff; }
+    .btn-copper:hover { background: var(--copper-hi); }
+
+    .btn-outline {
+      background: var(--cream);
+      color: var(--forest);
+      border: 1px solid var(--line);
+    }
+
+    /* Template & Stamp Pills */
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .pill-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: #fbfaf7;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s var(--spring);
+    }
+
+    .pill-btn.active {
+      background: var(--forest);
+      color: #f6f3ec;
+      border-color: var(--forest);
+    }
+
+    /* Signature Pad */
+    .sig-wrap {
+      border: 1.5px dashed rgba(19, 60, 51, 0.3);
+      border-radius: 13px;
+      background: #fffdf9;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .sig-wrap canvas { width: 100%; height: 92px; display: block; cursor: crosshair; }
+
+    /* ==================== LIVE PAPER INVOICE PREVIEW STAGE ==================== */
+    .preview-sticky {
+      position: sticky;
+      top: 16px;
+    }
+
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .paper-sheet {
+      position: relative;
+      background: var(--paper);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow-paper);
+      border: 1px solid var(--line);
+      transition: transform 0.35s var(--spring), max-width 0.35s var(--smooth);
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) { .paper-sheet { padding: 32px 30px; } }
+
+    .paper-sheet.flipping {
+      animation: paperFlip 0.42s var(--spring);
+    }
+
+    @keyframes paperFlip {
+      0% { transform: scale(0.96) rotateX(8deg); opacity: 0.7; }
+      100% { transform: scale(1) rotateX(0deg); opacity: 1; }
+    }
+
+    /* Template 2: Thermal Shop Receipt */
+    .paper-sheet.tpl-thermal {
+      max-width: 390px;
+      margin: 0 auto;
+      font-family: var(--font-mono);
+      border-radius: 6px;
+      background: #fffef9;
+      border-top: 6px solid var(--ink);
+      border-bottom: 6px dashed var(--ink);
+    }
+
+    /* Template 3: Executive Classic */
+    .paper-sheet.tpl-executive {
+      border-top: 8px solid var(--forest);
+    }
+
+    .inv-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--cream);
+    }
+
+    .inv-biz {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.15;
+    }
+
+    .tpl-thermal .inv-biz { font-family: var(--font-mono); font-size: 1.15rem; color: var(--ink); }
+
+    .inv-meta { font-size: 0.78rem; color: var(--ink-soft); margin-top: 4px; }
+    .inv-num { text-align: right; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 800; color: var(--copper); }
+
+    .inv-client-bar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #f9f7f2;
+      padding: 11px 14px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 0.83rem;
+    }
+
+    .inv-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+    }
+
+    .inv-table th {
+      text-align: left;
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      padding: 8px 4px;
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .inv-table td {
+      padding: 9px 4px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .inv-table .num { text-align: right; font-family: var(--font-mono); font-weight: 700; }
+
+    .inv-totals {
+      margin-left: auto;
+      max-width: 260px;
+      display: grid;
+      gap: 5px;
+      font-size: 0.85rem;
+    }
+
+    .tot-row { display: flex; justify-content: space-between; color: var(--ink-soft); }
+    .tot-row.grand {
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 2px solid var(--forest);
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--forest);
+    }
+
+    .inv-footer-row {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .inv-notes { font-size: 0.78rem; color: var(--ink-soft); max-width: 300px; }
+    .inv-sig-box { text-align: right; }
+    .inv-sig-img { max-height: 46px; display: block; margin-left: auto; }
+    .inv-sig-line { font-size: 0.7rem; color: var(--ink-muted); border-top: 1px solid var(--line); padding-top: 3px; margin-top: 3px; }
+
+    /* Animated Rubber Stamp */
+    .rubber-stamp {
+      position: absolute;
+      bottom: 102px;
+      left: 32px;
+      padding: 6px 14px;
+      border: 3px solid var(--forest);
+      border-radius: 10px;
+      color: var(--forest);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transform: rotate(-12deg);
+      opacity: 0.86;
+      pointer-events: none;
+      display: none;
+    }
+
+    .rubber-stamp.visible {
+      display: block;
+      animation: stampSlam 0.42s var(--spring);
+    }
+
+    .rubber-stamp.unpaid { border-color: var(--copper); color: var(--copper); }
+
+    @keyframes stampSlam {
+      0% { transform: scale(2.1) rotate(-22deg); opacity: 0; }
+      100% { transform: scale(1) rotate(-12deg); opacity: 0.86; }
+    }
+
+    /* Compact Collapsible SEO Guide at Bottom */
+    .seo-band {
+      margin-top: 28px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 18px;
+    }
+
+    .seo-band h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--forest);
+    }
+
+    .seo-band p { margin: 0 0 12px; font-size: 0.88rem; color: var(--ink-soft); }
+    .faq-mini { display: grid; gap: 8px; }
+    .faq-m-item { background: #fbfaf7; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .faq-m-btn {
+      width: 100%; border: none; background: transparent; color: var(--ink);
+      font-family: inherit; font-size: 0.87rem; font-weight: 800; text-align: left;
+      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    }
+    .faq-m-ans { max-height: 0; overflow: hidden; transition: max-height 0.28s var(--smooth); }
+    .faq-m-ans p { padding: 0 14px 12px; margin: 0; font-size: 0.84rem; }
+
+    /* ==================== MOBILE NATIVE BOTTOM NAVIGATION ==================== */
+    .mob-nav {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      z-index: 70;
+      background: var(--forest);
+      border-radius: 18px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      box-shadow: 0 16px 32px rgba(19, 60, 51, 0.38);
+    }
+
+    @media (min-width: 960px) { .mob-nav { display: none; } }
+
+    .mob-nav-btn {
+      min-height: 44px;
+      border: none;
+      border-radius: 13px;
+      background: transparent;
+      color: rgba(246, 243, 236, 0.72);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .mob-nav-btn.active {
+      background: var(--copper);
+      color: #fff;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .intro-curtain, .seal-toasts, .atelier-bar, .bento-stack, .preview-bar, .seo-band, .mob-nav { display: none !important; }
+      .atelier-wrap { padding: 0; max-width: 100%; }
+      .workspace-split { display: block; }
+      .paper-sheet { box-shadow: none; border: none; border-radius: 0; }
+    }
+  </style>
+  <!-- Favicon & Social Preview Icon (WhatsApp / OG / Twitter) -->
+  <link rel="icon" type="image/png" href="/icons/billcraft.png" />
+  <link rel="apple-touch-icon" href="/icons/billcraft.png" />
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/billcraft.png" />
+  <meta property="og:image:secure_url" content="https://zhhtools.pages.dev/icons/billcraft.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="ZHH BillCraft Icon" />
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/billcraft.png" />
+  <meta name="twitter:image:alt" content="ZHH BillCraft Icon" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="/">← ZHH Tools</a>
-      <span class="brand">ZHH Tools • Free & Fast</span>
+  <!-- Cinematic 1.5s Animated Intro Curtain -->
+  <div id="introCurtain" class="intro-curtain" role="dialog" aria-label="ZHH BillCraft Intro">
+    <div class="intro-bill-stage" aria-hidden="true">
+      <div class="intro-paper">
+        <div class="intro-line"></div>
+        <div class="intro-line"></div>
+        <div class="intro-line"></div>
+        <div class="intro-line"></div>
+      </div>
+      <div class="intro-seal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
     </div>
-    <h1>ZHH BillCraft</h1>
-    <p class="sub">Clean Invoice & Estimate Builder with Print/PDF Export.</p>
-    <div class="card"><div class="row"><div><label>Business Name</label><input id="b" value="ZHH Studio"></div><div><label>Client Name</label><input id="c" value="Client Name"></div></div><div class="row"><div><label>Item Description</label><input id="it" value="Web Design Service"></div><div><label>Amount</label><input id="am" type="number" value="15000"></div><div><label>Tax (%)</label><input id="tx" type="number" value="0"></div></div><div class="btns"><button class="btn" onclick="window.print()">Print / Save PDF</button></div></div><div class="card" id="inv" style="background:#fff;color:#0f172a"></div>
+    <h1 class="intro-brand">ZHH <span>BillCraft</span></h1>
+    <p class="intro-sub">Craft • Sign • Print • Get Paid</p>
+    <button type="button" id="skipIntroBtn" class="skip-intro">Enter Studio</button>
   </div>
-  <script>const ids=['b','c','it','am','tx'].map(i=>document.getElementById(i));
-function up(){const sub=+ids[3].value||0,tax=sub*((+ids[4].value||0)/100),tot=sub+tax;
-document.getElementById('inv').innerHTML=`<h2>INVOICE — ${ids[0].value}</h2><p style="color:#475569;margin:6px 0 14px">Bill To: ${ids[1].value}</p><p><b>${ids[2].value}</b>: ${sub.toLocaleString()}</p><p>Tax: ${tax.toLocaleString()}</p><hr style="margin:10px 0"><h3>Total: ${tot.toLocaleString()}</h3>`;}
-ids.forEach(i=>i.oninput=up);up();</script>
+
+  <!-- Wax-Seal Notifications -->
+  <div id="sealToasts" class="seal-toasts" aria-live="polite"></div>
+
+  <!-- Compact Editorial Top Bar -->
+  <header class="atelier-bar">
+    <a href="#top" class="atelier-brand">
+      <span class="atelier-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 3 2 3-2 3 2 3-2V8z"></path><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="14" y2="13"></line></svg>
+      </span>
+      <div>
+        <div class="atelier-title">BillCraft</div>
+        <div class="atelier-sub">ZHH Tools • Free Invoice Studio</div>
+      </div>
+    </a>
+    <div class="atelier-actions">
+      <button type="button" id="topPrintBtn" class="btn-top hide-xs">Print / PDF</button>
+      <button type="button" id="topPngBtn" class="btn-top copper">Save PNG</button>
+    </div>
+  </header>
+
+  <main id="top" class="atelier-wrap">
+    <div class="workspace-split">
+      <!-- Left: Bento Editor -->
+      <div id="editorCol" class="bento-stack">
+        <section class="bento-box">
+          <div class="bento-head">
+            <h2>1. Business &amp; Client</h2>
+            <select id="currencySel" class="f-select" style="width:auto;min-height:34px;padding:4px 10px;" aria-label="Currency">
+              <option value="Rs ">Rs (PKR)</option>
+              <option value="$">$ (USD)</option>
+              <option value="£">£ (GBP)</option>
+              <option value="€">€ (EUR)</option>
+              <option value="AED ">AED</option>
+              <option value="₹">₹ (INR)</option>
+            </select>
+          </div>
+          <div class="field-grid cols-2">
+            <div><label for="bizName" class="f-label">Your Business / Shop</label><input id="bizName" class="f-input" value="ZHH Studio &amp; Services" /></div>
+            <div><label for="bizMeta" class="f-label">Phone or Address</label><input id="bizMeta" class="f-input" value="zhhtools.pages.dev" /></div>
+            <div><label for="clientName" class="f-label">Bill To (Customer)</label><input id="clientName" class="f-input" value="Alex Morgan" /></div>
+            <div><label for="invNum" class="f-label">Invoice Number</label><input id="invNum" class="f-input" value="INV-2026-042" /></div>
+          </div>
+        </section>
+
+        <section class="bento-box">
+          <div class="bento-head">
+            <h2>2. Items &amp; Prices</h2>
+            <button type="button" id="addItemBtn" class="btn-primary" style="min-height:34px;padding:5px 12px;font-size:0.78rem;">+ Add Item</button>
+          </div>
+          <div id="itemsList" class="items-list"></div>
+          <div class="field-grid cols-2">
+            <div><label for="taxPct" class="f-label">Tax (%)</label><input id="taxPct" type="number" min="0" max="50" step="0.5" class="f-input" value="0" /></div>
+            <div><label for="discPct" class="f-label">Discount (%)</label><input id="discPct" type="number" min="0" max="90" step="0.5" class="f-input" value="5" /></div>
+          </div>
+        </section>
+
+        <section class="bento-box">
+          <div class="bento-head">
+            <h2>3. Style, Stamp &amp; Signature</h2>
+            <button type="button" id="clearSigBtn" class="btn-primary btn-outline" style="min-height:32px;padding:4px 10px;font-size:0.74rem;">Clear Sign</button>
+          </div>
+          <div style="margin-bottom:12px;">
+            <span class="f-label">Receipt Style</span>
+            <div class="pill-row">
+              <button type="button" class="pill-btn tpl-btn active" data-tpl="atelier">Modern Atelier</button>
+              <button type="button" class="pill-btn tpl-btn" data-tpl="thermal">Shop Thermal</button>
+              <button type="button" class="pill-btn tpl-btn" data-tpl="executive">Executive</button>
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <span class="f-label">Status Stamp</span>
+            <div class="pill-row">
+              <button type="button" class="pill-btn stamp-btn active" data-stamp="PAID">Paid</button>
+              <button type="button" class="pill-btn stamp-btn" data-stamp="UNPAID">Unpaid</button>
+              <button type="button" class="pill-btn stamp-btn" data-stamp="QUOTE">Quote</button>
+              <button type="button" class="pill-btn stamp-btn" data-stamp="NONE">No Stamp</button>
+            </div>
+          </div>
+          <div style="margin-bottom:10px;">
+            <span class="f-label">Draw Signature (Finger or Mouse)</span>
+            <div class="sig-wrap"><canvas id="sigCanvas" width="420" height="110"></canvas></div>
+          </div>
+          <div>
+            <label for="noteInput" class="f-label">Footer Note</label>
+            <input id="noteInput" class="f-input" value="Thank you for your business! Payment due within 7 days." />
+          </div>
+        </section>
+      </div>
+
+      <!-- Right: Live Paper Preview -->
+      <div id="previewCol" class="preview-sticky mob-view-hidden">
+        <div class="preview-bar">
+          <span style="font-family:var(--font-serif);font-weight:700;color:var(--forest);font-size:1.05rem;">Live Bill Preview</span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="printPdfBtn" class="btn-primary btn-outline" style="min-height:38px;">Print / Save PDF</button>
+            <button type="button" id="downloadPngBtn" class="btn-primary btn-copper" style="min-height:38px;">Download HD PNG</button>
+          </div>
+        </div>
+
+        <article id="paperSheet" class="paper-sheet" aria-live="polite">
+          <div id="stampEl" class="rubber-stamp visible">PAID</div>
+          <div class="inv-top">
+            <div>
+              <div id="pBiz" class="inv-biz">ZHH Studio &amp; Services</div>
+              <div id="pBizMeta" class="inv-meta">zhhtools.pages.dev</div>
+            </div>
+            <div class="inv-num">
+              <div id="pInvNum">INV-2026-042</div>
+              <div id="pDate" style="color:var(--ink-muted);font-weight:600;margin-top:3px;">Dec 13, 2026</div>
+            </div>
+          </div>
+
+          <div class="inv-client-bar">
+            <div><strong style="color:var(--ink-muted);font-size:0.72rem;text-transform:uppercase;">Billed To</strong><div id="pClient" style="font-weight:800;font-size:0.95rem;">Alex Morgan</div></div>
+            <div style="text-align:right;"><strong style="color:var(--ink-muted);font-size:0.72rem;text-transform:uppercase;">Total Due</strong><div id="pTopTotal" style="font-family:var(--font-mono);font-weight:900;font-size:1.02rem;color:var(--forest);">Rs 0</div></div>
+          </div>
+
+          <table class="inv-table">
+            <thead>
+              <tr><th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr>
+            </thead>
+            <tbody id="pItemsBody"></tbody>
+          </table>
+
+          <div class="inv-totals">
+            <div class="tot-row"><span>Subtotal</span><span id="pSub" style="font-family:var(--font-mono);">—</span></div>
+            <div class="tot-row" id="pDiscRow"><span>Discount</span><span id="pDisc" style="font-family:var(--font-mono);">—</span></div>
+            <div class="tot-row" id="pTaxRow"><span>Tax</span><span id="pTax" style="font-family:var(--font-mono);">—</span></div>
+            <div class="tot-row grand"><span>Grand Total</span><span id="pGrand" style="font-family:var(--font-mono);">—</span></div>
+          </div>
+
+          <div class="inv-footer-row">
+            <div id="pNotes" class="inv-notes">Thank you for your business!</div>
+            <div class="inv-sig-box">
+              <img id="pSigImg" class="inv-sig-img" alt="Authorized signature" style="display:none;" />
+              <div class="inv-sig-line">Authorized Signature</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Compact SEO About & FAQ -->
+    <section class="seo-band" aria-label="About ZHH BillCraft">
+      <h2>Create Clean Invoices &amp; Shop Receipts on Any Device</h2>
+      <p>ZHH BillCraft is a free, zero-watermark invoice, estimate, and thermal shop receipt maker built for shopkeepers, freelancers, tutors, and small businesses. Everything runs locally in your browser.</p>
+      <div class="faq-mini">
+        <div class="faq-m-item">
+          <button type="button" class="faq-m-btn" aria-expanded="false"><span>How do I save the bill as an image or PDF?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+          <div class="faq-m-ans"><p>Tap Download HD PNG to save a ready-to-share WhatsApp image directly to your phone, or tap Print / Save PDF to export a crisp printable PDF.</p></div>
+        </div>
+        <div class="faq-m-item">
+          <button type="button" class="faq-m-btn" aria-expanded="false"><span>Is my customer billing data stored online?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+          <div class="faq-m-ans"><p>No. All calculations, signatures, and PNG exports happen 100% locally on your device.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native Mobile Bottom App Bar -->
+  <nav class="mob-nav" aria-label="Mobile workspace switch">
+    <button type="button" id="mobTabEdit" class="mob-nav-btn active">Edit Bill</button>
+    <button type="button" id="mobTabPreview" class="mob-nav-btn">Live Preview</button>
+    <button type="button" id="mobTabSave" class="mob-nav-btn">Save PNG</button>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      const state = {
+        currency: 'Rs ',
+        template: 'atelier',
+        stamp: 'PAID',
+        items: [
+          { desc: 'Website Design & Setup', qty: 1, rate: 15000 },
+          { desc: 'Logo Icon Pack (HD PNG)', qty: 2, rate: 2500 }
+        ],
+        hasSig: false
+      };
+
+      /* Intro Curtain Auto-Lift */
+      const liftIntro = () => $('introCurtain').classList.add('lifted');
+      $('skipIntroBtn').addEventListener('click', liftIntro);
+      setTimeout(liftIntro, 1550);
+
+      /* Wax-Seal Toast Notification */
+      function notify(msg) {
+        const el = document.createElement('div');
+        el.className = 'seal-toast';
+        el.innerHTML = `<div class="seal-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="seal-msg">${msg}</div><div class="seal-bar"></div>`;
+        $('sealToasts').appendChild(el);
+        while ($('sealToasts').children.length > 3) $('sealToasts').firstChild.remove();
+        setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 260); }, 2600);
+      }
+
+      function fmtMoney(n) {
+        return state.currency + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+      }
+
+      function renderEditorItems() {
+        const box = $('itemsList');
+        box.innerHTML = '';
+        state.items.forEach((it, idx) => {
+          const row = document.createElement('div');
+          row.className = 'item-row';
+
+          const dIn = document.createElement('input');
+          dIn.className = 'f-input'; dIn.value = it.desc; dIn.placeholder = 'Item name';
+          dIn.addEventListener('input', () => { state.items[idx].desc = dIn.value; renderPreview(); });
+
+          const qIn = document.createElement('input');
+          qIn.className = 'f-input'; qIn.type = 'number'; qIn.min = '1'; qIn.value = it.qty;
+          qIn.addEventListener('input', () => { state.items[idx].qty = Math.max(1, Number(qIn.value) || 1); renderPreview(); });
+
+          const rIn = document.createElement('input');
+          rIn.className = 'f-input'; rIn.type = 'number'; rIn.min = '0'; rIn.value = it.rate;
+          rIn.addEventListener('input', () => { state.items[idx].rate = Math.max(0, Number(rIn.value) || 0); renderPreview(); });
+
+          const del = document.createElement('button');
+          del.type = 'button'; del.className = 'del-item'; del.setAttribute('aria-label', 'Delete item');
+          del.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+          del.addEventListener('click', () => {
+            if (state.items.length <= 1) { notify('Keep at least one item'); return; }
+            state.items.splice(idx, 1);
+            renderEditorItems();
+            renderPreview();
+          });
+
+          row.append(dIn, qIn, rIn, del);
+          box.appendChild(row);
+        });
+      }
+
+      function calcTotals() {
+        const sub = state.items.reduce((s, it) => s + (Number(it.qty) || 0) * (Number(it.rate) || 0), 0);
+        const discP = Math.max(0, Number($('discPct').value) || 0);
+        const taxP = Math.max(0, Number($('taxPct').value) || 0);
+        const disc = (sub * discP) / 100;
+        const afterDisc = Math.max(0, sub - disc);
+        const tax = (afterDisc * taxP) / 100;
+        const grand = afterDisc + tax;
+        return { sub, discP, disc, taxP, tax, grand };
+      }
+
+      function renderPreview() {
+        $('pBiz').textContent = $('bizName').value || 'Your Business';
+        $('pBizMeta').textContent = $('bizMeta').value || '';
+        $('pClient').textContent = $('clientName').value || 'Walk-in Customer';
+        $('pInvNum').textContent = $('invNum').value || 'INV-001';
+        $('pNotes').textContent = $('noteInput').value || '';
+        $('pDate').textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+        const tbody = $('pItemsBody');
+        tbody.innerHTML = '';
+        state.items.forEach((it) => {
+          const tr = document.createElement('tr');
+          const td1 = document.createElement('td'); td1.textContent = it.desc || 'Item';
+          const td2 = document.createElement('td'); td2.className = 'num'; td2.textContent = String(it.qty);
+          const td3 = document.createElement('td'); td3.className = 'num'; td3.textContent = fmtMoney(it.rate);
+          const td4 = document.createElement('td'); td4.className = 'num'; td4.textContent = fmtMoney(it.qty * it.rate);
+          tr.append(td1, td2, td3, td4);
+          tbody.appendChild(tr);
+        });
+
+        const t = calcTotals();
+        $('pSub').textContent = fmtMoney(t.sub);
+        $('pDiscRow').style.display = t.discP > 0 ? 'flex' : 'none';
+        $('pDisc').textContent = '-' + fmtMoney(t.disc);
+        $('pTaxRow').style.display = t.taxP > 0 ? 'flex' : 'none';
+        $('pTax').textContent = '+' + fmtMoney(t.tax);
+        $('pGrand').textContent = fmtMoney(t.grand);
+        $('pTopTotal').textContent = fmtMoney(t.grand);
+      }
+
+      /* Export Crisp HD PNG Receipt directly via Canvas */
+      function exportPng() {
+        const t = calcTotals();
+        const isThermal = state.template === 'thermal';
+        const W = isThermal ? 720 : 1080;
+        const H = Math.max(820, 480 + state.items.length * 56);
+        const c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+
+        ctx.fillStyle = isThermal ? '#fffef9' : '#ffffff';
+        ctx.fillRect(0, 0, W, H);
+
+        // Top accent bar
+        ctx.fillStyle = state.template === 'executive' ? '#133c33' : (isThermal ? '#1b2421' : '#c86d44');
+        ctx.fillRect(0, 0, W, 16);
+
+        const pad = 54;
+        ctx.fillStyle = '#133c33';
+        ctx.font = isThermal ? 'bold 34px monospace' : 'bold 42px Georgia, serif';
+        ctx.fillText($('bizName').value || 'Your Business', pad, 92);
+
+        ctx.fillStyle = '#54635d';
+        ctx.font = '600 22px Inter, sans-serif';
+        ctx.fillText($('bizMeta').value || '', pad, 126);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#c86d44';
+        ctx.font = 'bold 26px monospace';
+        ctx.fillText($('invNum').value || 'INV-001', W - pad, 92);
+        ctx.fillStyle = '#7c8a84';
+        ctx.font = '600 20px Inter, sans-serif';
+        ctx.fillText($('pDate').textContent, W - pad, 124);
+
+        // Client band
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#f6f3ec';
+        ctx.fillRect(pad, 158, W - pad * 2, 74);
+        ctx.fillStyle = '#7c8a84';
+        ctx.font = 'bold 16px Inter, sans-serif';
+        ctx.fillText('BILLED TO', pad + 18, 186);
+        ctx.fillStyle = '#1b2421';
+        ctx.font = 'bold 25px Inter, sans-serif';
+        ctx.fillText($('clientName').value || 'Customer', pad + 18, 218);
+
+        // Table headers
+        let y = 278;
+        ctx.fillStyle = '#7c8a84';
+        ctx.font = 'bold 18px Inter, sans-serif';
+        ctx.fillText('ITEM', pad, y);
+        ctx.textAlign = 'right';
+        ctx.fillText('QTY', W - pad - 240, y);
+        ctx.fillText('AMOUNT', W - pad, y);
+        ctx.strokeStyle = '#d8d2c5';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(pad, y + 14); ctx.lineTo(W - pad, y + 14); ctx.stroke();
+
+        y += 50;
+        ctx.font = '600 22px Inter, sans-serif';
+        state.items.forEach((it) => {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#1b2421';
+          ctx.fillText(it.desc || 'Item', pad, y);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#54635d';
+          ctx.fillText(String(it.qty), W - pad - 240, y);
+          ctx.fillStyle = '#1b2421';
+          ctx.fillText(fmtMoney(it.qty * it.rate), W - pad, y);
+          y += 48;
+        });
+
+        // Totals
+        y += 24;
+        ctx.strokeStyle = '#133c33';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(W - pad - 340, y); ctx.lineTo(W - pad, y); ctx.stroke();
+        y += 44;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#133c33';
+        ctx.font = 'bold 30px Georgia, serif';
+        ctx.fillText('Grand Total', W - pad - 340, y);
+        ctx.textAlign = 'right';
+        ctx.font = 'bold 30px monospace';
+        ctx.fillText(fmtMoney(t.grand), W - pad, y);
+
+        // Stamp
+        if (state.stamp !== 'NONE') {
+          ctx.save();
+          ctx.translate(pad + 95, y - 24);
+          ctx.rotate(-0.2);
+          ctx.strokeStyle = state.stamp === 'UNPAID' ? '#c86d44' : '#133c33';
+          ctx.lineWidth = 5;
+          ctx.strokeRect(-72, -26, 144, 52);
+          ctx.fillStyle = ctx.strokeStyle;
+          ctx.textAlign = 'center';
+          ctx.font = 'bold 26px monospace';
+          ctx.fillText(state.stamp, 0, 9);
+          ctx.restore();
+        }
+
+        // Signature if drawn
+        if (state.hasSig) {
+          ctx.drawImage($('sigCanvas'), W - pad - 220, H - 150, 210, 62);
+        }
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#54635d';
+        ctx.font = '500 18px Inter, sans-serif';
+        ctx.fillText($('noteInput').value || '', pad, H - 64);
+
+        c.toBlob((blob) => {
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = ($('invNum').value || 'invoice').replace(/[^a-z0-9-_]/gi, '') + '.png';
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          notify('HD PNG bill saved to device');
+        }, 'image/png');
+      }
+
+      /* Signature Pad */
+      const sigCanvas = $('sigCanvas');
+      const sigCtx = sigCanvas.getContext('2d');
+      sigCtx.strokeStyle = '#133c33';
+      sigCtx.lineWidth = 2.6;
+      sigCtx.lineCap = 'round';
+      let drawing = false;
+
+      function sigPos(e) {
+        const r = sigCanvas.getBoundingClientRect();
+        return { x: ((e.clientX - r.left) / r.width) * sigCanvas.width, y: ((e.clientY - r.top) / r.height) * sigCanvas.height };
+      }
+
+      sigCanvas.addEventListener('pointerdown', (e) => {
+        drawing = true;
+        sigCanvas.setPointerCapture(e.pointerId);
+        const p = sigPos(e);
+        sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y);
+      });
+      sigCanvas.addEventListener('pointermove', (e) => {
+        if (!drawing) return;
+        const p = sigPos(e);
+        sigCtx.lineTo(p.x, p.y); sigCtx.stroke();
+        state.hasSig = true;
+      });
+      sigCanvas.addEventListener('pointerup', () => {
+        if (!drawing) return;
+        drawing = false;
+        if (state.hasSig) {
+          $('pSigImg').src = sigCanvas.toDataURL('image/png');
+          $('pSigImg').style.display = 'block';
+        }
+      });
+
+      $('clearSigBtn').addEventListener('click', () => {
+        sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+        state.hasSig = false;
+        $('pSigImg').style.display = 'none';
+        notify('Signature cleared');
+      });
+
+      /* Controls */
+      ['bizName', 'bizMeta', 'clientName', 'invNum', 'taxPct', 'discPct', 'noteInput'].forEach((id) => {
+        $(id).addEventListener('input', renderPreview);
+      });
+
+      $('currencySel').addEventListener('change', () => { state.currency = $('currencySel').value; renderPreview(); });
+
+      $('addItemBtn').addEventListener('click', () => {
+        state.items.push({ desc: 'New Service / Item', qty: 1, rate: 1000 });
+        renderEditorItems();
+        renderPreview();
+      });
+
+      document.querySelectorAll('.tpl-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.template = btn.dataset.tpl;
+          document.querySelectorAll('.tpl-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          const sheet = $('paperSheet');
+          sheet.className = 'paper-sheet' + (state.template === 'thermal' ? ' tpl-thermal' : state.template === 'executive' ? ' tpl-executive' : '');
+          sheet.classList.remove('flipping');
+          void sheet.offsetWidth;
+          sheet.classList.add('flipping');
+          notify(`Switched to ${btn.textContent} style`);
+        });
+      });
+
+      document.querySelectorAll('.stamp-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.stamp = btn.dataset.stamp;
+          document.querySelectorAll('.stamp-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          const st = $('stampEl');
+          st.classList.remove('visible', 'unpaid');
+          if (state.stamp !== 'NONE') {
+            st.textContent = state.stamp;
+            if (state.stamp === 'UNPAID') st.classList.add('unpaid');
+            void st.offsetWidth;
+            st.classList.add('visible');
+          }
+        });
+      });
+
+      $('downloadPngBtn').addEventListener('click', exportPng);
+      $('topPngBtn').addEventListener('click', exportPng);
+      $('printPdfBtn').addEventListener('click', () => window.print());
+      $('topPrintBtn').addEventListener('click', () => window.print());
+
+      /* Mobile Bottom Nav Switching */
+      function setMobView(view) {
+        const isEdit = view === 'edit';
+        $('editorCol').classList.toggle('mob-view-hidden', !isEdit);
+        $('previewCol').classList.toggle('mob-view-hidden', isEdit);
+        $('mobTabEdit').classList.toggle('active', isEdit);
+        $('mobTabPreview').classList.toggle('active', !isEdit);
+      }
+
+      $('mobTabEdit').addEventListener('click', () => setMobView('edit'));
+      $('mobTabPreview').addEventListener('click', () => setMobView('preview'));
+      $('mobTabSave').addEventListener('click', exportPng);
+
+      document.querySelectorAll('.faq-m-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const ans = btn.closest('.faq-m-item').querySelector('.faq-m-ans');
+          const open = btn.getAttribute('aria-expanded') !== 'true';
+          btn.setAttribute('aria-expanded', String(open));
+          ans.style.maxHeight = open ? ans.scrollHeight + 'px' : '0px';
+        });
+      });
+
+      renderEditorItems();
+      renderPreview();
+    })();
+  </script>
 </body>
 </html>

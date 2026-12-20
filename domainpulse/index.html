@@ -2,56 +2,762 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#060811">
-  <title>ZHH DomainPulse — ZHH Tools</title>
-  <meta name="description" content="Live DNS Record Inspector (A, AAAA, MX, TXT, NS) via Cloudflare DoH. Free online tool on ZHH Tools by Zeeshan Haider.">
-  <link rel="canonical" href="https://zhhtools.pages.dev/domainpulse/">
-  <link rel="icon" type="image/png" href="/icons/domainpulse.png">
-  <meta property="og:title" content="ZHH DomainPulse — ZHH Tools">
-  <meta property="og:description" content="Live DNS Record Inspector (A, AAAA, MX, TXT, NS) via Cloudflare DoH.">
-  <meta property="og:image" content="https://zhhtools.pages.dev/icons/domainpulse.png">
-  <meta property="og:url" content="https://zhhtools.pages.dev/domainpulse/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ZHH DomainPulse — Live DNS, RDAP WHOIS, SSL Subdomain &amp; IP Recon Workbench</title>
+  <meta name="description" content="Free OSINT Domain, DNS, RDAP WHOIS, SSL Certificate Transparency subdomain finder, and IPv4 CIDR subnet recon tool. Query A, AAAA, MX, NS, TXT, SOA, CAA, and PTR records live in your browser.">
+  <meta name="keywords" content="dns lookup, domain osint, subdomain finder, crt.sh lookup, rdap whois checker, ip subnet calculator, reverse dns ptr, zhh domainpulse, zhh tools">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#070b18">
+  <link rel="canonical" href="https://zhhtools.pages.dev/domainpulse">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ZHH DomainPulse — DNS, RDAP &amp; SSL Subdomain Recon">
+  <meta property="og:description" content="Cyber-Cartographic OSINT workbench for live DNS-over-HTTPS records, RDAP WHOIS age, SSL subdomain discovery, and IPv4 CIDR recon.">
+  <meta property="og:url" content="https://zhhtools.pages.dev/domainpulse">
+  <meta property="og:site_name" content="ZHH Tools">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/domainpulse.png">
+  <meta name="twitter:title" content="ZHH DomainPulse — Domain &amp; IP OSINT Workbench">
+  <meta name="twitter:description" content="Live DNS matrix, RDAP WHOIS intelligence, SSL subdomain discovery, and IPv4 CIDR subnet calculator in one standalone tool.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZHH DomainPulse",
+    "url": "https://zhhtools.pages.dev/domainpulse",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Standalone OSINT domain, DNS-over-HTTPS, RDAP WHOIS, SSL Certificate Transparency subdomain discovery, and IPv4 CIDR subnet recon workbench by ZHH Tools.",
+    "publisher": { "@type": "Organization", "name": "ZHH Tools", "url": "https://zhhtools.pages.dev" }
+  }
+  </script>
   <style>
-:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
-.wrap{max-width:920px;margin:0 auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
-.brand{font-size:13px;color:var(--muted);font-weight:600}
-h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
-label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
-input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
-.stat span{font-size:12px;color:var(--muted)}
-canvas{max-width:100%;border-radius:14px;display:block}
-</style>
+    :root {
+      --bg-void: #070b18;
+      --bg-panel: rgba(13, 20, 40, 0.84);
+      --bg-card: rgba(17, 27, 54, 0.72);
+      --bg-input: rgba(6, 11, 24, 0.85);
+      --border-line: rgba(56, 189, 248, 0.22);
+      --border-strong: rgba(0, 229, 255, 0.45);
+      --text-main: #edf6ff;
+      --text-sec: #98b2d1;
+      --text-muted: #5d779b;
+      --cyan: #00e5ff;
+      --cyan-soft: rgba(0, 229, 255, 0.14);
+      --lime: #a3e635;
+      --lime-soft: rgba(163, 230, 53, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #fb7185;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: hidden;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    /* Animated Cartographic Blueprint Stage */
+    .orbital-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+      background:
+        radial-gradient(circle at 80% 12%, rgba(0, 229, 255, 0.14), transparent 42%),
+        radial-gradient(circle at 15% 85%, rgba(163, 230, 53, 0.08), transparent 40%),
+        linear-gradient(180deg, #060a16 0%, #091124 100%);
+    }
+    .blueprint-grid {
+      position: absolute; inset: -60px;
+      background-image:
+        linear-gradient(rgba(0, 229, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.055) 1px, transparent 1px);
+      background-size: 44px 44px;
+      animation: mapPan 32s linear infinite;
+    }
+    .radar-ring {
+      position: absolute; right: -120px; top: -120px; width: 460px; height: 460px;
+      border-radius: 50%; border: 1px dashed rgba(0, 229, 255, 0.18);
+      animation: orbitSpin 42s linear infinite;
+    }
+    .radar-ring::after {
+      content: ""; position: absolute; inset: 54px; border-radius: 50%;
+      border: 1px solid rgba(163, 230, 53, 0.12);
+    }
+    @keyframes mapPan { to { transform: translate3d(44px, 44px, 0); } }
+    @keyframes orbitSpin { to { transform: rotate(360deg); } }
+
+    /* 1.55s Orbital Radar Lock Intro */
+    .intro-hud {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 45%, #0d1a38 0%, #050814 75%);
+      padding: 24px; transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .intro-hud.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .intro-orbit {
+      position: relative; width: 108px; height: 108px; display: grid; place-items: center; margin-bottom: 18px;
+    }
+    .intro-arc {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 2px solid rgba(0, 229, 255, 0.18); border-top-color: var(--cyan); border-right-color: var(--lime);
+      animation: orbitSpin 1.2s linear infinite;
+    }
+    .intro-arc-2 {
+      position: absolute; inset: 14px; border-radius: 50%;
+      border: 1.5px dashed rgba(245, 158, 11, 0.5);
+      animation: orbitSpin 2.4s linear infinite reverse;
+    }
+    .intro-title {
+      font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 700; margin: 0; letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #ffffff, #00e5ff, #a3e635);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .intro-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-sec); letter-spacing: 0.18em; text-transform: uppercase; margin: 8px 0 24px; text-align: center; }
+    .intro-skip {
+      appearance: none; background: rgba(0, 229, 255, 0.12); border: 1px solid var(--border-strong);
+      color: var(--cyan); padding: 10px 22px; border-radius: 999px; font-weight: 600; font-size: 0.82rem; min-height: 44px; cursor: pointer;
+    }
+
+    /* Bottom-Left Signal Lock Notification Strip */
+    .signal-toast {
+      position: fixed; left: 16px; bottom: 16px; z-index: 9500;
+      display: flex; align-items: center; gap: 10px; padding: 11px 16px;
+      background: rgba(9, 17, 36, 0.94); border: 1px solid var(--border-strong); border-left: 4px solid var(--cyan);
+      border-radius: 12px; color: var(--text-main); font-size: 0.82rem; font-weight: 500;
+      max-width: calc(100vw - 32px); box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
+      transform: translateY(130%); opacity: 0; pointer-events: none;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .signal-toast.show { transform: translateY(0); opacity: 1; }
+    .signal-toast[data-level="warn"] { border-left-color: var(--amber); }
+
+    /* Shell */
+    .hud-shell {
+      position: relative; z-index: 1; max-width: 1280px; margin: 0 auto;
+      padding: 14px 12px 48px; display: flex; flex-direction: column; gap: 16px;
+    }
+    @media (min-width: 720px) { .hud-shell { padding: 24px 24px 56px; gap: 20px; } }
+
+    .hud-panel {
+      background: var(--bg-panel); border: 1px solid var(--border-line); border-radius: var(--radius-lg);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      min-width: 0; max-width: 100%;
+    }
+
+    /* Top Orbital Command Bar */
+    .command-bar { padding: 18px 16px; display: flex; flex-direction: column; gap: 14px; }
+    @media (min-width: 720px) { .command-bar { padding: 22px 24px; } }
+    .bar-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-id { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text-main); }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(163, 230, 53, 0.14));
+      border: 1px solid var(--border-strong); color: var(--cyan); flex-shrink: 0;
+    }
+    .brand-h1 { font-size: 1.32rem; font-weight: 700; margin: 0; letter-spacing: 0.02em; }
+    .brand-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.14em; }
+
+    .status-chip {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px;
+      background: var(--cyan-soft); border: 1px solid var(--border-line);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--cyan); font-weight: 600;
+    }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); animation: pulseLive 1.8s infinite; }
+    @keyframes pulseLive { 0% { box-shadow: 0 0 0 0 rgba(163,230,53,0.7); } 70% { box-shadow: 0 0 0 8px rgba(163,230,53,0); } 100% { box-shadow: 0 0 0 0 rgba(163,230,53,0); } }
+
+    .recon-form { display: flex; flex-direction: column; gap: 10px; }
+    @media (min-width: 620px) { .recon-form { flex-direction: row; } }
+    .target-input {
+      flex: 1; min-width: 0; min-height: 50px; padding: 12px 16px; border-radius: 14px;
+      border: 1px solid var(--border-line); background: var(--bg-input); color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.94rem; outline: none;
+    }
+    .target-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px var(--cyan-soft); }
+
+    .btn-cyan {
+      appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 50px; padding: 12px 22px; border-radius: 14px; border: none;
+      background: linear-gradient(135deg, #00e5ff, #38bdf8 60%, #a3e635); color: #04101d;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer; white-space: nowrap;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .btn-cyan:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-cyan:active { transform: scale(0.97); }
+    .btn-cyan:disabled { opacity: 0.6; cursor: wait; }
+
+    .btn-outline {
+      appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 42px; padding: 8px 14px; border-radius: 12px;
+      border: 1px solid var(--border-line); background: rgba(255,255,255,0.04);
+      color: var(--text-main); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--cyan); background: var(--cyan-soft); }
+
+    .quick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .sample-chip {
+      appearance: none; padding: 6px 12px; min-height: 34px; border-radius: 999px;
+      border: 1px solid var(--border-line); background: rgba(255,255,255,0.03);
+      color: var(--text-sec); font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; cursor: pointer;
+    }
+    .sample-chip:hover { color: var(--cyan); border-color: var(--cyan); }
+
+    /* Mode Nav Strip */
+    .mode-strip {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    }
+    @media (min-width: 640px) { .mode-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .mode-btn {
+      appearance: none; display: flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 10px 12px; border-radius: 14px;
+      border: 1px solid var(--border-line); background: var(--bg-card);
+      color: var(--text-sec); font-weight: 600; font-size: 0.82rem; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mode-btn.active {
+      border-color: var(--cyan); background: var(--cyan-soft); color: var(--text-main);
+      box-shadow: 0 0 22px -6px rgba(0, 229, 255, 0.45);
+    }
+
+    /* Telemetry KPI Row */
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 720px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
+    .kpi-card { padding: 14px 16px; }
+    .kpi-label { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+    .kpi-val { font-size: 1.15rem; font-weight: 700; margin-top: 5px; word-break: break-word; color: var(--text-main); }
+    .kpi-sub { font-size: 0.74rem; color: var(--cyan); margin-top: 2px; word-break: break-word; }
+
+    /* Views */
+    .view-pane { display: none; flex-direction: column; gap: 16px; }
+    .view-pane.active { display: flex; animation: fadeSlide 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .bento-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    @media (min-width: 820px) { .bento-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .card-body { padding: 18px 16px; }
+    @media (min-width: 640px) { .card-body { padding: 20px; } }
+    .card-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .card-h2 { font-size: 0.96rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 8px; }
+    .tag {
+      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 600;
+      background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(0,229,255,0.28);
+    }
+    .tag.lime { background: var(--lime-soft); color: var(--lime); border-color: rgba(163,230,53,0.3); }
+    .tag.amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(245,158,11,0.3); }
+
+    .rec-list { display: flex; flex-direction: column; gap: 8px; }
+    .rec-row {
+      display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(56, 189, 248, 0.14);
+      min-width: 0;
+    }
+    .rec-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .rec-val { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-main); word-break: break-all; overflow-wrap: anywhere; }
+    .rec-ttl { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-muted); }
+
+    .sub-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; max-height: 360px; overflow-y: auto; }
+    @media (min-width: 640px) { .sub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .sub-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 12px; border-radius: 11px; background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(56,189,248,0.16); font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem; color: var(--text-main); text-decoration: none; word-break: break-all;
+    }
+    .sub-pill:hover { border-color: var(--cyan); background: var(--cyan-soft); }
+
+    .ext-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    @media (min-width: 600px) { .ext-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .ext-link {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border-radius: 13px; background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-line); text-decoration: none; color: var(--text-main); min-height: 52px;
+    }
+    .ext-link:hover { border-color: var(--lime); background: var(--lime-soft); }
+
+    .faq-item { border-bottom: 1px solid var(--border-line); padding: 12px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item summary { font-weight: 600; font-size: 0.88rem; cursor: pointer; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item p { margin: 8px 0 0; font-size: 0.82rem; color: var(--text-sec); }
+    .hud-foot { text-align: center; font-size: 0.76rem; color: var(--text-muted); }
+    .hud-foot a { color: var(--cyan); text-decoration: none; }
+  </style>
+  <!-- Favicon & Social Preview Icon (WhatsApp / OG / Twitter) -->
+  <link rel="icon" type="image/png" href="/icons/domainpulse.png" />
+  <link rel="apple-touch-icon" href="/icons/domainpulse.png" />
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/domainpulse.png" />
+  <meta property="og:image:secure_url" content="https://zhhtools.pages.dev/icons/domainpulse.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="393" />
+  <meta property="og:image:alt" content="ZHH DomainPulse Icon" />
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/domainpulse.png" />
+  <meta name="twitter:image:alt" content="ZHH DomainPulse Icon" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="/">← ZHH Tools</a>
-      <span class="brand">ZHH Tools • Free & Fast</span>
-    </div>
-    <h1>ZHH DomainPulse</h1>
-    <p class="sub">Live DNS Record Inspector (A, AAAA, MX, TXT, NS) via Cloudflare DoH.</p>
-    <div class="card"><div class="row"><div><label>Domain Name</label><input id="dom" value="example.com"></div><div><label>Record Type</label><select id="tp"><option>A</option><option>AAAA</option><option>MX</option><option>TXT</option><option>NS</option><option>CNAME</option></select></div></div><button class="btn" id="go">Lookup DNS</button><div class="out" id="out" style="margin-top:12px">Enter a domain and click Lookup DNS.</div></div>
+  <div class="orbital-bg" aria-hidden="true">
+    <div class="blueprint-grid"></div>
+    <div class="radar-ring"></div>
   </div>
-  <script>document.getElementById('go').onclick=async()=>{const d=document.getElementById('dom').value.trim(),t=document.getElementById('tp').value,o=document.getElementById('out');o.textContent='Querying Cloudflare DoH...';
-try{const r=await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(d)}&type=${t}`,{headers:{accept:'application/dns-json'}});const j=await r.json();o.textContent=j.Answer?j.Answer.map(a=>`${a.name}  TTL:${a.TTL}  →  ${a.data}`).join('
-'):'No records found.';}catch(e){o.textContent='Lookup failed: '+e.message;}};</script>
+
+  <!-- 1.55s Orbital Radar Intro -->
+  <div id="introHud" class="intro-hud" role="dialog" aria-label="ZHH DomainPulse Welcome">
+    <div class="intro-orbit">
+      <div class="intro-arc"></div>
+      <div class="intro-arc-2"></div>
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg>
+    </div>
+    <h1 class="intro-title">ZHH DOMAINPULSE</h1>
+    <p class="intro-sub">Orbital DNS, RDAP &amp; SSL Subdomain Recon</p>
+    <button type="button" id="skipIntroBtn" class="intro-skip">Skip Intro</button>
+  </div>
+
+  <div id="signalToast" class="signal-toast" role="status" aria-live="polite">
+    <span id="signalToastText">Telemetry locked.</span>
+  </div>
+
+  <div class="hud-shell">
+    <!-- Top Orbital Command Bar -->
+    <header class="hud-panel command-bar">
+      <div class="bar-head">
+        <a href="#top" class="brand-id">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+          </div>
+          <div>
+            <h1 class="brand-h1">ZHH DomainPulse</h1>
+            <div class="brand-sub">DNS / RDAP / SSL OSINT</div>
+          </div>
+        </a>
+        <div class="status-chip"><span class="pulse-dot"></span><span id="hudStatus">Orbital DoH Ready</span></div>
+      </div>
+
+      <form id="reconForm" class="recon-form" novalidate>
+        <input id="domainInput" class="target-input" type="text" autocomplete="off" spellcheck="false" value="cloudflare.com" placeholder="Enter domain or IPv4 (e.g. cloudflare.com or 1.1.1.1)" aria-label="Target domain or IP address">
+        <button type="submit" id="scanBtn" class="btn-cyan">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <span id="scanBtnText">Launch Recon</span>
+        </button>
+      </form>
+
+      <div class="quick-row">
+        <span style="font-size:0.72rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Targets:</span>
+        <button type="button" class="sample-chip" data-target="cloudflare.com">cloudflare.com</button>
+        <button type="button" class="sample-chip" data-target="github.com">github.com</button>
+        <button type="button" class="sample-chip" data-target="wikipedia.org">wikipedia.org</button>
+        <button type="button" class="sample-chip" data-target="1.1.1.1">1.1.1.1 (Reverse PTR)</button>
+      </div>
+    </header>
+
+    <!-- KPI Telemetry Strip -->
+    <section class="kpi-grid" aria-label="Key Recon Metrics">
+      <div class="hud-panel kpi-card">
+        <div class="kpi-label">Primary IPv4 / A</div>
+        <div class="kpi-val" id="kpiIp">--</div>
+        <div class="kpi-sub" id="kpiIpv6">IPv6 pending</div>
+      </div>
+      <div class="hud-panel kpi-card">
+        <div class="kpi-label">DNS Records Found</div>
+        <div class="kpi-val" id="kpiRecCount">0</div>
+        <div class="kpi-sub" id="kpiNs">NS pending</div>
+      </div>
+      <div class="hud-panel kpi-card">
+        <div class="kpi-label">Domain Age (RDAP)</div>
+        <div class="kpi-val" id="kpiAge">--</div>
+        <div class="kpi-sub" id="kpiReg">Registrar pending</div>
+      </div>
+      <div class="hud-panel kpi-card">
+        <div class="kpi-label">SSL Subdomains (CT)</div>
+        <div class="kpi-val" id="kpiSubCount">--</div>
+        <div class="kpi-sub">crt.sh Public Logs</div>
+      </div>
+    </section>
+
+    <!-- 4 Mode Switcher -->
+    <nav class="mode-strip" aria-label="Recon Modules">
+      <button type="button" class="mode-btn active" data-view="dns">DNS Matrix</button>
+      <button type="button" class="mode-btn" data-view="subdomains">SSL Subdomains</button>
+      <button type="button" class="mode-btn" data-view="subnet">IP / CIDR &amp; PTR</button>
+      <button type="button" class="mode-btn" data-view="export">OSINT Links &amp; Export</button>
+    </nav>
+
+    <main id="top">
+      <!-- VIEW 1: DNS MATRIX & RDAP -->
+      <section id="view-dns" class="view-pane active">
+        <div class="bento-2">
+          <article class="hud-panel card-body">
+            <div class="card-hd"><h2 class="card-h2">A / AAAA / CNAME / CAA</h2><span class="tag">Routing &amp; Certs</span></div>
+            <div id="boxRouting" class="rec-list"></div>
+          </article>
+          <article class="hud-panel card-body">
+            <div class="card-hd"><h2 class="card-h2">MX / NS / SOA Authority</h2><span class="tag lime">Infrastructure</span></div>
+            <div id="boxInfra" class="rec-list"></div>
+          </article>
+        </div>
+        <div class="bento-2">
+          <article class="hud-panel card-body">
+            <div class="card-hd"><h2 class="card-h2">TXT Verification &amp; Security</h2><span class="tag amber">SPF / Tokens</span></div>
+            <div id="boxTxt" class="rec-list"></div>
+          </article>
+          <article class="hud-panel card-body">
+            <div class="card-hd"><h2 class="card-h2">RDAP / WHOIS Registration</h2><span class="tag">Public RDAP</span></div>
+            <div id="boxRdap" class="rec-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 2: SSL SUBDOMAINS -->
+      <section id="view-subdomains" class="view-pane">
+        <article class="hud-panel card-body">
+          <div class="card-hd">
+            <h2 class="card-h2">Certificate Transparency Subdomains (crt.sh)</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="subFilterInput" class="target-input" style="min-height:38px;padding:6px 12px;font-size:0.78rem;width:180px;" placeholder="Filter subdomains...">
+              <button type="button" id="copySubsBtn" class="btn-outline" style="min-height:38px;">Copy List</button>
+            </div>
+          </div>
+          <div id="subList" class="sub-grid"></div>
+        </article>
+      </section>
+
+      <!-- VIEW 3: IP / CIDR SUBNET CALCULATOR & REVERSE PTR -->
+      <section id="view-subnet" class="view-pane">
+        <div class="bento-2">
+          <article class="hud-panel card-body">
+            <div class="card-hd"><h2 class="card-h2">IPv4 CIDR Subnet Calculator</h2><span class="tag lime">100% Offline</span></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <input id="cidrInput" class="target-input" style="min-height:44px;" value="192.168.10.42/24" placeholder="e.g. 10.0.0.1/24">
+              <button type="button" id="calcCidrBtn" class="btn-cyan" style="min-height:44px;padding:10px 16px;">Calculate</button>
+            </div>
+            <div id="cidrResults" class="rec-list"></div>
+          </article>
+          <article class="hud-panel card-body">
+            <div class="card-hd"><h2 class="card-h2">Reverse DNS (PTR) Resolution</h2><span class="tag">in-addr.arpa</span></div>
+            <div id="ptrResults" class="rec-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 4: EXTERNAL OSINT & EXPORT -->
+      <section id="view-export" class="view-pane">
+        <article class="hud-panel card-body">
+          <div class="card-hd">
+            <h2 class="card-h2">Export Recon Dossier</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="exportJsonBtn" class="btn-cyan" style="min-height:42px;padding:8px 16px;">Download JSON</button>
+              <button type="button" id="copyMdBtn" class="btn-outline">Copy Markdown</button>
+            </div>
+          </div>
+          <div id="extLinksGrid" class="ext-grid"></div>
+        </article>
+      </section>
+    </main>
+
+    <!-- SEO Features & FAQ -->
+    <section class="hud-panel card-body" aria-label="About ZHH DomainPulse">
+      <h2 class="card-h2" style="margin-bottom:10px;">About ZHH DomainPulse &amp; FAQ</h2>
+      <details class="faq-item" open>
+        <summary>How does ZHH DomainPulse resolve live DNS records without a backend?</summary>
+        <p>DomainPulse queries Google Public DNS-over-HTTPS (DoH) directly from your browser for A, AAAA, CNAME, MX, NS, TXT, SOA, CAA, and Reverse PTR records, alongside public RDAP registration data and Certificate Transparency logs.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does Certificate Transparency subdomain discovery work?</summary>
+        <p>Whenever a public SSL/TLS certificate is issued for a subdomain, Certificate Authorities publish it to public CT logs indexed by crt.sh. DomainPulse deduplicates those public hostnames so defenders can audit their exposed surface area.</p>
+      </details>
+    </section>
+
+    <footer class="hud-foot">
+      ZHH DomainPulse — Part of <a href="https://zhhtools.pages.dev" target="_blank" rel="noopener noreferrer">ZHH Tools</a>. Built for defensive infrastructure &amp; public DNS reconnaissance.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const state = { target: '', isIp: false, records: {}, rdap: null, subdomains: [], ptr: [] };
+
+      let toastTimer = null;
+      function showToast(msg, level = 'info') {
+        const el = document.getElementById('signalToast');
+        document.getElementById('signalToastText').textContent = msg;
+        el.setAttribute('data-level', level);
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+      }
+
+      async function copyText(txt, label) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(txt);
+          else throw new Error('fallback');
+          showToast((label || 'Data') + ' copied to clipboard.');
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); showToast((label || 'Data') + ' copied.'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+
+      async function doh(name, type) {
+        try {
+          const res = await fetch('https://dns.google/resolve?name=' + encodeURIComponent(name) + '&type=' + encodeURIComponent(type));
+          if (!res.ok) return [];
+          const j = await res.json();
+          return Array.isArray(j.Answer) ? j.Answer : [];
+        } catch (_) { return []; }
+      }
+
+      async function fetchRdap(domain) {
+        try {
+          const res = await fetch('https://rdap.org/domain/' + encodeURIComponent(domain));
+          if (!res.ok) return null;
+          return await res.json();
+        } catch (_) { return null; }
+      }
+
+      async function fetchCrtSh(domain) {
+        try {
+          const res = await fetch('https://crt.sh/?q=' + encodeURIComponent('%.' + domain) + '&output=json');
+          if (!res.ok) return [];
+          const arr = await res.json();
+          const set = new Set();
+          (Array.isArray(arr) ? arr : []).forEach(row => {
+            String(row.name_value || '').split('\n').forEach(h => {
+              const clean = h.trim().toLowerCase().replace(/^\*\./, '');
+              if (clean && clean.endsWith(domain)) set.add(clean);
+            });
+          });
+          return Array.from(set).sort().slice(0, 200);
+        } catch (_) { return []; }
+      }
+
+      function renderRows(containerId, items, emptyMsg) {
+        const el = document.getElementById(containerId);
+        if (!items.length) {
+          el.innerHTML = '<div class="rec-row"><div class="rec-val" style="color:var(--text-muted);">' + esc(emptyMsg) + '</div></div>';
+          return;
+        }
+        el.innerHTML = items.map(it =>
+          '<div class="rec-row"><div class="rec-top"><span class="tag">' + esc(it.type) + '</span>' +
+          (it.ttl !== undefined ? '<span class="rec-ttl">TTL ' + esc(it.ttl) + 's</span>' : '') +
+          '</div><div class="rec-val">' + esc(it.data) + '</div></div>'
+        ).join('');
+      }
+
+      function renderSubdomains() {
+        const q = (document.getElementById('subFilterInput').value || '').trim().toLowerCase();
+        const filtered = state.subdomains.filter(s => !q || s.includes(q));
+        const box = document.getElementById('subList');
+        if (!filtered.length) {
+          box.innerHTML = '<div class="rec-row"><div class="rec-val" style="color:var(--text-muted);">No public CT subdomains returned (or crt.sh rate-limited / offline). Use the direct crt.sh launcher in OSINT Links.</div></div>';
+          return;
+        }
+        box.innerHTML = filtered.map(s =>
+          '<a class="sub-pill" href="https://' + esc(s) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(s) + '</span><span style="color:var(--cyan);">OPEN</span></a>'
+        ).join('');
+      }
+
+      function renderExtLinks(target) {
+        const enc = encodeURIComponent(target);
+        const links = [
+          { n: 'crt.sh Certificate Logs', d: 'Full SSL/TLS transparency history', u: 'https://crt.sh/?q=' + enc },
+          { n: 'ICANN RDAP Lookup', d: 'Official domain registrar & dates', u: 'https://lookup.icann.org/en/lookup?name=' + enc },
+          { n: 'Shodan InternetDB / Search', d: 'Open ports & service banners', u: 'https://www.shodan.io/search?query=' + enc },
+          { n: 'VirusTotal Domain Intel', d: 'Multi-engine reputation & passive DNS', u: 'https://www.virustotal.com/gui/search/' + enc },
+          { n: 'BGPView ASN & Routing', d: 'IP prefix, ASN & peering telemetry', u: 'https://bgpview.io/search/' + enc },
+          { n: 'SecurityTrails DNS History', d: 'Historical A/MX/NS records', u: 'https://securitytrails.com/domain/' + enc + '/dns' }
+        ];
+        document.getElementById('extLinksGrid').innerHTML = links.map(l =>
+          '<a class="ext-link" href="' + esc(l.u) + '" target="_blank" rel="noopener noreferrer"><div><div style="font-weight:700;font-size:0.84rem;">' + esc(l.n) + '</div><div style="font-size:0.72rem;color:var(--text-muted);">' + esc(l.d) + '</div></div><span class="tag lime">OPEN</span></a>'
+        ).join('');
+      }
+
+      async function runRecon(raw) {
+        let target = String(raw || '').trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0].split(':')[0];
+        if (!target) { showToast('Enter a valid domain or IPv4 address.', 'warn'); return; }
+
+        const isIp = /^(\d{1,3}\.){3}\d{1,3}$/.test(target);
+        state.target = target;
+        state.isIp = isIp;
+        document.getElementById('scanBtn').disabled = true;
+        document.getElementById('scanBtnText').textContent = 'Scanning...';
+        document.getElementById('hudStatus').textContent = 'Querying ' + target + '...';
+
+        renderExtLinks(target);
+
+        if (isIp) {
+          document.getElementById('cidrInput').value = target + '/24';
+          calculateCidr();
+          const arpa = target.split('.').reverse().join('.') + '.in-addr.arpa';
+          const ptrAns = await doh(arpa, 'PTR');
+          state.ptr = ptrAns.map(r => ({ type: 'PTR', ttl: r.TTL, data: String(r.data).replace(/\.$/, '') }));
+          renderRows('ptrResults', state.ptr, 'No PTR reverse hostname published for ' + target);
+          document.getElementById('kpiIp').textContent = target;
+          document.getElementById('kpiIpv6').textContent = 'IPv4 Direct Target';
+          document.getElementById('kpiRecCount').textContent = String(state.ptr.length);
+          document.getElementById('kpiNs').textContent = state.ptr[0] ? state.ptr[0].data : 'No PTR';
+          document.getElementById('kpiAge').textContent = 'IP Mode';
+          document.getElementById('kpiReg').textContent = 'See CIDR / PTR tab';
+          document.getElementById('kpiSubCount').textContent = 'N/A';
+        } else {
+          const [a, aaaa, cname, mx, ns, txt, soa, caa, rdap, subs] = await Promise.all([
+            doh(target, 'A'), doh(target, 'AAAA'), doh(target, 'CNAME'),
+            doh(target, 'MX'), doh(target, 'NS'), doh(target, 'TXT'),
+            doh(target, 'SOA'), doh(target, 'CAA'), fetchRdap(target), fetchCrtSh(target)
+          ]);
+
+          const mapRec = (arr, label) => arr.map(r => ({ type: label, ttl: r.TTL, data: String(r.data).replace(/^"|"$/g, '') }));
+          const routing = [...mapRec(a, 'A'), ...mapRec(aaaa, 'AAAA'), ...mapRec(cname, 'CNAME'), ...mapRec(caa, 'CAA')];
+          const infra = [...mapRec(mx, 'MX'), ...mapRec(ns, 'NS'), ...mapRec(soa, 'SOA')];
+          const txts = mapRec(txt, 'TXT');
+
+          state.records = { routing, infra, txts };
+          state.rdap = rdap;
+          state.subdomains = subs;
+
+          renderRows('boxRouting', routing, 'No A/AAAA/CNAME/CAA records returned (check connection).');
+          renderRows('boxInfra', infra, 'No MX/NS/SOA records returned.');
+          renderRows('boxTxt', txts, 'No TXT records returned.');
+
+          const rdapRows = [];
+          let ageStr = 'Unavailable';
+          let regName = 'RDAP Restricted';
+          if (rdap) {
+            const events = Array.isArray(rdap.events) ? rdap.events : [];
+            const regEv = events.find(e => e.eventAction === 'registration');
+            const expEv = events.find(e => e.eventAction === 'expiration');
+            if (regEv && regEv.eventDate) {
+              const yrs = ((Date.now() - Date.parse(regEv.eventDate)) / (365.25 * 86400 * 1000)).toFixed(1);
+              ageStr = yrs + ' yrs';
+              rdapRows.push({ type: 'CREATED', data: regEv.eventDate.slice(0, 10) });
+            }
+            if (expEv && expEv.eventDate) rdapRows.push({ type: 'EXPIRES', data: expEv.eventDate.slice(0, 10) });
+            if (Array.isArray(rdap.status)) rdapRows.push({ type: 'EPP STATUS', data: rdap.status.join(', ') });
+            const ent = (rdap.entities || []).find(e => (e.roles || []).includes('registrar'));
+            if (ent && ent.vcardArray && Array.isArray(ent.vcardArray[1])) {
+              const fn = ent.vcardArray[1].find(v => v[0] === 'fn');
+              if (fn && fn[3]) regName = fn[3];
+            }
+            rdapRows.unshift({ type: 'REGISTRAR', data: regName });
+          }
+          renderRows('boxRdap', rdapRows, 'Public RDAP unavailable for this TLD or offline.');
+
+          // Reverse PTR on primary IPv4 if found
+          const firstIp = a.find(r => r.type === 1);
+          if (firstIp) {
+            document.getElementById('cidrInput').value = firstIp.data + '/24';
+            calculateCidr();
+            const ptrAns = await doh(firstIp.data.split('.').reverse().join('.') + '.in-addr.arpa', 'PTR');
+            state.ptr = ptrAns.map(r => ({ type: 'PTR (' + firstIp.data + ')', ttl: r.TTL, data: String(r.data).replace(/\.$/, '') }));
+            renderRows('ptrResults', state.ptr, 'No PTR record for ' + firstIp.data);
+          }
+
+          document.getElementById('kpiIp').textContent = firstIp ? firstIp.data : 'Unresolved';
+          document.getElementById('kpiIpv6').textContent = aaaa.length ? (aaaa.length + ' IPv6 active') : 'No IPv6';
+          document.getElementById('kpiRecCount').textContent = String(routing.length + infra.length + txts.length);
+          document.getElementById('kpiNs').textContent = ns[0] ? String(ns[0].data).replace(/\.$/, '') : 'NS N/A';
+          document.getElementById('kpiAge').textContent = ageStr;
+          document.getElementById('kpiReg').textContent = regName;
+          document.getElementById('kpiSubCount').textContent = String(subs.length);
+          renderSubdomains();
+        }
+
+        document.getElementById('scanBtn').disabled = false;
+        document.getElementById('scanBtnText').textContent = 'Launch Recon';
+        document.getElementById('hudStatus').textContent = 'Locked: ' + target;
+        showToast('Recon complete for ' + target);
+      }
+
+      function calculateCidr() {
+        const val = (document.getElementById('cidrInput').value || '').trim();
+        const m = val.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
+        if (!m) {
+          renderRows('cidrResults', [], 'Invalid CIDR format. Use e.g. 192.168.10.42/24');
+          return;
+        }
+        const octs = [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4])];
+        const prefix = Number(m[5]);
+        if (octs.some(o => o > 255) || prefix > 32) {
+          renderRows('cidrResults', [], 'IPv4 octets must be 0-255 and prefix 0-32.');
+          return;
+        }
+        const ipInt = ((octs[0] << 24) | (octs[1] << 16) | (octs[2] << 8) | octs[3]) >>> 0;
+        const mask = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0;
+        const net = (ipInt & mask) >>> 0;
+        const bcast = (net | (~mask >>> 0)) >>> 0;
+        const toIp = n => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
+        const total = Math.pow(2, 32 - prefix);
+        const usable = prefix >= 31 ? total : Math.max(0, total - 2);
+
+        renderRows('cidrResults', [
+          { type: 'NETWORK', data: toIp(net) + '/' + prefix },
+          { type: 'SUBNET MASK', data: toIp(mask) },
+          { type: 'BROADCAST', data: toIp(bcast) },
+          { type: 'USABLE RANGE', data: prefix >= 31 ? (toIp(net) + ' - ' + toIp(bcast)) : (toIp(net + 1) + ' - ' + toIp(bcast - 1)) },
+          { type: 'USABLE HOSTS', data: usable.toLocaleString() + ' hosts (' + total.toLocaleString() + ' total)' }
+        ], '');
+      }
+
+      function init() {
+        const intro = document.getElementById('introHud');
+        const closeIntro = () => { if (intro) intro.classList.add('hidden'); };
+        document.getElementById('skipIntroBtn').addEventListener('click', closeIntro);
+        setTimeout(closeIntro, 1550);
+
+        document.querySelectorAll('[data-view]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const v = btn.getAttribute('data-view');
+            document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b === btn));
+            document.querySelectorAll('.view-pane').forEach(p => p.classList.toggle('active', p.id === 'view-' + v));
+          });
+        });
+
+        document.getElementById('reconForm').addEventListener('submit', e => {
+          e.preventDefault();
+          runRecon(document.getElementById('domainInput').value);
+        });
+        document.querySelectorAll('[data-target]').forEach(b => {
+          b.addEventListener('click', () => {
+            const t = b.getAttribute('data-target');
+            document.getElementById('domainInput').value = t;
+            runRecon(t);
+          });
+        });
+        document.getElementById('subFilterInput').addEventListener('input', renderSubdomains);
+        document.getElementById('copySubsBtn').addEventListener('click', () => copyText(state.subdomains.join('\n') || state.target, 'Subdomains'));
+        document.getElementById('calcCidrBtn').addEventListener('click', calculateCidr);
+
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const u = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = u; a.download = 'zhh-domainpulse-' + (state.target || 'recon') + '.json';
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(u), 1000);
+          showToast('JSON recon dossier downloaded.');
+        });
+        document.getElementById('copyMdBtn').addEventListener('click', () => {
+          const md = '# ZHH DomainPulse Recon: ' + state.target + '\n- Subdomains found: ' + state.subdomains.length + '\n- Routing records: ' + (state.records.routing ? state.records.routing.length : 0);
+          copyText(md, 'Markdown Dossier');
+        });
+
+        calculateCidr();
+        runRecon('cloudflare.com');
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
 </body>
 </html>
