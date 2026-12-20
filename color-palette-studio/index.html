@@ -1,57 +1,474 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#060811">
-  <title>Color Palette & Contrast Studio — ZHH Tools</title>
-  <meta name="description" content="Generate harmonious palettes and check HEX/RGB codes. Free online tool on ZHH Tools by Zeeshan Haider.">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+  <meta name="theme-color" content="#090C15">
+  <title>Color Palette & Contrast Studio — ZHH Tools V6</title>
+  <meta name="description" content="Generate harmonious color palettes, inspect 9-step shades, check WCAG AA/AAA contrast ratios, and export CSS, JSON, or HD PNG palette cards free on ZHH Tools.">
   <link rel="canonical" href="https://zhhtools.pages.dev/color-palette-studio/">
   <link rel="icon" type="image/png" href="/icons/color-palette-studio.png">
-  <meta property="og:title" content="Color Palette & Contrast Studio — ZHH Tools">
-  <meta property="og:description" content="Generate harmonious palettes and check HEX/RGB codes.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Color Palette & Contrast Studio — ZHH Tools V6">
+  <meta property="og:description" content="Pro color harmony generator, WCAG 2.1 contrast checker, shade explorer, and CSS/PNG exporter.">
   <meta property="og:image" content="https://zhhtools.pages.dev/icons/color-palette-studio.png">
   <meta property="og:url" content="https://zhhtools.pages.dev/color-palette-studio/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/color-palette-studio.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the Color Palette & Contrast Studio work?","acceptedAnswer":{"@type":"Answer","text":"Press Generate or Spacebar to craft 5-color palettes across 6 harmony modes, lock favorite swatches, inspect 9-step shades, verify WCAG 2.1 AA/AAA contrast, and export CSS, JSON, or HD PNG cards directly in your browser."}},{"@type":"Question","name":"Is this tool free and private?","acceptedAnswer":{"@type":"Answer","text":"Yes, 100% client-side with zero uploads, accounts, or watermarks."}}]}
+  </script>
   <style>
-:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
-.wrap{max-width:920px;margin:0 auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
-.brand{font-size:13px;color:var(--muted);font-weight:600}
-h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
-label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
-input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
-.stat span{font-size:12px;color:var(--muted)}
-canvas{max-width:100%;border-radius:14px;display:block}
-</style>
+    :root {
+      --bg:#080B14; --surface:rgba(17,22,36,0.82); --surface-hi:rgba(26,34,54,0.94);
+      --text:#F4F7FC; --muted:#8FA1C2; --border:rgba(255,255,255,0.12);
+      --glow1:#FF7A59; --glow2:#5BAFF9; --radius:22px;
+      --spring:cubic-bezier(0.22,1,0.36,1);
+    }
+    html[data-mode="light"] {
+      --bg:#F4F6FB; --surface:rgba(255,255,255,0.86); --surface-hi:#FFFFFF;
+      --text:#0E172A; --muted:#5B6B87; --border:rgba(14,23,42,0.11);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+      background:var(--bg); color:var(--text); min-height:100vh;
+      overflow-x:hidden; transition:background .45s ease,color .35s ease;
+    }
+    .ambient{
+      position:fixed; inset:0; z-index:-1; pointer-events:none;
+      background:
+        radial-gradient(circle at 14% 12%, color-mix(in srgb,var(--glow1) 24%,transparent), transparent 46%),
+        radial-gradient(circle at 86% 20%, color-mix(in srgb,var(--glow2) 22%,transparent), transparent 46%),
+        radial-gradient(circle at 50% 95%, color-mix(in srgb,var(--glow1) 14%,transparent), transparent 50%);
+      transition:background .7s ease;
+    }
+    .shell{max-width:1220px;margin:0 auto;padding:18px 16px 64px}
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      padding:12px 16px; border-radius:20px; background:var(--surface);
+      border:1px solid var(--border); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+      margin-bottom:18px; box-shadow:0 14px 36px rgba(0,0,0,0.22);
+    }
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text)}
+    .brand-dot{
+      width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--glow1),var(--glow2)); color:#080B14; font-weight:900;
+      box-shadow:0 8px 20px color-mix(in srgb,var(--glow1) 35%,transparent);
+    }
+    .brand h1{font-family:'Space Grotesk',sans-serif;font-size:1.08rem;line-height:1.1}
+    .brand span{font-size:0.72rem;color:var(--muted);display:block;margin-top:2px}
+    .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:13px;
+      border:1px solid var(--border);background:var(--surface-hi);color:var(--text);
+      font:600 0.8rem/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-decoration:none;
+      transition:transform .22s var(--spring),border-color .2s,box-shadow .2s;
+    }
+    .btn:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--glow1) 60%,transparent)}
+    .btn:active{transform:scale(0.96)}
+    .btn.primary{
+      background:linear-gradient(135deg,var(--glow1),var(--glow2)); color:#090C15; border:none; font-weight:800;
+      box-shadow:0 10px 24px color-mix(in srgb,var(--glow1) 34%,transparent);
+    }
+    .controls{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      margin-bottom:16px;
+    }
+    .pills{display:flex;gap:7px;flex-wrap:wrap}
+    .pill{
+      padding:8px 13px;border-radius:999px;border:1px solid var(--border);
+      background:var(--surface);color:var(--muted);font:700 0.76rem/1 inherit;cursor:pointer;
+      transition:all .24s var(--spring);
+    }
+    .pill.active,.pill:hover{
+      color:var(--text); border-color:var(--glow1);
+      background:color-mix(in srgb,var(--glow1) 16%,var(--surface));
+    }
+    .kbd-tip{font-size:0.74rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+    .kbd{padding:3px 7px;border-radius:7px;border:1px solid var(--border);font:700 0.7rem 'JetBrains Mono',monospace;background:var(--surface-hi)}
+
+    /* 5-Color Interactive Deck */
+    .deck{
+      display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:13px;
+      margin-bottom:20px;
+    }
+    .swatch{
+      position:relative; min-height:290px; border-radius:26px; padding:16px 14px;
+      display:flex; flex-direction:column; justify-content:space-between;
+      box-shadow:0 18px 40px rgba(0,0,0,0.28), inset 0 1.5px 0 rgba(255,255,255,0.32);
+      transition:transform .34s var(--spring), box-shadow .32s ease, background-color .45s ease;
+      overflow:hidden; animation:cardPop .45s var(--spring) both;
+    }
+    @keyframes cardPop{from{opacity:0;transform:translateY(16px) scale(0.96)}to{opacity:1;transform:none}}
+    .swatch:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 26px 52px rgba(0,0,0,0.38),inset 0 1.5px 0 rgba(255,255,255,0.45)}
+    .sw-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+    .sw-icon-btn{
+      width:34px;height:34px;border-radius:11px;border:none;cursor:pointer;
+      display:grid;place-items:center;background:rgba(0,0,0,0.2);color:inherit;
+      backdrop-filter:blur(8px); transition:transform .2s var(--spring),background .2s;
+    }
+    .sw-icon-btn:hover{transform:scale(1.1);background:rgba(0,0,0,0.34)}
+    .sw-icon-btn.locked{background:rgba(0,0,0,0.52);box-shadow:0 0 0 2px currentColor}
+    .sw-picker{position:relative;width:34px;height:34px;border-radius:11px;overflow:hidden;border:1.5px solid rgba(255,255,255,0.35);cursor:pointer}
+    .sw-picker input{position:absolute;inset:-8px;width:54px;height:54px;border:none;cursor:pointer;opacity:0}
+    .sw-bottom{display:flex;flex-direction:column;gap:5px}
+    .sw-hex{
+      font-family:'JetBrains Mono',monospace; font-size:1.15rem; font-weight:800;
+      letter-spacing:0.03em; cursor:pointer; display:inline-flex; align-items:center; gap:6px;
+    }
+    .sw-sub{font-family:'JetBrains Mono',monospace;font-size:0.68rem;opacity:0.84;cursor:pointer}
+    .sw-name{font-size:0.74rem;font-weight:700;opacity:0.9;margin-top:2px}
+    .sw-shades-btn{
+      margin-top:6px; padding:7px 10px; border-radius:11px; border:none; cursor:pointer;
+      background:rgba(0,0,0,0.22); color:inherit; font:700 0.72rem/1 inherit;
+      backdrop-filter:blur(8px); transition:background .2s;
+    }
+    .sw-shades-btn:hover{background:rgba(0,0,0,0.38)}
+
+    /* Shades Drawer */
+    .shades-box{
+      display:none; padding:16px; border-radius:22px; background:var(--surface);
+      border:1px solid var(--border); margin-bottom:20px; backdrop-filter:blur(18px);
+      animation:cardPop .35s var(--spring) both;
+    }
+    .shades-box.open{display:block}
+    .shades-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .shades-row{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+    .shade-chip{
+      height:66px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      font-family:'JetBrains Mono',monospace;font-size:0.66rem;font-weight:700;cursor:pointer;
+      transition:transform .2s var(--spring); box-shadow:inset 0 1px 0 rgba(255,255,255,0.25);
+    }
+    .shade-chip:hover{transform:translateY(-4px) scale(1.04)}
+
+    /* Two-column Pro Studio Row: WCAG Contrast + Export */
+    .studio-grid{display:grid;grid-template-columns:1.25fr 0.75fr;gap:16px;margin-bottom:22px}
+    .panel{
+      padding:20px; border-radius:var(--radius); background:var(--surface);
+      border:1px solid var(--border); backdrop-filter:blur(18px);
+      box-shadow:0 14px 34px rgba(0,0,0,0.2);
+    }
+    .panel h2{font-family:'Space Grotesk',sans-serif;font-size:1.02rem;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+    .wcag-inputs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:14px}
+    .color-field{
+      display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;
+      background:var(--surface-hi);border:1px solid var(--border);
+    }
+    .color-field input[type="color"]{width:34px;height:34px;border:none;border-radius:10px;background:none;cursor:pointer}
+    .color-field input[type="text"]{
+      width:100%;background:none;border:none;color:var(--text);
+      font:700 0.85rem 'JetBrains Mono',monospace; outline:none; text-transform:uppercase;
+    }
+    .ratio-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+    .ratio-num{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:800;line-height:1}
+    .badges{display:flex;gap:6px;flex-wrap:wrap}
+    .badge{padding:5px 9px;border-radius:999px;font:800 0.68rem/1 'JetBrains Mono',monospace}
+    .badge.pass{background:rgba(16,185,129,0.18);color:#10B981;border:1px solid rgba(16,185,129,0.4)}
+    .badge.fail{background:rgba(239,68,68,0.18);color:#EF4444;border:1px solid rgba(239,68,68,0.4)}
+    .wcag-preview{
+      padding:16px 18px;border-radius:16px;border:1px solid var(--border);
+      transition:background .3s,color .3s;
+    }
+    .wcag-preview h3{font-size:1rem;font-weight:800;margin-bottom:4px}
+    .wcag-preview p{font-size:0.8rem;opacity:0.9;line-height:1.45}
+
+    .export-list{display:grid;gap:9px}
+    .code-box{
+      margin-top:12px;padding:12px;border-radius:14px;background:rgba(0,0,0,0.32);
+      border:1px solid var(--border);font:500 0.72rem/1.5 'JetBrains Mono',monospace;
+      color:#CBD5E1;max-height:138px;overflow:auto;white-space:pre;
+    }
+    html[data-mode="light"] .code-box{background:#0F172A;color:#E2E8F0}
+
+    /* Clean SEO Guide Footer */
+    .seo-card{
+      padding:18px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--border);
+      font-size:0.82rem;color:var(--muted);line-height:1.6;
+    }
+    .seo-card h2{font-size:0.95rem;color:var(--text);margin-bottom:6px}
+    .toast{
+      position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);
+      padding:11px 18px;border-radius:999px;background:var(--surface-hi);color:var(--text);
+      border:1.5px solid var(--glow1);font:700 0.82rem/1 inherit;z-index:999;
+      box-shadow:0 16px 36px rgba(0,0,0,0.4);transition:transform .34s var(--spring);
+    }
+    .toast.show{transform:translateX(-50%) translateY(0)}
+
+    @media(max-width:920px){
+      .deck{grid-template-columns:1fr;gap:10px}
+      .swatch{min-height:112px;flex-direction:row;align-items:center;border-radius:22px;padding:14px 16px}
+      .sw-top{order:2}
+      .sw-bottom{order:1}
+      .shades-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .studio-grid{grid-template-columns:1fr}
+      .kbd-tip{display:none}
+    }
+  </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="/">← ZHH Tools</a>
-      <span class="brand">ZHH Tools • Free & Fast</span>
-    </div>
-    <h1>Color Palette & Contrast Studio</h1>
-    <p class="sub">Generate harmonious palettes and check HEX/RGB codes.</p>
-    <div class="card"><div class="btns" style="margin-bottom:14px"><button class="btn" id="go">Generate Harmonious Palette</button></div><div class="grid" id="pal"></div></div>
+  <div class="ambient" id="ambient"></div>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <div class="brand-dot">Z</div>
+        <div>
+          <h1>Color Palette &amp; Contrast Studio</h1>
+          <span>ZHH Tools V6 • Pro Harmony &amp; WCAG 2.1 Engine</span>
+        </div>
+      </a>
+      <div class="actions">
+        <button class="btn primary" id="genBtn">✦ Generate</button>
+        <button class="btn" id="modeBtn">◐ Theme</button>
+        <button class="btn" id="pngBtn">⬇ HD PNG</button>
+        <a class="btn" href="/">← All Tools</a>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="pills" id="modePills">
+        <button class="pill active" data-harmony="luxury">Luxury Curated</button>
+        <button class="pill" data-harmony="analogous">Analogous</button>
+        <button class="pill" data-harmony="complementary">Complementary</button>
+        <button class="pill" data-harmony="triadic">Triadic</button>
+        <button class="pill" data-harmony="mono">Monochromatic</button>
+        <button class="pill" data-harmony="split">Split-Comp</button>
+      </div>
+      <div class="kbd-tip">Press <span class="kbd">Space</span> to generate</div>
+    </section>
+
+    <main class="deck" id="deck"></main>
+
+    <section class="shades-box" id="shadesBox">
+      <div class="shades-head">
+        <strong id="shadesTitle">9-Step Shades &amp; Tints</strong>
+        <button class="btn" id="closeShades">✕ Close</button>
+      </div>
+      <div class="shades-row" id="shadesRow"></div>
+    </section>
+
+    <section class="studio-grid">
+      <div class="panel">
+        <h2>WCAG 2.1 Contrast Checker <button class="btn" id="usePaletteBtn">Use Active Palette</button></h2>
+        <div class="wcag-inputs">
+          <label class="color-field"><input type="color" id="fgPick" value="#F4F2FA"><input type="text" id="fgHex" value="#F4F2FA" maxlength="7"></label>
+          <button class="btn" id="swapBtn" title="Swap colors">⇄</button>
+          <label class="color-field"><input type="color" id="bgPick" value="#111522"><input type="text" id="bgHex" value="#111522" maxlength="7"></label>
+        </div>
+        <div class="ratio-bar">
+          <div class="ratio-num" id="ratioVal">16.2 : 1</div>
+          <div class="badges" id="wcagBadges"></div>
+        </div>
+        <div class="wcag-preview" id="wcagPreview">
+          <h3>Live Accessibility Preview</h3>
+          <p>The quick brown fox jumps over the lazy dog — verify crisp legibility across dark &amp; light UI surfaces.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Instant Export</h2>
+        <div class="export-list">
+          <button class="btn primary" id="copyCssBtn">Copy CSS Variables</button>
+          <button class="btn" id="copyTwBtn">Copy Tailwind Config</button>
+          <button class="btn" id="copyJsonBtn">Copy JSON Array</button>
+        </div>
+        <pre class="code-box" id="codeBox"></pre>
+      </div>
+    </section>
+
+    <footer class="seo-card">
+      <h2>How to Use Color Palette &amp; Contrast Studio</h2>
+      <p>Select a color harmony mode or press Spacebar to generate 5 balanced colors. Lock any favorite swatch, click a hex code to copy, open the 9-step shade explorer, and verify WCAG 2.1 AA/AAA contrast ratios live. Everything runs 100% locally in your browser with instant CSS, Tailwind, JSON, and 1600×900 PNG exports.</p>
+    </footer>
   </div>
-  <script>function gen(){const base=Math.floor(Math.random()*360);const hs=[base,(base+30)%360,(base+180)%360,(base+210)%360,(base+60)%360];
-document.getElementById('pal').innerHTML=hs.map(h=>{const c=`hsl(${h}, 72%, 54%)`;return `<div class="stat" style="background:${c};color:#fff;cursor:pointer;padding:26px 10px" onclick="navigator.clipboard.writeText('${c}')"><b style="color:#fff;font-size:14px">${c}</b><span style="color:rgba(255,255,255,.9)">Tap to copy</span></div>`;}).join('');}
-document.getElementById('go').onclick=gen;gen();</script>
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const CURATED = [
+      ["#111522","#1E263B","#FF7A59","#5BAFF9","#F4F2FA"],
+      ["#7A2E1E","#C24D33","#FF7A59","#FFA98A","#FFF4EF"],
+      ["#0A1F44","#0D3E7C","#1579E6","#5BAFF9","#EAF6FF"],
+      ["#17251F","#344B3A","#65745A","#D6C99A","#F1EBDD"],
+      ["#1D1015","#421B29","#702B40","#D28B96","#F1DDE0"],
+      ["#0D0B14","#1E1829","#6B5F84","#B8AFCC","#F4F2FA"],
+      ["#1B3B1A","#2E5D2C","#5B8F43","#8FCF6A","#F3FBE6"],
+      ["#071014","#0E3A40","#10E5B2","#F5C97B","#ECFAF6"]
+    ];
+    let harmony = "luxury", curIdx = 0;
+    let swatches = CURATED[0].map(hex => ({ hex, locked: false }));
+
+    const beep = (f=560) => {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const c = window.__cAC || (window.__cAC = new AC());
+        if (c.state === "suspended") c.resume();
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(f, c.currentTime);
+        o.frequency.exponentialRampToValueAtTime(f*1.35, c.currentTime+0.07);
+        g.gain.setValueAtTime(0.08, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime+0.09);
+        o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+0.09);
+      } catch(_) {}
+    };
+
+    function showToast(msg){
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.add("show");
+      clearTimeout(window.__tId); window.__tId = setTimeout(() => t.classList.remove("show"), 1800);
+    }
+    const copyText = (txt, msg) => { navigator.clipboard?.writeText(txt).catch(()=>{}); beep(660); showToast(msg || `Copied ${txt}`); };
+
+    function hexToRgb(h){
+      h = h.replace("#",""); if(h.length===3) h=h.split("").map(x=>x+x).join("");
+      const n = parseInt(h,16); return [(n>>16)&255, (n>>8)&255, n&255];
+    }
+    function rgbToHex(r,g,b){ return "#" + [r,g,b].map(v => Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("").toUpperCase(); }
+    function hslToHex(h,s,l){
+      h = ((h%360)+360)%360; s/=100; l/=100;
+      const a = s*Math.min(l,1-l);
+      const f = n => { const k=(n+h/30)%12; const c=l-a*Math.max(Math.min(k-3,9-k,1),-1); return Math.round(255*c); };
+      return rgbToHex(f(0),f(8),f(4));
+    }
+    function hexToHsl(hex){
+      let [r,g,b] = hexToRgb(hex).map(v=>v/255);
+      const max=Math.max(r,g,b), min=Math.min(r,g,b); let h=0,s=0,l=(max+min)/2;
+      if(max!==min){
+        const d=max-min; s=l>0.5?d/(2-max-min):d/(max+min);
+        h = max===r?(g-b)/d+(g<b?6:0):max===g?(b-r)/d+2:(r-g)/d+4; h*=60;
+      }
+      return [Math.round(h), Math.round(s*100), Math.round(l*100)];
+    }
+    function luminance(hex){
+      const [r,g,b] = hexToRgb(hex).map(v => { v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); });
+      return 0.2126*r + 0.7152*g + 0.0722*b;
+    }
+    const contrastRatio = (a,b) => { const l1=luminance(a), l2=luminance(b); return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05); };
+    const inkOn = hex => luminance(hex) > 0.36 ? "#0B1020" : "#F8FAFC";
+
+    function generatePalette(){
+      beep(460);
+      let next = [];
+      if (harmony === "luxury") {
+        curIdx = (curIdx + 1) % CURATED.length;
+        next = CURATED[curIdx];
+      } else {
+        const baseH = Math.floor(Math.random()*360);
+        const s = 55 + Math.floor(Math.random()*30);
+        if (harmony === "analogous") next = [-32,-16,0,18,36].map((d,i)=>hslToHex(baseH+d,s,18+i*17));
+        else if (harmony === "complementary") next = [hslToHex(baseH,s,15),hslToHex(baseH,s,32),hslToHex(baseH,s+10,55),hslToHex(baseH+180,s+10,58),hslToHex(baseH+180,35,92)];
+        else if (harmony === "triadic") next = [hslToHex(baseH,s,16),hslToHex(baseH,s,45),hslToHex(baseH+120,s,54),hslToHex(baseH+240,s,62),hslToHex(baseH,28,94)];
+        else if (harmony === "mono") next = [12,26,46,70,92].map(l=>hslToHex(baseH,s,l));
+        else next = [hslToHex(baseH,s,14),hslToHex(baseH,s,42),hslToHex(baseH+150,s,56),hslToHex(baseH+210,s,62),hslToHex(baseH+150,30,93)];
+      }
+      swatches = swatches.map((sw,i) => sw.locked ? sw : { hex: next[i], locked: false });
+      render();
+    }
+
+    function openShades(hex){
+      const [h,s] = hexToHsl(hex);
+      const steps = [95,86,74,62,50,39,29,20,11];
+      document.getElementById("shadesTitle").textContent = `9-Step Shades for ${hex}`;
+      document.getElementById("shadesRow").innerHTML = steps.map((l,i) => {
+        const c = hslToHex(h, Math.min(95, s + (i<4?-6:4)), l);
+        return `<div class="shade-chip" style="background:${c};color:${inkOn(c)}" onclick="copyText('${c}')"><span>${(i+1)*100}</span><span>${c}</span></div>`;
+      }).join("");
+      document.getElementById("shadesBox").classList.add("open");
+      beep(620);
+    }
+
+    function updateCode(){
+      const css = `:root {\n${swatches.map((s,i)=>`  --palette-${i+1}: ${s.hex};`).join("\n")}\n}`;
+      document.getElementById("codeBox").textContent = css;
+    }
+
+    function updateContrast(){
+      const fg = document.getElementById("fgHex").value.trim();
+      const bg = document.getElementById("bgHex").value.trim();
+      if (!/^#[0-9a-fA-F]{6}$/.test(fg) || !/^#[0-9a-fA-F]{6}$/.test(bg)) return;
+      document.getElementById("fgPick").value = fg;
+      document.getElementById("bgPick").value = bg;
+      const r = contrastRatio(fg, bg);
+      document.getElementById("ratioVal").textContent = `${r.toFixed(2)} : 1`;
+      const checks = [["AA Normal",4.5],["AA Large",3.0],["AAA Normal",7.0],["AAA Large",4.5]];
+      document.getElementById("wcagBadges").innerHTML = checks.map(([lbl,min]) =>
+        `<span class="badge ${r>=min?"pass":"fail"}">${lbl} ${r>=min?"PASS":"FAIL"}</span>`
+      ).join("");
+      const prev = document.getElementById("wcagPreview");
+      prev.style.background = bg; prev.style.color = fg;
+    }
+
+    function render(){
+      document.documentElement.style.setProperty("--glow1", swatches[2].hex);
+      document.documentElement.style.setProperty("--glow2", swatches[3].hex);
+      document.getElementById("deck").innerHTML = swatches.map((sw,i) => {
+        const ink = inkOn(sw.hex);
+        const [r,g,b] = hexToRgb(sw.hex);
+        const [h,s,l] = hexToHsl(sw.hex);
+        return `<div class="swatch" style="background:${sw.hex};color:${ink};animation-delay:${i*45}ms">
+          <div class="sw-top">
+            <button class="sw-icon-btn ${sw.locked?"locked":""}" data-lock="${i}" title="Lock color">${sw.locked?"🔒":"🔓"}</button>
+            <label class="sw-picker" style="background:${sw.hex}" title="Fine-tune color"><input type="color" value="${sw.hex}" data-pick="${i}"></label>
+          </div>
+          <div class="sw-bottom">
+            <div class="sw-hex" data-copy="${sw.hex}">${sw.hex}</div>
+            <div class="sw-sub" data-copy="rgb(${r}, ${g}, ${b})">RGB ${r}, ${g}, ${b}</div>
+            <div class="sw-sub" data-copy="hsl(${h}, ${s}%, ${l}%)">HSL ${h}° ${s}% ${l}%</div>
+            <button class="sw-shades-btn" data-shade="${sw.hex}">9 Shades</button>
+          </div>
+        </div>`;
+      }).join("");
+      document.querySelectorAll("[data-copy]").forEach(el => el.onclick = () => copyText(el.dataset.copy));
+      document.querySelectorAll("[data-lock]").forEach(el => el.onclick = () => { const i=+el.dataset.lock; swatches[i].locked=!swatches[i].locked; beep(swatches[i].locked?720:420); render(); });
+      document.querySelectorAll("[data-pick]").forEach(el => el.oninput = () => { const i=+el.dataset.pick; swatches[i].hex=el.value.toUpperCase(); swatches[i].locked=true; render(); });
+      document.querySelectorAll("[data-shade]").forEach(el => el.onclick = () => openShades(el.dataset.shade));
+      updateCode();
+    }
+
+    document.getElementById("genBtn").onclick = generatePalette;
+    document.getElementById("modeBtn").onclick = () => {
+      const m = document.documentElement.dataset.mode === "dark" ? "light" : "dark";
+      document.documentElement.dataset.mode = m; beep(520);
+    };
+    document.querySelectorAll("#modePills .pill").forEach(p => p.onclick = () => {
+      document.querySelectorAll("#modePills .pill").forEach(x=>x.classList.remove("active"));
+      p.classList.add("active"); harmony = p.dataset.harmony; generatePalette();
+    });
+    document.getElementById("closeShades").onclick = () => document.getElementById("shadesBox").classList.remove("open");
+    document.getElementById("fgPick").oninput = e => { document.getElementById("fgHex").value = e.target.value.toUpperCase(); updateContrast(); };
+    document.getElementById("bgPick").oninput = e => { document.getElementById("bgHex").value = e.target.value.toUpperCase(); updateContrast(); };
+    document.getElementById("fgHex").oninput = updateContrast;
+    document.getElementById("bgHex").oninput = updateContrast;
+    document.getElementById("swapBtn").onclick = () => {
+      const a = document.getElementById("fgHex").value, b = document.getElementById("bgHex").value;
+      document.getElementById("fgHex").value = b; document.getElementById("bgHex").value = a; beep(580); updateContrast();
+    };
+    document.getElementById("usePaletteBtn").onclick = () => {
+      document.getElementById("bgHex").value = swatches[0].hex;
+      document.getElementById("fgHex").value = swatches[4].hex;
+      beep(600); updateContrast();
+    };
+    document.getElementById("copyCssBtn").onclick = () => copyText(document.getElementById("codeBox").textContent, "Copied CSS Variables!");
+    document.getElementById("copyTwBtn").onclick = () => copyText(`colors: {\n  zhh: { ${swatches.map((s,i)=>`${(i+1)*100}: '${s.hex}'`).join(", ")} }\n}`, "Copied Tailwind Config!");
+    document.getElementById("copyJsonBtn").onclick = () => copyText(JSON.stringify(swatches.map(s=>s.hex), null, 2), "Copied JSON Array!");
+    document.getElementById("pngBtn").onclick = () => {
+      const c = document.createElement("canvas"); c.width = 1600; c.height = 900;
+      const ctx = c.getContext("2d");
+      swatches.forEach((s,i) => {
+        ctx.fillStyle = s.hex; ctx.fillRect(i*320, 0, 320, 900);
+        ctx.fillStyle = inkOn(s.hex); ctx.font = "bold 36px monospace";
+        ctx.fillText(s.hex, i*320 + 72, 810);
+      });
+      ctx.fillStyle = "rgba(8,11,20,0.75)"; ctx.fillRect(40, 36, 420, 56);
+      ctx.fillStyle = "#FFFFFF"; ctx.font = "bold 24px sans-serif";
+      ctx.fillText("ZHH Tools — Color Palette Studio", 62, 72);
+      const a = document.createElement("a"); a.download = "zhh-color-palette.png"; a.href = c.toDataURL("image/png"); a.click();
+      beep(740); showToast("Downloaded HD PNG Palette!");
+    };
+    window.addEventListener("keydown", e => { if (e.code === "Space" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)) { e.preventDefault(); generatePalette(); } });
+
+    render(); updateContrast();
+  </script>
 </body>
 </html>
