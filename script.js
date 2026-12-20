@@ -1695,6 +1695,292 @@ if (document.getElementById("toolsGrid")) {
     });
   }
 
+
+  // --------------------------------------------------------------------------
+  // NATURAL LANGUAGE SMART SEARCH ENGINE (ENGLISH + ROMAN URDU + URDU + FUZZY)
+  // --------------------------------------------------------------------------
+  const NL_STOP_WORDS = new Set([
+    "i","want","to","how","do","can","you","please","pls","need","a","an","the","my","me","for","of","in","on","at","by","with","from","into","and","or","is","are","tool","tools","app","online","free",
+    "mujhe","mjhe","mera","meri","mere","karo","karna","krna","kro","banao","banana","bnana","chahiye","chaiye","wala","wali","wale","ka","ki","ke","ko","se","mein","me","par","pe","hai","hain","ho","ek","ik","ya",
+    "مجھے","میرا","میری","کرو","کرنا","بناؤ","بنانا","چاہیے","والا","والی","کا","کی","کے","کو","سے","میں","پر","ہے","ہیں"
+  ]);
+
+  const NL_SYNONYMS = {
+    "tasveer": ["image","photo","picture","pic"],
+    "taswir": ["image","photo","picture"],
+    "pic": ["image","photo"],
+    "pics": ["image","photo"],
+    "photo": ["image","picture","pic"],
+    "picture": ["image","photo"],
+    "تصویر": ["image","photo"],
+    "فوٹو": ["image","photo"],
+    "chota": ["compress","resize","small","reduce","shrink","shorten"],
+    "choti": ["compress","resize","small","reduce","shrink"],
+    "kam": ["compress","reduce","small","kb","mb"],
+    "size": ["compress","resize","kb","mb"],
+    "سائز": ["compress","resize"],
+    "چھوٹا": ["compress","resize","shorten"],
+    "hatao": ["remove","remover","erase","delete","cutout","transparent"],
+    "hatana": ["remove","remover","erase"],
+    "ہٹاؤ": ["remove","remover","bg"],
+    "background": ["bg","backdrop","cutout","transparent"],
+    "بیک گراؤنڈ": ["bg","background","remover"],
+    "nikalo": ["extract","scanner","ocr","scrape","download"],
+    "nikalna": ["extract","scanner","ocr"],
+    "نکالو": ["extract","scanner","ocr"],
+    "awaz": ["audio","voice","mp3","sound","tts","speech"],
+    "aawaz": ["audio","voice","mp3","sound","tts"],
+    "آواز": ["audio","voice","mp3","tts"],
+    "bolne": ["tts","voice","speech"],
+    "likho": ["write","text","markdown","editor"],
+    "ٹیکسٹ": ["text","ocr","word"],
+    "ویڈیو": ["video","mp4","downloader","clip"],
+    "ڈاؤن لوڈ": ["download","downloader","saver"],
+    "save": ["download","downloader","saver"],
+    "download": ["downloader","saver","save"],
+    "banao": ["maker","generator","generater","builder","create"],
+    "create": ["maker","generator","generater","builder"],
+    "make": ["maker","generator","generater","builder"],
+    "convert": ["converter","to","change"],
+    "badlo": ["converter","convert","change","translator"],
+    "ترجمہ": ["translator","translate"],
+    "tarjuma": ["translator","translate"],
+    "urdu": ["translator","translate","language"],
+    "پاسورڈ": ["password","vaultkey","locker"],
+    "password": ["vaultkey","locker","security","pass"],
+    "lock": ["locker","encrypt","encrypter","vault","hide"],
+    "chupao": ["hide","vault","stego","secret"],
+    "قرآن": ["quran","alquran","recitation"],
+    "tilawat": ["quran","recitation"],
+    "parho": ["quran","book","read","learn"],
+    "موسم": ["weather","rain","temperature"],
+    "mausam": ["weather","rain","temperature","forecast"],
+    "barish": ["weather","rain"],
+    "پی ڈی ایف": ["pdf","img2pdf","pdf2img","merger"],
+    "joro": ["merge","merger","combine","join"],
+    "milao": ["merge","merger","combine"],
+    "kholo": ["unzip","extract","deobfuscate","decrypt"],
+    "check": ["checker","scanner","analyzer","lookup","inspecter","tester"],
+    "net": ["network","speed","wifi","internet"],
+    "internet": ["network","speed","wifi","ping"],
+    "نیٹ": ["network","speed","wifi"],
+    "sim": ["number","truecaller","numbertrace","phone"],
+    "number": ["truecaller","numbertrace","phone","mobile"],
+    "dollar": ["currency","usd","pkr","exchange","rate"],
+    "rupee": ["currency","pkr","exchange","rate"],
+    "pkr": ["currency","exchange","rate"],
+    "umar": ["age","birthday","dob"],
+    "bill": ["invoice","billcraft","receipt","splitease"],
+    "khana": ["halal","recipies","recipe","food"],
+    "rang": ["color","colour","palette","gradient","auramesh"],
+    "sign": ["signature","signcraft"],
+    "dastakhat": ["signature","signcraft"],
+    "fake": ["temp","tempmail","disposable"],
+    "aarzi": ["temp","tempmail","disposable"],
+    "عارضی": ["temp","tempmail"],
+    "wa": ["whatsapp","wa-link","wa-post"],
+    "yt": ["youtube","yt-saver","yt-analyzer"],
+    "ig": ["instagram","insta"],
+    "apk": ["web2apk","android","app"]
+  };
+
+  const TOOL_INTENT_MAP = {
+    "age-calculator": "age dob birthday how old umar date of birth years days",
+    "ai-chatbot": "ai chat assistant ask question gpt bot helper",
+    "aiimg": "ai image art draw picture generate prompt illustration",
+    "ai-web-builder": "ai website build site webpage landing page html",
+    "api-discoverer": "api endpoints find routes rest developer",
+    "api-inspecter": "api inspect headers response json debug",
+    "api-tester": "api test postman get post request http",
+    "audio-studio": "audio edit mp3 cut trim sound wave voice music",
+    "barcode-generater": "barcode create product code ean upc label",
+    "barcode-scanner": "barcode scan camera read product code",
+    "base64-decrypter": "base64 decode text string decrypt",
+    "base64-encrypter": "base64 encode text string encrypt",
+    "bio-web-maker": "bio linktree profile page social links",
+    "book-library": "books ebooks read pdf novels library study",
+    "color-palette-studio": "color colour palette contrast hex rgb ui design rang scheme",
+    "currency-converter": "currency money dollar usd pkr euro rate exchange",
+    "cv-maker": "cv resume job biodata apply work profile",
+    "downora": "download video music media reels social app",
+    "fancy-fonts": "fancy stylish fonts text bio instagram unicode cool letters",
+    "web-scrapper": "scrape website full site download source code html",
+    "game-engine": "game gta play 3d engine fun",
+    "halal-recipies": "halal food cooking recipes khana dish kitchen",
+    "hard-decrypter": "html decrypt unlock hard protected code",
+    "hard-encrypter": "html encrypt lock protect source code hard",
+    "voult": "hide photos videos secret calculator vault lock private",
+    "html-bundler": "html css js bundle single file pack",
+    "html-decrypter": "html decrypt decode source code",
+    "html-deobfuscater": "html deobfuscate clean format readable code",
+    "html-editer": "html editor code live preview css js write webpage",
+    "html-encrypter": "html encrypt protect code hide source",
+    "html-obfuscater": "html obfuscate hide protect minify code",
+    "bg-remover": "remove background bg transparent cutout erase photo backdrop hatao",
+    "img-colour-extracter": "extract color colour picker hex from image photo rang nikalo",
+    "img-compresser": "compress image photo smaller reduce size kb mb shrink chota kam",
+    "img-converter": "convert image png jpg webp format change photo",
+    "img-library": "free stock images photos gallery pictures",
+    "img-resizer": "resize image dimensions width height crop scale photo size chota bara",
+    "img2pdf": "image photo to pdf convert pictures document",
+    "img2text-scanner": "ocr image to text extract copy words from photo tasveer se text nikalo",
+    "img2url": "image to url upload photo direct link host",
+    "insta-downloader": "instagram reels video story photo download save ig",
+    "invoice-maker": "invoice bill receipt business pdf billing",
+    "ip-intelligence": "ip address location trace isp security geo",
+    "ip-lookup": "ip lookup find location city country address",
+    "js-deobfuscater": "javascript js deobfuscate unpack clean decode",
+    "js-obfuscater": "javascript js obfuscate protect hide minify",
+    "json-lab": "json format beautify validate viewer parser",
+    "alquran": "quran learn read arabic translation islamic surah para",
+    "markdown-studio": "markdown md editor preview readme write docs",
+    "mobile-info": "mobile phone specs device model info ram battery",
+    "translator": "translate language urdu english arabic hindi tarjuma badlo",
+    "nasa-achieves": "nasa space astronomy universe planet stars",
+    "speed-test": "internet wifi network speed test ping download upload mbps",
+    "live-tv": "pak live tv channels news sports cricket watch pakistan",
+    "pdf-merger": "merge pdf combine join reorder split pages joro milao",
+    "pdf2img": "pdf to image jpg png pages extract convert",
+    "pixelforge": "photo editor filter crop effects retouch studio",
+    "symbols": "symbols emoji special characters copy paste cool icons",
+    "qr-code-generater": "qr code generate create wifi link scan barcode",
+    "qr-code-scanner": "qr code scan camera read link",
+    "quran-recitation": "quran audio tilawat listen mp3 recitation qari",
+    "img-search": "wallpaper search hd backgrounds photos download",
+    "social-downloader": "social media video download facebook tiktok insta twitter",
+    "soniclab": "sound audio synth beats music studio equalizer",
+    "temp-mail": "temp mail fake email disposable inbox otp verify aarzi",
+    "tts": "text to speech voice audio read aloud mp3 bolne wala awaz",
+    "tiktok-downloader": "tiktok video download without watermark save mp4",
+    "tele-quiz": "telenor quiz answers today my telenor free mb",
+    "toolkit-maker": "toolkit create bundle tools website maker",
+    "toolkit-maker-v2": "toolkit maker v2 advanced bundle tools builder",
+    "truecaller": "truecaller phone number name caller id sim lookup",
+    "typing-speed-checker": "typing speed test wpm keyboard accuracy practice",
+    "universal-code-decoder": "decode code cipher hex binary morse base64 universal",
+    "universal-file-inspecter": "file inspect type mime metadata hex info check",
+    "universal-unit-converter": "unit convert length weight kg cm km temperature",
+    "unzip": "unzip extract rar zip archive open folder kholo",
+    "url-locker": "lock url password protect link private",
+    "url-safety-checker": "safe link check phishing scam malware virus url",
+    "url-shortener": "shorten url tiny link short link chota",
+    "username-availability": "username handle check social availability brand name",
+    "video-library": "stock videos free clips footage download",
+    "video2mp3": "video to mp3 audio extract sound converter",
+    "weather": "weather temperature rain forecast climate mausam barish",
+    "html-scrapper": "web html scrape fetch source code page",
+    "hosting": "host website free static html deploy publish",
+    "web-ss": "website screenshot capture full page snapshot",
+    "web-security-scanner": "website security scan headers ssl vulnerabilities check",
+    "web2apk": "website to apk convert android app builder",
+    "wa-link-generater": "whatsapp direct chat link url generator wa",
+    "wa-post-maker": "whatsapp status post card maker design",
+    "word-counter": "word character count essay text length reading time",
+    "yt-analyzer": "youtube channel stats earnings analytics analyzer",
+    "yt-conveniences": "youtube thumbnail tags title seo tools",
+    "yt-watchtime": "youtube multiwatch watchtime views multi screen",
+    "yt-saver": "youtube video shorts download mp4 mp3 save yt",
+    "aliasradar": "username osint track social accounts handle finder",
+    "auramesh": "mesh gradient wallpaper background css design colors",
+    "billcraft": "bill invoice receipt generator business gst",
+    "chronoflow": "pomodoro timer stopwatch clock focus productivity",
+    "clipcraft": "video clip trim cut edit reels shorts",
+    "datalens": "csv data chart graph analyze table visualize",
+    "domainpulse": "domain whois dns lookup expiry availability check",
+    "filedna": "file hash sha256 md5 checksum verify integrity",
+    "linkguard": "link redirect checker expand safe url inspect",
+    "loanlens": "loan emi mortgage interest calculator finance bank",
+    "mailtrace": "email header trace verify spf dkim sender check",
+    "metatrace": "exif metadata photo camera gps info viewer remove",
+    "mockupforge": "device mockup phone laptop screenshot frame presentation",
+    "numbertrace": "phone number carrier country sim trace info",
+    "promptcraft": "ai prompt builder optimize chatgpt midjourney",
+    "qrforge": "custom styled logo qr code designer generator",
+    "resumecraft": "resume cv modern ats template builder job",
+    "signcraft": "digital signature draw sign pdf png dastakhat",
+    "splitease": "split bill expenses friends trip group calculator",
+    "stegovault": "steganography hide secret text message inside image",
+    "vaultkey": "strong password generator random secure key pass",
+    "voicescribe": "speech to text voice transcribe mic dictation",
+    "writepulse": "writing assistant notes text polish grammar",
+    "zhhcloud": "cloud storage upload share files link drive",
+    "zip-inspecter": "zip inspect view contents files inside without extract",
+    "zipper": "zip compress files folder archive create pack"
+  };
+
+  function nlEditDist(a, b) {
+    if (a === b) return 0;
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    const dp = Array.from({ length: a.length + 1 }, (_, i) => i);
+    for (let j = 1; j <= b.length; j++) {
+      let prev = dp[0];
+      dp[0] = j;
+      for (let i = 1; i <= a.length; i++) {
+        const tmp = dp[i];
+        dp[i] = Math.min(dp[i] + 1, dp[i - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+        prev = tmp;
+      }
+    }
+    return dp[a.length];
+  }
+
+  function scoreToolMatch(tool, rawQuery) {
+    const q = rawQuery.trim().toLowerCase();
+    if (!q) return 1;
+    const name = (tool.name || "").toLowerCase();
+    const id = (tool.id || "").toLowerCase();
+    const cat = (tool.category || "").toLowerCase();
+    const intent = (TOOL_INTENT_MAP[tool.id] || "").toLowerCase();
+    const haystack = `${name} ${id.replace(/-/g, " ")} ${cat} ${intent}`;
+    const hayWords = haystack.split(/[^a-z0-9\u0600-\u06ff]+/).filter(Boolean);
+
+    let score = 0;
+    if (name === q || id === q) score += 120;
+    else if (name.startsWith(q)) score += 90;
+    else if (name.includes(q)) score += 70;
+    else if (id.includes(q)) score += 60;
+    else if (intent.includes(q)) score += 50;
+
+    // Tokenize natural language query & expand synonyms (English + Roman Urdu + Urdu)
+    const rawTokens = q.split(/[\s,.\-_/?!]+/).filter(Boolean);
+    const meaningful = rawTokens.filter(w => !NL_STOP_WORDS.has(w) && w.length >= 2);
+    const tokens = meaningful.length ? meaningful : rawTokens;
+
+    let matchedGroups = 0;
+    for (const tok of tokens) {
+      const variants = [tok, ...(NL_SYNONYMS[tok] || [])];
+      let bestTokScore = 0;
+      for (const v of variants) {
+        if (name.includes(v)) bestTokScore = Math.max(bestTokScore, v === tok ? 28 : 22);
+        else if (id.includes(v)) bestTokScore = Math.max(bestTokScore, v === tok ? 24 : 18);
+        else if (intent.includes(v)) bestTokScore = Math.max(bestTokScore, v === tok ? 20 : 16);
+        else if (cat.includes(v)) bestTokScore = Math.max(bestTokScore, 10);
+        else if (v.length >= 4) {
+          // Fuzzy typo tolerance (1-2 edits)
+          for (const hw of hayWords) {
+            if (hw.length >= 4 && Math.abs(hw.length - v.length) <= 2) {
+              const d = nlEditDist(v, hw);
+              if (d === 1) { bestTokScore = Math.max(bestTokScore, 14); break; }
+              if (d === 2 && v.length >= 6) { bestTokScore = Math.max(bestTokScore, 9); break; }
+            }
+          }
+        }
+      }
+      if (bestTokScore > 0) {
+        matchedGroups++;
+        score += bestTokScore;
+      }
+    }
+
+    // Bonus when ALL meaningful concepts in a natural sentence match this tool
+    if (tokens.length >= 2 && matchedGroups === tokens.length) score += 35;
+    else if (tokens.length >= 3 && matchedGroups >= tokens.length - 1) score += 18;
+    // Require at least 1 strong match when query has multiple words
+    if (tokens.length >= 2 && matchedGroups === 0 && score < 40) return 0;
+
+    return score;
+  }
+
   function renderTools() {
     const all = getAllVisibleTools();
     allCount.textContent = String(all.length);
@@ -1715,11 +2001,11 @@ if (document.getElementById("toolsGrid")) {
     }
 
     if (q) {
-      list = list.filter(t =>
-        t.name.toLowerCase().includes(q) ||
-        t.id.toLowerCase().includes(q) ||
-        (t.category || "").toLowerCase().includes(q)
-      );
+      list = list
+        .map(t => ({ t, s: scoreToolMatch(t, q) }))
+        .filter(x => x.s > 0)
+        .sort((a, b) => b.s - a.s || a.t.name.localeCompare(b.t.name))
+        .map(x => x.t);
     }
 
     const isOffline = !navigator.onLine;
