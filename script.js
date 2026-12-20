@@ -1657,6 +1657,7 @@ if (document.getElementById("toolsGrid")) {
   window.addEventListener("resize", () => {
     const act = floatingDock.querySelector(".dock-item.active");
     if (act) moveDockPill(act);
+    if (window.__zhhApplyGridCols) window.__zhhApplyGridCols();
   });
 
   // --------------------------------------------------------------------------
@@ -1851,15 +1852,22 @@ if (document.getElementById("toolsGrid")) {
 
     // Apply Dynamic Vertical Columns from /shani
     const dCols = Math.min(8, Math.max(3, Number(liveConfig.desktopCols) || 6));
-    const mCols = Math.min(4, Math.max(2, Number(liveConfig.mobileCols) || 2));
+    const mCols = Math.min(4, Math.max(1, Number(liveConfig.mobileCols) || 2));
     root.dataset.desktopCols = String(dCols);
     root.dataset.mobileCols = String(mCols);
     root.style.setProperty("--grid-cols-desktop", String(dCols));
     root.style.setProperty("--grid-cols-mobile", String(mCols));
-    if (toolsGrid) {
-      toolsGrid.style.setProperty("--grid-cols-desktop", String(dCols));
-      toolsGrid.style.setProperty("--grid-cols-mobile", String(mCols));
-    }
+    const applyGridColsDirect = () => {
+      if (!toolsGrid) return;
+      if ((liveConfig.cardLayout || "vertical") === "vertical") {
+        const colsNow = window.innerWidth <= 768 ? mCols : dCols;
+        toolsGrid.style.gridTemplateColumns = `repeat(${colsNow}, minmax(0, 1fr))`;
+      } else {
+        toolsGrid.style.gridTemplateColumns = "";
+      }
+    };
+    applyGridColsDirect();
+    window.__zhhApplyGridCols = applyGridColsDirect;
 
     applyColorMode(colorMode);
 

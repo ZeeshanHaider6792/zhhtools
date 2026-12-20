@@ -1428,3 +1428,35 @@ html[data-icon-shape="squircle"] .tool-icon-box { border-radius: 34% / 30%; }
   .site-footer { margin-top: 32px; font-size: 12px; }
   .footer-links { gap: 10px 14px; }
 }
+
+
+/* ==========================================================================
+   AUTHORITATIVE DYNAMIC CARDS-PER-ROW OVERRIDES (/SHANI LIVE CONTROL)
+   ========================================================================== */
+html[data-layout="vertical"][data-desktop-cols="3"] .tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+html[data-layout="vertical"][data-desktop-cols="4"] .tools-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+html[data-layout="vertical"][data-desktop-cols="5"] .tools-grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+html[data-layout="vertical"][data-desktop-cols="6"] .tools-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+html[data-layout="vertical"][data-desktop-cols="7"] .tools-grid { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
+html[data-layout="vertical"][data-desktop-cols="8"] .tools-grid { grid-template-columns: repeat(8, minmax(0, 1fr)) !important; }
+
+@media (max-width: 768px) {
+  html[data-layout="vertical"][data-mobile-cols="1"] .tools-grid { grid-template-columns: repeat(1, minmax(0, 1fr)) !important; }
+  html[data-layout="vertical"][data-mobile-cols="2"] .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  html[data-layout="vertical"][data-mobile-cols="3"] .tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 9px !important; }
+  html[data-layout="vertical"][data-mobile-cols="4"] .tools-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 7px !important; }
+
+  html[data-layout="vertical"][data-mobile-cols="3"] .tool-card { min-height: 136px !important; padding: 12px 6px 10px !important; }
+  html[data-layout="vertical"][data-mobile-cols="3"] .tool-icon-box { width: 52px !important; height: 52px !important; margin-bottom: 7px !important; padding: 6px !important; }
+  html[data-layout="vertical"][data-mobile-cols="3"] .tool-name { font-size: 0.78rem !important; }
+  html[data-layout="vertical"][data-mobile-cols="3"] .tool-cat { font-size: 0.65rem !important; }
+  html[data-layout="vertical"][data-mobile-cols="3"] .fav-btn { width: 25px !important; height: 25px !important; top: 6px !important; right: 6px !important; }
+  html[data-layout="vertical"][data-mobile-cols="3"] .fav-btn svg { width: 13px !important; height: 13px !important; }
+
+  html[data-layout="vertical"][data-mobile-cols="4"] .tool-card { min-height: 108px !important; padding: 9px 4px 8px !important; border-radius: 18px !important; }
+  html[data-layout="vertical"][data-mobile-cols="4"] .tool-icon-box { width: 42px !important; height: 42px !important; margin-bottom: 5px !important; padding: 5px !important; border-radius: 13px !important; }
+  html[data-layout="vertical"][data-mobile-cols="4"] .tool-name { font-size: 0.67rem !important; line-height: 1.18 !important; }
+  html[data-layout="vertical"][data-mobile-cols="4"] .tool-cat { display: none !important; }
+  html[data-layout="vertical"][data-mobile-cols="4"] .fav-btn { width: 21px !important; height: 21px !important; top: 4px !important; right: 4px !important; }
+  html[data-layout="vertical"][data-mobile-cols="4"] .fav-btn svg { width: 11px !important; height: 11px !important; }
+}
