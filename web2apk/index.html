@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ZHH Web2APK — Free Website to Signed Android APK Converter Studio</title>
+  <meta name="description" content="Convert any website into a native-feel frameless Android APK for free with ZHH Web2APK. Customize app icon, splash screen, file uploads, Blob downloads, camera, mic, GPS, orientation, and compile a real signed APK directly in the cloud." />
+  <meta name="keywords" content="website to apk converter free, web to apk online, convert html site to android apk, free apk builder no watermark, frameless webview apk maker, signed android apk generator, zhh tools" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Zeeshan Haider — ZHH Tools" />
+  <meta name="theme-color" content="#07090d" />
+  <link rel="canonical" href="https://zhhtools.pages.dev/web2apk/" />
+
+  <!-- Favicon & Social Preview Icon (WhatsApp / OG / Twitter) -->
+  <link rel="icon" type="image/png" href="/icons/web2apk.png" />
+  <link rel="apple-touch-icon" href="/icons/web2apk.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ZHH Web2APK — Free Website to Signed Android APK Studio" />
+  <meta property="og:description" content="Turn any website into a frameless, signed Android APK with custom icon, splash screen, offline fallback, file uploads, and native download support." />
+  <meta property="og:url" content="https://zhhtools.pages.dev/web2apk/" />
+  <meta property="og:site_name" content="ZHH Tools" />
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/web2apk.png" />
+  <meta property="og:image:secure_url" content="https://zhhtools.pages.dev/icons/web2apk.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="ZHH Web2APK Icon" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZHH Web2APK — Free Website to Android APK Converter" />
+  <meta name="twitter:description" content="Compile real signed frameless Android WebView APKs for free with custom icon, splash screen, and hardware capability toggles." />
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/web2apk.png" />
+  <meta name="twitter:image:alt" content="ZHH Web2APK Icon" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZHH Web2APK",
+    "url": "https://zhhtools.pages.dev/web2apk/",
+    "image": "https://zhhtools.pages.dev/icons/web2apk.png",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Android, Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Zeeshan Haider",
+      "url": "https://zhhtools.pages.dev"
+    },
+    "description": "Free Website-to-APK studio that compiles real release-signed frameless Android WebView APKs with custom launcher icon, splash screen, offline fallback, Blob/DownloadManager downloads, file uploads, and hardware permission toggles.",
+    "featureList": [
+      "Real Release-Signed Android APK Cloud Compilation",
+      "Frameless Full-Screen WebView (Zero Browser Address Bar)",
+      "Custom Launcher Icon, Splash Screen & Status Bar Tint",
+      "Native File Uploads, Blob Downloads & DownloadManager Support",
+      "Toggleable Camera, Mic, GPS, Pull-to-Refresh, Orientation & Keep-Screen-On",
+      "Hardware Back-Button Guard & Native Offline Retry Screen"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-carbon: #07090d;
+      --surface: rgba(15, 20, 29, 0.76);
+      --surface-hi: rgba(21, 28, 41, 0.88);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-lime: rgba(163, 255, 18, 0.34);
+      --lime: #a3ff12;
+      --lime-soft: rgba(163, 255, 18, 0.13);
+      --cyan: #00f0ff;
+      --cyan-soft: rgba(0, 240, 255, 0.13);
+      --orange: #ff6b2b;
+      --coral: #ff4757;
+      --ink: #f3f7fb;
+      --ink-mid: #98a8bc;
+      --ink-dim: #617185;
+      --font-display: 'Syne', system-ui, sans-serif;
+      --font-body: 'Outfit', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --r-xl: 26px;
+      --r-lg: 18px;
+      --r-md: 13px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-carbon);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(163, 255, 18, 0.08), transparent 40%),
+        radial-gradient(circle at 86% 24%, rgba(0, 240, 255, 0.08), transparent 42%),
+        var(--bg-carbon);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 44px;
+    }
+
+    /* 60fps Animated Cyber-Forge Canvas Background */
+    #forgeCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ================= 1.6s MOTION-GRAPHICS INTRO ================= */
+    #introOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background: radial-gradient(circle at center, #121c18 0%, #05070a 72%);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+    }
+    #introOverlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intro-cube {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+    }
+    .intro-cube::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      border: 2px solid var(--lime);
+      box-shadow: 0 0 36px rgba(163, 255, 18, 0.35), inset 0 0 20px rgba(0, 240, 255, 0.2);
+      animation: cubeSpin 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .intro-cube::after {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border-radius: 18px;
+      border: 1.5px dashed var(--cyan);
+      animation: cubeSpinRev 2.2s linear infinite;
+    }
+    @keyframes cubeSpin {
+      0% { transform: scale(0.45) rotate(-90deg); opacity: 0; }
+      70% { transform: scale(1.06) rotate(8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes cubeSpinRev { to { transform: rotate(-360deg); } }
+    .intro-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 5.5vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeUp 0.5s 0.25s forwards;
+    }
+    .intro-title span { color: var(--lime); }
+    .intro-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      opacity: 0;
+      animation: fadeUp 0.5s 0.42s forwards;
+    }
+    .intro-skip {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      padding: 8px 15px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    /* ================= MAIN CONTAINER ================= */
+    .studio {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+
+    /* Minimal Floating Top Bar (Zero heavy box) */
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-glyph {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(163, 255, 18, 0.22), rgba(0, 240, 255, 0.16));
+      border: 1px solid var(--border-lime);
+      display: grid;
+      place-items: center;
+      color: var(--lime);
+      box-shadow: 0 0 24px rgba(163, 255, 18, 0.18);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.22rem, 4.4vw, 1.55rem);
+      font-weight: 800;
+      line-height: 1.05;
+    }
+    .brand h1 span { color: var(--lime); }
+    .brand small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-mid);
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+    .top-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 99px;
+      background: var(--lime-soft);
+      border: 1px solid var(--border-lime);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--lime);
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 10px var(--lime);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .sfx-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .sfx-btn.on { border-color: rgba(0, 240, 255, 0.38); color: var(--cyan); background: var(--cyan-soft); }
+    .sfx-btn svg { width: 14px; height: 14px; }
+
+    /* ================= LIVE 3D PHONE PREVIEW STAGE ================= */
+    .preview-stage {
+      background: var(--surface);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .preview-modes {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.36);
+      padding: 4px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .pm-btn {
+      padding: 6px 13px;
+      border-radius: 99px;
+      border: none;
+      background: transparent;
+      color: var(--ink-mid);
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pm-btn.active {
+      background: var(--lime);
+      color: #060a04;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(163, 255, 18, 0.3);
+    }
+
+    /* Sleek Android Phone Frame */
+    .phone-frame {
+      width: 214px;
+      height: 368px;
+      border-radius: 34px;
+      padding: 9px;
+      background: linear-gradient(145deg, #2b3446, #0d1118);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.14);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+    }
+    .phone-status {
+      height: 26px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: #ffffff;
+      background: #0f172a;
+      transition: background 0.25s ease;
+    }
+    .phone-punch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #040608;
+    }
+    .phone-body {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      transition: background 0.25s ease;
+    }
+    .pv-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      object-fit: cover;
+      background: linear-gradient(135deg, var(--lime), var(--cyan));
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+      display: grid;
+      place-items: center;
+      color: #050a0c;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      overflow: hidden;
+    }
+    .pv-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pv-app-name {
+      margin-top: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #ffffff;
+      word-break: break-word;
+    }
+    .pv-url {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: rgba(255, 255, 255, 0.62);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .pv-loader {
+      margin-top: 16px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #ffffff;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .pv-badge-strip {
+      position: absolute;
+      bottom: 12px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+    }
+    .pv-chip {
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      color: #e2e8f0;
+    }
+
+    /* ================= 3-STAGE WIZARD STEPPER ================= */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .step-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 8px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-mid);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+    .step-tab.active {
+      background: linear-gradient(135deg, rgba(163, 255, 18, 0.16), rgba(0, 240, 255, 0.12));
+      border-color: var(--lime);
+      color: var(--ink);
+      box-shadow: 0 8px 24px rgba(163, 255, 18, 0.14);
+    }
+    .step-tab.active .step-num {
+      background: var(--lime);
+      color: #050a03;
+    }
+
+    /* ================= STEP PANELS ================= */
+    .deck-card {
+      background: var(--surface);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 20px 16px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    .step-pane {
+      display: none;
+      animation: paneIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .step-pane.active { display: block; }
+    @keyframes paneIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 13px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-mid);
+      letter-spacing: 0.02em;
+    }
+    .text-in, .select-in {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--r-md);
+      background: rgba(5, 8, 13, 0.75);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .text-in.mono { font-family: var(--font-mono); font-size: 0.82rem; }
+    .text-in:focus, .select-in:focus {
+      border-color: var(--lime);
+      box-shadow: 0 0 0 3px rgba(163, 255, 18, 0.14);
+    }
+
+    /* Icon Upload Dropper */
+    .icon-uploader {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: var(--r-lg);
+      border: 1.5px dashed rgba(163, 255, 18, 0.34);
+      background: rgba(163, 255, 18, 0.04);
+      cursor: pointer;
+    }
+    .icon-uploader input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .up-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      color: var(--lime);
+    }
+    .up-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .up-text strong { display: block; font-size: 0.86rem; color: var(--ink); }
+    .up-text span { font-size: 0.74rem; color: var(--ink-mid); }
+
+    /* Color Pickers */
+    .color-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .color-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--r-md);
+      background: rgba(5, 8, 13, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .color-box input[type="color"] {
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .color-box span { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-mid); }
+
+    /* Toggle Grid */
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .toggle-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: var(--r-lg);
+      background: rgba(6, 10, 16, 0.65);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .toggle-card:has(input:checked) {
+      border-color: var(--border-lime);
+      background: rgba(163, 255, 18, 0.06);
+    }
+    .tg-meta strong { display: block; font-size: 0.85rem; color: var(--ink); }
+    .tg-meta small { font-size: 0.72rem; color: var(--ink-mid); }
+
+    /* Tactile Custom Switch */
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .switch input:checked + .slider {
+      background: var(--lime);
+      box-shadow: 0 0 14px rgba(163, 255, 18, 0.4);
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+      background: #060b03;
+    }
+
+    /* Action Buttons */
+    .nav-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+      text-decoration: none;
+    }
+    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .btn:active { transform: scale(0.97); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn-lime {
+      background: linear-gradient(135deg, var(--lime), #c6ff4d);
+      color: #060b03;
+      box-shadow: 0 8px 26px rgba(163, 255, 18, 0.3);
+    }
+    .btn-lime:hover { transform: translateY(-1.5px); box-shadow: 0 12px 32px rgba(163, 255, 18, 0.42); }
+    .btn-lime:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn-big {
+      width: 100%;
+      padding: 15px 20px;
+      font-size: 0.96rem;
+      border-radius: 16px;
+    }
+
+    /* ================= BUILD FORGE TELEMETRY CONSOLE ================= */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+    .sum-item {
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(5, 8, 13, 0.72);
+      border: 1px solid var(--border);
+    }
+    .sum-item span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+    .sum-item strong {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--ink);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .forge-progress {
+      display: none;
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: var(--r-lg);
+      background: rgba(4, 9, 14, 0.86);
+      border: 1px solid var(--border-lime);
+      text-align: center;
+    }
+    .forge-progress.visible { display: block; animation: paneIn 0.3s ease; }
+    .ring-box {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 12px;
+      display: grid;
+      place-items: center;
+    }
+    .ring-box svg { width: 92px; height: 92px; transform: rotate(-90deg); }
+    .ring-pct {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--lime);
+    }
+    .forge-status-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .forge-status-sub {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-mid);
+    }
+    .apk-ready-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(163, 255, 18, 0.16), rgba(0, 240, 255, 0.1));
+      border: 1px solid var(--lime);
+    }
+    .apk-ready-box.visible { display: block; animation: paneIn 0.35s ease; }
+
+    /* SEO FAQ */
+    .seo-faq {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 18px 16px;
+    }
+    .seo-faq h2 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+      color: var(--lime);
+    }
+    .faq-item { border-top: 1px solid var(--border); padding: 11px 0; }
+    .faq-item summary {
+      list-style: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; font-family: var(--font-mono); color: var(--lime); }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item p { margin-top: 7px; font-size: 0.8rem; color: var(--ink-mid); }
+
+    footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 0.76rem;
+      color: var(--ink-dim);
+    }
+    footer a { color: var(--lime); text-decoration: none; font-weight: 600; }
+
+    /* Custom Kinetic Toast */
+    #toastWrap {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      pointer-events: none;
+      width: min(92vw, 370px);
+      align-items: center;
+    }
+    .forge-toast {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: 99px;
+      background: rgba(10, 15, 22, 0.95);
+      border: 1px solid var(--lime);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      animation: toastDrop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .forge-toast.err { border-color: var(--coral); }
+    @keyframes toastDrop {
+      from { opacity: 0; transform: translateY(-10px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="forgeCanvas" aria-hidden="true"></canvas>
+
+  <!-- 1.6s Motion-Graphics Intro -->
+  <div id="introOverlay" role="dialog" aria-label="ZHH Web2APK Intro">
+    <button type="button" class="intro-skip" id="skipIntroBtn">Skip</button>
+    <div class="intro-cube" aria-hidden="true">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#a3ff12" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="2" width="14" height="20" rx="3"/>
+        <path d="M12 18h.01"/>
+        <path d="m9 9 3-3 3 3"/>
+        <path d="M12 6v7"/>
+      </svg>
+    </div>
+    <div class="intro-title">ZHH <span>Web2APK</span></div>
+    <div class="intro-sub">Cloud Signed Android APK Forge</div>
+  </div>
+
+  <div id="toastWrap" aria-live="polite"></div>
+
+  <main class="studio">
+    <header class="top-row">
+      <div class="brand">
+        <div class="brand-glyph" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/><path d="m9 10 3-3 3 3"/><path d="M12 7v6"/></svg>
+        </div>
+        <div>
+          <h1>ZHH <span>Web2APK</span></h1>
+          <small>FRAMELESS SIGNED ANDROID APK STUDIO</small>
+        </div>
+      </div>
+      <div class="top-pills">
+        <div class="status-pill" id="forgeStatusPill">
+          <span class="status-dot"></span>
+          <span id="forgeStatusText">CHECKING FORGE</span>
+        </div>
+        <button type="button" class="sfx-btn on" id="sfxToggleBtn" title="Toggle Hardware SFX">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span id="sfxLabel">SFX ON</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- LIVE INTERACTIVE ANDROID PHONE PREVIEW -->
+    <section class="preview-stage" aria-label="Live Android App Preview">
+      <div class="preview-modes" role="tablist">
+        <button type="button" class="pm-btn active" data-pm="splash">Splash Screen</button>
+        <button type="button" class="pm-btn" data-pm="home">Launcher Icon</button>
+        <button type="button" class="pm-btn" data-pm="app">Frameless App</button>
+      </div>
+
+      <div class="phone-frame" id="phoneFrame">
+        <div class="phone-screen">
+          <div class="phone-status" id="pvStatus">
+            <span>9:41</span>
+            <div class="phone-punch"></div>
+            <span>5G</span>
+          </div>
+          <div class="phone-body" id="pvBody">
+            <div class="pv-icon" id="pvIcon">ZH</div>
+            <div class="pv-app-name" id="pvAppName">ZHH Tools</div>
+            <div class="pv-url" id="pvUrl">https://zhhtools.pages.dev</div>
+            <div class="pv-loader" id="pvLoader"></div>
+            <div class="pv-badge-strip" id="pvBadges"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-STAGE THUMB-FRIENDLY WIZARD STEPPER -->
+    <nav class="stepper" aria-label="APK Build Steps">
+      <button type="button" class="step-tab active" data-step="1"><span class="step-num">1</span><span>Identity</span></button>
+      <button type="button" class="step-tab" data-step="2"><span class="step-num">2</span><span>Features</span></button>
+      <button type="button" class="step-tab" data-step="3"><span class="step-num">3</span><span>Build APK</span></button>
+    </nav>
+
+    <section class="deck-card">
+      <!-- STEP 1: IDENTITY & BRANDING -->
+      <div class="step-pane active" id="step-1">
+        <div class="field-grid">
+          <div class="field full">
+            <label for="inUrl">Website URL (HTTPS)</label>
+            <input type="url" class="text-in mono" id="inUrl" value="https://zhhtools.pages.dev" placeholder="https://example.com" />
+          </div>
+          <div class="field">
+            <label for="inName">App Display Name</label>
+            <input type="text" class="text-in" id="inName" value="ZHH Tools" maxlength="36" placeholder="My Awesome App" />
+          </div>
+          <div class="field">
+            <label for="inPkg">Android Package ID</label>
+            <input type="text" class="text-in mono" id="inPkg" value="com.zhh.tools" placeholder="com.company.app" />
+          </div>
+          <div class="field">
+            <label for="inVer">Version Name</label>
+            <input type="text" class="text-in mono" id="inVer" value="1.0.0" maxlength="14" />
+          </div>
+          <div class="field">
+            <label>Status Bar &amp; Splash Colors</label>
+            <div class="color-pair">
+              <div class="color-box">
+                <input type="color" id="inTheme" value="#0f172a" aria-label="Status Bar Color" />
+                <span id="lblTheme">#0F172A</span>
+              </div>
+              <div class="color-box">
+                <input type="color" id="inSplash" value="#07090d" aria-label="Splash Background Color" />
+                <span id="lblSplash">#07090D</span>
+              </div>
+            </div>
+          </div>
+          <div class="field full">
+            <label>Custom Launcher Icon (PNG / JPG — Auto-Cropped Square)</label>
+            <div class="icon-uploader">
+              <input type="file" id="inIcon" accept="image/*" aria-label="Upload App Icon" />
+              <div class="up-thumb" id="upThumb">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+              <div class="up-text">
+                <strong id="upTitle">Tap to upload custom App Icon</strong>
+                <span>Optimized automatically to crisp 192&times;192 PNG for your APK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nav-footer">
+          <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-dim);">STEP 1 OF 3</span>
+          <button type="button" class="btn btn-lime" data-goto="2">Next: Capabilities &rarr;</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: ANDROID HARDWARE & WEBVIEW CAPABILITIES -->
+      <div class="step-pane" id="step-2">
+        <div class="toggle-grid">
+          <label class="toggle-card">
+            <div class="tg-meta"><strong>File Uploads</strong><small>Gallery &amp; file picker inside app</small></div>
+            <span class="switch"><input type="checkbox" id="optUploads" checked /><span class="slider"></span></span>
+          </label>
+          <label class="toggle-card">
+            <div class="tg-meta"><strong>Blob &amp; File Downloads</strong><small>DownloadManager + JS Blob bridge</small></div>
+            <span class="switch"><input type="checkbox" id="optDownloads" checked /><span class="slider"></span></span>
+          </label>
+          <label class="toggle-card">
+            <div class="tg-meta"><strong>External App Links</strong><small>Open tel:, mailto:, WhatsApp links</small></div>
+            <span class="switch"><input type="checkbox" id="optExternal" checked /><span class="slider"></span></span>
+          </label>
+          <label class="toggle-card">
+            <div class="tg-meta"><strong>Pull-to-Refresh</strong><small>Swipe down gesture to reload page</small></div>
+            <span class="switch"><input type="checkbox" id="optRefresh" /><span class="slider"></span></span>
+          </label>
+          <label class="toggle-card">
+            <div class="tg-meta"><strong>Camera &amp; QR Access</strong><small>Allow camera capture in WebView</small></div>
+            <span class="switch"><input type="checkbox" id="optCamera" /><span class="slider"></span></span>
+          </label>
+          <label class="toggle-card">
+            <div class="tg-meta"><strong>Microphone Access</strong><small>Voice input &amp; audio recording</small></div>
+            <span class="switch"><input type="checkbox" id="optMic" /><span class="slider"></span></span>
+          </label>
+          <label class="toggle-card">
+            <div class="tg-meta"><strong>GPS Location</strong><small>Geolocation permission support</small></div>
+            <span class="switch"><input type="checkbox" id="optGps" /><span class="slider"></span></span>
+          </label>
+          <label class="toggle-card">
+            <div class="tg-meta"><strong>Keep Screen On</strong><small>Prevent display sleep while active</small></div>
+            <span class="switch"><input type="checkbox" id="optAwake" /><span class="slider"></span></span>
+          </label>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="optOrientation">Screen Orientation</label>
+            <select class="select-in" id="optOrientation">
+              <option value="auto" selected>Auto Rotate (Sensor)</option>
+              <option value="portrait">Lock Portrait</option>
+              <option value="landscape">Lock Landscape</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="optUa">Custom User-Agent (Optional)</label>
+            <input type="text" class="text-in mono" id="optUa" placeholder="Leave blank for default Android Chrome UA" />
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button type="button" class="btn btn-ghost" data-goto="1">&larr; Back</button>
+          <button type="button" class="btn btn-lime" data-goto="3">Next: Build APK &rarr;</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: COMPILE & DOWNLOAD SIGNED APK -->
+      <div class="step-pane" id="step-3">
+        <div class="summary-strip">
+          <div class="sum-item"><span>App Name</span><strong id="sumName">ZHH Tools</strong></div>
+          <div class="sum-item"><span>Package ID</span><strong id="sumPkg">com.zhh.tools</strong></div>
+          <div class="sum-item"><span>Target URL</span><strong id="sumUrl">https://zhhtools.pages.dev</strong></div>
+          <div class="sum-item"><span>Active Modules</span><strong id="sumMods">3 Enabled</strong></div>
+        </div>
+
+        <button type="button" class="btn btn-lime btn-big" id="compileBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span id="compileBtnText">Compile Signed Android APK</span>
+        </button>
+
+        <div class="forge-progress" id="forgeProgress" role="status" aria-live="polite">
+          <div class="ring-box">
+            <svg viewBox="0 0 92 92">
+              <circle cx="46" cy="46" r="38" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6" />
+              <circle id="ringArc" cx="46" cy="46" r="38" fill="none" stroke="#a3ff12" stroke-width="6" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="220" style="transition: stroke-dashoffset 0.6s ease;" />
+            </svg>
+            <span class="ring-pct" id="ringPct">8%</span>
+          </div>
+          <div class="forge-status-title" id="forgeStageTitle">Dispatching to Cloud Forge...</div>
+          <div class="forge-status-sub" id="forgeStageSub">Typical release-signed APK compile time: 60–95 seconds</div>
+
+          <div class="apk-ready-box" id="apkReadyBox">
+            <a href="#" id="apkDownloadLink" class="btn btn-lime btn-big" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span id="apkDownloadLabel">Download Signed APK</span>
+            </a>
+            <div style="margin-top:8px;font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-mid);" id="apkMetaLine"></div>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button type="button" class="btn btn-ghost" data-goto="2">&larr; Edit Features</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" id="viewLogsLink" style="display:none;">Build Logs &nearr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO FAQ SECTION -->
+    <section class="seo-faq" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item" open>
+        <summary>Are the generated APKs real installable Android apps?</summary>
+        <p>Yes. ZHH Web2APK compiles a genuine Android Gradle project with a release signing keystore in the cloud and delivers a ready-to-install .APK file with zero browser address bar.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do file uploads and JavaScript Blob downloads work inside the APK?</summary>
+        <p>Yes. When enabled in Step 2, the generated app includes native Android FileChooser support for uploads plus a custom JavaScript-to-Downloads bridge so Blob/Canvas exports save directly to your phone's Downloads folder.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is there any watermark, monthly fee, or app expiry?</summary>
+        <p>None at all. Your compiled APK is 100% watermark-free, never expires, and loads your live website directly.</p>
+      </details>
+    </section>
+
+    <footer>
+      Crafted by <a href="https://zhhtools.pages.dev" target="_blank" rel="noopener noreferrer">Zeeshan Haider &mdash; ZHH Tools</a> &bull; Free Cloud Website-to-APK Forge
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const WORKER_BASE = 'https://zhh-apk-worker.zhhtools.workers.dev';
+
+      /* ================= 1. PROCEDURAL HARDWARE SFX ENGINE (ZERO LATENCY) ================= */
+      let sfxEnabled = true;
+      let audioCtx = null;
+
+      function getAudio() {
+        if (!sfxEnabled) return null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      }
+
+      function playSfx(type) {
+        const ctx = getAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'click') {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(190, now + 0.055);
+          g.gain.setValueAtTime(0.11, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(g).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.065);
+        } else if (type === 'toggleOn' || type === 'toggleOff') {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          const f1 = type === 'toggleOn' ? 380 : 540;
+          const f2 = type === 'toggleOn' ? 760 : 280;
+          osc.frequency.setValueAtTime(f1, now);
+          osc.frequency.exponentialRampToValueAtTime(f2, now + 0.08);
+          g.gain.setValueAtTime(0.1, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(g).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.095);
+        } else if (type === 'ignite') {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.exponentialRampToValueAtTime(620, now + 0.32);
+          g.gain.setValueAtTime(0.08, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.connect(g).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.37);
+        } else if (type === 'success') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            const t = now + i * 0.075;
+            osc.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(0.11, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.36);
+          });
+        } else if (type === 'error') {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.linearRampToValueAtTime(110, now + 0.18);
+          g.gain.setValueAtTime(0.1, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.connect(g).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.21);
+        }
+      }
+
+      const sfxToggleBtn = document.getElementById('sfxToggleBtn');
+      const sfxLabel = document.getElementById('sfxLabel');
+      sfxToggleBtn.addEventListener('click', () => {
+        sfxEnabled = !sfxEnabled;
+        sfxToggleBtn.classList.toggle('on', sfxEnabled);
+        sfxLabel.textContent = sfxEnabled ? 'SFX ON' : 'SFX OFF';
+        if (sfxEnabled) playSfx('toggleOn');
+      });
+
+      /* ================= 2. 60FPS CYBER-FORGE MOTION BACKGROUND ================= */
+      const bg = document.getElementById('forgeCanvas');
+      const bctx = bg.getContext('2d');
+      let bw = 0, bh = 0, forgeBoost = 0, gridScroll = 0;
+      const sparks = [];
+
+      function resizeBg() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        bw = window.innerWidth;
+        bh = window.innerHeight;
+        bg.width = Math.floor(bw * dpr);
+        bg.height = Math.floor(bh * dpr);
+        bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function initSparks() {
+        sparks.length = 0;
+        for (let i = 0; i < 28; i++) {
+          sparks.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            vy: -(0.22 + Math.random() * 0.55),
+            r: 1 + Math.random() * 1.8,
+            cyan: Math.random() > 0.55
+          });
+        }
+      }
+      function renderBg() {
+        bctx.clearRect(0, 0, bw, bh);
+        gridScroll = (gridScroll + 0.35 + forgeBoost * 2.2) % 44;
+        bctx.strokeStyle = 'rgba(163, 255, 18, 0.045)';
+        bctx.lineWidth = 1;
+        for (let x = 0; x < bw; x += 44) {
+          bctx.beginPath(); bctx.moveTo(x, 0); bctx.lineTo(x, bh); bctx.stroke();
+        }
+        for (let y = gridScroll; y < bh; y += 44) {
+          bctx.beginPath(); bctx.moveTo(0, y); bctx.lineTo(bw, y); bctx.stroke();
+        }
+        for (const s of sparks) {
+          s.y += s.vy * (1 + forgeBoost * 3.5);
+          if (s.y < -10) { s.y = bh + 10; s.x = Math.random() * bw; }
+          bctx.fillStyle = s.cyan ? 'rgba(0, 240, 255, 0.48)' : 'rgba(163, 255, 18, 0.48)';
+          bctx.beginPath(); bctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); bctx.fill();
+        }
+        requestAnimationFrame(renderBg);
+      }
+      resizeBg(); initSparks();
+      window.addEventListener('resize', resizeBg);
+      requestAnimationFrame(renderBg);
+
+      /* ================= 3. INTRO & TOAST ================= */
+      const introOverlay = document.getElementById('introOverlay');
+      const dismissIntro = () => introOverlay.classList.add('hidden');
+      document.getElementById('skipIntroBtn').addEventListener('click', () => { playSfx('click'); dismissIntro(); });
+      setTimeout(dismissIntro, 1550);
+
+      const toastWrap = document.getElementById('toastWrap');
+      function showToast(msg, isErr = false) {
+        const el = document.createElement('div');
+        el.className = 'forge-toast' + (isErr ? ' err' : '');
+        el.textContent = msg;
+        toastWrap.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-8px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2800);
+      }
+
+      /* ================= 4. LIVE WORKER HEALTH CHECK ================= */
+      const forgeStatusText = document.getElementById('forgeStatusText');
+      fetch(`${WORKER_BASE}/health`).then(r => r.json()).then(d => {
+        if (d && d.ok) forgeStatusText.textContent = 'FORGE ONLINE';
+      }).catch(() => {
+        forgeStatusText.textContent = 'READY';
+      });
+
+      /* ================= 5. FORM, PREVIEW & STEPPER ================= */
+      const inUrl = document.getElementById('inUrl');
+      const inName = document.getElementById('inName');
+      const inPkg = document.getElementById('inPkg');
+      const inVer = document.getElementById('inVer');
+      const inTheme = document.getElementById('inTheme');
+      const inSplash = document.getElementById('inSplash');
+      const lblTheme = document.getElementById('lblTheme');
+      const lblSplash = document.getElementById('lblSplash');
+
+      const pvStatus = document.getElementById('pvStatus');
+      const pvBody = document.getElementById('pvBody');
+      const pvIcon = document.getElementById('pvIcon');
+      const pvAppName = document.getElementById('pvAppName');
+      const pvUrl = document.getElementById('pvUrl');
+      const pvLoader = document.getElementById('pvLoader');
+      const pvBadges = document.getElementById('pvBadges');
+
+      let previewMode = 'splash';
+      let iconBase64 = '';
+
+      function getOptions() {
+        return {
+          fileUploads: document.getElementById('optUploads').checked,
+          downloads: document.getElementById('optDownloads').checked,
+          externalLinks: document.getElementById('optExternal').checked,
+          pullToRefresh: document.getElementById('optRefresh').checked,
+          camera: document.getElementById('optCamera').checked,
+          mic: document.getElementById('optMic').checked,
+          gps: document.getElementById('optGps').checked,
+          keepScreenOn: document.getElementById('optAwake').checked,
+          orientation: document.getElementById('optOrientation').value,
+          userAgent: document.getElementById('optUa').value.trim()
+        };
+      }
+
+      function syncPreview() {
+        const name = inName.value.trim() || 'My Web App';
+        const url = inUrl.value.trim() || 'https://example.com';
+        const theme = inTheme.value;
+        const splash = inSplash.value;
+        const opts = getOptions();
+
+        lblTheme.textContent = theme.toUpperCase();
+        lblSplash.textContent = splash.toUpperCase();
+        pvStatus.style.background = theme;
+        pvAppName.textContent = name;
+        pvUrl.textContent = url.replace(/^https?:\/\//i, '');
+
+        if (previewMode === 'splash') {
+          pvBody.style.background = splash;
+          pvLoader.style.display = 'block';
+          pvUrl.style.display = 'none';
+        } else if (previewMode === 'home') {
+          pvBody.style.background = 'linear-gradient(160deg, #162238, #090e18)';
+          pvLoader.style.display = 'none';
+          pvUrl.style.display = 'none';
+        } else {
+          pvBody.style.background = '#0d1420';
+          pvLoader.style.display = 'none';
+          pvUrl.style.display = 'block';
+        }
+
+        if (!iconBase64) {
+          const initials = name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'AP';
+          pvIcon.textContent = initials;
+        }
+
+        const activeNames = [];
+        if (opts.fileUploads) activeNames.push('Uploads');
+        if (opts.downloads) activeNames.push('Downloads');
+        if (opts.camera) activeNames.push('Camera');
+        if (opts.mic) activeNames.push('Mic');
+        if (opts.gps) activeNames.push('GPS');
+        if (opts.pullToRefresh) activeNames.push('Refresh');
+        pvBadges.innerHTML = activeNames.slice(0, 4).map(t => `<span class="pv-chip">${t}</span>`).join('');
+
+        // Sync Step 3 summary
+        document.getElementById('sumName').textContent = name;
+        document.getElementById('sumPkg').textContent = inPkg.value.trim() || 'com.zhh.webapp';
+        document.getElementById('sumUrl').textContent = url;
+        document.getElementById('sumMods').textContent = `${activeNames.length} Active`;
+      }
+
+      // Auto-generate clean package ID when typing App Name if user hasn't manually edited package ID
+      let pkgEdited = false;
+      inPkg.addEventListener('input', () => { pkgEdited = true; syncPreview(); });
+      inName.addEventListener('input', () => {
+        if (!pkgEdited) {
+          const slug = inName.value.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'webapp';
+          inPkg.value = `com.zhh.${slug.slice(0, 18)}`;
+        }
+        syncPreview();
+      });
+      [inUrl, inVer, inTheme, inSplash, document.getElementById('optOrientation'), document.getElementById('optUa')]
+        .forEach(el => el.addEventListener('input', syncPreview));
+
+      document.querySelectorAll('.toggle-card input[type="checkbox"]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          playSfx(chk.checked ? 'toggleOn' : 'toggleOff');
+          syncPreview();
+        });
+      });
+
+      // Preview mode switch
+      document.querySelectorAll('.pm-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playSfx('click');
+          document.querySelectorAll('.pm-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          previewMode = btn.dataset.pm;
+          syncPreview();
+        });
+      });
+
+      // Stepper navigation
+      function goToStep(stepNum) {
+        playSfx('click');
+        document.querySelectorAll('.step-tab').forEach(t => t.classList.toggle('active', t.dataset.step === String(stepNum)));
+        document.querySelectorAll('.step-pane').forEach(p => p.classList.toggle('active', p.id === `step-${stepNum}`));
+        syncPreview();
+      }
+      document.querySelectorAll('.step-tab').forEach(t => t.addEventListener('click', () => goToStep(t.dataset.step)));
+      document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => goToStep(b.dataset.goto)));
+
+      // Custom Icon Upload -> Center-square 192x192 PNG (<40KB base64)
+      document.getElementById('inIcon').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          const size = 192;
+          const c = document.createElement('canvas');
+          c.width = size; c.height = size;
+          const cx = c.getContext('2d');
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          cx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          URL.revokeObjectURL(url);
+          const dataUrl = c.toDataURL('image/png');
+          iconBase64 = dataUrl;
+          pvIcon.innerHTML = `<img src="${dataUrl}" alt="App Icon Preview" />`;
+          document.getElementById('upThumb').innerHTML = `<img src="${dataUrl}" alt="Uploaded Icon" />`;
+          document.getElementById('upTitle').textContent = `${file.name} (192×192 ready)`;
+          playSfx('toggleOn');
+          showToast('Custom app icon loaded!');
+        };
+        img.src = url;
+      });
+
+      /* ================= 6. LIVE CLOUD APK COMPILATION ================= */
+      const compileBtn = document.getElementById('compileBtn');
+      const compileBtnText = document.getElementById('compileBtnText');
+      const forgeProgress = document.getElementById('forgeProgress');
+      const ringArc = document.getElementById('ringArc');
+      const ringPct = document.getElementById('ringPct');
+      const forgeStageTitle = document.getElementById('forgeStageTitle');
+      const forgeStageSub = document.getElementById('forgeStageSub');
+      const apkReadyBox = document.getElementById('apkReadyBox');
+      const apkDownloadLink = document.getElementById('apkDownloadLink');
+      const apkDownloadLabel = document.getElementById('apkDownloadLabel');
+      const apkMetaLine = document.getElementById('apkMetaLine');
+      const viewLogsLink = document.getElementById('viewLogsLink');
+
+      let pollTimer = null;
+      let progressVal = 8;
+
+      function setRing(pct) {
+        progressVal = Math.min(100, Math.max(pct, progressVal));
+        ringArc.style.strokeDashoffset = (238.76 * (1 - progressVal / 100)).toFixed(1);
+        ringPct.textContent = `${Math.round(progressVal)}%`;
+      }
+
+      compileBtn.addEventListener('click', async () => {
+        const targetUrl = inUrl.value.trim();
+        if (!/^https?:\/\/.+\..+/i.test(targetUrl)) {
+          playSfx('error');
+          showToast('Enter a valid https:// website URL first.', true);
+          goToStep(1);
+          inUrl.focus();
+          return;
+        }
+
+        playSfx('ignite');
+        forgeBoost = 1;
+        compileBtn.disabled = true;
+        compileBtnText.textContent = 'Compiling Signed APK...';
+        apkReadyBox.classList.remove('visible');
+        viewLogsLink.style.display = 'none';
+        forgeProgress.classList.add('visible');
+        progressVal = 6;
+        setRing(10);
+        forgeStageTitle.textContent = 'Dispatching to Cloud Forge...';
+        forgeStageSub.textContent = 'Connecting to zhh-apk-worker bridge...';
+
+        try {
+          const payload = {
+            url: targetUrl,
+            appName: inName.value.trim() || 'ZHH Web App',
+            packageId: inPkg.value.trim() || 'com.zhh.webapp',
+            versionName: inVer.value.trim() || '1.0.0',
+            themeColor: inTheme.value,
+            splashBg: inSplash.value,
+            iconBase64,
+            options: getOptions()
+          };
+
+          const res = await fetch(`${WORKER_BASE}/build`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || 'Could not start cloud APK build.');
+          }
+
+          const buildId = data.buildId;
+          setRing(22);
+          forgeStageTitle.textContent = 'Build Queued on Android Runner';
+          forgeStageSub.textContent = `Job ID: ${buildId}`;
+          showToast('APK Forge started! Compiling in cloud...');
+
+          let ticks = 0;
+          clearInterval(pollTimer);
+          pollTimer = setInterval(async () => {
+            ticks++;
+            try {
+              const sRes = await fetch(`${WORKER_BASE}/status?buildId=${encodeURIComponent(buildId)}`);
+              const sData = await sRes.json();
+              if (sData.runUrl) {
+                viewLogsLink.href = sData.runUrl;
+                viewLogsLink.style.display = 'inline-flex';
+              }
+
+              if (sData.state === 'queued') {
+                setRing(Math.min(34, 22 + ticks * 2));
+                forgeStageTitle.textContent = 'Booting Android SDK Runner...';
+                forgeStageSub.textContent = sData.message || 'Allocating clean build container';
+              } else if (sData.state === 'building') {
+                setRing(Math.min(92, 36 + ticks * 3));
+                forgeStageTitle.textContent = 'Compiling & Signing Release APK...';
+                forgeStageSub.textContent = 'Packaging WebView, icon, splash & permissions';
+              } else if (sData.state === 'ready' && sData.downloadUrl) {
+                clearInterval(pollTimer);
+                forgeBoost = 0;
+                setRing(100);
+                forgeStageTitle.textContent = 'Signed APK Ready to Install!';
+                forgeStageSub.textContent = 'Release-signed & watermark-free';
+                apkDownloadLink.href = sData.downloadUrl;
+                apkDownloadLabel.textContent = `Download ${sData.fileName || 'App.apk'}`;
+                const mb = sData.fileSize ? `${(sData.fileSize / 1024 / 1024).toFixed(2)} MB` : 'Ready';
+                apkMetaLine.textContent = `${sData.fileName || 'Signed APK'} • ${mb}`;
+                apkReadyBox.classList.add('visible');
+                compileBtn.disabled = false;
+                compileBtnText.textContent = 'Compile Another APK';
+                playSfx('success');
+                showToast('Your signed Android APK is ready!');
+              } else if (sData.state === 'failed') {
+                clearInterval(pollTimer);
+                forgeBoost = 0;
+                compileBtn.disabled = false;
+                compileBtnText.textContent = 'Retry APK Compile';
+                forgeStageTitle.textContent = 'Build Failed';
+                forgeStageSub.textContent = sData.message || 'Inspect Build Logs for details.';
+                playSfx('error');
+                showToast('Build failed — check Build Logs.', true);
+              }
+            } catch {}
+          }, 4500);
+        } catch (err) {
+          forgeBoost = 0;
+          compileBtn.disabled = false;
+          compileBtnText.textContent = 'Compile Signed Android APK';
+          forgeStageTitle.textContent = 'Could Not Start Build';
+          forgeStageSub.textContent = err.message;
+          playSfx('error');
+          showToast(err.message, true);
+        }
+      });
+
+      syncPreview();
+    })();
+  </script>
+</body>
+</html>
