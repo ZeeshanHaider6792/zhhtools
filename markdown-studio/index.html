@@ -1,60 +1,1143 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#060811">
-  <title>Markdown Live Studio — ZHH Tools</title>
-  <meta name="description" content="Live Markdown Editor with Real-Time HTML Preview. Free online tool on ZHH Tools by Zeeshan Haider.">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+  <meta name="theme-color" content="#0B120F">
+  <title>Markdown Live Studio Pro — ZHH Tools</title>
+  <meta name="description" content="Write, preview, and export GitHub-Flavored Markdown in real time. Includes formatting toolbar, templates, live word count, auto-save, and HTML/MD/PDF export on ZHH Tools.">
   <link rel="canonical" href="https://zhhtools.pages.dev/markdown-studio/">
   <link rel="icon" type="image/png" href="/icons/markdown-studio.png">
-  <meta property="og:title" content="Markdown Live Studio — ZHH Tools">
-  <meta property="og:description" content="Live Markdown Editor with Real-Time HTML Preview.">
+  <meta property="og:title" content="Markdown Live Studio Pro — ZHH Tools">
+  <meta property="og:description" content="Real-time split-screen Markdown editor with GFM preview, templates, auto-save, and instant HTML/MD/PDF export.">
   <meta property="og:image" content="https://zhhtools.pages.dev/icons/markdown-studio.png">
   <meta property="og:url" content="https://zhhtools.pages.dev/markdown-studio/">
+  <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Markdown Live Studio Pro — ZHH Tools">
+  <meta name="twitter:description" content="Real-time split-screen Markdown editor with GFM preview, templates, and instant export.">
   <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/markdown-studio.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does Markdown Live Studio save my work automatically?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every edit is automatically saved in your browser's local storage so your draft remains safe even if you refresh or close the tab."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which Markdown features are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Markdown Live Studio Pro supports GitHub-Flavored Markdown including headings, tables, task checklists, fenced code blocks, blockquotes, links, images, bold, italic, and strikethrough."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I export my Markdown to HTML or PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can download a raw .md file, export a standalone styled .html webpage, copy clean HTML to your clipboard, or print directly to PDF."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
-:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
-.wrap{max-width:920px;margin:0 auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
-.brand{font-size:13px;color:var(--muted);font-weight:600}
-h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
-label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
-input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
-.stat span{font-size:12px;color:var(--muted)}
-canvas{max-width:100%;border-radius:14px;display:block}
-</style>
+    :root {
+      --bg: #0B120F;
+      --bg-panel: rgba(18, 28, 23, 0.86);
+      --bg-solid: #121C17;
+      --bg-elev: #192720;
+      --border: rgba(214, 201, 154, 0.14);
+      --border-strong: rgba(214, 201, 154, 0.28);
+      --text: #F1EBDD;
+      --text-dim: #9EB0A4;
+      --accent: #34D399;
+      --accent-soft: rgba(52, 211, 153, 0.15);
+      --gold: #D6C99A;
+      --gold-soft: rgba(214, 201, 154, 0.15);
+      --code-bg: #0A100D;
+      --shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #F6F3EB;
+      --bg-panel: rgba(255, 255, 255, 0.92);
+      --bg-solid: #FFFFFF;
+      --bg-elev: #EFEAE0;
+      --border: rgba(23, 37, 31, 0.12);
+      --border-strong: rgba(23, 37, 31, 0.24);
+      --text: #17251F;
+      --text-dim: #53655B;
+      --accent: #0F766E;
+      --accent-soft: rgba(15, 118, 110, 0.11);
+      --gold: #8A6F32;
+      --gold-soft: rgba(138, 111, 50, 0.12);
+      --code-bg: #F2EFE7;
+      --shadow: 0 16px 36px rgba(23, 37, 31, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 14px 60px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      animation: fadeInDown 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      backdrop-filter: blur(16px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .title-wrap h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 3vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .title-wrap h1 span { color: var(--accent); }
+
+    .save-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-seg {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #062118;
+    }
+
+    html[data-theme="light"] .mode-btn.active { color: #fff; }
+
+    .tpl-select {
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .icon-sq {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-sq:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .fmt-tools {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: var(--bg-elev);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .export-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .exp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .exp-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .exp-btn.primary {
+      background: linear-gradient(135deg, var(--accent), #10B981);
+      color: #052017;
+      border-color: transparent;
+    }
+
+    html[data-theme="light"] .exp-btn.primary { color: #fff; }
+
+    .workbench {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      min-height: 64vh;
+      animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .workbench.mode-write { grid-template-columns: 1fr; }
+    .workbench.mode-write .preview-pane { display: none; }
+    .workbench.mode-preview { grid-template-columns: 1fr; }
+    .workbench.mode-preview .editor-pane { display: none; }
+
+    .pane {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      backdrop-filter: blur(22px);
+      box-shadow: var(--shadow);
+      min-height: 520px;
+    }
+
+    .pane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.12);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+
+    html[data-theme="light"] .pane-head { background: rgba(23, 37, 31, 0.03); }
+
+    #mdInput {
+      flex: 1;
+      width: 100%;
+      min-height: 480px;
+      padding: 20px;
+      border: none;
+      outline: none;
+      resize: vertical;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1.72;
+      tab-size: 2;
+    }
+
+    #mdPreview {
+      flex: 1;
+      padding: 24px 26px;
+      overflow-y: auto;
+      line-height: 1.72;
+      font-size: 15.5px;
+      word-break: break-word;
+    }
+
+    #mdPreview h1, #mdPreview h2, #mdPreview h3, #mdPreview h4 {
+      font-family: var(--font-serif);
+      line-height: 1.25;
+      margin: 1.2em 0 0.5em;
+      color: var(--text);
+    }
+    #mdPreview h1:first-child, #mdPreview h2:first-child { margin-top: 0; }
+    #mdPreview h1 { font-size: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    #mdPreview h2 { font-size: 1.5rem; color: var(--gold); }
+    #mdPreview h3 { font-size: 1.2rem; }
+    #mdPreview p { margin-bottom: 1em; }
+    #mdPreview a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    #mdPreview strong { font-weight: 800; }
+    #mdPreview ul, #mdPreview ol { margin: 0 0 1em 1.4em; }
+    #mdPreview li { margin-bottom: 0.35em; }
+    #mdPreview li.task-item { list-style: none; margin-left: -1.2em; display: flex; align-items: flex-start; gap: 8px; }
+    #mdPreview li.task-item input { margin-top: 5px; accent-color: var(--accent); }
+    #mdPreview blockquote {
+      margin: 1em 0;
+      padding: 12px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 12px 12px 0;
+      color: var(--text);
+      font-style: italic;
+    }
+    #mdPreview code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--accent);
+    }
+    #mdPreview pre {
+      position: relative;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      overflow-x: auto;
+      margin: 1em 0;
+    }
+    #mdPreview pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    #mdPreview .code-lang {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.75;
+    }
+    #mdPreview table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.1em 0;
+      font-size: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    #mdPreview th, #mdPreview td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+    #mdPreview th {
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    #mdPreview hr {
+      border: none;
+      height: 1px;
+      background: var(--border-strong);
+      margin: 1.5em 0;
+    }
+    #mdPreview img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin: 0.8em 0;
+    }
+
+    .telemetry {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding: 11px 16px;
+      border-radius: 15px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .tele-stats {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tele-stats span strong {
+      font-family: var(--font-mono);
+      color: var(--text);
+      margin-right: 4px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .info-card {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+    }
+
+    .info-card h3 {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      margin-bottom: 5px;
+      color: var(--gold);
+    }
+
+    .info-card p {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.55;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-solid);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 10px 18px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 99;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 860px) {
+      .workbench { grid-template-columns: 1fr; }
+      .pane { min-height: 380px; }
+      #mdInput { min-height: 320px; }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      #bgCanvas, .topbar, .ribbon, .editor-pane, .telemetry, .info-grid, .toast { display: none !important; }
+      .workbench, .preview-pane { display: block !important; border: none !important; box-shadow: none !important; background: #fff !important; }
+      body { background: #fff !important; color: #111 !important; }
+      #mdPreview { padding: 0 !important; color: #111 !important; }
+      #mdPreview h1, #mdPreview h2, #mdPreview h3 { color: #111 !important; }
+    }
+  </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="/">← ZHH Tools</a>
-      <span class="brand">ZHH Tools • Free & Fast</span>
-    </div>
-    <h1>Markdown Live Studio</h1>
-    <p class="sub">Live Markdown Editor with Real-Time HTML Preview.</p>
-    <div class="card"><div class="row"><div><label>Markdown</label><textarea id="m" rows="10"># ZHH Tools
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
 
-Write **bold**, *italic*, or `code` here.</textarea></div><div><label>Live Preview</label><div id="p" class="out" style="min-height:210px;font-family:inherit;white-space:normal"></div></div></div></div>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <a class="back-btn" href="/">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          ZHH Tools
+        </a>
+        <div class="title-wrap">
+          <h1>Markdown <span>Live Studio</span></h1>
+        </div>
+        <span class="save-badge" id="saveBadge">● Auto-Saved</span>
+      </div>
+
+      <div class="controls-group">
+        <div class="mode-seg" role="tablist" aria-label="Editor View Mode">
+          <button class="mode-btn active" data-mode="split">Split</button>
+          <button class="mode-btn" data-mode="write">Write</button>
+          <button class="mode-btn" data-mode="preview">Preview</button>
+        </div>
+
+        <select class="tpl-select" id="templateSelect" aria-label="Load Markdown Template">
+          <option value="">Templates...</option>
+          <option value="readme">GitHub README</option>
+          <option value="blog">Editorial Article</option>
+          <option value="meeting">Meeting Notes</option>
+          <option value="changelog">Release Changelog</option>
+        </select>
+
+        <input type="file" id="openMdInput" accept=".md,.markdown,.txt" hidden>
+        <button class="icon-sq" id="openMdBtn" title="Import .md File" aria-label="Import Markdown file">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </button>
+
+        <button class="icon-sq" id="themeToggle" title="Switch Dark / Light Theme" aria-label="Toggle theme">
+          <svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="ribbon">
+      <div class="fmt-tools">
+        <button class="tool-btn" data-md="bold" title="Bold">B</button>
+        <button class="tool-btn" data-md="italic" title="Italic">I</button>
+        <button class="tool-btn" data-md="strike" title="Strikethrough">S</button>
+        <button class="tool-btn" data-md="h2" title="Heading">H2</button>
+        <button class="tool-btn" data-md="quote" title="Blockquote">“</button>
+        <button class="tool-btn" data-md="code" title="Code Block">&lt;/&gt;</button>
+        <button class="tool-btn" data-md="list" title="Bullet List">• List</button>
+        <button class="tool-btn" data-md="task" title="Task Checklist">☑ Task</button>
+        <button class="tool-btn" data-md="table" title="Insert Table">Table</button>
+        <button class="tool-btn" data-md="link" title="Insert Link">Link</button>
+      </div>
+      <div class="export-tools">
+        <button class="exp-btn" id="copyMdBtn">Copy MD</button>
+        <button class="exp-btn" id="copyHtmlBtn">Copy HTML</button>
+        <button class="exp-btn" id="dlMdBtn">↓ .MD</button>
+        <button class="exp-btn" id="dlHtmlBtn">↓ .HTML</button>
+        <button class="exp-btn primary" id="printPdfBtn">Print / PDF</button>
+      </div>
+    </div>
+
+    <main class="workbench" id="workbench">
+      <section class="pane editor-pane">
+        <div class="pane-head">
+          <span>Markdown Source</span>
+          <span id="cursorPos">Ln 1, Col 1</span>
+        </div>
+        <textarea id="mdInput" spellcheck="true" placeholder="Start writing your Markdown here..."></textarea>
+      </section>
+
+      <section class="pane preview-pane">
+        <div class="pane-head">
+          <span>Live GFM Preview</span>
+          <span>100% Client-Side</span>
+        </div>
+        <article id="mdPreview"></article>
+      </section>
+    </main>
+
+    <div class="telemetry">
+      <div class="tele-stats">
+        <span><strong id="tWords">0</strong>words</span>
+        <span><strong id="tChars">0</strong>chars</span>
+        <span><strong id="tLines">0</strong>lines</span>
+        <span><strong id="tHeadings">0</strong>headings</span>
+        <span><strong id="tRead">0 min</strong>read</span>
+      </div>
+      <button class="tool-btn" id="clearDocBtn" title="Clear Editor">Clear Draft</button>
+    </div>
+
+    <section class="info-grid" aria-label="Features and Privacy">
+      <article class="info-card">
+        <h3>GitHub-Flavored Preview</h3>
+        <p>Write headings, fenced code blocks, tables, task lists, and blockquotes with instant split-screen rendering and zero network delay.</p>
+      </article>
+      <article class="info-card">
+        <h3>Pro Export Pipeline</h3>
+        <p>Export raw <code>.md</code> source, copy clean HTML markup, download a standalone styled HTML page, or print directly to a clean PDF.</p>
+      </article>
+      <article class="info-card">
+        <h3>Private Local Auto-Save</h3>
+        <p>Your notes stay strictly inside your browser's local storage. Nothing is ever sent to a server, making it safe for private docs and drafts.</p>
+      </article>
+    </section>
   </div>
-  <script>const m=document.getElementById('m'),p=document.getElementById('p');
-function r(){p.innerHTML=m.value.replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>').replace(/\*\*(.*?)\*\*/g,'<b>$1</b>').replace(/\*(.*?)\*/g,'<i>$1</i>').replace(/`(.*?)`/g,'<code>$1</code>').replace(/
-/g,'<br>');}
-m.oninput=r;r();</script>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'zhh_md_studio_draft_v1';
+      const $ = id => document.getElementById(id);
+      const mdInput = $('mdInput');
+      const mdPreview = $('mdPreview');
+      const workbench = $('workbench');
+      const saveBadge = $('saveBadge');
+      const toastEl = $('toast');
+
+      const DEFAULT_DOC = `# Welcome to Markdown Live Studio
+
+Craft clean documentation, technical blogs, and README files with **real-time GitHub-Flavored Markdown** preview.
+
+> Tip: Use the toolbar above to insert tables, checklists, or code blocks in one click — or pick a starter template!
+
+## Key Capabilities
+
+- [x] Real-time split-screen preview
+- [x] Automatic local browser saving
+- [x] Export to \`.md\`, styled \`.html\`, or **PDF**
+- [ ] Write your next big idea here
+
+### Quick Syntax Table
+
+| Feature | Markdown Syntax | Result |
+| :--- | :--- | :--- |
+| Bold | \`**text**\` | **Bold text** |
+| Italic | \`*text*\` | *Italic text* |
+| Inline Code | \`\\\`code\\\`\` | \`console.log()\` |
+
+\`\`\`js
+function greet(name) {
+  return \`Hello, \${name}! Welcome to ZHH Tools.\`;
+}
+console.log(greet("Zeeshan"));
+\`\`\`
+`;
+
+      const TEMPLATES = {
+        readme: `# Project Name\n\n> A crisp one-line description of what your project solves.\n\n## Features\n- Fast, zero-dependency architecture\n- Mobile-first responsive design\n- 100% client-side privacy\n\n## Quick Start\n\`\`\`bash\ngit clone https://github.com/username/repo.git\ncd repo\nnpm install && npm run dev\n\`\`\`\n\n## Roadmap\n- [x] Core engine launch\n- [ ] Plugin API\n- [ ] Dark/Light theme presets\n`,
+        blog: `# Designing Software That Feels Effortless\n\n*Published December 2026 • 3 min read*\n\nGreat interfaces disappear behind the user's intent. Instead of cluttering the screen with options, they surface the **right control at the right moment**.\n\n## 1. Respect Visual Hierarchy\nUse generous spacing, legible serif headings, and high-contrast ink tones so readers never squint.\n\n> "Simplicity is about subtracting the obvious and adding the meaningful." — John Maeda\n\n## 2. Speed Is a Feature\nEvery millisecond saved during input, rendering, or export compounds into trust.\n`,
+        meeting: `# Weekly Product Sync\n\n**Date:** December 20, 2026  \n**Attendees:** Product, Engineering, Design\n\n## Agenda\n1. Review V6 launch metrics\n2. Audit remaining compact tools\n3. Plan SEO & performance sprint\n\n## Action Items\n- [x] Ship upgraded PDF Merger Pro\n- [ ] Finalize Markdown Live Studio\n- [ ] Run Lighthouse audit across mobile\n`,
+        changelog: `# Release Changelog\n\n## [v6.2.0] — 2026-12-20\n### Added\n- New **Markdown Live Studio** with GFM tables & checklists\n- Standalone styled HTML and PDF print export\n\n### Improved\n- Faster local auto-save with zero flicker\n- Enhanced mobile split/write/preview switcher\n`
+      };
+
+      let audioCtx = null;
+      function playTick(freq = 520, dur = 0.05) {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (_) {}
+      }
+
+      let toastTimer;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2500);
+      }
+
+      const savedTheme = localStorage.getItem('zhh_md_theme') || 'dark';
+      applyTheme(savedTheme);
+      $('themeToggle').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem('zhh_md_theme', next);
+        playTick(next === 'dark' ? 400 : 580, 0.07);
+      });
+
+      function applyTheme(mode) {
+        document.documentElement.setAttribute('data-theme', mode);
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = mode === 'dark' ? '#0B120F' : '#F6F3EB';
+        $('themeIcon').innerHTML = mode === 'dark'
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+
+      function escHtml(s) {
+        return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function parseInline(str) {
+        let s = escHtml(str);
+        const codes = [];
+        s = s.replace(/`([^`]+)`/g, (_, c) => {
+          codes.push(`<code>${c}</code>`);
+          return `\x00C${codes.length - 1}\x00`;
+        });
+        s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, url) => {
+          const safe = /^(https?:|data:image\/|\/)/i.test(url) ? url : '';
+          return safe ? `<img src="${safe}" alt="${alt}" loading="lazy">` : alt;
+        });
+        s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, txt, url) => {
+          const safe = /^(https?:|mailto:|#|\/)/i.test(url) ? url : '#';
+          return `<a href="${safe}" target="_blank" rel="noopener noreferrer">${txt}</a>`;
+        });
+        s = s.replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>');
+        s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        s = s.replace(/__([^_]+)__/g, '<strong>$1</strong>');
+        s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        s = s.replace(/_([^_]+)_/g, '<em>$1</em>');
+        s = s.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+        s = s.replace(/\x00C(\d+)\x00/g, (_, idx) => codes[+idx]);
+        return s;
+      }
+
+      function parseMarkdown(md) {
+        const lines = md.replace(/\r\n?/g, '\n').split('\n');
+        let html = '';
+        let i = 0;
+
+        while (i < lines.length) {
+          const line = lines[i];
+
+          const fence = line.match(/^```(\w*)\s*$/);
+          if (fence) {
+            const lang = fence[1] || '';
+            const buf = [];
+            i++;
+            while (i < lines.length && !/^```\s*$/.test(lines[i])) {
+              buf.push(lines[i]);
+              i++;
+            }
+            i++;
+            const badge = lang ? `<span class="code-lang">${escHtml(lang)}</span>` : '';
+            html += `<pre>${badge}<code>${escHtml(buf.join('\n'))}</code></pre>`;
+            continue;
+          }
+
+          if (!line.trim()) { i++; continue; }
+
+          if (/^(\*{3,}|-{3,}|_{3,})\s*$/.test(line.trim())) {
+            html += '<hr>';
+            i++;
+            continue;
+          }
+
+          const hMatch = line.match(/^(#{1,6})\s+(.+)$/);
+          if (hMatch) {
+            const lvl = hMatch[1].length;
+            html += `<h${lvl}>${parseInline(hMatch[2].trim())}</h${lvl}>`;
+            i++;
+            continue;
+          }
+
+          if (/^>\s?/.test(line)) {
+            const qLines = [];
+            while (i < lines.length && /^>\s?/.test(lines[i])) {
+              qLines.push(lines[i].replace(/^>\s?/, ''));
+              i++;
+            }
+            html += `<blockquote>${parseInline(qLines.join('<br>'))}</blockquote>`;
+            continue;
+          }
+
+          if (line.includes('|') && i + 1 < lines.length && /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(lines[i + 1])) {
+            const splitRow = r => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+            const headers = splitRow(line);
+            i += 2;
+            let tHtml = '<table><thead><tr>' + headers.map(h => `<th>${parseInline(h)}</th>`).join('') + '</tr></thead><tbody>';
+            while (i < lines.length && lines[i].includes('|') && lines[i].trim()) {
+              const cells = splitRow(lines[i]);
+              tHtml += '<tr>' + headers.map((_, idx) => `<td>${parseInline(cells[idx] || '')}</td>`).join('') + '</tr>';
+              i++;
+            }
+            tHtml += '</tbody></table>';
+            html += tHtml;
+            continue;
+          }
+
+          if (/^\s*[-*+]\s+/.test(line)) {
+            let lHtml = '<ul>';
+            while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) {
+              const raw = lines[i].replace(/^\s*[-*+]\s+/, '');
+              const task = raw.match(/^\[( \vert{}x\vert{}X)\]\s+(.*)$/);
+              if (task) {
+                const checked = task[1].toLowerCase() === 'x' ? 'checked' : '';
+                lHtml += `<li class="task-item"><input type="checkbox" disabled ${checked}><span>${parseInline(task[2])}</span></li>`;
+              } else {
+                lHtml += `<li>${parseInline(raw)}</li>`;
+              }
+              i++;
+            }
+            lHtml += '</ul>';
+            html += lHtml;
+            continue;
+          }
+
+          if (/^\s*\d+\.\s+/.test(line)) {
+            let lHtml = '<ol>';
+            while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+              const raw = lines[i].replace(/^\s*\d+\.\s+/, '');
+              lHtml += `<li>${parseInline(raw)}</li>`;
+              i++;
+            }
+            lHtml += '</ol>';
+            html += lHtml;
+            continue;
+          }
+
+          const pLines = [];
+          while (
+            i < lines.length &&
+            lines[i].trim() &&
+            !/^(#{1,6}\s|```|>\s?|\s*[-*+]\s+|\s*\d+\.\s+|(\*{3,}|-{3,}|_{3,})\s*$)/.test(lines[i])
+          ) {
+            pLines.push(lines[i]);
+            i++;
+          }
+          html += `<p>${parseInline(pLines.join('\n')).replace(/\n/g, '<br>')}</p>`;
+        }
+        return html;
+      }
+
+      let saveTimer;
+      function updateAll() {
+        const text = mdInput.value;
+        mdPreview.innerHTML = parseMarkdown(text);
+
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        const chars = text.length;
+        const lines = text ? text.split('\n').length : 0;
+        const headings = (text.match(/^#{1,6}\s+/gm) || []).length;
+        const readMin = Math.max(1, Math.ceil(words / 200));
+
+        $('tWords').textContent = words.toLocaleString();
+        $('tChars').textContent = chars.toLocaleString();
+        $('tLines').textContent = lines.toLocaleString();
+        $('tHeadings').textContent = headings;
+        $('tRead').textContent = words === 0 ? '0 min' : readMin + ' min';
+
+        saveBadge.textContent = '● Saving...';
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          localStorage.setItem(STORAGE_KEY, text);
+          saveBadge.textContent = '● Auto-Saved';
+        }, 350);
+      }
+
+      function updateCursor() {
+        const val = mdInput.value.slice(0, mdInput.selectionStart);
+        const rows = val.split('\n');
+        $('cursorPos').textContent = `Ln ${rows.length}, Col ${rows[rows.length - 1].length + 1}`;
+      }
+
+      mdInput.addEventListener('input', () => { updateAll(); updateCursor(); });
+      mdInput.addEventListener('click', updateCursor);
+      mdInput.addEventListener('keyup', updateCursor);
+      mdInput.addEventListener('keydown', e => {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const s = mdInput.selectionStart;
+          const end = mdInput.selectionEnd;
+          mdInput.value = mdInput.value.slice(0, s) + '  ' + mdInput.value.slice(end);
+          mdInput.selectionStart = mdInput.selectionEnd = s + 2;
+          updateAll();
+        }
+      });
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          workbench.classList.remove('mode-write', 'mode-preview');
+          const m = btn.dataset.mode;
+          if (m === 'write') workbench.classList.add('mode-write');
+          if (m === 'preview') workbench.classList.add('mode-preview');
+          playTick(540, 0.05);
+        });
+      });
+
+      function wrapSelection(before, after = '', fallback = 'text') {
+        const start = mdInput.selectionStart;
+        const end = mdInput.selectionEnd;
+        const sel = mdInput.value.slice(start, end) || fallback;
+        const inserted = before + sel + after;
+        mdInput.value = mdInput.value.slice(0, start) + inserted + mdInput.value.slice(end);
+        mdInput.focus();
+        mdInput.selectionStart = start + before.length;
+        mdInput.selectionEnd = start + before.length + sel.length;
+        playTick(580, 0.045);
+        updateAll();
+        updateCursor();
+      }
+
+      document.querySelectorAll('.tool-btn[data-md]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.md;
+          if (k === 'bold') wrapSelection('**', '**', 'bold text');
+          else if (k === 'italic') wrapSelection('*', '*', 'italic text');
+          else if (k === 'strike') wrapSelection('~~', '~~', 'strikethrough');
+          else if (k === 'h2') wrapSelection('\n## ', '\n', 'Section Heading');
+          else if (k === 'quote') wrapSelection('\n> ', '\n', 'Highlighted quote');
+          else if (k === 'code') wrapSelection('\n```js\n', '\n```\n', 'console.log("Hello");');
+          else if (k === 'list') wrapSelection('\n- ', '\n- Item 2\n', 'Item 1');
+          else if (k === 'task') wrapSelection('\n- [ ] ', '\n- [x] Completed item\n', 'New task');
+          else if (k === 'table') wrapSelection('\n| Column 1 | Column 2 |\n| :--- | :--- |\n| Value A | Value B |\n', '', '');
+          else if (k === 'link') wrapSelection('[', '](https://zhhtools.pages.dev)', 'Link Title');
+        });
+      });
+
+      $('templateSelect').addEventListener('change', e => {
+        const key = e.target.value;
+        if (!key || !TEMPLATES[key]) return;
+        mdInput.value = TEMPLATES[key];
+        e.target.value = '';
+        playTick(620, 0.06);
+        updateAll();
+        showToast('Loaded template');
+      });
+
+      $('openMdBtn').addEventListener('click', () => $('openMdInput').click());
+      $('openMdInput').addEventListener('change', async e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        mdInput.value = await file.text();
+        updateAll();
+        showToast('Imported ' + file.name);
+        e.target.value = '';
+      });
+
+      $('clearDocBtn').addEventListener('click', () => {
+        mdInput.value = '';
+        updateAll();
+        playTick(320, 0.06);
+        showToast('Draft cleared');
+      });
+
+      function downloadFile(content, filename, type) {
+        const blob = new Blob([content], { type });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      $('copyMdBtn').addEventListener('click', async () => {
+        await navigator.clipboard.writeText(mdInput.value);
+        playTick(640, 0.06);
+        showToast('Markdown copied to clipboard');
+      });
+
+      $('copyHtmlBtn').addEventListener('click', async () => {
+        await navigator.clipboard.writeText(mdPreview.innerHTML);
+        playTick(640, 0.06);
+        showToast('Clean HTML copied to clipboard');
+      });
+
+      $('dlMdBtn').addEventListener('click', () => {
+        downloadFile(mdInput.value, 'document.md', 'text/markdown;charset=utf-8');
+        playTick(680, 0.07);
+        showToast('Downloaded document.md');
+      });
+
+      $('dlHtmlBtn').addEventListener('click', () => {
+        const standalone = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Markdown Document</title><style>body{font-family:system-ui,-apple-system,sans-serif;max-width:780px;margin:40px auto;padding:0 20px;line-height:1.7;color:#17251F;background:#FAF8F3}pre{background:#121C17;color:#F1EBDD;padding:16px;border-radius:12px;overflow-x:auto}code{font-family:monospace;background:#EAE5D9;padding:2px 6px;border-radius:5px}pre code{background:none;padding:0}blockquote{border-left:4px solid #0F766E;margin:1em 0;padding:8px 16px;background:rgba(15,118,110,.08)}table{width:100%;border-collapse:collapse;margin:1em 0}th,td{border:1px solid #ccc;padding:8px 12px;text-align:left}</style></head><body>${mdPreview.innerHTML}</body></html>`;
+        downloadFile(standalone, 'document.html', 'text/html;charset=utf-8');
+        playTick(680, 0.07);
+        showToast('Downloaded styled document.html');
+      });
+
+      $('printPdfBtn').addEventListener('click', () => {
+        playTick(600, 0.06);
+        window.print();
+      });
+
+      const savedDraft = localStorage.getItem(STORAGE_KEY);
+      mdInput.value = savedDraft !== null && savedDraft.trim() !== '' ? savedDraft : DEFAULT_DOC;
+      updateAll();
+
+      const canvas = $('bgCanvas');
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0;
+      const motes = Array.from({ length: 28 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 1.4 + Math.random() * 2.6,
+        vx: (Math.random() - 0.5) * 0.00025,
+        vy: -0.00012 - Math.random() * 0.00025,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function animate(t) {
+        ctx.clearRect(0, 0, W, H);
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+        const g1 = ctx.createRadialGradient(W * 0.18, H * 0.15, 10, W * 0.18, H * 0.15, Math.max(W, H) * 0.48);
+        g1.addColorStop(0, isDark ? 'rgba(52, 211, 153, 0.12)' : 'rgba(15, 118, 110, 0.07)');
+        g1.addColorStop(1, 'transparent');
+        ctx.fillStyle = g1;
+        ctx.fillRect(0, 0, W, H);
+
+        const g2 = ctx.createRadialGradient(W * 0.85, H * 0.82, 10, W * 0.85, H * 0.82, Math.max(W, H) * 0.45);
+        g2.addColorStop(0, isDark ? 'rgba(214, 201, 154, 0.10)' : 'rgba(138, 111, 50, 0.07)');
+        g2.addColorStop(1, 'transparent');
+        ctx.fillStyle = g2;
+        ctx.fillRect(0, 0, W, H);
+
+        for (const m of motes) {
+          m.x += m.vx;
+          m.y += m.vy;
+          if (m.y < -0.05) { m.y = 1.05; m.x = Math.random(); }
+          if (m.x < -0.05) m.x = 1.05;
+          if (m.x > 1.05) m.x = -0.05;
+          const alpha = 0.25 + 0.35 * Math.sin(t * 0.0018 + m.phase);
+          ctx.beginPath();
+          ctx.arc(m.x * W, m.y * H, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = isDark ? `rgba(52, 211, 153, ${alpha})` : `rgba(15, 118, 110, ${alpha * 0.55})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    })();
+  </script>
 </body>
 </html>
