@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ZHH MindMap — Free Interactive Spatial Mind-Map, Outline &amp; Diagram Studio</title>
+  <meta name="description" content="Build interactive mind maps, logic trees, and study diagrams 100% offline in your browser with ZHH MindMap. Convert indented Markdown outlines to live radial or tree diagrams, brainstorm sub-branches, and export crisp PNG, SVG, or Markdown." />
+  <meta name="keywords" content="free mind map maker online, interactive mind mapping tool, outline to mind map, markdown to diagram, study concept mapper, brainstorming tool offline, svg mind map exporter, zhh tools" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Zeeshan Haider — ZHH Tools" />
+  <meta name="theme-color" content="#f1f4ef" />
+  <link rel="canonical" href="https://zhhtools.pages.dev/mindmap/" />
+
+  <!-- Favicon & Social Preview Icon (WhatsApp / OG / Twitter) -->
+  <link rel="icon" type="image/png" href="/icons/mindmap.png" />
+  <link rel="apple-touch-icon" href="/icons/mindmap.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ZHH MindMap — Interactive Spatial Mind-Map &amp; Outline Studio" />
+  <meta property="og:description" content="Turn ideas and Markdown outlines into interactive radial mind maps and logic trees 100% offline. Export high-res PNG, Vector SVG, or Markdown." />
+  <meta property="og:url" content="https://zhhtools.pages.dev/mindmap/" />
+  <meta property="og:site_name" content="ZHH Tools" />
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/mindmap.png" />
+  <meta property="og:image:secure_url" content="https://zhhtools.pages.dev/icons/mindmap.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="ZHH MindMap Icon" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZHH MindMap — Free Browser Mind-Map &amp; Concept Studio" />
+  <meta name="twitter:description" content="Interactive radial, tree, and org-chart mind mapping with live Markdown outline sync, smart branching, and PNG/SVG export." />
+  <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/mindmap.png" />
+  <meta name="twitter:image:alt" content="ZHH MindMap Icon" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZHH MindMap",
+    "url": "https://zhhtools.pages.dev/mindmap/",
+    "image": "https://zhhtools.pages.dev/icons/mindmap.png",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Zeeshan Haider",
+      "url": "https://zhhtools.pages.dev"
+    },
+    "description": "Free 100% client-side spatial mind-mapping studio with live Markdown outline sync, Radial/Tree/Org layouts, smart branch suggestions, infinite pan-and-zoom canvas, and PNG/SVG/Markdown export.",
+    "featureList": [
+      "Infinite Pan-and-Zoom Interactive Mind Map Canvas",
+      "3 Auto-Layout Modes: Radial Mind Map, Logic Tree & Org Chart",
+      "Two-Way Live Sync with Indented Markdown Outline Editor",
+      "One-Tap Smart Branch Brainstorming Suggestions",
+      "4 Ready-to-Use Templates (Startup, Security, YouTube, Exam Study)",
+      "2x High-Resolution PNG, Scalable Vector SVG & Markdown Export",
+      "100% Offline LocalStorage Auto-Save"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-sage: #f1f4ef;
+      --canvas-ivory: #fafcf8;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-solid: #ffffff;
+      --pine: #12372a;
+      --pine-mid: #2c5545;
+      --emerald: #1d8a5a;
+      --emerald-soft: rgba(29, 138, 90, 0.12);
+      --ochre: #d97706;
+      --coral: #dc5a46;
+      --indigo: #3b5bdb;
+      --plum: #8b3d88;
+      --ink: #14221c;
+      --ink-mid: #4e635a;
+      --ink-dim: #7b9087;
+      --line: rgba(18, 55, 42, 0.12);
+      --line-strong: rgba(18, 55, 42, 0.22);
+      --shadow-soft: 0 12px 32px rgba(18, 55, 42, 0.1), 0 2px 6px rgba(18, 55, 42, 0.05);
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --pill: 999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--canvas-ivory);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ================= 1.5s BOTANICAL BRANCHING INTRO ================= */
+    #introOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: radial-gradient(circle at 50% 42%, #194736 0%, #0d261d 76%);
+      color: #f4f7f2;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+    }
+    #introOverlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intro-svg {
+      width: 120px;
+      height: 120px;
+    }
+    .intro-branch {
+      stroke-dasharray: 120;
+      stroke-dashoffset: 120;
+      animation: drawBranch 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .intro-node {
+      transform-origin: center;
+      opacity: 0;
+      animation: popNode 0.45s 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes drawBranch { to { stroke-dashoffset: 0; } }
+    @keyframes popNode {
+      from { opacity: 0; transform: scale(0.4); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .intro-title {
+      font-family: var(--font-body);
+      font-size: clamp(1.6rem, 5vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeSlide 0.5s 0.25s forwards;
+    }
+    .intro-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: #f3c669;
+      font-size: 1.15em;
+    }
+    .intro-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(244, 247, 242, 0.65);
+      opacity: 0;
+      animation: fadeSlide 0.5s 0.42s forwards;
+    }
+    .intro-skip {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 8px 15px;
+      border-radius: var(--pill);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f4f7f2;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .intro-skip:hover { background: rgba(255, 255, 255, 0.2); }
+    @keyframes fadeSlide { to { opacity: 1; transform: translateY(0); } }
+
+    /* ================= FULL-BLEED SPATIAL MAP VIEWPORT ================= */
+    .viewport {
+      position: fixed;
+      inset: 0;
+      background-color: var(--canvas-ivory);
+      background-image: radial-gradient(rgba(18, 55, 42, 0.15) 1.1px, transparent 1.1px);
+      background-size: 24px 24px;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+    .viewport.panning { cursor: grabbing; }
+
+    #mapSvg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .edge-path {
+      fill: none;
+      stroke-linecap: round;
+      transition: stroke-width 0.2s ease, opacity 0.2s ease;
+    }
+
+    .node-group {
+      cursor: pointer;
+    }
+    .node-rect {
+      transition: filter 0.18s ease, stroke-width 0.18s ease;
+    }
+    .node-group:hover .node-rect {
+      filter: drop-shadow(0 8px 18px rgba(18, 55, 42, 0.16));
+    }
+    .node-group.selected .node-rect {
+      stroke-width: 2.8px;
+      filter: drop-shadow(0 10px 24px rgba(29, 138, 90, 0.28));
+    }
+    .node-label {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      pointer-events: none;
+      user-select: none;
+    }
+    .node-add-btn {
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      cursor: pointer;
+    }
+    .node-group:hover .node-add-btn,
+    .node-group.selected .node-add-btn {
+      opacity: 1;
+    }
+
+    /* ================= TOP FLOATING ARCHITECTURAL CAPSULE ================= */
+    .top-capsule {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: var(--pill);
+      background: var(--surface);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      max-width: calc(100vw - 20px);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .top-capsule::-webkit-scrollbar { display: none; }
+
+    .brand-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px 4px 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pine), var(--emerald));
+      color: #f4f7f2;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: -0.02em;
+      color: var(--pine);
+    }
+    .brand-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--emerald);
+      font-size: 1.15em;
+    }
+
+    .cap-sep {
+      width: 1px;
+      height: 22px;
+      background: var(--line);
+      flex-shrink: 0;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: rgba(18, 55, 42, 0.06);
+      padding: 3px;
+      border-radius: var(--pill);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .seg-btn {
+      padding: 6px 11px;
+      border-radius: var(--pill);
+      border: none;
+      background: transparent;
+      color: var(--ink-mid);
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .seg-btn.active {
+      background: var(--pine);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(18, 55, 42, 0.22);
+    }
+
+    .cap-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: var(--pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .cap-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .cap-btn:hover { background: rgba(18, 55, 42, 0.07); }
+    .cap-btn.primary {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+    .cap-btn.primary:hover { background: #16734a; }
+
+    /* ================= BOTTOM FLOATING NODE INSPECTOR BAR ================= */
+    .inspector-bar {
+      position: fixed;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 10px;
+      border-radius: 22px;
+      background: var(--surface);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      width: min(calc(100vw - 20px), 740px);
+    }
+    .node-input {
+      flex: 1 1 165px;
+      min-width: 130px;
+      padding: 9px 13px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .node-input:focus { border-color: var(--emerald); }
+
+    .ins-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .ins-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .ins-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .ins-btn:hover { border-color: var(--pine); transform: translateY(-1px); }
+    .ins-btn.add {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #ffffff;
+    }
+    .ins-btn.smart {
+      background: rgba(217, 119, 6, 0.12);
+      border-color: rgba(217, 119, 6, 0.35);
+      color: #a65802;
+    }
+    .ins-btn.danger {
+      color: var(--coral);
+    }
+    .ins-btn.danger:hover {
+      background: rgba(220, 90, 70, 0.1);
+      border-color: var(--coral);
+    }
+
+    .color-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 4px;
+    }
+    .c-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .c-dot:hover { transform: scale(1.2); }
+
+    /* Floating Zoom Corner Pill */
+    .zoom-pill {
+      position: fixed;
+      right: 14px;
+      bottom: 92px;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 16px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+    .z-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      border: none;
+      background: transparent;
+      color: var(--pine);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .z-btn:hover { background: rgba(18, 55, 42, 0.08); }
+
+    /* ================= SLIDE-OVER OUTLINE, TEMPLATES & GUIDE DRAWER ================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(12, 34, 26, 0.34);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; visibility: visible; }
+
+    .drawer {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: min(410px, calc(100vw - 24px));
+      z-index: 90;
+      background: #fbfcf9;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(12, 34, 26, 0.22);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(100% + 28px));
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .drawer-tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(18, 55, 42, 0.06);
+      padding: 3px;
+      border-radius: var(--pill);
+    }
+    .d-tab {
+      padding: 6px 12px;
+      border-radius: var(--pill);
+      border: none;
+      background: transparent;
+      color: var(--ink-mid);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .d-tab.active {
+      background: var(--pine);
+      color: #fff;
+    }
+    .close-drawer {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px 22px;
+    }
+    .d-pane { display: none; }
+    .d-pane.active { display: block; }
+
+    .outline-area {
+      width: 100%;
+      min-height: 290px;
+      padding: 13px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.65;
+      resize: vertical;
+      outline: none;
+    }
+    .outline-area:focus { border-color: var(--emerald); }
+    .helper-note {
+      font-size: 0.76rem;
+      color: var(--ink-mid);
+      margin-bottom: 10px;
+    }
+
+    .tpl-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+    .tpl-card {
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tpl-card:hover {
+      border-color: var(--emerald);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(18, 55, 42, 0.08);
+    }
+    .tpl-card h4 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--pine);
+      margin-bottom: 2px;
+    }
+    .tpl-card p {
+      font-size: 0.76rem;
+      color: var(--ink-mid);
+    }
+
+    .export-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Guide & FAQ inside Drawer (SEO-Indexed Semantic HTML) */
+    .guide-block h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--pine);
+      margin-bottom: 6px;
+    }
+    .guide-block p {
+      font-size: 0.82rem;
+      color: var(--ink-mid);
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
+    .faq-item {
+      border-top: 1px solid var(--line);
+      padding: 10px 0;
+    }
+    .faq-item summary {
+      list-style: none;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--pine);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; font-family: var(--font-mono); color: var(--emerald); }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item p { margin: 8px 0 2px; font-size: 0.79rem; }
+    .drawer-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 0.74rem;
+      color: var(--ink-dim);
+      text-align: center;
+    }
+    .drawer-footer a { color: var(--emerald); font-weight: 700; text-decoration: none; }
+
+    /* Custom Pine-Emerald Toast */
+    #toastBox {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+      align-items: center;
+    }
+    .pine-toast {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: var(--pill);
+      background: var(--pine);
+      color: #f4f7f2;
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(18, 55, 42, 0.28);
+      animation: toastPop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pine-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+    @keyframes toastPop {
+      from { opacity: 0; transform: translateY(-8px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 600px) {
+      .hide-xs { display: none; }
+      .zoom-pill { bottom: 136px; right: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1.5s Animated Botanical Branching Intro -->
+  <div id="introOverlay" role="dialog" aria-label="ZHH MindMap Intro">
+    <button type="button" class="intro-skip" id="skipIntroBtn">Skip</button>
+    <svg class="intro-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <path class="intro-branch" d="M60 60 C60 36, 36 30, 24 24" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round"/>
+      <path class="intro-branch" d="M60 60 C60 36, 84 30, 96 24" stroke="#f3c669" stroke-width="2.6" stroke-linecap="round"/>
+      <path class="intro-branch" d="M60 60 C60 84, 34 86, 22 94" stroke="#f59e8b" stroke-width="2.6" stroke-linecap="round"/>
+      <path class="intro-branch" d="M60 60 C60 84, 86 86, 98 94" stroke="#7dd3fc" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="60" cy="60" r="13" fill="#1d8a5a" stroke="#f4f7f2" stroke-width="2.5"/>
+      <circle class="intro-node" cx="24" cy="24" r="7" fill="#4ade80"/>
+      <circle class="intro-node" cx="96" cy="24" r="7" fill="#f3c669"/>
+      <circle class="intro-node" cx="22" cy="94" r="7" fill="#f59e8b"/>
+      <circle class="intro-node" cx="98" cy="94" r="7" fill="#7dd3fc"/>
+    </svg>
+    <div class="intro-title">ZHH <em>MindMap</em></div>
+    <div class="intro-sub">Spatial Concept &amp; Outline Studio</div>
+  </div>
+
+  <div id="toastBox" aria-live="polite"></div>
+
+  <!-- Full-Bleed Interactive Pan & Zoom Spatial Canvas -->
+  <main class="viewport" id="viewport" aria-label="Interactive Mind Map Workspace">
+    <svg id="mapSvg" xmlns="http://www.w3.org/2000/svg">
+      <g id="worldGroup"></g>
+    </svg>
+  </main>
+
+  <!-- Floating Top Architectural Command Capsule -->
+  <header class="top-capsule" aria-label="MindMap Toolbar">
+    <div class="brand-chip">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><line x1="14.2" y1="9.8" x2="17.5" y2="6.5"/><line x1="9.8" y1="14.2" x2="6.5" y2="17.5"/><line x1="14.2" y1="14.2" x2="17.5" y2="17.5"/></svg>
+      </div>
+      <h1 class="brand-title">ZHH <em>MindMap</em></h1>
+    </div>
+
+    <div class="cap-sep"></div>
+
+    <div class="seg-group" role="group" aria-label="Layout Mode">
+      <button type="button" class="seg-btn active" data-layout="radial">Radial</button>
+      <button type="button" class="seg-btn" data-layout="tree">Tree</button>
+      <button type="button" class="seg-btn" data-layout="org">Org</button>
+    </div>
+
+    <div class="cap-sep"></div>
+
+    <button type="button" class="cap-btn" id="openOutlineBtn" title="Live Markdown Outline & Templates">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span>Outline</span>
+    </button>
+    <button type="button" class="cap-btn primary" id="quickPngBtn" title="Export 2x Crisp PNG">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span class="hide-xs">PNG</span>
+    </button>
+  </header>
+
+  <!-- Floating Zoom Controls -->
+  <div class="zoom-pill" aria-label="Canvas Zoom Controls">
+    <button type="button" class="z-btn" id="zoomInBtn" title="Zoom In">+</button>
+    <button type="button" class="z-btn" id="zoomFitBtn" title="Fit Map to Screen">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+    </button>
+    <button type="button" class="z-btn" id="zoomOutBtn" title="Zoom Out">&minus;</button>
+  </div>
+
+  <!-- Bottom Floating Node Inspector Pill -->
+  <section class="inspector-bar" aria-label="Selected Node Editor">
+    <input type="text" class="node-input" id="nodeTitleInput" placeholder="Tap a node to edit its title..." aria-label="Selected node title" />
+    <div class="ins-actions">
+      <button type="button" class="ins-btn add" id="addChildBtn" title="Add Child Branch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span>Branch</span>
+      </button>
+      <button type="button" class="ins-btn smart" id="smartBranchBtn" title="Auto-suggest 3 sub-ideas for selected node">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="M2 12h4"/><path d="m19.07 4.93-2.83 2.83"/><path d="M22 12h-4"/><circle cx="12" cy="12" r="4"/></svg>
+        <span>Brainstorm</span>
+      </button>
+      <div class="color-dots" aria-label="Branch Color">
+        <button type="button" class="c-dot" data-color="#1d8a5a" style="background:#1d8a5a" title="Emerald"></button>
+        <button type="button" class="c-dot" data-color="#d97706" style="background:#d97706" title="Ochre"></button>
+        <button type="button" class="c-dot" data-color="#dc5a46" style="background:#dc5a46" title="Coral"></button>
+        <button type="button" class="c-dot" data-color="#3b5bdb" style="background:#3b5bdb" title="Cobalt"></button>
+        <button type="button" class="c-dot" data-color="#8b3d88" style="background:#8b3d88" title="Plum"></button>
+      </div>
+      <button type="button" class="ins-btn danger" id="deleteNodeBtn" title="Delete Selected Node">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Slide-Over Outline, Templates & SEO Guide Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Outline, Templates and Guide">
+    <div class="drawer-head">
+      <div class="drawer-tabs">
+        <button type="button" class="d-tab active" data-dpane="outline">Outline</button>
+        <button type="button" class="d-tab" data-dpane="templates">Templates</button>
+        <button type="button" class="d-tab" data-dpane="guide">Guide &amp; FAQ</button>
+      </div>
+      <button type="button" class="close-drawer" id="closeDrawerBtn" aria-label="Close panel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- DRAWER PANE 1: LIVE MARKDOWN OUTLINE -->
+      <div class="d-pane active" id="dpane-outline">
+        <p class="helper-note">Use 2 spaces per level to indent branches. Editing here updates your live mind map instantly.</p>
+        <textarea class="outline-area" id="outlineArea" spellcheck="false" aria-label="Indented Markdown Outline"></textarea>
+        <div class="export-stack">
+          <button type="button" class="ins-btn add" id="exportSvgBtn" style="justify-content:center;">Download Vector .SVG</button>
+          <button type="button" class="ins-btn" id="exportMdBtn" style="justify-content:center;">Download .MD Outline</button>
+        </div>
+      </div>
+
+      <!-- DRAWER PANE 2: INSTANT TEMPLATES -->
+      <div class="d-pane" id="dpane-templates">
+        <p class="helper-note">Start from a structured blueprint with one tap:</p>
+        <div class="tpl-grid" id="tplGrid">
+          <button type="button" class="tpl-card" data-tpl="startup">
+            <h4>SaaS / Startup Launch Blueprint</h4>
+            <p>Product MVP, Growth Channels, Monetization &amp; Launch Checklist</p>
+          </button>
+          <button type="button" class="tpl-card" data-tpl="study">
+            <h4>Exam Revision &amp; Study Tree</h4>
+            <p>Core Concepts, Formulas, Practice Drills &amp; Weak Areas</p>
+          </button>
+          <button type="button" class="tpl-card" data-tpl="youtube">
+            <h4>YouTube &amp; Short-Form Engine</h4>
+            <p>Hook Script, B-Roll Motion, Thumbnail &amp; Retention Analytics</p>
+          </button>
+          <button type="button" class="tpl-card" data-tpl="security">
+            <h4>Cybersecurity &amp; OSINT Recon</h4>
+            <p>Domain Intel, File Forensics, Network Hygiene &amp; Reporting</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- DRAWER PANE 3: SEO GUIDE & FAQ -->
+      <div class="d-pane" id="dpane-guide">
+        <article class="guide-block">
+          <h3>Spatial Mind Mapping, Zero Clutter</h3>
+          <p>ZHH MindMap turns raw notes and indented Markdown outlines into crisp Radial Mind Maps, Logic Trees, and Org Charts 100% locally in your browser.</p>
+
+          <details class="faq-item" open>
+            <summary>How does Outline-to-MindMap sync work?</summary>
+            <p>Open the Outline tab and type one idea per line, using two spaces for each sub-level. The spatial canvas redraws smooth Bézier branches automatically as you type.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is my mind map saved automatically?</summary>
+            <p>Yes. Every edit is saved privately to your browser's LocalStorage with zero server uploads, so your map stays right where you left it.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which export formats are supported?</summary>
+            <p>You can export a crisp 2x high-resolution PNG image for slides or WhatsApp sharing, an infinitely scalable Vector .SVG file for Figma/Illustrator, or a clean .MD Markdown outline.</p>
+          </details>
+        </article>
+
+        <footer class="drawer-footer">
+          Crafted by <a href="https://zhhtools.pages.dev" target="_blank" rel="noopener noreferrer">Zeeshan Haider &mdash; ZHH Tools</a>
+        </footer>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ================= 1. INTRO & TOAST ================= */
+      const introOverlay = document.getElementById('introOverlay');
+      const dismissIntro = () => introOverlay.classList.add('hidden');
+      document.getElementById('skipIntroBtn').addEventListener('click', dismissIntro);
+      setTimeout(dismissIntro, 1500);
+
+      const toastBox = document.getElementById('toastBox');
+      function showToast(msg) {
+        const el = document.createElement('div');
+        el.className = 'pine-toast';
+        el.innerHTML = `<span class="pine-dot"></span><span></span>`;
+        el.querySelector('span:last-child').textContent = msg;
+        toastBox.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-6px)';
+          el.style.transition = 'all 0.24s ease';
+          setTimeout(() => el.remove(), 250);
+        }, 2300);
+      }
+
+      /* ================= 2. TEMPLATES & SMART BRAINSTORM ================= */
+      const PALETTE = ['#1d8a5a', '#d97706', '#dc5a46', '#3b5bdb', '#8b3d88'];
+
+      const TEMPLATES = {
+        startup: `Launch My Web App
+  Product MVP
+    Core User Flow
+    Mobile-First UI
+    Fast Offline Mode
+  Growth & SEO
+    Social Share Previews
+    Landing Page Copy
+    Short Demo Reels
+  Monetization
+    Free Core Tier
+    Pro Power Tools
+  Launch Week
+    Beta Tester Feedback
+    Cloudflare Deploy`,
+        study: `Exam Mastery Plan
+  Core Chapters
+    Key Definitions
+    Visual Diagrams
+    Worked Examples
+  Active Recall
+    Timed Practice Sets
+    Mistake Logbook
+  Final Week
+    Formula Sheet Review
+    8-Hour Sleep Schedule`,
+        youtube: `Viral Video Pipeline
+  Hook & Script
+    3-Second Pattern Interrupt
+    Clear Story Arc
+  Production
+    Crisp Voiceover
+    Motion Graphics B-Roll
+  Packaging
+    High-Contrast Thumbnail
+    Curiosity Title
+  Distribution
+    Shorts Cutdowns
+    Community Post`,
+        security: `OSINT Investigation
+  Digital Footprint
+    Username Correlation
+    Public Metadata
+  Domain & Mail
+    DNS & SSL Records
+    Header Path Trace
+  File Forensics
+    Magic-Byte Check
+    SHA-256 & Entropy
+  Final Brief
+    Verified Evidence Log`
+      };
+
+      const SMART_IDEAS = [
+        ['Key Objective', 'Actionable Step', 'Success Metric'],
+        ['Core Strengths', 'Potential Risks', 'Quick Wins'],
+        ['Tools Needed', 'Time Estimate', 'Owner / Role'],
+        ['Research Notes', 'Prototype Idea', 'Review Check']
+      ];
+      let smartIdx = 0;
+
+      /* ================= 3. TREE DATA MODEL ================= */
+      let uidCounter = 1;
+      const nextId = () => `n_${uidCounter++}`;
+
+      function parseOutline(text) {
+        const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+        if (!lines.length) return { id: nextId(), label: 'Central Idea', color: '#12372a', children: [] };
+
+        const root = { id: nextId(), label: lines[0].trim().replace(/^[-*#]+\s*/, ''), color: '#12372a', children: [] };
+        const stack = [{ node: root, indent: -1 }];
+        let topBranchIdx = 0;
+
+        for (let i = 1; i < lines.length; i++) {
+          const raw = lines[i];
+          const indent = raw.match(/^\s*/)[0].replace(/\t/g, '  ').length;
+          const label = raw.trim().replace(/^[-*#]+\s*/, '');
+          while (stack.length > 1 && stack[stack.length - 1].indent >= indent) {
+            stack.pop();
+          }
+          const parent = stack[stack.length - 1].node;
+          const color = parent === root
+            ? PALETTE[(topBranchIdx++) % PALETTE.length]
+            : parent.color;
+          const node = { id: nextId(), label, color, children: [] };
+          parent.children.push(node);
+          stack.push({ node, indent });
+        }
+        return root;
+      }
+
+      function serializeOutline(node, depth = 0) {
+        const pad = '  '.repeat(depth);
+        let out = `${pad}${node.label}\n`;
+        node.children.forEach(c => { out += serializeOutline(c, depth + 1); });
+        return out;
+      }
+
+      function findNode(root, id, parent = null) {
+        if (root.id === id) return { node: root, parent };
+        for (const c of root.children) {
+          const res = findNode(c, id, root);
+          if (res) return res;
+        }
+        return null;
+      }
+
+      /* ================= 4. APP STATE & PERSISTENCE ================= */
+      const STORAGE_KEY = 'zhh_mindmap_v1';
+      let state = {
+        root: null,
+        selectedId: null,
+        layout: 'radial', // 'radial' | 'tree' | 'org'
+        tx: 0,
+        ty: 0,
+        scale: 1
+      };
+
+      function loadInitial() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.root && parsed.root.label) {
+              state.root = parsed.root;
+              state.layout = parsed.layout || 'radial';
+              state.selectedId = state.root.id;
+              return;
+            }
+          }
+        } catch {}
+        state.root = parseOutline(TEMPLATES.startup);
+        state.selectedId = state.root.id;
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ root: state.root, layout: state.layout }));
+        } catch {}
+      }
+
+      /* ================= 5. COLLISION-FREE LAYOUT ENGINES ================= */
+      function measureNode(node, isRoot) {
+        const len = Math.max(4, Math.min(34, node.label.length));
+        const w = Math.round(len * (isRoot ? 9.2 : 7.8) + (isRoot ? 44 : 34));
+        const h = isRoot ? 48 : 36;
+        return { w, h };
+      }
+
+      function computeLayout(root, mode) {
+        const nodes = [];
+        const edges = [];
+
+        if (mode === 'tree') {
+          let cursorY = 0;
+          const vGap = 54;
+          const hGap = 225;
+          function walk(n, depth) {
+            const dim = measureNode(n, depth === 0);
+            const item = { node: n, x: depth * hGap, y: 0, w: dim.w, h: dim.h, depth };
+            if (!n.children.length) {
+              item.y = cursorY;
+              cursorY += vGap;
+            } else {
+              const childItems = n.children.map(c => walk(c, depth + 1));
+              item.y = (childItems[0].y + childItems[childItems.length - 1].y) / 2;
+              childItems.forEach(ci => edges.push({ from: item, to: ci, color: ci.node.color }));
+            }
+            nodes.push(item);
+            return item;
+          }
+          walk(root, 0);
+        } else if (mode === 'org') {
+          let cursorX = 0;
+          const hGap = 195;
+          const vGap = 96;
+          function walk(n, depth) {
+            const dim = measureNode(n, depth === 0);
+            const item = { node: n, x: 0, y: depth * vGap, w: dim.w, h: dim.h, depth };
+            if (!n.children.length) {
+              item.x = cursorX;
+              cursorX += Math.max(hGap, dim.w + 26);
+            } else {
+              const childItems = n.children.map(c => walk(c, depth + 1));
+              item.x = (childItems[0].x + childItems[childItems.length - 1].x) / 2;
+              childItems.forEach(ci => edges.push({ from: item, to: ci, color: ci.node.color }));
+            }
+            nodes.push(item);
+            return item;
+          }
+          walk(root, 0);
+        } else {
+          // Balanced Left-Right Radial Mind Map
+          const rootDim = measureNode(root, true);
+          const rootItem = { node: root, x: 0, y: 0, w: rootDim.w, h: rootDim.h, depth: 0 };
+          nodes.push(rootItem);
+
+          const rightBranches = [];
+          const leftBranches = [];
+          root.children.forEach((c, i) => (i % 2 === 0 ? rightBranches : leftBranches).push(c));
+
+          function layoutSide(branches, dir) {
+            let cursorY = 0;
+            const vGap = 52;
+            const hGap = 215;
+            const placedTop = [];
+
+            function walk(n, depth) {
+              const dim = measureNode(n, false);
+              const item = { node: n, x: dir * depth * hGap, y: 0, w: dim.w, h: dim.h, depth, dir };
+              if (!n.children.length) {
+                item.y = cursorY;
+                cursorY += vGap;
+              } else {
+                const kids = n.children.map(c => walk(c, depth + 1));
+                item.y = (kids[0].y + kids[kids.length - 1].y) / 2;
+                kids.forEach(k => edges.push({ from: item, to: k, color: k.node.color }));
+              }
+              nodes.push(item);
+              return item;
+            }
+
+            branches.forEach(b => {
+              const bItem = walk(b, 1);
+              placedTop.push(bItem);
+              cursorY += 18;
+            });
+
+            // Vertically center this side around Y = 0
+            if (placedTop.length) {
+              const sideNodes = nodes.filter(it => it.dir === dir);
+              let minY = Infinity, maxY = -Infinity;
+              sideNodes.forEach(it => { if (it.y < minY) minY = it.y; if (it.y > maxY) maxY = it.y; });
+              const offset = -(minY + maxY) / 2;
+              sideNodes.forEach(it => { it.y += offset; });
+              placedTop.forEach(bItem => edges.push({ from: rootItem, to: bItem, color: bItem.node.color }));
+            }
+          }
+
+          layoutSide(rightBranches, 1);
+          layoutSide(leftBranches, -1);
+        }
+
+        return { nodes, edges };
+      }
+
+      /* ================= 6. SVG RENDERER ================= */
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const viewport = document.getElementById('viewport');
+      const mapSvg = document.getElementById('mapSvg');
+      const worldGroup = document.getElementById('worldGroup');
+      const nodeTitleInput = document.getElementById('nodeTitleInput');
+      const outlineArea = document.getElementById('outlineArea');
+      let lastLayout = null;
+
+      function applyTransform() {
+        worldGroup.setAttribute('transform', `translate(${state.tx.toFixed(1)}, ${state.ty.toFixed(1)}) scale(${state.scale.toFixed(3)})`);
+      }
+
+      function renderMap(syncOutline = true) {
+        lastLayout = computeLayout(state.root, state.layout);
+        worldGroup.innerHTML = '';
+
+        // 1. Render Smooth Bézier Edges
+        lastLayout.edges.forEach(e => {
+          const path = document.createElementNS(svgNS, 'path');
+          let d = '';
+          if (state.layout === 'org') {
+            const x1 = e.from.x, y1 = e.from.y + e.from.h / 2;
+            const x2 = e.to.x, y2 = e.to.y - e.to.h / 2;
+            const midY = (y1 + y2) / 2;
+            d = `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
+          } else {
+            const goingLeft = e.to.x < e.from.x;
+            const x1 = e.from.x + (goingLeft ? -e.from.w / 2 : e.from.w / 2);
+            const y1 = e.from.y;
+            const x2 = e.to.x + (goingLeft ? e.to.w / 2 : -e.to.w / 2);
+            const y2 = e.to.y;
+            const cx = (x1 + x2) / 2;
+            d = `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`;
+          }
+          path.setAttribute('d', d);
+          path.setAttribute('class', 'edge-path');
+          path.setAttribute('stroke', e.color);
+          path.setAttribute('stroke-width', e.from.depth === 0 ? '2.8' : '2');
+          path.setAttribute('opacity', '0.72');
+          worldGroup.appendChild(path);
+        });
+
+        // 2. Render Interactive Nodes
+        lastLayout.nodes.forEach(item => {
+          const g = document.createElementNS(svgNS, 'g');
+          const isRoot = item.depth === 0;
+          const isSelected = item.node.id === state.selectedId;
+          g.setAttribute('class', 'node-group' + (isSelected ? ' selected' : ''));
+          g.setAttribute('transform', `translate(${item.x}, ${item.y})`);
+
+          const rect = document.createElementNS(svgNS, 'rect');
+          rect.setAttribute('class', 'node-rect');
+          rect.setAttribute('x', -item.w / 2);
+          rect.setAttribute('y', -item.h / 2);
+          rect.setAttribute('width', item.w);
+          rect.setAttribute('height', item.h);
+          rect.setAttribute('rx', isRoot ? 24 : 14);
+          rect.setAttribute('fill', isRoot ? '#12372a' : '#ffffff');
+          rect.setAttribute('stroke', isSelected ? '#1d8a5a' : item.node.color);
+          rect.setAttribute('stroke-width', isRoot ? '2.5' : '1.8');
+          g.appendChild(rect);
+
+          // Subtle left color accent dot for non-root nodes
+          if (!isRoot) {
+            const dot = document.createElementNS(svgNS, 'circle');
+            dot.setAttribute('cx', -item.w / 2 + 13);
+            dot.setAttribute('cy', 0);
+            dot.setAttribute('r', 4);
+            dot.setAttribute('fill', item.node.color);
+            g.appendChild(dot);
+          }
+
+          const txt = document.createElementNS(svgNS, 'text');
+          txt.setAttribute('class', 'node-label');
+          txt.setAttribute('x', isRoot ? 0 : 5);
+          txt.setAttribute('y', 1);
+          txt.setAttribute('text-anchor', 'middle');
+          txt.setAttribute('dominant-baseline', 'middle');
+          txt.setAttribute('fill', isRoot ? '#f4f7f2' : '#14221c');
+          txt.setAttribute('font-size', isRoot ? '14.5' : '12.5');
+          txt.setAttribute('font-weight', isRoot ? '800' : '600');
+          const cleanText = item.node.label.length > 32 ? item.node.label.slice(0, 31) + '…' : item.node.label;
+          txt.textContent = cleanText;
+          g.appendChild(txt);
+
+          g.addEventListener('pointerdown', (ev) => {
+            ev.stopPropagation();
+            selectNode(item.node.id);
+          });
+
+          worldGroup.appendChild(g);
+        });
+
+        // Sync inspector & outline
+        const sel = findNode(state.root, state.selectedId);
+        if (sel) nodeTitleInput.value = sel.node.label;
+        if (syncOutline && document.activeElement !== outlineArea) {
+          outlineArea.value = serializeOutline(state.root).trimEnd();
+        }
+        saveState();
+      }
+
+      function selectNode(id) {
+        state.selectedId = id;
+        renderMap(false);
+      }
+
+      function fitToView() {
+        if (!lastLayout || !lastLayout.nodes.length) return;
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        lastLayout.nodes.forEach(it => {
+          minX = Math.min(minX, it.x - it.w / 2);
+          maxX = Math.max(maxX, it.x + it.w / 2);
+          minY = Math.min(minY, it.y - it.h / 2);
+          maxY = Math.max(maxY, it.y + it.h / 2);
+        });
+        const mapW = Math.max(200, maxX - minX + 240);
+        const mapH = Math.max(200, maxY - minY + 180);
+        const vw = viewport.clientWidth;
+        const vh = viewport.clientHeight;
+        state.scale = Math.min(1.15, Math.max(0.32, Math.min(vw / mapW, (vh - 140) / mapH)));
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+        state.tx = vw / 2 - cx * state.scale;
+        state.ty = (vh - 20) / 2 - cy * state.scale;
+        applyTransform();
+      }
+
+      /* ================= 7. PAN & ZOOM INTERACTION ================= */
+      let isPanning = false, panStartX = 0, panStartY = 0, origTx = 0, origTy = 0;
+      viewport.addEventListener('pointerdown', (e) => {
+        isPanning = true;
+        viewport.classList.add('panning');
+        panStartX = e.clientX;
+        panStartY = e.clientY;
+        origTx = state.tx;
+        origTy = state.ty;
+        viewport.setPointerCapture(e.pointerId);
+      });
+      viewport.addEventListener('pointermove', (e) => {
+        if (!isPanning) return;
+        state.tx = origTx + (e.clientX - panStartX);
+        state.ty = origTy + (e.clientY - panStartY);
+        applyTransform();
+      });
+      const stopPan = () => { isPanning = false; viewport.classList.remove('panning'); };
+      viewport.addEventListener('pointerup', stopPan);
+      viewport.addEventListener('pointercancel', stopPan);
+
+      viewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.1 : 0.9;
+        const newScale = Math.min(2.2, Math.max(0.28, state.scale * factor));
+        const mx = e.clientX, my = e.clientY;
+        state.tx = mx - (mx - state.tx) * (newScale / state.scale);
+        state.ty = my - (my - state.ty) * (newScale / state.scale);
+        state.scale = newScale;
+        applyTransform();
+      }, { passive: false });
+
+      document.getElementById('zoomInBtn').addEventListener('click', () => {
+        state.scale = Math.min(2.2, state.scale * 1.18);
+        applyTransform();
+      });
+      document.getElementById('zoomOutBtn').addEventListener('click', () => {
+        state.scale = Math.max(0.28, state.scale * 0.85);
+        applyTransform();
+      });
+      document.getElementById('zoomFitBtn').addEventListener('click', fitToView);
+
+      /* ================= 8. NODE EDITING & SMART BRANCHING ================= */
+      nodeTitleInput.addEventListener('input', () => {
+        const sel = findNode(state.root, state.selectedId);
+        if (!sel) return;
+        sel.node.label = nodeTitleInput.value || 'Untitled';
+        renderMap(true);
+      });
+
+      document.getElementById('addChildBtn').addEventListener('click', () => {
+        const sel = findNode(state.root, state.selectedId);
+        if (!sel) return;
+        const color = sel.node === state.root
+          ? PALETTE[sel.node.children.length % PALETTE.length]
+          : sel.node.color;
+        const child = { id: nextId(), label: 'New Idea', color, children: [] };
+        sel.node.children.push(child);
+        state.selectedId = child.id;
+        renderMap(true);
+        nodeTitleInput.focus();
+        nodeTitleInput.select();
+        showToast('Added new branch');
+      });
+
+      document.getElementById('smartBranchBtn').addEventListener('click', () => {
+        const sel = findNode(state.root, state.selectedId);
+        if (!sel) return;
+        const pack = SMART_IDEAS[smartIdx++ % SMART_IDEAS.length];
+        pack.forEach((idea, i) => {
+          const color = sel.node === state.root
+            ? PALETTE[(sel.node.children.length + i) % PALETTE.length]
+            : sel.node.color;
+          sel.node.children.push({ id: nextId(), label: idea, color, children: [] });
+        });
+        renderMap(true);
+        fitToView();
+        showToast(`Brainstormed 3 sub-branches for "${sel.node.label}"`);
+      });
+
+      document.querySelectorAll('.c-dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+          const sel = findNode(state.root, state.selectedId);
+          if (!sel || sel.node === state.root) {
+            showToast('Select a branch node to recolor');
+            return;
+          }
+          const c = dot.dataset.color;
+          function paint(n) { n.color = c; n.children.forEach(paint); }
+          paint(sel.node);
+          renderMap(false);
+        });
+      });
+
+      document.getElementById('deleteNodeBtn').addEventListener('click', () => {
+        const sel = findNode(state.root, state.selectedId);
+        if (!sel || !sel.parent) {
+          showToast('Central root node cannot be deleted');
+          return;
+        }
+        sel.parent.children = sel.parent.children.filter(c => c.id !== sel.node.id);
+        state.selectedId = sel.parent.id;
+        renderMap(true);
+        showToast('Branch removed');
+      });
+
+      /* ================= 9. LAYOUT SWITCHER & DRAWER ================= */
+      document.querySelectorAll('.seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.layout = btn.dataset.layout;
+          renderMap(false);
+          fitToView();
+          showToast(`Switched to ${btn.textContent} layout`);
+        });
+      });
+
+      const drawer = document.getElementById('drawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const toggleDrawer = (open) => {
+        drawer.classList.toggle('open', open);
+        drawerBackdrop.classList.toggle('open', open);
+      };
+      document.getElementById('openOutlineBtn').addEventListener('click', () => toggleDrawer(true));
+      document.getElementById('closeDrawerBtn').addEventListener('click', () => toggleDrawer(false));
+      drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+
+      document.querySelectorAll('.d-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.d-tab').forEach(t => t.classList.toggle('active', t === tab));
+          document.querySelectorAll('.d-pane').forEach(p => p.classList.toggle('active', p.id === `dpane-${tab.dataset.dpane}`));
+        });
+      });
+
+      outlineArea.addEventListener('input', () => {
+        state.root = parseOutline(outlineArea.value);
+        state.selectedId = state.root.id;
+        renderMap(false);
+      });
+
+      document.querySelectorAll('.tpl-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const tpl = TEMPLATES[card.dataset.tpl];
+          if (!tpl) return;
+          state.root = parseOutline(tpl);
+          state.selectedId = state.root.id;
+          renderMap(true);
+          fitToView();
+          toggleDrawer(false);
+          showToast(`Loaded "${card.querySelector('h4').textContent}"`);
+        });
+      });
+
+      /* ================= 10. EXPORTS (2x PNG, VECTOR SVG, MARKDOWN) ================= */
+      function buildStandaloneSvg() {
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        lastLayout.nodes.forEach(it => {
+          minX = Math.min(minX, it.x - it.w / 2);
+          maxX = Math.max(maxX, it.x + it.w / 2);
+          minY = Math.min(minY, it.y - it.h / 2);
+          maxY = Math.max(maxY, it.y + it.h / 2);
+        });
+        const pad = 54;
+        const w = Math.ceil(maxX - minX + pad * 2);
+        const h = Math.ceil(maxY - minY + pad * 2);
+        const ox = -minX + pad;
+        const oy = -minY + pad;
+
+        return {
+          w, h,
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+            <rect width="100%" height="100%" fill="#fafcf8"/>
+            <g transform="translate(${ox.toFixed(1)}, ${oy.toFixed(1)})" style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif;">
+              ${worldGroup.innerHTML}
+            </g>
+          </svg>`
+        };
+      }
+
+      function triggerDownload(name, blob) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('quickPngBtn').addEventListener('click', () => {
+        const { w, h, svg } = buildStandaloneSvg();
+        const img = new Image();
+        const svgBlob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+        img.onload = () => {
+          const scale = 2;
+          const c = document.createElement('canvas');
+          c.width = w * scale;
+          c.height = h * scale;
+          const ctx = c.getContext('2d');
+          ctx.scale(scale, scale);
+          ctx.drawImage(img, 0, 0);
+          URL.revokeObjectURL(url);
+          c.toBlob(b => {
+            if (b) triggerDownload('zhh-mindmap.png', b);
+            showToast('2x High-Res PNG downloaded!');
+          }, 'image/png');
+        };
+        img.src = url;
+      });
+
+      document.getElementById('exportSvgBtn').addEventListener('click', () => {
+        const { svg } = buildStandaloneSvg();
+        triggerDownload('zhh-mindmap.svg', new Blob([svg], { type: 'image/svg+xml' }));
+        showToast('Vector .SVG downloaded!');
+      });
+
+      document.getElementById('exportMdBtn').addEventListener('click', () => {
+        const md = serializeOutline(state.root);
+        triggerDownload('zhh-mindmap-outline.md', new Blob([md], { type: 'text/markdown' }));
+        showToast('Markdown outline downloaded!');
+      });
+
+      // Boot
+      loadInitial();
+      document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.layout === state.layout));
+      renderMap(true);
+      fitToView();
+      window.addEventListener('resize', fitToView);
+    })();
+  </script>
+</body>
+</html>
