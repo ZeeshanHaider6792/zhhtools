@@ -107,7 +107,7 @@
       box-shadow: inset 0 1px 1px rgba(255,255,255,0.35), 0 8px 20px rgba(0,0,0,0.28);
     }
     .pill-cnt { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--danger); color: #fff; }
-    .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(2,6,20,0.62); backdrop-filter: blur(6px); z-index: 75; }
+    .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(2,6,20,0.58); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 80; }
     .drawer-backdrop.open { display: block; }
 
     .main { flex: 1; padding: 20px 22px 72px; min-width: 0; max-width: 1120px; margin: 0 auto; width: 100%; }
@@ -202,7 +202,7 @@
 
     @media (max-width: 840px) {
       .menu-toggle { display: inline-flex; }
-      .sidebar { position: fixed; left: -280px; top: 0; bottom: 0; z-index: 85; transition: left 0.28s var(--spring); }
+      .sidebar { position: fixed; left: -290px; top: 0; bottom: 0; z-index: 95; overflow-y: auto; transition: left 0.28s var(--spring); }
       .sidebar.open { left: 0; }
       .main { padding: 14px 12px 72px; }
       .tool-row { grid-template-columns: 1fr 1fr; }
@@ -231,7 +231,7 @@
   <!-- Luxury 3D Liquid Glass Admin Dashboard -->
   <div class="admin-app" id="adminApp">
     <aside class="sidebar" id="sidebar">
-      <div class="brand-admin">ZHH Tools Studio</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;"><div class="brand-admin" style="padding-bottom:10px;">ZHH Tools Studio</div><button type="button" class="menu-toggle" id="closeDrawerBtn" style="padding:5px 10px;font-size:16px;" aria-label="Close menu">×</button></div>
       <button class="nav-btn active" data-sec="dash">Dashboard &amp; Analytics</button>
       <button class="nav-btn" data-sec="themes">Themes, Layouts &amp; SFX</button>
       <button class="nav-btn" data-sec="tools">Tools &amp; Multi-Badges</button>
@@ -577,6 +577,8 @@
       drawerBg.classList.toggle("open");
     };
     drawerBg.onclick = closeDrawer;
+    const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+    if (closeDrawerBtn) closeDrawerBtn.onclick = closeDrawer;
 
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.onclick = () => {

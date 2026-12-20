@@ -1207,7 +1207,27 @@ export function playThemeSFX(kind = "click", themeOverride = null) {
     };
 
     if (kind === "toggle") {
-      tone("sine", colorMode === "dark" ? 660 : 320, colorMode === "dark" ? 300 : 720, 0.16, 0.075, 0);
+      tone("sine", colorMode === "dark" ? 660 : 320, colorMode === "dark" ? 300 : 720, 0.17, 0.075, 0);
+      tone("triangle", colorMode === "dark" ? 440 : 520, colorMode === "dark" ? 220 : 880, 0.14, 0.04, 0.04);
+      return;
+    }
+    if (kind === "search") {
+      tone("sine", 520, 960, 0.11, 0.055, 0);
+      tone("triangle", 880, 1320, 0.1, 0.035, 0.045);
+      return;
+    }
+    if (kind === "fav_on") {
+      tone("sine", 480, 720, 0.09, 0.055, 0);
+      tone("sine", 720, 1080, 0.12, 0.055, 0.055);
+      tone("triangle", 1080, 1440, 0.13, 0.04, 0.11);
+      return;
+    }
+    if (kind === "fav_off") {
+      tone("sine", 620, 340, 0.11, 0.05, 0);
+      return;
+    }
+    if (kind === "hover") {
+      tone("sine", 740, 820, 0.035, 0.014, 0);
       return;
     }
 
@@ -1511,12 +1531,12 @@ if (document.getElementById("toolsGrid")) {
   searchTrigger.addEventListener("click", e => {
     e.stopPropagation();
     playThemeSFX("click");
-    if (!searchBox.classList.contains("expanded")) openSearch();
+    if (!searchBox.classList.contains("expanded")) { playThemeSFX("search"); openSearch(); }
     else searchInput.focus();
   });
   searchBox.addEventListener("click", () => {
     if (!searchBox.classList.contains("expanded")) {
-      playThemeSFX("click");
+      playThemeSFX("search");
       openSearch();
     }
   });
@@ -1768,7 +1788,7 @@ if (document.getElementById("toolsGrid")) {
           localStorage.setItem("zhh_favs", JSON.stringify(Array.from(favorites)));
           favBtn.classList.toggle("active", favorites.has(fid));
           favCount.textContent = String(favorites.size);
-          playThemeSFX("click");
+          playThemeSFX(favorites.has(fid) ? "fav_on" : "fav_off");
           if (activeView === "favorites") renderTools();
           return;
         }
