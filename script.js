@@ -788,7 +788,7 @@ export const TOOLS = [
     "id": "web2apk",
     "name": "Website To APK Converter",
     "category": "Utilities",
-    "url": "https://www.mediafire.com/file/vh5bmi6yx1o6gbz/ZHH%20Web2Apk.apk",
+    "url": "web2apk/",
     "icon": "icons/web2apk.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/d3cb23c4-042c-4d7b-bb20-6f0a6f3abe54.png",
     "offline": false
