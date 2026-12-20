@@ -21,7 +21,7 @@ export const TOOLS = [
   },
   {
     "id": "aiimg",
-    "name": "AI Image Generater",
+    "name": "AI Image Generator",
     "category": "AI",
     "url": "aiimg/",
     "icon": "icons/aiimg.png",
@@ -47,11 +47,11 @@ export const TOOLS = [
     "offline": false
   },
   {
-    "id": "api-inspecter",
-    "name": "API Inspecter",
+    "id": "api-inspector",
+    "name": "API Inspector",
     "category": "Developer",
-    "url": "api-inspecter/",
-    "icon": "icons/api-inspecter.png",
+    "url": "api-inspector/",
+    "icon": "icons/api-inspector.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/89c33a3b-9e72-42f7-ba43-15aa67c4c006.png",
     "offline": false
   },
@@ -74,17 +74,17 @@ export const TOOLS = [
     "offline": false
   },
   {
-    "id": "barcode-generater",
-    "name": "BarCode Generater",
+    "id": "barcode-generator",
+    "name": "Barcode Generator",
     "category": "Image & Design",
-    "url": "barcode-generater/",
-    "icon": "icons/barcode-generater.png",
+    "url": "barcode-generator/",
+    "icon": "icons/barcode-generator.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/51d5efea-d400-41ea-8336-b065ea30a4ac.png",
     "offline": true
   },
   {
     "id": "barcode-scanner",
-    "name": "BarCode Scanner",
+    "name": "Barcode Scanner",
     "category": "Image & Design",
     "url": "barcode-scanner/",
     "icon": "icons/barcode-scanner.png",
@@ -92,20 +92,20 @@ export const TOOLS = [
     "offline": false
   },
   {
-    "id": "base64-decrypter",
-    "name": "Base64 Decrypter",
+    "id": "base64-decryptor",
+    "name": "Base64 Decryptor",
     "category": "Developer",
-    "url": "base64-decrypter/",
-    "icon": "icons/base64-decrypter.png",
+    "url": "base64-decryptor/",
+    "icon": "icons/base64-decryptor.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/5215812d-888a-403b-a12e-058b78b7d1cd.png",
     "offline": true
   },
   {
-    "id": "base64-encrypter",
-    "name": "Base64 Encrypter",
+    "id": "base64-encryptor",
+    "name": "Base64 Encryptor",
     "category": "Developer",
-    "url": "base64-encrypter/",
-    "icon": "icons/base64-encrypter.png",
+    "url": "base64-encryptor/",
+    "icon": "icons/base64-encryptor.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/d8820dc7-5d6e-4290-b4f4-00c2cae7d85d.png",
     "offline": true
   },
@@ -173,11 +173,11 @@ export const TOOLS = [
     "offline": true
   },
   {
-    "id": "web-scrapper",
-    "name": "Full Website Scrapper",
+    "id": "web-scraper",
+    "name": "Full Website Scraper",
     "category": "Developer",
-    "url": "full-site-scrapper/",
-    "icon": "icons/web-scrapper.png",
+    "url": "full-site-scraper/",
+    "icon": "icons/web-scraper.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/a4e7105c-87f6-4eea-bef4-684ca7ea5aa6.png",
     "offline": false
   },
@@ -191,38 +191,38 @@ export const TOOLS = [
     "offline": false
   },
   {
-    "id": "halal-recipies",
-    "name": "Halal Recipies",
+    "id": "halal-recipes",
+    "name": "Halal Recipes",
     "category": "Utilities",
-    "url": "halal-recipies/",
-    "icon": "icons/halal-recipies.png",
+    "url": "halal-recipes/",
+    "icon": "icons/halal-recipes.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/2ae7cfe8-3701-4d1a-b706-34e82800e544.png",
     "offline": false
   },
   {
-    "id": "hard-decrypter",
-    "name": "Hard HTML Decrypter",
+    "id": "hard-decryptor",
+    "name": "Hard HTML Decryptor",
     "category": "Developer",
-    "url": "hard-decrypter/",
-    "icon": "icons/hard-decrypter.png",
+    "url": "hard-decryptor/",
+    "icon": "icons/hard-decryptor.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/e3ee87f6-a3a2-44d9-aecf-8ff7212d43bc.png",
     "offline": false
   },
   {
-    "id": "hard-encrypter",
-    "name": "Hard HTML Encrypter",
+    "id": "hard-encryptor",
+    "name": "Hard HTML Encryptor",
     "category": "Developer",
-    "url": "hard-encrypter/",
-    "icon": "icons/hard-encrypter.png",
+    "url": "hard-encryptor/",
+    "icon": "icons/hard-encryptor.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/0cbcf8cf-046c-4d6a-bf0b-bbfcd1e1c81b.png",
     "offline": false
   },
   {
-    "id": "voult",
+    "id": "vault",
     "name": "Hide Calculator",
     "category": "Utilities",
-    "url": "voult/",
-    "icon": "icons/voult.png",
+    "url": "vault/",
+    "icon": "icons/vault.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/11b40418-36f0-4f9b-8fa7-ba144d8cd5ed.png",
     "offline": false
   },
@@ -236,47 +236,47 @@ export const TOOLS = [
     "offline": false
   },
   {
-    "id": "html-decrypter",
-    "name": "HTML Decrypter",
+    "id": "html-decryptor",
+    "name": "HTML Decryptor",
     "category": "Developer",
-    "url": "html-decrypter/",
-    "icon": "icons/html-decrypter.png",
+    "url": "html-decryptor/",
+    "icon": "icons/html-decryptor.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/1f124c08-1a99-45be-b7fb-31d41c47ba52.png",
     "offline": false
   },
   {
-    "id": "html-deobfuscater",
-    "name": "HTML DeObfuscater",
+    "id": "html-deobfuscator",
+    "name": "HTML Deobfuscator",
     "category": "Developer",
-    "url": "html-deobfuscater/",
-    "icon": "icons/html-deobfuscater.png",
+    "url": "html-deobfuscator/",
+    "icon": "icons/html-deobfuscator.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/5ace5b04-67ac-44ba-9f62-206f58795d6a.png",
     "offline": false
   },
   {
-    "id": "html-editer",
-    "name": "HTML Editer",
+    "id": "html-editor",
+    "name": "HTML Editor",
     "category": "Developer",
-    "url": "html-editer/",
-    "icon": "icons/html-editer.png",
+    "url": "html-editor/",
+    "icon": "icons/html-editor.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/c067eb0f-e368-4a5d-8b35-b375802c2fd0.png",
     "offline": true
   },
   {
-    "id": "html-encrypter",
-    "name": "HTML Encrypter",
+    "id": "html-encryptor",
+    "name": "HTML Encryptor",
     "category": "Developer",
-    "url": "html-encrypter/",
-    "icon": "icons/html-encrypter.png",
+    "url": "html-encryptor/",
+    "icon": "icons/html-encryptor.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/dd00240b-6798-4269-a8b0-ac1cabcb2269.png",
     "offline": false
   },
   {
-    "id": "html-obfuscater",
-    "name": "HTML Obfuscater",
+    "id": "html-obfuscator",
+    "name": "HTML Obfuscator",
     "category": "Developer",
-    "url": "html-obfuscater/",
-    "icon": "icons/html-obfuscater.png",
+    "url": "html-obfuscator/",
+    "icon": "icons/html-obfuscator.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/071c91c2-7c7e-4ef6-884e-3b7f8d6b30fb.png",
     "offline": false
   },
@@ -290,20 +290,20 @@ export const TOOLS = [
     "offline": false
   },
   {
-    "id": "img-colour-extracter",
-    "name": "Image Colour Extracter",
+    "id": "img-color-extractor",
+    "name": "Image Color Extractor",
     "category": "Image & Design",
-    "url": "img-colour-extracter/",
-    "icon": "icons/img-colour-extracter.png",
+    "url": "img-color-extractor/",
+    "icon": "icons/img-color-extractor.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/ab39b72d-0631-47a3-a113-f42e23cdb7f7.png",
     "offline": false
   },
   {
-    "id": "img-compresser",
-    "name": "Image Compresser",
+    "id": "img-compressor",
+    "name": "Image Compressor",
     "category": "Image & Design",
-    "url": "img-compresser/",
-    "icon": "icons/img-compresser.png",
+    "url": "img-compressor/",
+    "icon": "icons/img-compressor.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/1c1e1ddf-3a14-4a66-84c4-3e7df58ae34f.png",
     "offline": true
   },
@@ -390,7 +390,7 @@ export const TOOLS = [
   },
   {
     "id": "ip-lookup",
-    "name": "IP LookUp",
+    "name": "IP Lookup",
     "category": "OSINT & Security",
     "url": "ip-lookup/",
     "icon": "icons/ip-lookup.png",
@@ -398,20 +398,20 @@ export const TOOLS = [
     "offline": false
   },
   {
-    "id": "js-deobfuscater",
-    "name": "JavaScript DeObfuscater",
+    "id": "js-deobfuscator",
+    "name": "JavaScript Deobfuscator",
     "category": "Developer",
-    "url": "js-deobfuscater/",
-    "icon": "icons/js-deobfuscater.png",
+    "url": "js-deobfuscator/",
+    "icon": "icons/js-deobfuscator.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/608c4a7c-80ae-445d-877c-2e911dbdfb95.png",
     "offline": false
   },
   {
-    "id": "js-obfuscater",
-    "name": "JavaScript Obfuscater",
+    "id": "js-obfuscator",
+    "name": "JavaScript Obfuscator",
     "category": "Developer",
-    "url": "js-obfuscater/",
-    "icon": "icons/js-obfuscater.png",
+    "url": "js-obfuscator/",
+    "icon": "icons/js-obfuscator.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/2e4721b2-9d61-4acb-a077-53e81308a463.png",
     "offline": false
   },
@@ -461,11 +461,11 @@ export const TOOLS = [
     "offline": false
   },
   {
-    "id": "nasa-achieves",
-    "name": "NASA Achieves",
+    "id": "nasa-archives",
+    "name": "NASA Archives",
     "category": "Utilities",
-    "url": "nasa-achieves/",
-    "icon": "icons/nasa-achieves.png",
+    "url": "nasa-archives/",
+    "icon": "icons/nasa-archives.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/3fb95caa-319a-4295-8c06-e9a7a74ac788.png",
     "offline": false
   },
@@ -524,11 +524,11 @@ export const TOOLS = [
     "offline": true
   },
   {
-    "id": "qr-code-generater",
-    "name": "QR Code Generater",
+    "id": "qr-code-generator",
+    "name": "QR Code Generator",
     "category": "Image & Design",
-    "url": "qr-code-generater/",
-    "icon": "icons/qr-code-generater.png",
+    "url": "qr-code-generator/",
+    "icon": "icons/qr-code-generator.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/661e69db-9ce3-4a48-a831-37bb3c1fe4fd.png",
     "offline": true
   },
@@ -588,7 +588,7 @@ export const TOOLS = [
   },
   {
     "id": "tts",
-    "name": "Text To Voice Generater",
+    "name": "Text To Voice Generator",
     "category": "AI",
     "url": "tts/",
     "icon": "icons/tts.png",
@@ -659,11 +659,11 @@ export const TOOLS = [
     "offline": false
   },
   {
-    "id": "universal-file-inspecter",
-    "name": "Universal File Inspecter",
+    "id": "universal-file-inspector",
+    "name": "Universal File Inspector",
     "category": "Developer",
-    "url": "universal-file-inspecter/",
-    "icon": "icons/universal-file-inspecter.png",
+    "url": "universal-file-inspector/",
+    "icon": "icons/universal-file-inspector.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/edbf4ac7-5ef0-4a98-ab43-1160730d6313.png",
     "offline": false
   },
@@ -749,11 +749,11 @@ export const TOOLS = [
     "offline": false
   },
   {
-    "id": "html-scrapper",
-    "name": "Web HTML Scrapper",
+    "id": "html-scraper",
+    "name": "Web HTML Scraper",
     "category": "Developer",
-    "url": "html-scrapper/",
-    "icon": "icons/html-scrapper.png",
+    "url": "html-scraper/",
+    "icon": "icons/html-scraper.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/d6757bd7-d512-4c38-ac7f-a5475386e6db.png",
     "offline": false
   },
@@ -794,11 +794,11 @@ export const TOOLS = [
     "offline": false
   },
   {
-    "id": "wa-link-generater",
-    "name": "WhatsApp Chat URL Generater",
+    "id": "wa-link-generator",
+    "name": "WhatsApp Chat URL Generator",
     "category": "Utilities",
-    "url": "wa-link-generater/",
-    "icon": "icons/wa-link-generater.png",
+    "url": "wa-link-generator/",
+    "icon": "icons/wa-link-generator.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/7bebfcc0-c7c4-4cc4-b32f-2250cc88b2dd.png",
     "offline": false
   },
@@ -822,7 +822,7 @@ export const TOOLS = [
   },
   {
     "id": "yt-analyzer",
-    "name": "Youtube Channel Analyzer",
+    "name": "YouTube Channel Analyzer",
     "category": "Media",
     "url": "yt-analyzer/",
     "icon": "icons/yt-analyzer.png",
@@ -831,7 +831,7 @@ export const TOOLS = [
   },
   {
     "id": "yt-conveniences",
-    "name": "Youtube Conveniences",
+    "name": "YouTube Conveniences",
     "category": "Media",
     "url": "yt-conveniences/",
     "icon": "icons/yt-conveniences.png",
@@ -840,7 +840,7 @@ export const TOOLS = [
   },
   {
     "id": "yt-watchtime",
-    "name": "Youtube Multiwatch",
+    "name": "YouTube Multiwatch",
     "category": "Media",
     "url": "yt-watchtime/",
     "icon": "icons/yt-watchtime.png",
@@ -849,7 +849,7 @@ export const TOOLS = [
   },
   {
     "id": "yt-saver",
-    "name": "Youtube Video Downloader",
+    "name": "YouTube Video Downloader",
     "category": "Media",
     "url": "yt-saver/",
     "icon": "icons/yt-saver.png",
@@ -1073,11 +1073,11 @@ export const TOOLS = [
     "offline": false
   },
   {
-    "id": "zip-inspecter",
-    "name": "ZIP Inspecter",
+    "id": "zip-inspector",
+    "name": "ZIP Inspector",
     "category": "OSINT & Security",
-    "url": "zip-inspecter/",
-    "icon": "icons/zip-inspecter.png",
+    "url": "zip-inspector/",
+    "icon": "icons/zip-inspector.png",
     "fallbackIcon": "https://mldbttfgqsrgfanehhqp.supabase.co/storage/v1/object/public/hosted-images/07358bfb-ed60-4813-a908-bed9349e7a34.png",
     "offline": false
   },
@@ -1790,13 +1790,13 @@ if (document.getElementById("toolsGrid")) {
     "aiimg": "ai image art draw picture generate prompt illustration",
     "ai-web-builder": "ai website build site webpage landing page html",
     "api-discoverer": "api endpoints find routes rest developer",
-    "api-inspecter": "api inspect headers response json debug",
+    "api-inspector": "api inspect headers response json debug",
     "api-tester": "api test postman get post request http",
     "audio-studio": "audio edit mp3 cut trim sound wave voice music",
-    "barcode-generater": "barcode create product code ean upc label",
+    "barcode-generator": "barcode create product code ean upc label",
     "barcode-scanner": "barcode scan camera read product code",
-    "base64-decrypter": "base64 decode text string decrypt",
-    "base64-encrypter": "base64 encode text string encrypt",
+    "base64-decryptor": "base64 decode text string decrypt",
+    "base64-encryptor": "base64 encode text string encrypt",
     "bio-web-maker": "bio linktree profile page social links",
     "book-library": "books ebooks read pdf novels library study",
     "color-palette-studio": "color colour palette contrast hex rgb ui design rang scheme",
@@ -1804,21 +1804,21 @@ if (document.getElementById("toolsGrid")) {
     "cv-maker": "cv resume job biodata apply work profile",
     "downora": "download video music media reels social app",
     "fancy-fonts": "fancy stylish fonts text bio instagram unicode cool letters",
-    "web-scrapper": "scrape website full site download source code html",
+    "web-scraper": "scrape website full site download source code html",
     "game-engine": "game gta play 3d engine fun",
-    "halal-recipies": "halal food cooking recipes khana dish kitchen",
-    "hard-decrypter": "html decrypt unlock hard protected code",
-    "hard-encrypter": "html encrypt lock protect source code hard",
-    "voult": "hide photos videos secret calculator vault lock private",
+    "halal-recipes": "halal food cooking recipes khana dish kitchen",
+    "hard-decryptor": "html decrypt unlock hard protected code",
+    "hard-encryptor": "html encrypt lock protect source code hard",
+    "vault": "hide photos videos secret calculator vault lock private",
     "html-bundler": "html css js bundle single file pack",
-    "html-decrypter": "html decrypt decode source code",
-    "html-deobfuscater": "html deobfuscate clean format readable code",
-    "html-editer": "html editor code live preview css js write webpage",
-    "html-encrypter": "html encrypt protect code hide source",
-    "html-obfuscater": "html obfuscate hide protect minify code",
+    "html-decryptor": "html decrypt decode source code",
+    "html-deobfuscator": "html deobfuscate clean format readable code",
+    "html-editor": "html editor code live preview css js write webpage",
+    "html-encryptor": "html encrypt protect code hide source",
+    "html-obfuscator": "html obfuscate hide protect minify code",
     "bg-remover": "remove background bg transparent cutout erase photo backdrop hatao",
-    "img-colour-extracter": "extract color colour picker hex from image photo rang nikalo",
-    "img-compresser": "compress image photo smaller reduce size kb mb shrink chota kam",
+    "img-color-extractor": "extract color colour picker hex from image photo rang nikalo",
+    "img-compressor": "compress image photo smaller reduce size kb mb shrink chota kam",
     "img-converter": "convert image png jpg webp format change photo",
     "img-library": "free stock images photos gallery pictures",
     "img-resizer": "resize image dimensions width height crop scale photo size chota bara",
@@ -1829,21 +1829,21 @@ if (document.getElementById("toolsGrid")) {
     "invoice-maker": "invoice bill receipt business pdf billing",
     "ip-intelligence": "ip address location trace isp security geo",
     "ip-lookup": "ip lookup find location city country address",
-    "js-deobfuscater": "javascript js deobfuscate unpack clean decode",
-    "js-obfuscater": "javascript js obfuscate protect hide minify",
+    "js-deobfuscator": "javascript js deobfuscate unpack clean decode",
+    "js-obfuscator": "javascript js obfuscate protect hide minify",
     "json-lab": "json format beautify validate viewer parser",
     "alquran": "quran learn read arabic translation islamic surah para",
     "markdown-studio": "markdown md editor preview readme write docs",
     "mobile-info": "mobile phone specs device model info ram battery",
     "translator": "translate language urdu english arabic hindi tarjuma badlo",
-    "nasa-achieves": "nasa space astronomy universe planet stars",
+    "nasa-archives": "nasa space astronomy universe planet stars",
     "speed-test": "internet wifi network speed test ping download upload mbps",
     "live-tv": "pak live tv channels news sports cricket watch pakistan",
     "pdf-merger": "merge pdf combine join reorder split pages joro milao",
     "pdf2img": "pdf to image jpg png pages extract convert",
     "pixelforge": "photo editor filter crop effects retouch studio",
     "symbols": "symbols emoji special characters copy paste cool icons",
-    "qr-code-generater": "qr code generate create wifi link scan barcode",
+    "qr-code-generator": "qr code generate create wifi link scan barcode",
     "qr-code-scanner": "qr code scan camera read link",
     "quran-recitation": "quran audio tilawat listen mp3 recitation qari",
     "img-search": "wallpaper search hd backgrounds photos download",
@@ -1858,7 +1858,7 @@ if (document.getElementById("toolsGrid")) {
     "truecaller": "truecaller phone number name caller id sim lookup",
     "typing-speed-checker": "typing speed test wpm keyboard accuracy practice",
     "universal-code-decoder": "decode code cipher hex binary morse base64 universal",
-    "universal-file-inspecter": "file inspect type mime metadata hex info check",
+    "universal-file-inspector": "file inspect type mime metadata hex info check",
     "universal-unit-converter": "unit convert length weight kg cm km temperature",
     "unzip": "unzip extract rar zip archive open folder kholo",
     "url-locker": "lock url password protect link private",
@@ -1868,12 +1868,12 @@ if (document.getElementById("toolsGrid")) {
     "video-library": "stock videos free clips footage download",
     "video2mp3": "video to mp3 audio extract sound converter",
     "weather": "weather temperature rain forecast climate mausam barish",
-    "html-scrapper": "web html scrape fetch source code page",
+    "html-scraper": "web html scrape fetch source code page",
     "hosting": "host website free static html deploy publish",
     "web-ss": "website screenshot capture full page snapshot",
     "web-security-scanner": "website security scan headers ssl vulnerabilities check",
     "web2apk": "website to apk convert android app builder",
-    "wa-link-generater": "whatsapp direct chat link url generator wa",
+    "wa-link-generator": "whatsapp direct chat link url generator wa",
     "wa-post-maker": "whatsapp status post card maker design",
     "word-counter": "word character count essay text length reading time",
     "yt-analyzer": "youtube channel stats earnings analytics analyzer",
@@ -1904,7 +1904,7 @@ if (document.getElementById("toolsGrid")) {
     "voicescribe": "speech to text voice transcribe mic dictation",
     "writepulse": "writing assistant notes text polish grammar",
     "zhhcloud": "cloud storage upload share files link drive",
-    "zip-inspecter": "zip inspect view contents files inside without extract",
+    "zip-inspector": "zip inspect view contents files inside without extract",
     "zipper": "zip compress files folder archive create pack"
   };
 
@@ -2169,6 +2169,7 @@ if (document.getElementById("toolsGrid")) {
     const activeMaint = Boolean(m.enabled) && (!m.endTime || m.endTime > Date.now());
     maintScreen.classList.toggle("open", activeMaint);
     if (activeMaint) {
+      const mp = document.getElementById("maintPill"); if (mp) mp.innerHTML = '<span class="pulse-dot"></span>LIVE SYSTEM UPGRADE IN PROGRESS';
       document.getElementById("maintTitle").textContent = m.title || "We'll Be Right Back";
       document.getElementById("maintMsg").textContent = m.message || "ZHH Tools is updating.";
       clearInterval(maintTimerInterval);
