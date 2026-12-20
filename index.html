@@ -63,7 +63,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=20261220">
 </head>
 <body>
   <!-- Real 3D Optical Liquid Glass SVG Refraction Filters -->
@@ -177,13 +177,24 @@
     </a>
   </nav>
 
-  <!-- Auto Cache-Clear Update Notification -->
-  <div class="update-toast" id="updateToast" role="alert">
-    <div>
-      <div class="ut-title">New Tools Available</div>
-      <div class="ut-sub">Tap to clear cache &amp; load fresh tools</div>
+  <!-- Persistent Cache-Clear Update Banner (stays until user restarts) -->
+  <div class="update-toast" id="updateToast" role="alert" aria-live="assertive">
+    <div class="ut-left">
+      <div class="ut-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+          <polyline points="21 3 21 9 15 9"/>
+        </svg>
+      </div>
+      <div class="ut-copy">
+        <div class="ut-title"><span class="ut-dot" aria-hidden="true"></span>New Update Ready</div>
+        <div class="ut-sub">Restart now to load the latest tools &amp; updates</div>
+      </div>
     </div>
-    <button type="button" class="update-btn" id="updateReloadBtn">Update &amp; Reload</button>
+    <button type="button" class="update-btn" id="updateReloadBtn">
+      <svg class="ut-btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+      <span class="ut-btn-txt">Restart</span>
+    </button>
   </div>
 
   <!-- 1. Custom Popup Modal -->
@@ -240,6 +251,6 @@
     </div>
   </div>
 
-  <script type="module" src="/script.js"></script>
+  <script type="module" src="/script.js?v=20261220"></script>
 </body>
 </html>

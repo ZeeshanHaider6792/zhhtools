@@ -1,6 +1,6 @@
-// ZHH Tools Service Worker — Network-First & Safe Cache Busting
-const CACHE_NAME = "zhhtools-core-cache";
-const CORE_ASSETS = ["/", "/index.html", "/styles.css", "/script.js", "/info.html", "/404.html", "/manifest.json", "/favicon.png", "/logo.png", "/owner.png"];
+// ZHH Tools Service Worker — Network-First & Safe Cache Busting (v5)
+const CACHE_NAME = "zhhtools-core-v6";
+const CORE_ASSETS = ["/", "/index.html", "/info.html", "/404.html", "/manifest.json", "/favicon.png", "/logo.png", "/owner.png"];
 
 self.addEventListener("install", e => {
   self.skipWaiting();
@@ -8,7 +8,11 @@ self.addEventListener("install", e => {
 });
 
 self.addEventListener("activate", e => {
-  e.waitUntil(self.clients.claim());
+  e.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener("fetch", e => {
@@ -18,7 +22,7 @@ self.addEventListener("fetch", e => {
   if (url.origin !== location.origin || url.pathname.startsWith("/shani")) return;
 
   e.respondWith(
-    fetch(req)
+    fetch(req, { cache: "no-store" })
       .then(res => {
         if (res && res.ok) {
           const clone = res.clone();

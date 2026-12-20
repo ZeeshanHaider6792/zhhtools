@@ -1859,12 +1859,8 @@ if (document.getElementById("toolsGrid")) {
     root.style.setProperty("--grid-cols-mobile", String(mCols));
     const applyGridColsDirect = () => {
       if (!toolsGrid) return;
-      if ((liveConfig.cardLayout || "vertical") === "vertical") {
-        const colsNow = window.innerWidth <= 768 ? mCols : dCols;
-        toolsGrid.style.gridTemplateColumns = `repeat(${colsNow}, minmax(0, 1fr))`;
-      } else {
-        toolsGrid.style.gridTemplateColumns = "";
-      }
+      const colsNow = window.innerWidth <= 768 ? mCols : dCols;
+      toolsGrid.style.setProperty("grid-template-columns", `repeat(${colsNow}, minmax(0, 1fr))`, "important");
     };
     applyGridColsDirect();
     window.__zhhApplyGridCols = applyGridColsDirect;
@@ -1956,13 +1952,30 @@ if (document.getElementById("toolsGrid")) {
     if (liveConfig.announcement?.continueUrl) window.open(liveConfig.announcement.continueUrl, "_blank", "noopener");
   };
 
+  // Clean ?updated= param from URL after a forced restart
+  if (location.search.includes("updated=")) {
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (_) {}
+  }
+
   document.getElementById("updateReloadBtn").onclick = async () => {
-    localStorage.setItem("zhh_cache_ver", String(liveConfig.cacheVersion || Date.now()));
-    if ("caches" in window) {
-      const keys = await caches.keys();
-      await Promise.all(keys.map(k => caches.delete(k)));
-    }
-    location.reload();
+    const btn = document.getElementById("updateReloadBtn");
+    btn.classList.add("reloading");
+    btn.disabled = true;
+    const txt = btn.querySelector(".ut-btn-txt");
+    if (txt) txt.textContent = "Restarting...";
+    const newVer = String(liveConfig.cacheVersion || Date.now());
+    localStorage.setItem("zhh_cache_ver", newVer);
+    try {
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(r => r.update().catch(() => {})));
+      }
+    } catch (_) {}
+    window.location.replace(location.pathname + "?updated=" + encodeURIComponent(newVer));
   };
 
   // PWA Install + Service Worker
