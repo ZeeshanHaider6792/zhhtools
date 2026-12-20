@@ -322,6 +322,17 @@
                 <option value="aurora">Mash with Aurora Mint &amp; Gold Glow</option>
               </select>
             </div>
+            <div>
+              <label>Dark / Light Toggle Transition Style (6 Animations + Unique SFX)</label>
+              <select id="cfgModeTransition">
+                <option value="ink">1. Liquid Ink Splash (From Toggle Button)</option>
+                <option value="curtain">2. Cinema Vertical Curtain Wipe</option>
+                <option value="diagonal">3. Diagonal Prism Slash Sweep</option>
+                <option value="iris">4. Center Camera Iris Portal</option>
+                <option value="blur">5. Frosted Glass Blur Morph</option>
+                <option value="flash">6. Solar Eclipse Pulse Reveal</option>
+              </select>
+            </div>
           </div>
 
           <label class="check-row">
@@ -557,7 +568,7 @@
     const db = getFirestore(app);
 
     let cfg = {
-      theme: "liquid", mashTheme: "none", cardLayout: "vertical", iconShape: "rounded", desktopCols: 6, mobileCols: 2,
+      theme: "liquid", mashTheme: "none", modeTransition: "ink", cardLayout: "vertical", iconShape: "rounded", desktopCols: 6, mobileCols: 2,
       animatedBg: true, sfxEnabled: true, welcomeSoundEnabled: true, welcomeSoundUrl: "/welcome.mp3",
       sfxClickUrl: "", sfxOpenUrl: "", sfxToggleUrl: "",
       cacheVersion: "2", contactEmail: "zeeshan.hackers.hub@gmail.com", ownerBio: "",
@@ -681,6 +692,7 @@
     function populateForms() {
       syncVisualPickers();
       document.getElementById("cfgMash").value = cfg.mashTheme || "none";
+      const mtEl = document.getElementById("cfgModeTransition"); if (mtEl) mtEl.value = cfg.modeTransition || "ink";
       document.getElementById("cfgDesktopCols").value = String(cfg.desktopCols || 6);
       document.getElementById("cfgMobileCols").value = String(cfg.mobileCols || 2);
       document.getElementById("cfgAnimBg").checked = cfg.animatedBg !== false;
@@ -803,6 +815,7 @@
     };
     document.getElementById("saveThemesBtn").onclick = async () => {
       cfg.mashTheme = document.getElementById("cfgMash").value;
+      const mtEl = document.getElementById("cfgModeTransition"); if (mtEl) cfg.modeTransition = mtEl.value;
       cfg.desktopCols = Number(document.getElementById("cfgDesktopCols").value || 6);
       cfg.mobileCols = Number(document.getElementById("cfgMobileCols").value || 2);
       cfg.animatedBg = document.getElementById("cfgAnimBg").checked;
@@ -899,6 +912,7 @@
     };
     function syncThemeFormToCfg() {
       cfg.mashTheme = document.getElementById("cfgMash").value;
+      const mtEl = document.getElementById("cfgModeTransition"); if (mtEl) cfg.modeTransition = mtEl.value;
       cfg.desktopCols = Number(document.getElementById("cfgDesktopCols").value || 6);
       cfg.mobileCols = Number(document.getElementById("cfgMobileCols").value || 2);
       cfg.animatedBg = document.getElementById("cfgAnimBg").checked;
@@ -909,7 +923,7 @@
       cfg.sfxOpenUrl = document.getElementById("cfgSfxOpenUrl").value.trim();
       cfg.sfxToggleUrl = document.getElementById("cfgSfxToggleUrl").value.trim();
     }
-    ["cfgMash", "cfgDesktopCols", "cfgMobileCols", "cfgAnimBg", "cfgSfx", "cfgWelcomeSfx"].forEach(id => {
+    ["cfgMash", "cfgModeTransition", "cfgDesktopCols", "cfgMobileCols", "cfgAnimBg", "cfgSfx", "cfgWelcomeSfx"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.addEventListener("change", () => { syncThemeFormToCfg(); playThemeSFX("click", cfg.theme); });
     });

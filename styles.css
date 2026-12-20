@@ -1597,3 +1597,11 @@ html[data-theme="aurora"][data-layout="horizontal"] .tool-desc { -webkit-line-cl
 }
 html[data-mash="aurora"] { --accent-2: #10E5B2; --border-hi: rgba(16, 229, 178, 0.56); }
 html[data-mash="aurora"] .tool-card { box-shadow: var(--shadow-card), 0 0 18px rgba(16, 229, 178, 0.14); }
+
+/* 6 DARK/LIGHT MODE TRANSITION ANIMATIONS (/SHANI LIVE CONTROLLED) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 9999; }
+.ink-wipe-layer[data-transition="curtain"].wiping { animation: zhhCurtainFallback 0.62s cubic-bezier(0.22,1,0.36,1) forwards; }
+@keyframes zhhCurtainFallback { 0% { clip-path: inset(0 0 100% 0); opacity: 1; } 55% { clip-path: inset(0 0 0 0); opacity: 1; } 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
+.ink-wipe-layer[data-transition="iris"].wiping { animation: zhhIrisFallback 0.62s cubic-bezier(0.22,1,0.36,1) forwards; }
+@keyframes zhhIrisFallback { 0% { clip-path: circle(0% at 50% 50%); opacity: 1; } 55% { clip-path: circle(90% at 50% 50%); opacity: 1; } 100% { clip-path: circle(90% at 50% 50%); opacity: 0; } }

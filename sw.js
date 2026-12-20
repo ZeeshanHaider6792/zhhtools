@@ -1,5 +1,5 @@
 // ZHH Tools Service Worker — Network-First & Safe Cache Busting (v5)
-const CACHE_NAME = "zhhtools-core-v9";
+const CACHE_NAME = "zhhtools-core-v10";
 const CORE_ASSETS = ["/", "/index.html", "/info.html", "/404.html", "/manifest.json", "/favicon.png", "/logo.png", "/owner.png"];
 
 self.addEventListener("install", e => {

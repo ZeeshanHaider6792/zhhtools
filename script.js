@@ -1133,6 +1133,7 @@ const LEGACY_THEME_MAP = {
 let liveConfig = {
   theme: "liquid",
   mashTheme: "none",
+  modeTransition: "ink",
   cardLayout: "vertical",
   iconShape: "rounded",
   desktopCols: 6,
@@ -1504,32 +1505,97 @@ if (document.getElementById("toolsGrid")) {
     if (metaEl) metaEl.content = effective === "light" ? meta.light : meta.dark;
   }
 
+  function playModeTransitionSFX(styleName, toLight) {
+    if (liveConfig.sfxEnabled === false) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = window.__zhhTransAC || (window.__zhhTransAC = new AC());
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      const now = ctx.currentTime;
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.22, now);
+      master.connect(ctx.destination);
+      const tone = (type, f1, f2, dur, delay = 0, vol = 0.6) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f1, now + delay);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(40, f2), now + delay + dur);
+        g.gain.setValueAtTime(0.001, now + delay);
+        g.gain.linearRampToValueAtTime(vol, now + delay + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+        osc.connect(g); g.connect(master);
+        osc.start(now + delay); osc.stop(now + delay + dur + 0.02);
+      };
+      if (styleName === "ink") {
+        tone("sine", toLight ? 240 : 480, toLight ? 620 : 190, 0.28, 0, 0.7);
+        tone("triangle", toLight ? 380 : 280, toLight ? 880 : 140, 0.36, 0.05, 0.35);
+      } else if (styleName === "curtain") {
+        tone("sine", toLight ? 180 : 420, toLight ? 520 : 160, 0.44, 0, 0.55);
+        tone("sine", toLight ? 360 : 260, toLight ? 740 : 210, 0.38, 0.08, 0.3);
+      } else if (styleName === "diagonal") {
+        tone("triangle", toLight ? 520 : 980, toLight ? 1320 : 340, 0.22, 0, 0.6);
+        tone("sine", toLight ? 780 : 620, toLight ? 1560 : 290, 0.26, 0.04, 0.35);
+      } else if (styleName === "iris") {
+        tone("square", 900, 220, 0.05, 0, 0.25);
+        tone("sine", toLight ? 260 : 540, toLight ? 680 : 220, 0.38, 0.03, 0.6);
+      } else if (styleName === "blur") {
+        tone("sine", toLight ? 587 : 659, toLight ? 880 : 440, 0.42, 0, 0.45);
+        tone("sine", toLight ? 880 : 494, toLight ? 1174 : 330, 0.46, 0.07, 0.3);
+      } else {
+        tone("sine", toLight ? 330 : 520, toLight ? 990 : 240, 0.35, 0, 0.55);
+        tone("triangle", toLight ? 660 : 440, toLight ? 1320 : 310, 0.38, 0.06, 0.35);
+      }
+    } catch (_) {}
+  }
+
   if (modeToggle) {
     modeToggle.addEventListener("click", () => {
       const theme = normalizeTheme(liveConfig.theme);
       const meta = THEME_META[theme] || THEME_META.liquid;
       if (!meta.hasToggle) return;
-
       const rect = modeToggle.getBoundingClientRect();
       const x = rect.left + rect.width / 2;
       const y = rect.top + rect.height / 2;
-      document.documentElement.style.setProperty("--wipe-x", `${x}px`);
-      document.documentElement.style.setProperty("--wipe-y", `${y}px`);
-
+      const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      const root = document.documentElement;
+      const transStyle = liveConfig.modeTransition || "ink";
+      root.dataset.transition = transStyle;
+      root.style.setProperty("--wipe-x", `${x}px`);
+      root.style.setProperty("--wipe-y", `${y}px`);
+      root.style.setProperty("--wipe-r", `${Math.ceil(endRadius)}px`);
       modeToggle.classList.add("squashing");
-      setTimeout(() => modeToggle.classList.remove("squashing"), 240);
-
+      setTimeout(() => modeToggle.classList.remove("squashing"), 260);
       const nextMode = colorMode === "dark" ? "light" : "dark";
       localStorage.setItem("zhh_mode", nextMode);
-      playThemeSFX("toggle");
-
+      playModeTransitionSFX(transStyle, nextMode === "light");
       if (document.startViewTransition) {
-        document.startViewTransition(() => applyColorMode(nextMode));
-      } else {
+        const vt = document.startViewTransition(() => applyColorMode(nextMode));
+        vt.ready.then(() => {
+          let keyframes;
+          if (transStyle === "ink") keyframes = { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${Math.ceil(endRadius)}px at ${x}px ${y}px)`] };
+          else if (transStyle === "curtain") keyframes = { clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)"] };
+          else if (transStyle === "diagonal") keyframes = { clipPath: ["polygon(100% 0, 100% 0, 100% 0, 100% 0)", "polygon(-60% 0, 160% 0, 160% 160%, -60% 160%)"] };
+          else if (transStyle === "iris") keyframes = { clipPath: ["circle(0% at 50% 50%)", "circle(85% at 50% 50%)"] };
+          else if (transStyle === "blur") keyframes = { opacity: [0, 1], filter: ["blur(14px)", "blur(0px)"] };
+          else keyframes = { opacity: [0, 1], transform: ["scale(1.04)", "scale(1)"] };
+          document.documentElement.animate(keyframes, {
+            duration: transStyle === "blur" ? 480 : 620,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)"
+          });
+        }).catch(() => {});
+      } else if (inkWipeLayer) {
         inkWipeLayer.style.background = nextMode === "light" ? meta.light : meta.dark;
+        inkWipeLayer.dataset.transition = transStyle;
+        inkWipeLayer.classList.remove("wiping");
+        void inkWipeLayer.offsetWidth;
         inkWipeLayer.classList.add("wiping");
-        setTimeout(() => applyColorMode(nextMode), 180);
-        setTimeout(() => inkWipeLayer.classList.remove("wiping"), 560);
+        setTimeout(() => applyColorMode(nextMode), 210);
+        setTimeout(() => inkWipeLayer.classList.remove("wiping"), 650);
+      } else {
+        applyColorMode(nextMode);
       }
     });
   }
