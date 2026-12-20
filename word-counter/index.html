@@ -1,59 +1,995 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <meta name="theme-color" content="#060811">
-  <title>Word & Character Counter — ZHH Tools</title>
-  <meta name="description" content="Instant word count, character count, and text case converter. Free online tool on ZHH Tools by Zeeshan Haider.">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+  <meta name="theme-color" content="#061024">
+  <title>Word Counter &amp; Text Analytics Pro — ZHH Tools</title>
+  <meta name="description" content="Real-time word counter, character counter, Flesch readability score, keyword density analyzer, social/SEO character limit bars, and 1-click case converter on ZHH Tools.">
   <link rel="canonical" href="https://zhhtools.pages.dev/word-counter/">
   <link rel="icon" type="image/png" href="/icons/word-counter.png">
-  <meta property="og:title" content="Word & Character Counter — ZHH Tools">
-  <meta property="og:description" content="Instant word count, character count, and text case converter.">
+  <meta property="og:title" content="Word Counter & Text Analytics Pro — ZHH Tools">
+  <meta property="og:description" content="Analyze words, characters, readability, keyword density, and social media limits in real time — 100% locally in your browser.">
   <meta property="og:image" content="https://zhhtools.pages.dev/icons/word-counter.png">
   <meta property="og:url" content="https://zhhtools.pages.dev/word-counter/">
+  <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Word Counter & Text Analytics Pro — ZHH Tools">
+  <meta name="twitter:description" content="Instant word count, readability score, keyword density, and text case studio.">
   <meta name="twitter:image" content="https://zhhtools.pages.dev/icons/word-counter.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is reading time and speaking time calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Reading time is estimated using an average adult reading speed of 225 words per minute, while speaking time is calculated at 135 words per minute for presentations and voiceovers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the Flesch Reading Ease score?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Flesch Reading Ease rates text from 0 to 100 based on average sentence length and syllables per word. Scores above 60 are clear and conversational, while scores below 50 indicate technical or academic writing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my text stored on any server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All word counting, keyword density analysis, and case conversions happen 100% locally in your browser with automatic local draft storage."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
-:root{--bg:#060811;--card:rgba(16,20,38,0.82);--border:rgba(124,58,237,0.35);--accent:#06b6d4;--accent2:#7c3aed;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
-body{background:radial-gradient(circle at 15% 10%,rgba(124,58,237,.2),transparent 42%),radial-gradient(circle at 85% 90%,rgba(6,182,212,.18),transparent 42%),var(--bg);color:var(--text);min-height:100vh;padding:18px 14px 48px}
-.wrap{max-width:920px;margin:0 auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.back{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;border:1px solid rgba(6,182,212,.35);background:rgba(6,182,212,.08)}
-.brand{font-size:13px;color:var(--muted);font-weight:600}
-h1{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px;background:linear-gradient(90deg,#fff,#67e8f9,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:16px}
-label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:6px;font-weight:600}
-input,select,textarea{width:100%;background:rgba(6,10,24,.85);border:1px solid rgba(148,163,184,.25);color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none;margin-bottom:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-.btn.sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.out{background:rgba(4,7,18,.9);border:1px solid rgba(6,182,212,.28);border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;color:#e2e8f0;min-height:60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:20px;color:#67e8f9;margin-bottom:2px}
-.stat span{font-size:12px;color:var(--muted)}
-canvas{max-width:100%;border-radius:14px;display:block}
-</style>
+    :root {
+      --bg: #061024;
+      --bg-card: rgba(11, 27, 56, 0.78);
+      --bg-solid: #0C1E3E;
+      --bg-elev: rgba(17, 42, 84, 0.72);
+      --border: rgba(185, 222, 255, 0.14);
+      --border-strong: rgba(91, 175, 249, 0.34);
+      --text: #EAF6FF;
+      --text-dim: #93B4D8;
+      --accent: #1579E6;
+      --cyan: #5BAFF9;
+      --cyan-soft: rgba(91, 175, 249, 0.16);
+      --mint: #10B981;
+      --amber: #F59E0B;
+      --rose: #F43F5E;
+      --shadow: 0 22px 50px rgba(2, 8, 22, 0.55);
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #F2F8FF;
+      --bg-card: rgba(255, 255, 255, 0.90);
+      --bg-solid: #FFFFFF;
+      --bg-elev: #E8F2FF;
+      --border: rgba(10, 31, 68, 0.10);
+      --border-strong: rgba(21, 121, 230, 0.28);
+      --text: #0A1F44;
+      --text-dim: #4B658A;
+      --accent: #1579E6;
+      --cyan: #0D5BB8;
+      --cyan-soft: rgba(21, 121, 230, 0.10);
+      --shadow: 0 16px 38px rgba(10, 31, 68, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 14px 70px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      animation: fadeDown 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 13px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      backdrop-filter: blur(18px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+
+    .hero-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .hero-head h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4.5vw, 2.65rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .hero-head h1 span {
+      background: linear-gradient(110deg, var(--cyan), #B9DEFF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    html[data-theme="light"] .hero-head h1 span {
+      background: linear-gradient(110deg, #1579E6, #0A1F44);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .theme-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(16px);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .theme-btn:hover {
+      transform: rotate(12deg) scale(1.05);
+      border-color: var(--cyan);
+    }
+
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 11px;
+      margin-bottom: 18px;
+      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .kpi-card {
+      padding: 14px 14px 12px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(22px);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .kpi-card::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      opacity: 0.65;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .kpi-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.95fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      backdrop-filter: blur(24px);
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .transform-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .chip-btn {
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    .chip-btn.accent {
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    #textInput {
+      width: 100%;
+      min-height: 360px;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(6, 16, 36, 0.55);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.72;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    html[data-theme="light"] #textInput { background: #F7FBFF; }
+
+    #textInput:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px var(--cyan-soft);
+    }
+
+    .editor-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    .foot-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .pill-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .read-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .read-score {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--cyan);
+      line-height: 1;
+    }
+
+    .read-grade { text-align: right; }
+    .read-grade strong { display: block; font-size: 14px; }
+    .read-grade span { font-size: 12px; color: var(--text-dim); }
+
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+    }
+
+    .mini-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .mini-box {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .mini-box strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .limit-item { margin-bottom: 11px; }
+    .limit-item:last-child { margin-bottom: 0; }
+
+    .limit-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .limit-top span.cnt {
+      font-family: var(--font-mono);
+      color: var(--text-dim);
+    }
+
+    .kw-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kw-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 84px 52px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .kw-word {
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kw-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      overflow: hidden;
+    }
+
+    .kw-bar span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      border-radius: 999px;
+    }
+
+    .kw-stat {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-dim);
+      text-align: right;
+    }
+
+    .stop-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .stop-toggle input { accent-color: var(--cyan); }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .info-card {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .info-card h3 {
+      font-family: var(--font-display);
+      font-size: 15px;
+      margin-bottom: 5px;
+      color: var(--cyan);
+    }
+
+    .info-card p {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.55;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-solid);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 10px 18px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 99;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 960px) {
+      .hud-grid { grid-template-columns: repeat(3, 1fr); }
+      .studio-grid { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .hud-grid { grid-template-columns: repeat(2, 1fr); }
+      #textInput { min-height: 260px; }
+    }
+  </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="/">← ZHH Tools</a>
-      <span class="brand">ZHH Tools • Free & Fast</span>
-    </div>
-    <h1>Word & Character Counter</h1>
-    <p class="sub">Instant word count, character count, and text case converter.</p>
-    <div class="card"><textarea id="t" rows="6" placeholder="Type or paste text..."></textarea><div class="grid" id="st"></div><div class="btns" style="margin-top:12px"><button class="btn sec" id="up">UPPERCASE</button><button class="btn sec" id="lo">lowercase</button><button class="btn sec" id="ti">Title Case</button></div></div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <div class="shell">
+    <header class="topbar">
+      <a class="nav-btn" href="/">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        ZHH Tools
+      </a>
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle dark and light theme" title="Switch Theme">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+    </header>
+
+    <section class="hero-head">
+      <div>
+        <div class="eyebrow">Glacier Text Telemetry</div>
+        <h1>Word Counter &amp; <span>Text Analytics</span></h1>
+      </div>
+    </section>
+
+    <section class="hud-grid" aria-label="Primary text statistics">
+      <div class="kpi-card"><div class="kpi-val" id="kWords">0</div><div class="kpi-lbl">Words</div></div>
+      <div class="kpi-card"><div class="kpi-val" id="kChars">0</div><div class="kpi-lbl">Characters</div></div>
+      <div class="kpi-card"><div class="kpi-val" id="kNoSpace">0</div><div class="kpi-lbl">No Spaces</div></div>
+      <div class="kpi-card"><div class="kpi-val" id="kSentences">0</div><div class="kpi-lbl">Sentences</div></div>
+      <div class="kpi-card"><div class="kpi-val" id="kRead">0s</div><div class="kpi-lbl">Read Time</div></div>
+      <div class="kpi-card"><div class="kpi-val" id="kSpeak">0s</div><div class="kpi-lbl">Speak Time</div></div>
+    </section>
+
+    <main class="studio-grid">
+      <section class="panel">
+        <div class="transform-bar">
+          <button class="chip-btn" data-tf="upper">UPPER</button>
+          <button class="chip-btn" data-tf="lower">lower</button>
+          <button class="chip-btn" data-tf="title">Title Case</button>
+          <button class="chip-btn" data-tf="sentence">Sentence case</button>
+          <button class="chip-btn" data-tf="slug">slug-case</button>
+          <button class="chip-btn" data-tf="clean">Clean Spaces</button>
+          <button class="chip-btn" data-tf="dedupe">Dedupe Lines</button>
+          <button class="chip-btn" id="undoBtn">Undo</button>
+        </div>
+
+        <textarea id="textInput" placeholder="Paste or start typing your article, essay, caption, or script here..."></textarea>
+
+        <div class="editor-foot">
+          <span id="extraLine">0 paragraphs • 0 lines • 0 unique words</span>
+          <div class="foot-actions">
+            <button class="chip-btn" id="sampleBtn">Sample</button>
+            <button class="chip-btn" id="clearBtn">Clear</button>
+            <button class="chip-btn" id="dlTxtBtn">↓ .TXT</button>
+            <button class="chip-btn accent" id="copyBtn">Copy Text</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-stack">
+        <div class="panel">
+          <div class="card-title">
+            Readability Score
+            <span class="pill-tag" id="gradeBadge">Waiting</span>
+          </div>
+          <div class="read-row">
+            <div class="read-score" id="fleschNum">—</div>
+            <div class="read-grade">
+              <strong id="fleschLabel">Type to analyze</strong>
+              <span id="fleschDesc">Flesch Reading Ease (0–100)</span>
+            </div>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="fleschBar"></div></div>
+          <div class="mini-metrics">
+            <div class="mini-box">Avg Word Length<strong id="mAvgWord">0.0</strong></div>
+            <div class="mini-box">Words / Sentence<strong id="mAvgSent">0.0</strong></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="card-title">
+            SEO &amp; Social Limits
+            <span class="pill-tag">Live</span>
+          </div>
+          <div class="limit-item">
+            <div class="limit-top"><span>Google SEO Title</span><span class="cnt" id="limTitleTxt">0 / 60</span></div>
+            <div class="bar-track"><div class="bar-fill" id="limTitleBar"></div></div>
+          </div>
+          <div class="limit-item">
+            <div class="limit-top"><span>Meta Description</span><span class="cnt" id="limMetaTxt">0 / 160</span></div>
+            <div class="bar-track"><div class="bar-fill" id="limMetaBar"></div></div>
+          </div>
+          <div class="limit-item">
+            <div class="limit-top"><span>X / Twitter Post</span><span class="cnt" id="limXTxt">0 / 280</span></div>
+            <div class="bar-track"><div class="bar-fill" id="limXBar"></div></div>
+          </div>
+          <div class="limit-item">
+            <div class="limit-top"><span>Instagram Caption</span><span class="cnt" id="limIgTxt">0 / 2200</span></div>
+            <div class="bar-track"><div class="bar-fill" id="limIgBar"></div></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="card-title">
+            Top Keyword Density
+            <label class="stop-toggle"><input type="checkbox" id="ignoreStop" checked> Hide common words</label>
+          </div>
+          <div class="kw-list" id="kwList">
+            <div style="font-size:12.5px;color:var(--text-dim)">Start typing to see your most frequent words and density percentages.</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <section class="info-grid" aria-label="Tool guide and privacy">
+      <article class="info-card">
+        <h3>Precision Readability</h3>
+        <p>Instant Flesch Reading Ease scoring helps writers, students, and marketers tune sentence clarity for essays, blogs, and landing pages.</p>
+      </article>
+      <article class="info-card">
+        <h3>SEO &amp; Keyword Check</h3>
+        <p>Spot overused terms with live keyword density bars while keeping SEO titles, meta descriptions, and social posts inside exact character limits.</p>
+      </article>
+      <article class="info-card">
+        <h3>100% Private Workspace</h3>
+        <p>Everything runs locally inside your browser with automatic draft saving and 1-click case conversion — your text never leaves your device.</p>
+      </article>
+    </section>
   </div>
-  <script>const t=document.getElementById('t'),st=document.getElementById('st');
-function run(){const s=t.value,w=s.trim()?s.trim().split(/\s+/).length:0,l=s?s.split(/
-/).length:0;st.innerHTML=`<div class="stat"><b>${w}</b><span>Words</span></div><div class="stat"><b>${s.length}</b><span>Characters</span></div><div class="stat"><b>${s.replace(/\s/g,'').length}</b><span>No Spaces</span></div><div class="stat"><b>${l}</b><span>Lines</span></div>`;}
-t.oninput=run;document.getElementById('up').onclick=()=>{t.value=t.value.toUpperCase();run();};document.getElementById('lo').onclick=()=>{t.value=t.value.toLowerCase();run();};
-document.getElementById('ti').onclick=()=>{t.value=t.value.replace(/\w\S*/g,w=>w[0].toUpperCase()+w.slice(1).toLowerCase());run();};run();</script>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'zhh_word_counter_v1';
+      const STOP_WORDS = new Set([
+        'the','and','for','that','this','with','you','are','was','were','from','have','has','had',
+        'not','but','your','all','can','will','just','more','about','into','than','then','them',
+        'they','their','there','what','when','where','which','who','how','why','our','out','use',
+        'using','also','very','much','some','such','only','over','make','like','been','would','could','should'
+      ]);
+
+      const $ = id => document.getElementById(id);
+      const input = $('textInput');
+      const toastEl = $('toast');
+      const historyStack = [];
+
+      let audioCtx = null;
+      function playClick(freq = 540, dur = 0.05) {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (_) {}
+      }
+
+      let toastTimer;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+      }
+
+      const savedTheme = localStorage.getItem('zhh_wc_theme') || 'dark';
+      applyTheme(savedTheme);
+      $('themeToggle').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem('zhh_wc_theme', next);
+        playClick(next === 'dark' ? 400 : 580, 0.07);
+      });
+
+      function applyTheme(mode) {
+        document.documentElement.setAttribute('data-theme', mode);
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = mode === 'dark' ? '#061024' : '#F2F8FF';
+        $('themeIcon').innerHTML = mode === 'dark'
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+
+      function countSyllables(word) {
+        const w = word.toLowerCase().replace(/[^a-z]/g, '');
+        if (!w) return 0;
+        if (w.length <= 3) return 1;
+        const stripped = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+        const m = stripped.match(/[aeiouy]{1,2}/g);
+        return m ? Math.max(1, m.length) : 1;
+      }
+
+      function fmtDuration(seconds) {
+        if (seconds <= 0) return '0s';
+        if (seconds < 60) return Math.ceil(seconds) + 's';
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.round(seconds % 60);
+        return secs ? `${mins}m ${secs}s` : `${mins}m`;
+      }
+
+      function setLimitBar(txtId, barId, count, max) {
+        $(txtId).textContent = `${count} / ${max}`;
+        const pct = Math.min(100, (count / max) * 100);
+        const bar = $(barId);
+        bar.style.width = pct + '%';
+        if (count > max) bar.style.background = 'var(--rose)';
+        else if (pct > 85) bar.style.background = 'var(--amber)';
+        else bar.style.background = 'linear-gradient(90deg, var(--accent), var(--cyan))';
+      }
+
+      function analyze() {
+        const text = input.value;
+        localStorage.setItem(STORAGE_KEY, text);
+
+        const chars = text.length;
+        const noSpace = text.replace(/\s/g, '').length;
+        const wordsArr = text.trim() ? text.trim().match(/[\p{L}\p{N}'-]+/gu) || [] : [];
+        const wordCount = wordsArr.length;
+        const sentencesArr = text.trim() ? text.split(/[.!?]+/).filter(s => s.trim().length > 0) : [];
+        const sentCount = sentencesArr.length;
+        const paraCount = text.trim() ? text.split(/\n\s*\n/).filter(p => p.trim().length > 0).length : 0;
+        const lineCount = text ? text.split('\n').length : 0;
+        const uniqueCount = new Set(wordsArr.map(w => w.toLowerCase())).size;
+
+        $('kWords').textContent = wordCount.toLocaleString();
+        $('kChars').textContent = chars.toLocaleString();
+        $('kNoSpace').textContent = noSpace.toLocaleString();
+        $('kSentences').textContent = sentCount.toLocaleString();
+        $('kRead').textContent = fmtDuration((wordCount / 225) * 60);
+        $('kSpeak').textContent = fmtDuration((wordCount / 135) * 60);
+        $('extraLine').textContent = `${paraCount} paragraphs • ${lineCount} lines • ${uniqueCount} unique words`;
+
+        const totalLetters = wordsArr.reduce((a, w) => a + w.replace(/[^a-zA-Z0-9]/g, '').length, 0);
+        $('mAvgWord').textContent = wordCount ? (totalLetters / wordCount).toFixed(1) : '0.0';
+        $('mAvgSent').textContent = sentCount ? (wordCount / sentCount).toFixed(1) : '0.0';
+
+        if (wordCount >= 5 && sentCount >= 1) {
+          const syllables = wordsArr.reduce((a, w) => a + countSyllables(w), 0);
+          const rawScore = 206.835 - 1.015 * (wordCount / sentCount) - 84.6 * (syllables / wordCount);
+          const score = Math.max(0, Math.min(100, Math.round(rawScore)));
+          $('fleschNum').textContent = score;
+          $('fleschBar').style.width = score + '%';
+          let lbl = 'Standard', badge = 'Grade 8–9', desc = 'Clear for most web readers';
+          if (score >= 80) { lbl = 'Very Easy'; badge = 'Grade 5–6'; desc = 'Crisp & conversational'; }
+          else if (score >= 65) { lbl = 'Easy to Read'; badge = 'Grade 7–8'; desc = 'Great for blogs & guides'; }
+          else if (score >= 50) { lbl = 'Moderate'; badge = 'High School'; desc = 'Balanced professional tone'; }
+          else if (score >= 30) { lbl = 'Complex'; badge = 'College'; desc = 'Dense or technical writing'; }
+          else { lbl = 'Academic'; badge = 'Graduate'; desc = 'Consider shorter sentences'; }
+          $('fleschLabel').textContent = lbl;
+          $('gradeBadge').textContent = badge;
+          $('fleschDesc').textContent = desc;
+        } else {
+          $('fleschNum').textContent = '—';
+          $('fleschBar').style.width = '0%';
+          $('fleschLabel').textContent = 'Type at least 5 words';
+          $('gradeBadge').textContent = 'Waiting';
+          $('fleschDesc').textContent = 'Flesch Reading Ease (0–100)';
+        }
+
+        setLimitBar('limTitleTxt', 'limTitleBar', chars, 60);
+        setLimitBar('limMetaTxt', 'limMetaBar', chars, 160);
+        setLimitBar('limXTxt', 'limXBar', chars, 280);
+        setLimitBar('limIgTxt', 'limIgBar', chars, 2200);
+
+        const ignoreStop = $('ignoreStop').checked;
+        const freq = new Map();
+        for (const raw of wordsArr) {
+          const w = raw.toLowerCase().replace(/^['-]+|['-]+$/g, '');
+          if (w.length < 3) continue;
+          if (ignoreStop && STOP_WORDS.has(w)) continue;
+          freq.set(w, (freq.get(w) || 0) + 1);
+        }
+        const top = Array.from(freq.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8);
+        const kwList = $('kwList');
+        if (!top.length) {
+          kwList.innerHTML = '<div style="font-size:12.5px;color:var(--text-dim)">Start typing to see your most frequent words and density percentages.</div>';
+        } else {
+          const maxC = top[0][1];
+          kwList.innerHTML = top.map(([w, c]) => {
+            const pct = ((c / wordCount) * 100).toFixed(1);
+            const barW = Math.max(8, Math.round((c / maxC) * 100));
+            return `<div class="kw-row"><span class="kw-word">${esc(w)}</span><div class="kw-bar"><span style="width:${barW}%"></span></div><span class="kw-stat">${c} (${pct}%)</span></div>`;
+          }).join('');
+        }
+      }
+
+      function esc(s) {
+        return s.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      function pushHistory() {
+        historyStack.push(input.value);
+        if (historyStack.length > 25) historyStack.shift();
+      }
+
+      document.querySelectorAll('.chip-btn[data-tf]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!input.value) return;
+          pushHistory();
+          const mode = btn.dataset.tf;
+          let v = input.value;
+          if (mode === 'upper') v = v.toUpperCase();
+          else if (mode === 'lower') v = v.toLowerCase();
+          else if (mode === 'title') v = v.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+          else if (mode === 'sentence') v = v.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g, c => c.toUpperCase());
+          else if (mode === 'slug') v = v.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
+          else if (mode === 'clean') v = v.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+          else if (mode === 'dedupe') v = Array.from(new Set(v.split('\n'))).join('\n');
+          input.value = v;
+          playClick(580, 0.05);
+          analyze();
+          showToast('Applied ' + btn.textContent);
+        });
+      });
+
+      $('undoBtn').addEventListener('click', () => {
+        if (!historyStack.length) { showToast('Nothing to undo'); return; }
+        input.value = historyStack.pop();
+        playClick(420, 0.05);
+        analyze();
+        showToast('Reverted last transform');
+      });
+
+      $('sampleBtn').addEventListener('click', () => {
+        pushHistory();
+        input.value = `Great digital tools respect your time and your privacy. When a word counter runs instantly in your browser, you can refine headlines, check Flesch readability, and balance keyword density without waiting on slow servers.\n\nKeep sentences crisp, vary your rhythm, and trim unnecessary filler words so every paragraph earns the reader's attention.`;
+        playClick(600, 0.06);
+        analyze();
+      });
+
+      $('clearBtn').addEventListener('click', () => {
+        if (!input.value) return;
+        pushHistory();
+        input.value = '';
+        playClick(320, 0.06);
+        analyze();
+        showToast('Text cleared');
+      });
+
+      $('copyBtn').addEventListener('click', async () => {
+        if (!input.value) { showToast('Nothing to copy'); return; }
+        await navigator.clipboard.writeText(input.value);
+        playClick(660, 0.06);
+        showToast('Copied to clipboard');
+      });
+
+      $('dlTxtBtn').addEventListener('click', () => {
+        const blob = new Blob([input.value], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'text-analysis.txt';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        playClick(640, 0.06);
+        showToast('Downloaded text-analysis.txt');
+      });
+
+      input.addEventListener('input', analyze);
+      $('ignoreStop').addEventListener('change', analyze);
+
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) input.value = saved;
+      analyze();
+
+      const canvas = $('bgCanvas');
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function drawWave(t) {
+        ctx.clearRect(0, 0, W, H);
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+        const g = ctx.createRadialGradient(W * 0.82, H * 0.14, 10, W * 0.82, H * 0.14, Math.max(W, H) * 0.52);
+        g.addColorStop(0, isDark ? 'rgba(21, 121, 230, 0.22)' : 'rgba(21, 121, 230, 0.09)');
+        g.addColorStop(1, 'transparent');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+
+        for (let w = 0; w < 3; w++) {
+          ctx.beginPath();
+          const baseY = H * (0.28 + w * 0.24);
+          for (let x = 0; x <= W; x += 24) {
+            const y = baseY + Math.sin(x * 0.004 + t * 0.0008 + w * 1.6) * (24 + w * 10);
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = isDark
+            ? `rgba(91, 175, 249, ${0.09 - w * 0.02})`
+            : `rgba(21, 121, 230, ${0.07 - w * 0.015})`;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+        requestAnimationFrame(drawWave);
+      }
+      requestAnimationFrame(drawWave);
+    })();
+  </script>
 </body>
 </html>
