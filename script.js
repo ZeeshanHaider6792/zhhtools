@@ -1116,7 +1116,8 @@ const THEME_META = {
   espresso: { hasToggle: true,  defaultMode: "dark",  dark: "#1B1514", light: "#F3E8E2", c1: "216,180,166", c2: "162,114,100", c3: "122,82,72"   },
   crimson:  { hasToggle: false, defaultMode: "dark",  dark: "#15070C", light: "#15070C", c1: "232,137,157", c2: "176,63,91",   c3: "112,43,64"   },
   titanium: { hasToggle: true,  defaultMode: "dark",  dark: "#0A0C12", light: "#E9EEF5", c1: "56,189,248",  c2: "148,163,184", c3: "51,60,82"    },
-  aurora:   { hasToggle: true,  defaultMode: "dark",  dark: "#071014", light: "#F2F7F6", c1: "16,229,178",  c2: "245,201,123", c3: "14,116,144"  }
+  aurora:   { hasToggle: true,  defaultMode: "dark",  dark: "#071014", light: "#F2F7F6", c1: "16,229,178",  c2: "245,201,123", c3: "14,116,144"  },
+  sovereign:{ hasToggle: true,  defaultMode: "dark",  dark: "#111522", light: "#F4F2FA", c1: "255,122,89",  c2: "91,175,249",  c3: "214,201,154" }
 };
 
 const LEGACY_THEME_MAP = {
@@ -1279,20 +1280,33 @@ export function playThemeSFX(kind = "click", themeOverride = null) {
   } catch {}
 }
 
+let __welcomeBlobUrl = null, __welcomePendingPlay = false, __welcomeFetching = false;
+function preloadWelcomeAudio() {
+  if (__welcomeFetching || __welcomeBlobUrl) return;
+  const u = (liveConfig.welcomeSoundUrl || "/welcome.mp3").trim();
+  if (!u || u === "synth") return;
+  __welcomeFetching = true;
+  fetch(u, { cache: "force-cache" })
+    .then(r => { if (!r.ok) throw new Error("net"); return r.blob(); })
+    .then(blob => {
+      if (!blob || blob.size < 2000) return;
+      __welcomeBlobUrl = URL.createObjectURL(blob);
+      if (__welcomePendingPlay && !welcomePlayedThisSession && liveConfig.welcomeSoundEnabled) {
+        __welcomePendingPlay = false; playFullyLoadedWelcome();
+      }
+    }).catch(() => {});
+}
+function playFullyLoadedWelcome() {
+  if (!__welcomeBlobUrl || welcomePlayedThisSession || !liveConfig.welcomeSoundEnabled) return;
+  welcomePlayedThisSession = true;
+  try { const a = new Audio(__welcomeBlobUrl); a.volume = 0.52; a.play().catch(() => { welcomePlayedThisSession = false; }); } catch (_) {}
+}
 function triggerWelcomeOnce() {
   if (!liveConfig.welcomeSoundEnabled || welcomePlayedThisSession) return;
-  welcomePlayedThisSession = true;
-  const u = (liveConfig.welcomeSoundUrl || "").trim();
-  if (u && u !== "synth") {
-    try {
-      const a = new Audio(u);
-      a.volume = 0.42;
-      a.play().catch(() => playThemeSFX("welcome"));
-      return;
-    } catch {}
-  }
-  playThemeSFX("welcome");
+  if (__welcomeBlobUrl) playFullyLoadedWelcome();
+  else { __welcomePendingPlay = true; preloadWelcomeAudio(); }
 }
+setTimeout(preloadWelcomeAudio, 120);
 
 // ============================================================================
 // 3. HOMEPAGE ENGINE (GUARDED SO /shani CAN IMPORT TOOLS SAFELY!)
@@ -1363,8 +1377,24 @@ if (document.getElementById("toolsGrid")) {
   }, { passive: true });
 
   let animTime = 0;
+  let __zhhScrollY = 0, __zhhSmoothScroll = 0;
+  window.addEventListener("scroll", () => { __zhhScrollY = window.scrollY || 0; }, { passive: true });
   function drawBackground() {
-    requestAnimationFrame(drawBackground);
+  
+    if (theme === "sovereign") {
+      const sp = __zhhSmoothScroll * 0.45, rot = __zhhSmoothScroll * 0.0022 + animTime * 0.22;
+      const orbs = [
+        { x: cw*0.22 + Math.sin(rot)*cw*0.18, y: ((ch*0.25 - sp*0.6)%(ch*1.4)+ch*1.4)%(ch*1.4)-ch*0.2, r: Math.max(cw,ch)*0.48, col: isLight?"rgba(255,122,89,0.22)":"rgba(255,122,89,0.28)" },
+        { x: cw*0.78 + Math.cos(rot*0.85)*cw*0.16, y: ((ch*0.65 - sp*0.9)%(ch*1.4)+ch*1.4)%(ch*1.4)-ch*0.2, r: Math.max(cw,ch)*0.52, col: isLight?"rgba(21,121,230,0.20)":"rgba(91,175,249,0.26)" },
+        { x: cw*0.50 + Math.sin(rot*1.3)*cw*0.22, y: ((ch*0.95 - sp*1.15)%(ch*1.4)+ch*1.4)%(ch*1.4)-ch*0.2, r: Math.max(cw,ch)*0.42, col: isLight?"rgba(214,201,154,0.24)":"rgba(214,201,154,0.20)" }
+      ];
+      orbs.forEach(o => { const g = ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r); g.addColorStop(0,o.col); g.addColorStop(1,"rgba(0,0,0,0)"); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(o.x,o.y,o.r,0,Math.PI*2); ctx.fill(); });
+      ctx.save(); ctx.translate(cw*0.5,ch*0.5); ctx.rotate(rot*0.6);
+      ctx.strokeStyle = isLight ? "rgba(13,62,124,0.12)" : "rgba(255,169,138,0.16)"; ctx.lineWidth = 1.5;
+      for (let k=0;k<3;k++){ ctx.beginPath(); ctx.ellipse(0,0,cw*(0.28+k*0.14),ch*(0.18+k*0.11),k*0.7+sp*0.0015,0,Math.PI*1.4); ctx.stroke(); }
+      ctx.restore();
+    }
+  requestAnimationFrame(drawBackground);
     ctx.clearRect(0, 0, cw, ch);
     if (liveConfig.animatedBg === false) return;
 
@@ -1372,6 +1402,7 @@ if (document.getElementById("toolsGrid")) {
     pointer.x += (pointer.tx - pointer.x) * 0.05;
     pointer.y += (pointer.ty - pointer.y) * 0.05;
 
+    __zhhSmoothScroll += (__zhhScrollY - __zhhSmoothScroll) * 0.08;
     const theme = normalizeTheme(liveConfig.theme);
     const pal = THEME_META[theme] || THEME_META.liquid;
     const isLight = colorMode === "light";
@@ -1512,91 +1543,95 @@ if (document.getElementById("toolsGrid")) {
       if (!AC) return;
       const ctx = window.__zhhTransAC || (window.__zhhTransAC = new AC());
       if (ctx.state === "suspended") ctx.resume().catch(() => {});
-      const now = ctx.currentTime;
-      const master = ctx.createGain();
-      master.gain.setValueAtTime(0.22, now);
-      master.connect(ctx.destination);
+      const now = ctx.currentTime, master = ctx.createGain();
+      master.gain.setValueAtTime(0.24, now); master.connect(ctx.destination);
       const tone = (type, f1, f2, dur, delay = 0, vol = 0.6) => {
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(f1, now + delay);
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(f1, now + delay);
         osc.frequency.exponentialRampToValueAtTime(Math.max(40, f2), now + delay + dur);
-        g.gain.setValueAtTime(0.001, now + delay);
-        g.gain.linearRampToValueAtTime(vol, now + delay + 0.02);
+        g.gain.setValueAtTime(0.001, now + delay); g.gain.linearRampToValueAtTime(vol, now + delay + 0.03);
         g.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
-        osc.connect(g); g.connect(master);
-        osc.start(now + delay); osc.stop(now + delay + dur + 0.02);
+        osc.connect(g); g.connect(master); osc.start(now + delay); osc.stop(now + delay + dur + 0.03);
       };
-      if (styleName === "ink") {
-        tone("sine", toLight ? 240 : 480, toLight ? 620 : 190, 0.28, 0, 0.7);
-        tone("triangle", toLight ? 380 : 280, toLight ? 880 : 140, 0.36, 0.05, 0.35);
-      } else if (styleName === "curtain") {
-        tone("sine", toLight ? 180 : 420, toLight ? 520 : 160, 0.44, 0, 0.55);
-        tone("sine", toLight ? 360 : 260, toLight ? 740 : 210, 0.38, 0.08, 0.3);
-      } else if (styleName === "diagonal") {
-        tone("triangle", toLight ? 520 : 980, toLight ? 1320 : 340, 0.22, 0, 0.6);
-        tone("sine", toLight ? 780 : 620, toLight ? 1560 : 290, 0.26, 0.04, 0.35);
-      } else if (styleName === "iris") {
-        tone("square", 900, 220, 0.05, 0, 0.25);
-        tone("sine", toLight ? 260 : 540, toLight ? 680 : 220, 0.38, 0.03, 0.6);
-      } else if (styleName === "blur") {
-        tone("sine", toLight ? 587 : 659, toLight ? 880 : 440, 0.42, 0, 0.45);
-        tone("sine", toLight ? 880 : 494, toLight ? 1174 : 330, 0.46, 0.07, 0.3);
-      } else {
-        tone("sine", toLight ? 330 : 520, toLight ? 990 : 240, 0.35, 0, 0.55);
-        tone("triangle", toLight ? 660 : 440, toLight ? 1320 : 310, 0.38, 0.06, 0.35);
-      }
+      if (styleName === "ink") { tone("sine", toLight?210:460, toLight?640:155, 0.52, 0, 0.72); tone("triangle", toLight?340:280, toLight?860:120, 0.68, 0.08, 0.38); tone("sine", toLight?520:340, toLight?1040:190, 0.55, 0.22, 0.25); }
+      else if (styleName === "curtain") { tone("sine", toLight?165:410, toLight?520:145, 0.85, 0, 0.55); tone("sine", toLight?330:260, toLight?740:195, 0.72, 0.14, 0.32); }
+      else if (styleName === "diagonal") { tone("triangle", toLight?480:940, toLight?1320:290, 0.52, 0, 0.58); tone("sine", toLight?720:600, toLight?1560:240, 0.62, 0.10, 0.34); }
+      else if (styleName === "iris") { tone("square", 860, 200, 0.07, 0, 0.22); tone("sine", toLight?230:540, toLight?680:190, 0.78, 0.05, 0.6); }
+      else if (styleName === "blur") { tone("sine", toLight?523:659, toLight?880:392, 0.85, 0, 0.45); tone("sine", toLight?784:494, toLight?1174:294, 0.88, 0.12, 0.32); }
+      else { tone("sine", toLight?293:523, toLight?987:220, 0.76, 0, 0.55); tone("triangle", toLight?587:440, toLight?1318:277, 0.78, 0.12, 0.34); }
     } catch (_) {}
+  }
+
+  function runOrganicInkWipe(x, y, fillColor, onFlip) {
+    let cvs = document.getElementById("zhhInkCanvas");
+    if (!cvs) { cvs = document.createElement("canvas"); cvs.id = "zhhInkCanvas"; cvs.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;z-index:99999;pointer-events:none;"; document.body.appendChild(cvs); }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), W = window.innerWidth, H = window.innerHeight;
+    cvs.width = Math.floor(W * dpr); cvs.height = Math.floor(H * dpr);
+    const ctx = cvs.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const maxR = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) * 1.18;
+    const lobes = Array.from({ length: 14 }, (_, i) => ({ a: (i/14)*Math.PI*2, amp: 0.10+Math.random()*0.14, phase: Math.random()*Math.PI*2, speed: 2.2+Math.random()*2.4 }));
+    const drops = Array.from({ length: 22 }, () => ({ a: Math.random()*Math.PI*2, distMult: 1.04+Math.random()*0.32, r: 5+Math.random()*14, delay: Math.random()*0.12 }));
+    const expandMs = 640, fadeMs = 420, t0 = performance.now(); let flipped = false;
+    function step(now) {
+      const elapsed = now - t0; ctx.clearRect(0, 0, W, H);
+      if (elapsed < expandMs) {
+        const p = Math.min(1, elapsed / expandMs), ease = 1 - Math.pow(1 - p, 3), baseR = ease * maxR;
+        ctx.save(); ctx.fillStyle = fillColor; ctx.beginPath();
+        for (let i = 0; i <= 96; i++) {
+          const ang = (i / 96) * Math.PI * 2; let wobble = 0;
+          for (const lb of lobes) wobble += Math.sin(ang * 5 + lb.phase + p * lb.speed) * lb.amp * (1 - p * 0.72);
+          const r = Math.max(0, baseR * (1 + wobble * 0.28)), px = x + Math.cos(ang)*r, py = y + Math.sin(ang)*r;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath(); ctx.fill();
+        for (const d of drops) {
+          const dp = Math.max(0, Math.min(1, (p - d.delay) / (1 - d.delay)));
+          if (dp <= 0 || dp >= 0.96) continue;
+          const de = 1 - Math.pow(1 - dp, 2.5), dr = de * maxR * d.distMult;
+          ctx.beginPath(); ctx.arc(x + Math.cos(d.a)*dr, y + Math.sin(d.a)*dr, Math.max(1.5, d.r*(1 - dp*0.35)), 0, Math.PI*2); ctx.fill();
+        }
+        ctx.restore(); requestAnimationFrame(step);
+      } else {
+        if (!flipped) { flipped = true; onFlip(); }
+        const fp = Math.min(1, (elapsed - expandMs) / fadeMs);
+        ctx.fillStyle = fillColor; ctx.globalAlpha = Math.max(0, 1 - fp*fp); ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+        if (fp < 1) requestAnimationFrame(step); else ctx.clearRect(0, 0, W, H);
+      }
+    }
+    requestAnimationFrame(step);
   }
 
   if (modeToggle) {
     modeToggle.addEventListener("click", () => {
-      const theme = normalizeTheme(liveConfig.theme);
-      const meta = THEME_META[theme] || THEME_META.liquid;
+      const theme = normalizeTheme(liveConfig.theme), meta = THEME_META[theme] || THEME_META.liquid;
       if (!meta.hasToggle) return;
-      const rect = modeToggle.getBoundingClientRect();
-      const x = rect.left + rect.width / 2;
-      const y = rect.top + rect.height / 2;
-      const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-      const root = document.documentElement;
-      const transStyle = liveConfig.modeTransition || "ink";
+      const rect = modeToggle.getBoundingClientRect(), x = rect.left + rect.width/2, y = rect.top + rect.height/2;
+      const endRadius = Math.hypot(Math.max(x, window.innerWidth-x), Math.max(y, window.innerHeight-y));
+      const root = document.documentElement, transStyle = liveConfig.modeTransition || "ink";
       root.dataset.transition = transStyle;
-      root.style.setProperty("--wipe-x", `${x}px`);
-      root.style.setProperty("--wipe-y", `${y}px`);
-      root.style.setProperty("--wipe-r", `${Math.ceil(endRadius)}px`);
-      modeToggle.classList.add("squashing");
-      setTimeout(() => modeToggle.classList.remove("squashing"), 260);
+      root.style.setProperty("--wipe-x", `${x}px`); root.style.setProperty("--wipe-y", `${y}px`); root.style.setProperty("--wipe-r", `${Math.ceil(endRadius)}px`);
+      modeToggle.classList.add("squashing"); setTimeout(() => modeToggle.classList.remove("squashing"), 320);
       const nextMode = colorMode === "dark" ? "light" : "dark";
       localStorage.setItem("zhh_mode", nextMode);
       playModeTransitionSFX(transStyle, nextMode === "light");
+      if (transStyle === "ink") { runOrganicInkWipe(x, y, nextMode === "light" ? meta.light : meta.dark, () => applyColorMode(nextMode)); return; }
       if (document.startViewTransition) {
         const vt = document.startViewTransition(() => applyColorMode(nextMode));
         vt.ready.then(() => {
           let keyframes;
-          if (transStyle === "ink") keyframes = { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${Math.ceil(endRadius)}px at ${x}px ${y}px)`] };
-          else if (transStyle === "curtain") keyframes = { clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)"] };
+          if (transStyle === "curtain") keyframes = { clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)"] };
           else if (transStyle === "diagonal") keyframes = { clipPath: ["polygon(100% 0, 100% 0, 100% 0, 100% 0)", "polygon(-60% 0, 160% 0, 160% 160%, -60% 160%)"] };
-          else if (transStyle === "iris") keyframes = { clipPath: ["circle(0% at 50% 50%)", "circle(85% at 50% 50%)"] };
-          else if (transStyle === "blur") keyframes = { opacity: [0, 1], filter: ["blur(14px)", "blur(0px)"] };
-          else keyframes = { opacity: [0, 1], transform: ["scale(1.04)", "scale(1)"] };
-          document.documentElement.animate(keyframes, {
-            duration: transStyle === "blur" ? 480 : 620,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-            pseudoElement: "::view-transition-new(root)"
-          });
+          else if (transStyle === "iris") keyframes = { clipPath: ["circle(0% at 50% 50%)", "circle(88% at 50% 50%)"] };
+          else if (transStyle === "blur") keyframes = { opacity: [0, 1], filter: ["blur(18px)", "blur(0px)"] };
+          else keyframes = { opacity: [0, 1], transform: ["scale(1.05)", "scale(1)"] };
+          document.documentElement.animate(keyframes, { duration: 1050, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" });
         }).catch(() => {});
       } else if (inkWipeLayer) {
         inkWipeLayer.style.background = nextMode === "light" ? meta.light : meta.dark;
         inkWipeLayer.dataset.transition = transStyle;
-        inkWipeLayer.classList.remove("wiping");
-        void inkWipeLayer.offsetWidth;
-        inkWipeLayer.classList.add("wiping");
-        setTimeout(() => applyColorMode(nextMode), 210);
-        setTimeout(() => inkWipeLayer.classList.remove("wiping"), 650);
-      } else {
-        applyColorMode(nextMode);
-      }
+        inkWipeLayer.classList.remove("wiping"); void inkWipeLayer.offsetWidth; inkWipeLayer.classList.add("wiping");
+        setTimeout(() => applyColorMode(nextMode), 380); setTimeout(() => inkWipeLayer.classList.remove("wiping"), 1020);
+      } else applyColorMode(nextMode);
     });
   }
 
@@ -2439,23 +2474,18 @@ if (document.getElementById("toolsGrid")) {
 
   document.getElementById("updateReloadBtn").onclick = async () => {
     const btn = document.getElementById("updateReloadBtn");
-    btn.classList.add("reloading");
-    btn.disabled = true;
-    const txt = btn.querySelector(".ut-btn-txt");
-    if (txt) txt.textContent = "Restarting...";
+    btn.classList.add("reloading"); btn.disabled = true;
+    const txt = btn.querySelector(".ut-btn-txt"); if (txt) txt.textContent = "Restarting...";
     const newVer = String(liveConfig.cacheVersion || Date.now());
     localStorage.setItem("zhh_cache_ver", newVer);
-    try {
-      if ("caches" in window) {
-        const keys = await caches.keys();
-        await Promise.all(keys.map(k => caches.delete(k)));
-      }
-      if ("serviceWorker" in navigator) {
-        const regs = await navigator.serviceWorker.getRegistrations();
-        await Promise.all(regs.map(r => r.update().catch(() => {})));
-      }
-    } catch (_) {}
-    window.location.replace(location.pathname + "?updated=" + encodeURIComponent(newVer));
+    const ov = document.createElement("div");
+    ov.className = "zhh-restart-overlay";
+    ov.innerHTML = '<div class="zhh-restart-card"><div class="zhh-restart-ring"></div><div class="zhh-restart-title">Restarting ZHH Tools…</div><div class="zhh-restart-sub">Applying fresh updates</div></div>';
+    document.body.appendChild(ov); requestAnimationFrame(() => ov.classList.add("show"));
+    playModeTransitionSFX("flash", true);
+    const purge = (async () => { try { if ("caches" in window) { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); } } catch (_) {} })();
+    await Promise.race([purge, new Promise(r => setTimeout(r, 350))]);
+    setTimeout(() => window.location.replace(location.pathname + "?updated=" + encodeURIComponent(newVer)), 280);
   };
 
   // PWA Install + Service Worker
