@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ZHH CareMic — Free 24/7 Multi-Room Family &amp; Care Intercom</title>
+  <meta name="description" content="Turn any smartphones into a private 24/7 multi-room wireless intercom &amp; care monitor. PIN-protected rooms, unlimited connected devices, group conference, instant 1-on-1 private mode, and Wi-Fi + Mobile Data auto-reconnect." />
+  <meta name="keywords" content="wireless intercom app, 24/7 baby monitor web app, elder care intercom, multi device audio monitor, private pin intercom, two way room monitor, mobile to mobile mic speaker, zhh caremic, zhh tools" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://zhhtools.pages.dev/caremic/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ZHH CareMic — 24/7 Multi-Room Wireless Care Intercom" />
+  <meta property="og:description" content="Private PIN-protected multi-device wireless intercom with 24/7 Room Hub, Group Conference, and instant 1-on-1 Private Mode." />
+  <meta property="og:url" content="https://zhhtools.pages.dev/caremic/" />
+  <meta property="og:image" content="https://zhhtools.pages.dev/icons/caremic.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZHH CareMic — 24/7 Wireless Family Intercom" />
+  <meta name="twitter:description" content="Connect multiple phones into private PIN-protected live audio rooms over Wi-Fi or Mobile Data." />
+  <meta name="theme-color" content="#061217" />
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"ZHH CareMic","url":"https://zhhtools.pages.dev/caremic/","applicationCategory":"CommunicationApplication","operatingSystem":"Android, iOS, Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Private 24/7 multi-room wireless intercom with PIN security, group conference, and 1-on-1 private mode."}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <style>
+    :root {
+      --bg: #061217;
+      --bg-grad: radial-gradient(circle at 18% 0%, #0d323b 0%, #061217 55%, #03090c 100%);
+      --card: rgba(12, 30, 38, 0.82);
+      --card-2: rgba(7, 20, 26, 0.72);
+      --border: rgba(45, 212, 191, 0.2);
+      --text: #f0fdfa;
+      --muted: #94a3b8;
+      --teal: #14b8a6;
+      --teal2: #2dd4bf;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --violet: #a855f7;
+      --shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+    }
+    [data-theme="light"] {
+      --bg: #f0f7f7;
+      --bg-grad: radial-gradient(circle at 18% 0%, #ccfbf1 0%, #f0f7f7 52%, #e2ecee 100%);
+      --card: rgba(255, 255, 255, 0.88);
+      --card-2: rgba(240, 253, 250, 0.85);
+      --border: rgba(13, 148, 136, 0.22);
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-grad); color: var(--text);
+      overflow-x: hidden; transition: background .3s, color .25s;
+    }
+    #waveBg {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none; opacity: 0.55;
+    }
+    .wrap {
+      position: relative; z-index: 1;
+      max-width: 500px; margin: 0 auto;
+      padding: 16px 14px 40px;
+      min-height: 100dvh; display: flex; flex-direction: column; gap: 14px;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border-radius: 20px;
+      background: var(--card); border: 1px solid var(--border);
+      backdrop-filter: blur(18px); box-shadow: var(--shadow);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--teal), var(--emerald));
+      display: grid; place-items: center;
+      box-shadow: 0 8px 20px rgba(20, 184, 166, 0.35);
+    }
+    .brand h1 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+      display: grid; place-items: center; cursor: pointer; transition: transform .15s;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      background: rgba(148, 163, 184, 0.15); color: var(--muted);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+    }
+    .pill.live { background: rgba(16, 185, 129, 0.18); color: #10b981; border-color: rgba(16, 185, 129, 0.45); }
+    .pill.priv { background: rgba(168, 85, 247, 0.2); color: #c084fc; border-color: rgba(168, 85, 247, 0.5); }
+    .pill.warn { background: rgba(245, 158, 11, 0.18); color: #f59e0b; border-color: rgba(245, 158, 11, 0.45); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .pill.live .dot, .pill.priv .dot { animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(1.35); } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 24px; padding: 18px;
+      backdrop-filter: blur(18px); box-shadow: var(--shadow);
+      animation: fadeUp .32s cubic-bezier(.22,1,.36,1);
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .role-btn {
+      padding: 15px 10px; border-radius: 18px; border: 1.5px solid var(--border);
+      background: var(--card-2); color: var(--text);
+      text-align: center; cursor: pointer; transition: all .2s ease;
+    }
+    .role-btn:active { transform: scale(0.97); }
+    .role-btn.active {
+      border-color: var(--teal2);
+      background: linear-gradient(155deg, rgba(20, 184, 166, 0.22), rgba(16, 185, 129, 0.1));
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16);
+    }
+    .role-btn strong { display: block; font-size: 14px; margin-top: 6px; font-weight: 800; }
+    .role-btn span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
+    .saved-rooms { margin-bottom: 14px; }
+    .saved-head { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .room-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .room-chips::-webkit-scrollbar { display: none; }
+    .rchip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 999px; white-space: nowrap;
+      border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+      font-size: 12px; font-weight: 700; cursor: pointer; transition: .15s;
+    }
+    .rchip:active { transform: scale(0.95); }
+    .rchip .x { opacity: .6; font-size: 13px; padding-left: 3px; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .field input {
+      width: 100%; padding: 13px 14px; border-radius: 14px;
+      border: 1.5px solid var(--border); background: var(--card-2); color: var(--text);
+      font-size: 15px; font-weight: 700; outline: none; font-family: inherit;
+      transition: border-color .18s, box-shadow .18s;
+    }
+    .field input:focus { border-color: var(--teal2); box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .gen-link { color: var(--teal2); cursor: pointer; font-weight: 800; font-size: 11px; border: none; background: none; padding: 0; font-family: inherit; }
+
+    .btn {
+      width: 100%; border: none; border-radius: 16px; padding: 15px 16px;
+      font-size: 15px; font-weight: 800; font-family: inherit; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform .12s, box-shadow .2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), var(--emerald));
+      color: #042f2e; box-shadow: 0 12px 26px rgba(20, 184, 166, 0.34);
+    }
+    .btn-danger { background: rgba(244, 63, 94, 0.16); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.38); }
+    .btn-soft { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+
+    .hidden { display: none !important; }
+
+    .live-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .code-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .code-chip {
+      display: inline-flex; gap: 6px; align-items: center;
+      padding: 6px 11px; border-radius: 10px;
+      background: rgba(20, 184, 166, 0.14); border: 1px dashed rgba(45, 212, 191, 0.45);
+      font-size: 12px; font-weight: 800; letter-spacing: 0.04em; color: var(--teal2);
+      cursor: pointer;
+    }
+
+    .meter-box {
+      margin-top: 14px; padding: 11px 13px; border-radius: 16px;
+      background: var(--card-2); border: 1px solid var(--border);
+    }
+    .meter-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 7px; font-weight: 700; }
+    .meter-track { height: 9px; border-radius: 99px; background: rgba(148, 163, 184, 0.18); overflow: hidden; }
+    .meter-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--teal), var(--emerald), var(--amber)); transition: width .07s linear; }
+
+    .big-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .ctrl-tile {
+      border-radius: 20px; padding: 18px 12px; border: 1.5px solid var(--border);
+      background: var(--card-2); color: var(--text);
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+      cursor: pointer; transition: all .18s ease;
+    }
+    .ctrl-tile:active { transform: scale(0.96); }
+    .ctrl-tile.on-spk {
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.24), rgba(20, 184, 166, 0.12));
+      border-color: var(--emerald); box-shadow: 0 10px 24px rgba(16, 185, 129, 0.22);
+    }
+    .ctrl-tile.on-mic {
+      background: linear-gradient(160deg, rgba(244, 63, 94, 0.26), rgba(245, 158, 11, 0.12));
+      border-color: var(--rose); box-shadow: 0 10px 24px rgba(244, 63, 94, 0.22);
+    }
+    .ctrl-tile strong { font-size: 15px; font-weight: 800; }
+    .ctrl-tile span { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    .mode-bar {
+      margin-top: 12px; padding: 13px 14px; border-radius: 18px;
+      background: var(--card-2); border: 1.5px solid rgba(168, 85, 247, 0.34);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      transition: .2s;
+    }
+    .mode-bar button {
+      border: none; border-radius: 12px; padding: 10px 14px;
+      font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit;
+      background: linear-gradient(135deg, #a855f7, #ec4899); color: #fff;
+      white-space: nowrap; transition: transform .12s;
+    }
+    .mode-bar button:active { transform: scale(0.95); }
+    .mode-bar.priv-active { background: rgba(168, 85, 247, 0.16); border-color: var(--violet); }
+    .mode-bar.priv-active button { background: linear-gradient(135deg, var(--teal), var(--emerald)); color: #042f2e; }
+
+    .roster-title { font-size: 12px; font-weight: 800; color: var(--muted); margin: 16px 0 8px; display: flex; justify-content: space-between; align-items: center; }
+    .roster { display: flex; flex-direction: column; gap: 8px; }
+    .member {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 11px 13px; border-radius: 15px;
+      background: var(--card-2); border: 1px solid var(--border);
+    }
+    .member-info strong { display: block; font-size: 13px; font-weight: 800; }
+    .member-info small { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .m-btn {
+      border: 1px solid var(--border); background: rgba(148, 163, 184, 0.12);
+      color: var(--text); border-radius: 10px; padding: 7px 11px;
+      font-size: 11px; font-weight: 800; cursor: pointer; font-family: inherit;
+    }
+    .m-btn.muted { background: rgba(244, 63, 94, 0.18); border-color: var(--rose); color: #fb7185; }
+
+    .lock-overlay {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(4, 11, 14, 0.97); color: #f0fdfa;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; text-align: center;
+    }
+    .lock-circle {
+      width: 114px; height: 114px; border-radius: 50%;
+      background: rgba(16, 185, 129, 0.15); border: 2px solid var(--emerald);
+      display: grid; place-items: center; margin-bottom: 18px;
+      box-shadow: 0 0 46px rgba(16, 185, 129, 0.28);
+    }
+    .hold-btn {
+      margin-top: 26px; padding: 14px 26px; border-radius: 999px;
+      border: 1.5px solid rgba(148, 163, 184, 0.4);
+      background: rgba(148, 163, 184, 0.14); color: #f0fdfa;
+      font-size: 13px; font-weight: 800; font-family: inherit; user-select: none;
+    }
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: #0d2630; border: 1px solid var(--teal2); color: #f0fdfa;
+      padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); transition: .25s; z-index: 1200;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .hidden-audio { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .features-mini {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 4px;
+    }
+    .fmini {
+      padding: 11px 8px; border-radius: 16px; text-align: center;
+      background: var(--card); border: 1px solid var(--border);
+    }
+    .fmini strong { display: block; font-size: 12px; font-weight: 800; color: var(--teal2); }
+    .fmini span { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <canvas id="waveBg" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#042f2e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+        </div>
+        <div>
+          <h1>ZHH CareMic</h1>
+          <small>24/7 Multi-Room Intercom</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="themeBtn" class="icon-btn" aria-label="Toggle Theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+        </button>
+        <div id="statusPill" class="pill"><span class="dot"></span><span id="statusTxt">Offline</span></div>
+      </div>
+    </header>
+
+    <!-- SETUP VIEW -->
+    <section id="setupCard" class="card">
+      <div class="role-grid">
+        <button type="button" class="role-btn active" id="roleMemberBtn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <strong>Remote Listener</strong>
+          <span>Join &amp; Talk Anytime</span>
+        </button>
+        <button type="button" class="role-btn" id="roleHubBtn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <strong>Room Hub (Host)</strong>
+          <span>24/7 Mic + Speaker</span>
+        </button>
+      </div>
+
+      <div id="savedRoomsWrap" class="saved-rooms hidden">
+        <div class="saved-head"><span>Quick-Switch Saved Rooms</span><span>Tap to load</span></div>
+        <div id="savedRoomsList" class="room-chips"></div>
+      </div>
+
+      <div class="field" id="nameWrap">
+        <label for="inpName"><span>Your Device Name</span></label>
+        <input id="inpName" type="text" placeholder="e.g., Living Room, Caregiver 1" maxlength="24" />
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="inpRoom"><span>Room Code</span><button type="button" id="genCodeBtn" class="gen-link">Random</button></label>
+          <input id="inpRoom" type="text" placeholder="HOME01" maxlength="16" style="text-transform:uppercase" />
+        </div>
+        <div class="field">
+          <label for="inpPin"><span>Secret PIN</span></label>
+          <input id="inpPin" type="password" inputmode="numeric" placeholder="4+ digits" maxlength="8" />
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="startBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span id="startBtnTxt">Join Live Room</span>
+      </button>
+      <p style="font-size:11px;color:var(--muted);margin:10px 2px 0;line-height:1.5;">
+        Create unlimited separate rooms. Anyone with the same <strong>Room Code</strong> and <strong>Secret PIN</strong> can connect over Wi-Fi or Mobile Data. Unauthorized users are blocked automatically.
+      </p>
+    </section>
+
+    <section id="featuresBar" class="features-mini">
+      <div class="fmini"><strong>Multi-Room</strong><span>Unlimited Rooms</span></div>
+      <div class="fmini"><strong>PIN Locked</strong><span>Zero Strangers</span></div>
+      <div class="fmini"><strong>1-on-1 / Group</strong><span>Instant Switch</span></div>
+    </section>
+
+    <!-- LIVE VIEW -->
+    <section id="liveCard" class="card hidden">
+      <div class="live-head">
+        <div>
+          <strong id="liveRoleTitle" style="font-size:16px;font-weight:800;">Connected</strong>
+          <div class="code-row">
+            <button type="button" id="roomBadge" class="code-chip" title="Tap to copy Room Code">ROOM: —</button>
+            <button type="button" id="shareInviteBtn" class="code-chip">Copy Invite</button>
+          </div>
+        </div>
+        <button type="button" id="lockScreenBtn" class="m-btn hidden" style="padding:9px 12px;">Lock Screen</button>
+      </div>
+
+      <!-- Audio Level Meter -->
+      <div class="meter-box">
+        <div class="meter-head">
+          <span id="meterLbl">Room Audio Level</span>
+          <span id="meterVal">Quiet</span>
+        </div>
+        <div class="meter-track"><div id="meterFill" class="meter-fill"></div></div>
+      </div>
+
+      <!-- Remote Listener Controls -->
+      <div id="memberControls">
+        <div class="big-controls">
+          <button type="button" class="ctrl-tile on-spk" id="btnSpeaker">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <strong id="spkTxt">Speaker ON</strong>
+            <span>Listening Live</span>
+          </button>
+          <button type="button" class="ctrl-tile" id="btnMic">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+            <strong id="micTxt">Mic OFF</strong>
+            <span>Tap to Talk</span>
+          </button>
+        </div>
+
+        <div id="modeBar" class="mode-bar">
+          <div>
+            <strong id="modeTitle" style="font-size:13px;display:block;">Group Conference Mode</strong>
+            <small id="modeSub" style="font-size:11px;color:var(--muted);">All connected room devices can hear &amp; speak</small>
+          </div>
+          <button type="button" id="btnPrivate">Private 1-on-1</button>
+        </div>
+      </div>
+
+      <!-- Connected Devices Roster -->
+      <div class="roster-title">
+        <span>Connected Room Devices</span>
+        <span id="rosterCount" style="color:var(--teal2);">0 online</span>
+      </div>
+      <div id="rosterList" class="roster"></div>
+
+      <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button type="button" class="btn btn-soft" id="switchRoomBtn">Switch Room</button>
+        <button type="button" class="btn btn-danger" id="leaveBtn">Disconnect</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- HOST ACCIDENTAL-TAP LOCK OVERLAY -->
+  <div id="lockOverlay" class="lock-overlay hidden">
+    <div class="lock-circle">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+    </div>
+    <h2 style="margin:0;font-size:20px;">Room Hub Active (24/7)</h2>
+    <p id="lockSub" style="color:#94a3b8;font-size:13px;max-width:300px;margin:8px 0 0;">Mic &amp; Speaker are live. Screen is locked to prevent accidental touches.</p>
+    <button type="button" class="hold-btn" id="holdUnlockBtn">Hold 3 Seconds to Unlock</button>
+  </div>
+
+  <div id="audioPool" class="hidden-audio"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const ICE_CONFIG = {
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun1.l.google.com:19302' },
+          { urls: 'stun:stun2.l.google.com:19302' },
+          { urls: 'stun:stun.cloudflare.com:3478' }
+        ]
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      // Theme toggle
+      const savedTheme = localStorage.getItem('cm_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
+      $('themeBtn').onclick = () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('cm_theme', next);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', next === 'light' ? '#f0f7f7' : '#061217');
+        chime('tap');
+      };
+
+      // Smooth 60fps Acoustic Wave Background Canvas
+      const cv = $('waveBg'), ctx2d = cv.getContext('2d');
+      let W = 0, H = 0, wt = 0, energy = 0;
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth; H = window.innerHeight;
+        cv.width = W * dpr; cv.height = H * dpr;
+        ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resize(); window.addEventListener('resize', resize);
+      (function drawWave() {
+        ctx2d.clearRect(0, 0, W, H);
+        wt += 0.014 + energy * 0.03;
+        const lines = [
+          { y: H * 0.25, amp: 14 + energy * 24, freq: 0.008, col: 'rgba(45,212,191,0.22)' },
+          { y: H * 0.55, amp: 18 + energy * 30, freq: 0.006, col: 'rgba(16,185,129,0.18)' },
+          { y: H * 0.80, amp: 12 + energy * 18, freq: 0.010, col: 'rgba(168,85,247,0.16)' }
+        ];
+        for (const l of lines) {
+          ctx2d.beginPath();
+          for (let x = 0; x <= W; x += 14) {
+            const y = l.y + Math.sin(x * l.freq + wt) * l.amp;
+            if (x === 0) ctx2d.moveTo(x, y); else ctx2d.lineTo(x, y);
+          }
+          ctx2d.strokeStyle = l.col; ctx2d.lineWidth = 2; ctx2d.stroke();
+        }
+        requestAnimationFrame(drawWave);
+      })();
+
+      // Always-on crisp Web Audio SFX chimes
+      let sfxCtx = null;
+      function chime(type = 'tap') {
+        try {
+          if (!sfxCtx) sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (sfxCtx.state === 'suspended') sfxCtx.resume();
+          const t = sfxCtx.currentTime;
+          const play = (f, d, v = 0.055, del = 0) => {
+            const o = sfxCtx.createOscillator(), g = sfxCtx.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(f, t + del);
+            g.gain.setValueAtTime(0.0001, t + del);
+            g.gain.linearRampToValueAtTime(v, t + del + 0.008);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + del + d);
+            o.connect(g); g.connect(sfxCtx.destination);
+            o.start(t + del); o.stop(t + del + d + 0.02);
+          };
+          if (type === 'ok') { play(523.25, 0.09, 0.065, 0); play(659.25, 0.09, 0.06, 0.055); play(987.77, 0.14, 0.065, 0.11); }
+          else if (type === 'on') { play(587.33, 0.08, 0.06, 0); play(880, 0.1, 0.055, 0.05); }
+          else if (type === 'off') { play(440, 0.08, 0.05, 0); play(293.66, 0.1, 0.05, 0.05); }
+          else { play(620, 0.045, 0.04, 0); }
+        } catch {}
+      }
+
+      let toastT = null;
+      function toast(msg) {
+        const el = $('toast'); el.textContent = msg; el.classList.add('show');
+        clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function setStatus(txt, cls = '') {
+        $('statusTxt').textContent = txt;
+        $('statusPill').className = 'pill' + (cls ? ' ' + cls : '');
+      }
+
+      async function sha256Hex(str) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      // Saved Multi-Room History
+      function getSavedRooms() {
+        try { return JSON.parse(localStorage.getItem('cm_saved_rooms') || '[]'); } catch { return []; }
+      }
+      function saveRoomEntry(code, pin) {
+        let list = getSavedRooms().filter(r => r.code !== code);
+        list.unshift({ code, pin });
+        list = list.slice(0, 6);
+        localStorage.setItem('cm_saved_rooms', JSON.stringify(list));
+        renderSavedRooms();
+      }
+      function renderSavedRooms() {
+        const list = getSavedRooms();
+        $('savedRoomsWrap').classList.toggle('hidden', list.length === 0);
+        const box = $('savedRoomsList');
+        box.innerHTML = '';
+        for (const r of list) {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'rchip';
+          b.innerHTML = `<span>${escapeHtml(r.code)}</span><span class="x" title="Remove">&times;</span>`;
+          b.onclick = (e) => {
+            if (e.target.classList.contains('x')) {
+              e.stopPropagation();
+              const next = getSavedRooms().filter(item => item.code !== r.code);
+              localStorage.setItem('cm_saved_rooms', JSON.stringify(next));
+              chime('off'); renderSavedRooms(); return;
+            }
+            $('inpRoom').value = r.code; $('inpPin').value = r.pin;
+            chime('tap'); toast('Loaded room ' + r.code);
+          };
+          box.appendChild(b);
+        }
+      }
+
+      let role = localStorage.getItem('cm_role') || 'member';
+      let peer = null, localStream = null, audioCtx = null, wakeLock = null;
+      let roomCode = '', roomPin = '', pinHash = '', myName = '', myId = '', hubPeerId = '';
+      let spkOn = true, micOn = false, running = false, reconnectTimer = null;
+
+      const hubMembers = new Map();
+      let privateOwnerId = null;
+      let hubMicSrc = null;
+      let hubConn = null, hubCall = null, hubRemoteAudio = null, analyser = null, meterRaf = null;
+      let latestRoster = [];
+
+      async function keepAwake() {
+        try { if ('wakeLock' in navigator && !wakeLock) wakeLock = await navigator.wakeLock.request('screen'); } catch {}
+      }
+      document.addEventListener('visibilitychange', () => { if (running && document.visibilityState === 'visible') keepAwake(); });
+
+      function applyRoleUI() {
+        $('roleMemberBtn').classList.toggle('active', role === 'member');
+        $('roleHubBtn').classList.toggle('active', role === 'hub');
+        $('nameWrap').classList.toggle('hidden', role === 'hub');
+        $('startBtnTxt').textContent = role === 'hub' ? 'Start 24/7 Room Hub' : 'Join Live Room';
+      }
+      $('roleMemberBtn').onclick = () => { role = 'member'; chime(); applyRoleUI(); };
+      $('roleHubBtn').onclick = () => { role = 'hub'; chime(); applyRoleUI(); };
+      $('genCodeBtn').onclick = () => {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let out = 'RM';
+        for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+        $('inpRoom').value = out; chime('on');
+      };
+
+      // Pre-fill from URL query (?room=XXXX) or localStorage
+      const qp = new URLSearchParams(location.search);
+      $('inpName').value = localStorage.getItem('cm_name') || '';
+      $('inpRoom').value = (qp.get('room') || localStorage.getItem('cm_room') || '').toUpperCase();
+      $('inpPin').value = localStorage.getItem('cm_pin') || '';
+      applyRoleUI();
+      renderSavedRooms();
+
+      function startMeter(stream, labelText) {
+        try {
+          if (meterRaf) cancelAnimationFrame(meterRaf);
+          const mCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          const src = mCtx.createMediaStreamSource(stream);
+          analyser = mCtx.createAnalyser(); analyser.fftSize = 256;
+          src.connect(analyser);
+          const data = new Uint8Array(analyser.frequencyBinCount);
+          $('meterLbl').textContent = labelText;
+          const loop = () => {
+            if (!running) { energy = 0; return; }
+            analyser.getByteFrequencyData(data);
+            let sum = 0; for (let i = 0; i < data.length; i++) sum += data[i];
+            const avg = sum / data.length;
+            const pct = Math.min(100, Math.round(avg * 2.2));
+            energy = pct / 100;
+            $('meterFill').style.width = pct + '%';
+            $('meterVal').textContent = pct > 22 ? 'Speaking' : (pct > 7 ? 'Sound' : 'Quiet');
+            meterRaf = requestAnimationFrame(loop);
+          };
+          loop();
+        } catch {}
+      }
+
+      // ================= HUB LOGIC (ROOM HOST) =================
+      function hubRecomputeGains() {
+        const list = Array.from(hubMembers.values());
+        for (const target of list) {
+          const allowed = !target.mutedByAdmin && (!privateOwnerId || privateOwnerId === target.id);
+          if (target.hubGain) target.hubGain.gain.setTargetAtTime(allowed ? 1 : 0, audioCtx.currentTime, 0.02);
+          if (target.toHubGain) target.toHubGain.gain.setTargetAtTime(allowed ? 1 : 0, audioCtx.currentTime, 0.02);
+          for (const other of list) {
+            if (other.id === target.id) continue;
+            const g = target.peerGains[other.id];
+            if (g) {
+              const confAllowed = !privateOwnerId && !target.mutedByAdmin && !other.mutedByAdmin;
+              g.gain.setTargetAtTime(confAllowed ? 1 : 0, audioCtx.currentTime, 0.02);
+            }
+          }
+        }
+        hubBroadcastState();
+      }
+
+      function hubBroadcastState() {
+        const roster = Array.from(hubMembers.values()).map(m => ({
+          id: m.id, name: m.name, muted: m.mutedByAdmin, micLive: m.micLive
+        }));
+        const payload = { type: 'state', privateOwnerId, roster };
+        for (const m of hubMembers.values()) {
+          try { if (m.conn && m.conn.open) m.conn.send(payload); } catch {}
+        }
+        renderRoster(roster, privateOwnerId);
+        $('lockSub').textContent = `Room ${roomCode} Live 24/7 • ${roster.length} device(s) connected`;
+        if (privateOwnerId) {
+          const owner = roster.find(x => x.id === privateOwnerId);
+          setStatus('Private: ' + (owner ? owner.name : '1-on-1'), 'priv');
+        } else {
+          setStatus(`Hub Live (${roster.length})`, 'live');
+        }
+      }
+
+      function hubCleanupMember(id) {
+        const m = hubMembers.get(id);
+        if (!m) return;
+        try { if (m.call) m.call.close(); } catch {}
+        try { if (m.conn) m.conn.close(); } catch {}
+        try { if (m.remoteAudioEl) m.remoteAudioEl.remove(); } catch {}
+        try { if (m.srcNode) m.srcNode.disconnect(); } catch {}
+        hubMembers.delete(id);
+        for (const other of hubMembers.values()) {
+          if (other.peerGains[id]) { try { other.peerGains[id].disconnect(); } catch {} delete other.peerGains[id]; }
+        }
+        if (privateOwnerId === id) privateOwnerId = null;
+        hubRecomputeGains();
+      }
+
+      async function startHub() {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        localStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false
+        });
+        hubMicSrc = audioCtx.createMediaStreamSource(localStream);
+        startMeter(localStream, 'Room Hub Mic Input');
+
+        const bootPeer = () => {
+          if (!running) return;
+          peer = new Peer(hubPeerId, { config: ICE_CONFIG });
+          peer.on('open', () => {
+            setStatus('Hub Live (0)', 'live');
+            chime('ok');
+            toast(`Room ${roomCode} Hub is LIVE!`);
+          });
+          peer.on('connection', (conn) => {
+            let memberId = null;
+            conn.on('data', (msg) => {
+              if (!msg || typeof msg !== 'object') return;
+              if (msg.type === 'auth') {
+                if (msg.pinHash !== pinHash) {
+                  try { conn.send({ type: 'rejected', reason: 'Wrong Secret PIN' }); } catch {}
+                  setTimeout(() => conn.close(), 300);
+                  return;
+                }
+                memberId = msg.memberId || conn.peer;
+                if (hubMembers.has(memberId)) hubCleanupMember(memberId);
+                const destNode = audioCtx.createMediaStreamDestination();
+                const hubGain = audioCtx.createGain();
+                hubGain.gain.value = 1;
+                hubMicSrc.connect(hubGain).connect(destNode);
+
+                const rec = {
+                  id: memberId, name: (msg.name || 'Device').slice(0, 24),
+                  conn, call: null, remoteAudioEl: null, srcNode: null, toHubGain: null,
+                  destNode, hubGain, peerGains: {}, mutedByAdmin: false, micLive: false
+                };
+                hubMembers.set(memberId, rec);
+                conn.send({ type: 'auth_ok' });
+
+                const call = peer.call(conn.peer, destNode.stream);
+                rec.call = call;
+                call.on('stream', (remoteStream) => {
+                  const el = document.createElement('audio');
+                  el.autoplay = true; el.playsInline = true; el.muted = true;
+                  el.srcObject = remoteStream;
+                  $('audioPool').appendChild(el);
+                  el.play().catch(() => {});
+                  rec.remoteAudioEl = el;
+
+                  const src = audioCtx.createMediaStreamSource(remoteStream);
+                  rec.srcNode = src;
+                  const toHub = audioCtx.createGain();
+                  toHub.gain.value = 1;
+                  src.connect(toHub).connect(audioCtx.destination);
+                  rec.toHubGain = toHub;
+
+                  for (const other of hubMembers.values()) {
+                    if (other.id === rec.id) continue;
+                    const g1 = audioCtx.createGain();
+                    src.connect(g1).connect(other.destNode);
+                    other.peerGains[rec.id] = g1;
+                    if (other.srcNode) {
+                      const g2 = audioCtx.createGain();
+                      other.srcNode.connect(g2).connect(rec.destNode);
+                      rec.peerGains[other.id] = g2;
+                    }
+                  }
+                  hubRecomputeGains();
+                });
+                call.on('close', () => hubCleanupMember(memberId));
+                call.on('error', () => hubCleanupMember(memberId));
+                hubRecomputeGains();
+              } else if (memberId && hubMembers.has(memberId)) {
+                if (msg.type === 'setPrivate') {
+                  privateOwnerId = msg.enable ? memberId : null;
+                  hubRecomputeGains();
+                } else if (msg.type === 'toggleMuteMember') {
+                  const target = hubMembers.get(msg.targetId);
+                  if (target) { target.mutedByAdmin = !target.mutedByAdmin; hubRecomputeGains(); }
+                } else if (msg.type === 'micState') {
+                  const me = hubMembers.get(memberId);
+                  if (me) { me.micLive = !!msg.micLive; hubBroadcastState(); }
+                }
+              }
+            });
+            conn.on('close', () => { if (memberId) hubCleanupMember(memberId); });
+            conn.on('error', () => { if (memberId) hubCleanupMember(memberId); });
+          });
+          peer.on('disconnected', () => {
+            if (!running) return;
+            setStatus('Reconnecting...', 'warn');
+            setTimeout(() => { try { peer.reconnect(); } catch {} }, 2500);
+          });
+          peer.on('error', () => {
+            if (!running) return;
+            setStatus('Retrying Hub...', 'warn');
+            setTimeout(() => { try { peer.destroy(); } catch {} bootPeer(); }, 4000);
+          });
+        };
+        bootPeer();
+      }
+
+      // ================= REMOTE LISTENER LOGIC =================
+      async function startMember() {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        localStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false
+        });
+        micOn = false;
+        localStream.getAudioTracks().forEach(t => t.enabled = false);
+        spkOn = true;
+        updateMemberButtons();
+
+        myId = 'dev-' + Math.random().toString(36).slice(2, 9);
+        peer = new Peer(myId, { config: ICE_CONFIG });
+
+        const connectToHub = () => {
+          if (!running || !peer || peer.destroyed) return;
+          if (hubConn && hubConn.open) return;
+          setStatus('Connecting...', 'warn');
+          try { if (hubConn) hubConn.close(); } catch {}
+          hubConn = peer.connect(hubPeerId, { reliable: true });
+          hubConn.on('open', () => {
+            hubConn.send({ type: 'auth', pinHash, name: myName, memberId: myId });
+          });
+          hubConn.on('data', (msg) => {
+            if (!msg) return;
+            if (msg.type === 'rejected') {
+              toast('Access Denied: Wrong Secret PIN!');
+              leaveAll();
+              return;
+            }
+            if (msg.type === 'auth_ok') {
+              chime('ok');
+              setStatus('Live Connected', 'live');
+              toast('Connected to Room ' + roomCode);
+            }
+            if (msg.type === 'state') {
+              latestRoster = msg.roster || [];
+              privateOwnerId = msg.privateOwnerId || null;
+              renderRoster(latestRoster, privateOwnerId);
+              updateModeBar();
+            }
+          });
+          hubConn.on('close', () => { if (running) setStatus('Reconnecting...', 'warn'); });
+          hubConn.on('error', () => { if (running) setStatus('Retrying...', 'warn'); });
+        };
+
+        peer.on('open', () => {
+          connectToHub();
+          clearInterval(reconnectTimer);
+          reconnectTimer = setInterval(() => {
+            if (!running) return;
+            if (peer.disconnected) { try { peer.reconnect(); } catch {} }
+            if (!hubConn || !hubConn.open) connectToHub();
+          }, 5000);
+        });
+
+        peer.on('call', (call) => {
+          hubCall = call;
+          call.answer(localStream);
+          call.on('stream', (remoteStream) => {
+            if (hubRemoteAudio) hubRemoteAudio.remove();
+            const el = document.createElement('audio');
+            el.autoplay = true; el.playsInline = true;
+            el.muted = !spkOn;
+            el.srcObject = remoteStream;
+            $('audioPool').appendChild(el);
+            el.play().catch(() => {});
+            hubRemoteAudio = el;
+            startMeter(remoteStream, 'Live Room Audio');
+          });
+        });
+
+        peer.on('error', () => { if (running) setStatus('Waiting for Hub...', 'warn'); });
+      }
+
+      function updateMemberButtons() {
+        $('btnSpeaker').classList.toggle('on-spk', spkOn);
+        $('spkTxt').textContent = spkOn ? 'Speaker ON' : 'Speaker OFF';
+        $('btnSpeaker').querySelector('span').textContent = spkOn ? 'Listening Live' : 'Muted Locally';
+        if (hubRemoteAudio) hubRemoteAudio.muted = !spkOn;
+
+        $('btnMic').classList.toggle('on-mic', micOn);
+        $('micTxt').textContent = micOn ? 'Mic LIVE' : 'Mic OFF';
+        $('btnMic').querySelector('span').textContent = micOn ? 'Speaking to Room' : 'Tap to Talk';
+        if (localStream) localStream.getAudioTracks().forEach(t => t.enabled = micOn);
+        try { if (hubConn && hubConn.open) hubConn.send({ type: 'micState', micLive: micOn }); } catch {}
+      }
+
+      function updateModeBar() {
+        const bar = $('modeBar'), btn = $('btnPrivate');
+        if (!privateOwnerId) {
+          bar.classList.remove('priv-active');
+          $('modeTitle').textContent = 'Group Conference Mode';
+          $('modeSub').textContent = 'All connected room devices can hear & talk';
+          btn.textContent = 'Private 1-on-1';
+          setStatus('Conference Live', 'live');
+        } else if (privateOwnerId === myId) {
+          bar.classList.add('priv-active');
+          $('modeTitle').textContent = 'Private 1-on-1 Active';
+          $('modeSub').textContent = 'Other room devices are muted right now';
+          btn.textContent = 'Back to Conference';
+          setStatus('Private 1-on-1', 'priv');
+        } else {
+          const owner = latestRoster.find(x => x.id === privateOwnerId);
+          bar.classList.add('priv-active');
+          $('modeTitle').textContent = `Private Session: ${owner ? owner.name : 'Member'}`;
+          $('modeSub').textContent = 'Room audio paused until conference resumes';
+          btn.textContent = 'Take Over Private';
+          setStatus('Paused (Private)', 'warn');
+        }
+      }
+
+      function renderRoster(roster, privId) {
+        $('rosterCount').textContent = roster.length + ' online';
+        const box = $('rosterList');
+        if (!roster.length) {
+          box.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:8px 2px;">Waiting for remote devices to join...</div>';
+          return;
+        }
+        box.innerHTML = '';
+        for (const m of roster) {
+          const row = document.createElement('div');
+          row.className = 'member';
+          const isMe = m.id === myId;
+          const badge = privId === m.id ? ' • Private' : (m.muted ? ' • Muted' : (m.micLive ? ' • Speaking' : ' • Listening'));
+          row.innerHTML = `<div class="member-info"><strong>${escapeHtml(m.name)}${isMe ? ' (You)' : ''}</strong><small>Online${badge}</small></div>`;
+          if (!isMe) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'm-btn' + (m.muted ? ' muted' : '');
+            b.textContent = m.muted ? 'Unmute' : 'Mute';
+            b.onclick = () => {
+              chime(m.muted ? 'on' : 'off');
+              if (role === 'hub') {
+                const t = hubMembers.get(m.id);
+                if (t) { t.mutedByAdmin = !t.mutedByAdmin; hubRecomputeGains(); }
+              } else if (hubConn && hubConn.open) {
+                hubConn.send({ type: 'toggleMuteMember', targetId: m.id });
+              }
+            };
+            row.appendChild(b);
+          }
+          box.appendChild(row);
+        }
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      $('btnSpeaker').onclick = () => { spkOn = !spkOn; chime(spkOn ? 'on' : 'off'); updateMemberButtons(); };
+      $('btnMic').onclick = () => { micOn = !micOn; chime(micOn ? 'on' : 'off'); updateMemberButtons(); };
+      $('btnPrivate').onclick = () => {
+        if (!hubConn || !hubConn.open) return toast('Not connected to Hub yet');
+        const enable = privateOwnerId !== myId;
+        chime(enable ? 'on' : 'off');
+        hubConn.send({ type: 'setPrivate', enable });
+      };
+      $('roomBadge').onclick = () => {
+        navigator.clipboard?.writeText(roomCode).then(() => { chime('on'); toast('Room Code copied: ' + roomCode); }).catch(() => {});
+      };
+      $('shareInviteBtn').onclick = () => {
+        const url = `${location.origin}${location.pathname}?room=${encodeURIComponent(roomCode)}`;
+        const txt = `Join ZHH CareMic Room ${roomCode}\nLink: ${url}\n(Ask host for the Secret PIN)`;
+        if (navigator.share) { navigator.share({ title: 'ZHH CareMic Room', text: txt }).catch(() => {}); }
+        else { navigator.clipboard?.writeText(txt).then(() => { chime('on'); toast('Invite link copied!'); }).catch(() => {}); }
+      };
+
+      // Host Accidental-Tap Lock (3-second hold to unlock)
+      $('lockScreenBtn').onclick = () => { chime('on'); $('lockOverlay').classList.remove('hidden'); };
+      let holdT = null;
+      const startHold = () => {
+        $('holdUnlockBtn').textContent = 'Keep Holding...';
+        holdT = setTimeout(() => {
+          chime('off');
+          $('lockOverlay').classList.add('hidden');
+          $('holdUnlockBtn').textContent = 'Hold 3 Seconds to Unlock';
+        }, 2800);
+      };
+      const cancelHold = () => { clearTimeout(holdT); $('holdUnlockBtn').textContent = 'Hold 3 Seconds to Unlock'; };
+      $('holdUnlockBtn').addEventListener('pointerdown', startHold);
+      $('holdUnlockBtn').addEventListener('pointerup', cancelHold);
+      $('holdUnlockBtn').addEventListener('pointerleave', cancelHold);
+      $('holdUnlockBtn').addEventListener('pointercancel', cancelHold);
+
+      function leaveAll() {
+        running = false; energy = 0;
+        clearInterval(reconnectTimer);
+        if (meterRaf) cancelAnimationFrame(meterRaf);
+        for (const id of Array.from(hubMembers.keys())) hubCleanupMember(id);
+        try { if (hubCall) hubCall.close(); } catch {}
+        try { if (hubConn) hubConn.close(); } catch {}
+        try { if (hubRemoteAudio) hubRemoteAudio.remove(); } catch {}
+        try { if (peer) peer.destroy(); } catch {}
+        try { if (localStream) localStream.getTracks().forEach(t => t.stop()); } catch {}
+        try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch {}
+        peer = null; localStream = null; hubConn = null; hubCall = null; privateOwnerId = null;
+        $('liveCard').classList.add('hidden');
+        $('lockOverlay').classList.add('hidden');
+        $('setupCard').classList.remove('hidden');
+        $('featuresBar').classList.remove('hidden');
+        setStatus('Offline');
+      }
+      $('leaveBtn').onclick = () => { chime('off'); leaveAll(); };
+      $('switchRoomBtn').onclick = () => { chime('tap'); leaveAll(); toast('Select or enter another room'); };
+
+      $('startBtn').onclick = async () => {
+        roomCode = ($('inpRoom').value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+        roomPin = ($('inpPin').value || '').trim();
+        myName = ($('inpName').value || '').trim() || 'Remote Device';
+        if (roomCode.length < 3) return toast('Enter a Room Code (min 3 chars)');
+        if (roomPin.length < 4) return toast('Enter a Secret PIN (min 4 digits)');
+
+        localStorage.setItem('cm_role', role);
+        localStorage.setItem('cm_name', myName);
+        localStorage.setItem('cm_room', roomCode);
+        localStorage.setItem('cm_pin', roomPin);
+        saveRoomEntry(roomCode, roomPin);
+
+        chime('tap');
+        pinHash = await sha256Hex(roomCode + '::' + roomPin);
+        hubPeerId = 'zhh-cm-' + pinHash.slice(0, 18);
+
+        running = true;
+        $('setupCard').classList.add('hidden');
+        $('featuresBar').classList.add('hidden');
+        $('liveCard').classList.remove('hidden');
+        $('roomBadge').textContent = 'ROOM: ' + roomCode;
+        $('liveRoleTitle').textContent = role === 'hub' ? 'Room Hub (24/7 Host)' : myName;
+        $('memberControls').classList.toggle('hidden', role === 'hub');
+        $('lockScreenBtn').classList.toggle('hidden', role !== 'hub');
+        setStatus('Starting...', 'warn');
+        keepAwake();
+
+        try {
+          if (role === 'hub') await startHub();
+          else await startMember();
+        } catch {
+          toast('Microphone permission is required!');
+          leaveAll();
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
