@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ZHH CareMic — Free 24/7 Multi-Room Family &amp; Care Intercom</title>
-  <meta name="description" content="Turn any smartphones into a private 24/7 multi-room wireless intercom &amp; care monitor. PIN-protected rooms, unlimited connected devices, group conference, instant 1-on-1 private mode, and Wi-Fi + Mobile Data auto-reconnect." />
-  <meta name="keywords" content="wireless intercom app, 24/7 baby monitor web app, elder care intercom, multi device audio monitor, private pin intercom, two way room monitor, mobile to mobile mic speaker, zhh caremic, zhh tools" />
+  <title>ZHH CareMic — 24/7 Multi-Room Wireless Family &amp; Care Intercom</title>
+  <meta name="description" content="Private 24/7 multi-room wireless intercom &amp; care monitor. PIN-protected rooms, unlimited devices, true hardware mic release when muted, group conference, and instant 1-on-1 private mode." />
+  <meta name="keywords" content="wireless intercom app, 24/7 care monitor, multi room audio intercom, pin protected voice room, two way room monitor, mobile to mobile mic speaker, zhh caremic, zhh tools" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://zhhtools.pages.dev/caremic/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ZHH CareMic — 24/7 Multi-Room Wireless Care Intercom" />
-  <meta property="og:description" content="Private PIN-protected multi-device wireless intercom with 24/7 Room Hub, Group Conference, and instant 1-on-1 Private Mode." />
+  <meta property="og:description" content="Connect multiple phones into private PIN-protected live audio rooms with Group Conference, 1-on-1 Private Mode, and Wi-Fi + Mobile Data support." />
   <meta property="og:url" content="https://zhhtools.pages.dev/caremic/" />
   <meta property="og:image" content="https://zhhtools.pages.dev/icons/caremic.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ZHH CareMic — 24/7 Wireless Family Intercom" />
-  <meta name="twitter:description" content="Connect multiple phones into private PIN-protected live audio rooms over Wi-Fi or Mobile Data." />
+  <meta name="twitter:description" content="Private PIN-protected multi-device live audio rooms over Wi-Fi or Mobile Data." />
   <meta name="theme-color" content="#061217" />
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebApplication","name":"ZHH CareMic","url":"https://zhhtools.pages.dev/caremic/","applicationCategory":"CommunicationApplication","operatingSystem":"Android, iOS, Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Private 24/7 multi-room wireless intercom with PIN security, group conference, and 1-on-1 private mode."}
+    {"@context":"https://schema.org","@type":"WebApplication","name":"ZHH CareMic","url":"https://zhhtools.pages.dev/caremic/","applicationCategory":"CommunicationApplication","operatingSystem":"Android, iOS, Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Private 24/7 multi-room wireless intercom with PIN security, true hardware mic release, group conference, and 1-on-1 private mode."}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,9 +28,9 @@
     :root {
       --bg: #061217;
       --bg-grad: radial-gradient(circle at 18% 0%, #0d323b 0%, #061217 55%, #03090c 100%);
-      --card: rgba(12, 30, 38, 0.82);
-      --card-2: rgba(7, 20, 26, 0.72);
-      --border: rgba(45, 212, 191, 0.2);
+      --card: rgba(12, 30, 38, 0.86);
+      --card-2: rgba(7, 20, 26, 0.78);
+      --border: rgba(45, 212, 191, 0.22);
       --text: #f0fdfa;
       --muted: #94a3b8;
       --teal: #14b8a6;
@@ -44,9 +44,9 @@
     [data-theme="light"] {
       --bg: #f0f7f7;
       --bg-grad: radial-gradient(circle at 18% 0%, #ccfbf1 0%, #f0f7f7 52%, #e2ecee 100%);
-      --card: rgba(255, 255, 255, 0.88);
-      --card-2: rgba(240, 253, 250, 0.85);
-      --border: rgba(13, 148, 136, 0.22);
+      --card: rgba(255, 255, 255, 0.92);
+      --card-2: rgba(240, 253, 250, 0.88);
+      --border: rgba(13, 148, 136, 0.24);
       --text: #0f172a;
       --muted: #475569;
       --shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
@@ -58,104 +58,120 @@
       background: var(--bg-grad); color: var(--text);
       overflow-x: hidden; transition: background .3s, color .25s;
     }
-    #waveBg {
-      position: fixed; inset: 0; width: 100%; height: 100%;
-      z-index: 0; pointer-events: none; opacity: 0.55;
-    }
+    #waveBg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.48; }
     .wrap {
       position: relative; z-index: 1;
-      max-width: 500px; margin: 0 auto;
-      padding: 16px 14px 40px;
-      min-height: 100dvh; display: flex; flex-direction: column; gap: 14px;
+      max-width: 520px; margin: 0 auto;
+      padding: 14px 13px 44px;
+      min-height: 100dvh; display: flex; flex-direction: column; gap: 13px;
     }
     .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 14px; border-radius: 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 11px 13px; border-radius: 20px;
       background: var(--card); border: 1px solid var(--border);
       backdrop-filter: blur(18px); box-shadow: var(--shadow);
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
-      width: 40px; height: 40px; border-radius: 13px;
+      width: 38px; height: 38px; border-radius: 12px;
       background: linear-gradient(135deg, var(--teal), var(--emerald));
       display: grid; place-items: center;
       box-shadow: 0 8px 20px rgba(20, 184, 166, 0.35);
     }
     .brand h1 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
     .brand small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
-    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .top-actions { display: flex; align-items: center; gap: 7px; }
     .icon-btn {
       width: 34px; height: 34px; border-radius: 11px;
       border: 1px solid var(--border); background: var(--card-2); color: var(--text);
-      display: grid; place-items: center; cursor: pointer; transition: transform .15s;
+      display: grid; place-items: center; cursor: pointer;
     }
     .icon-btn:active { transform: scale(0.92); }
     .pill {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 800;
       background: rgba(148, 163, 184, 0.15); color: var(--muted);
-      border: 1px solid rgba(148, 163, 184, 0.24);
+      border: 1px solid rgba(148, 163, 184, 0.24); white-space: nowrap;
     }
-    .pill.live { background: rgba(16, 185, 129, 0.18); color: #10b981; border-color: rgba(16, 185, 129, 0.45); }
-    .pill.priv { background: rgba(168, 85, 247, 0.2); color: #c084fc; border-color: rgba(168, 85, 247, 0.5); }
-    .pill.warn { background: rgba(245, 158, 11, 0.18); color: #f59e0b; border-color: rgba(245, 158, 11, 0.45); }
+    .pill.live { background: rgba(16, 185, 129, 0.18); color: #10b981; border-color: rgba(16, 185, 129, 0.48); }
+    .pill.priv { background: rgba(168, 85, 247, 0.2); color: #c084fc; border-color: rgba(168, 85, 247, 0.52); }
+    .pill.warn { background: rgba(245, 158, 11, 0.18); color: #f59e0b; border-color: rgba(245, 158, 11, 0.48); }
+    .pill.err { background: rgba(244, 63, 94, 0.18); color: #fb7185; border-color: rgba(244, 63, 94, 0.48); }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-    .pill.live .dot, .pill.priv .dot { animation: pulse 1.5s infinite; }
+    .pill.live .dot, .pill.priv .dot, .pill.warn .dot { animation: pulse 1.5s infinite; }
     @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(1.35); } }
 
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 24px; padding: 18px;
+      border-radius: 22px; padding: 16px;
       backdrop-filter: blur(18px); box-shadow: var(--shadow);
-      animation: fadeUp .32s cubic-bezier(.22,1,.36,1);
+      animation: fadeUp .28s cubic-bezier(.22,1,.36,1);
     }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Guide Accordion */
+    .guide-card {
+      background: linear-gradient(145deg, rgba(20, 184, 166, 0.14), rgba(16, 185, 129, 0.06));
+      border: 1px solid rgba(45, 212, 191, 0.34);
+      border-radius: 20px; padding: 13px 15px;
+    }
+    .guide-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; user-select: none;
+    }
+    .guide-head strong { font-size: 13px; font-weight: 800; color: var(--teal2); display: flex; align-items: center; gap: 6px; }
+    .guide-body { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; line-height: 1.5; color: var(--text); }
+    .guide-item {
+      padding: 9px 11px; border-radius: 13px; background: var(--card-2); border: 1px solid var(--border);
+    }
+    .guide-item b { color: var(--teal2); }
+
+    .sec-label { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 0 0 8px; }
 
     .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .role-btn {
-      padding: 15px 10px; border-radius: 18px; border: 1.5px solid var(--border);
+      padding: 13px 10px; border-radius: 18px; border: 1.5px solid var(--border);
       background: var(--card-2); color: var(--text);
-      text-align: center; cursor: pointer; transition: all .2s ease;
+      text-align: left; cursor: pointer; transition: all .18s ease;
+      display: flex; flex-direction: column; gap: 4px;
     }
     .role-btn:active { transform: scale(0.97); }
     .role-btn.active {
       border-color: var(--teal2);
-      background: linear-gradient(155deg, rgba(20, 184, 166, 0.22), rgba(16, 185, 129, 0.1));
+      background: linear-gradient(155deg, rgba(20, 184, 166, 0.24), rgba(16, 185, 129, 0.1));
       box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16);
     }
-    .role-btn strong { display: block; font-size: 14px; margin-top: 6px; font-weight: 800; }
-    .role-btn span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+    .role-btn strong { font-size: 13.5px; font-weight: 800; margin-top: 2px; }
+    .role-btn small { font-size: 11px; color: var(--muted); line-height: 1.38; font-weight: 500; }
 
     .saved-rooms { margin-bottom: 14px; }
-    .saved-head { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; display: flex; justify-content: space-between; }
     .room-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
     .room-chips::-webkit-scrollbar { display: none; }
     .rchip {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 7px 12px; border-radius: 999px; white-space: nowrap;
       border: 1px solid var(--border); background: var(--card-2); color: var(--text);
-      font-size: 12px; font-weight: 700; cursor: pointer; transition: .15s;
+      font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .rchip:active { transform: scale(0.95); }
-    .rchip .x { opacity: .6; font-size: 13px; padding-left: 3px; }
+    .rchip .x { opacity: .65; font-size: 14px; padding-left: 3px; }
 
     .field { margin-bottom: 12px; }
-    .field label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .field label { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+    .field .hint { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
     .field input {
       width: 100%; padding: 13px 14px; border-radius: 14px;
       border: 1.5px solid var(--border); background: var(--card-2); color: var(--text);
       font-size: 15px; font-weight: 700; outline: none; font-family: inherit;
-      transition: border-color .18s, box-shadow .18s;
     }
     .field input:focus { border-color: var(--teal2); box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16); }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .gen-link { color: var(--teal2); cursor: pointer; font-weight: 800; font-size: 11px; border: none; background: none; padding: 0; font-family: inherit; }
 
     .btn {
-      width: 100%; border: none; border-radius: 16px; padding: 15px 16px;
-      font-size: 15px; font-weight: 800; font-family: inherit; cursor: pointer;
+      width: 100%; border: none; border-radius: 16px; padding: 14px 15px;
+      font-size: 14.5px; font-weight: 800; font-family: inherit; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      transition: transform .12s, box-shadow .2s;
+      transition: transform .12s;
     }
     .btn:active { transform: scale(0.97); }
     .btn-primary {
@@ -167,64 +183,85 @@
 
     .hidden { display: none !important; }
 
+    /* Live Banner */
+    .live-banner {
+      padding: 12px 13px; border-radius: 16px; margin-bottom: 12px;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 12px; line-height: 1.48;
+    }
+    .live-banner.warn { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.45); }
+    .live-banner.priv { background: rgba(168, 85, 247, 0.16); border-color: rgba(168, 85, 247, 0.48); }
+    .live-banner strong { display: block; font-size: 13px; margin-bottom: 2px; }
+
     .live-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .code-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .code-chip {
-      display: inline-flex; gap: 6px; align-items: center;
-      padding: 6px 11px; border-radius: 10px;
+      display: inline-flex; gap: 5px; align-items: center;
+      padding: 6px 10px; border-radius: 10px;
       background: rgba(20, 184, 166, 0.14); border: 1px dashed rgba(45, 212, 191, 0.45);
-      font-size: 12px; font-weight: 800; letter-spacing: 0.04em; color: var(--teal2);
-      cursor: pointer;
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.03em; color: var(--teal2);
+      cursor: pointer; font-family: inherit;
     }
 
     .meter-box {
-      margin-top: 14px; padding: 11px 13px; border-radius: 16px;
+      margin-top: 12px; padding: 11px 13px; border-radius: 16px;
       background: var(--card-2); border: 1px solid var(--border);
     }
-    .meter-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 7px; font-weight: 700; }
+    .meter-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
     .meter-track { height: 9px; border-radius: 99px; background: rgba(148, 163, 184, 0.18); overflow: hidden; }
     .meter-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--teal), var(--emerald), var(--amber)); transition: width .07s linear; }
 
-    .big-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
-    .ctrl-tile {
-      border-radius: 20px; padding: 18px 12px; border: 1.5px solid var(--border);
+    .vol-row {
+      display: flex; align-items: center; gap: 10px; margin-top: 10px;
+      font-size: 11.5px; font-weight: 700; color: var(--muted);
+    }
+    .vol-row input[type="range"] { flex: 1; accent-color: var(--teal); }
+
+    /* Control Cards with Built-in Explanations */
+    .ctrl-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 13px; }
+    .ctrl-card {
+      border-radius: 18px; padding: 14px; border: 1.5px solid var(--border);
       background: var(--card-2); color: var(--text);
-      display: flex; flex-direction: column; align-items: center; gap: 7px;
-      cursor: pointer; transition: all .18s ease;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      cursor: pointer; text-align: left; width: 100%; font-family: inherit;
+      transition: all .18s ease;
     }
-    .ctrl-tile:active { transform: scale(0.96); }
-    .ctrl-tile.on-spk {
-      background: linear-gradient(160deg, rgba(16, 185, 129, 0.24), rgba(20, 184, 166, 0.12));
-      border-color: var(--emerald); box-shadow: 0 10px 24px rgba(16, 185, 129, 0.22);
+    .ctrl-card:active { transform: scale(0.98); }
+    .ctrl-card.on-spk {
+      background: linear-gradient(150deg, rgba(16, 185, 129, 0.22), rgba(20, 184, 166, 0.08));
+      border-color: var(--emerald);
     }
-    .ctrl-tile.on-mic {
-      background: linear-gradient(160deg, rgba(244, 63, 94, 0.26), rgba(245, 158, 11, 0.12));
-      border-color: var(--rose); box-shadow: 0 10px 24px rgba(244, 63, 94, 0.22);
+    .ctrl-card.on-mic {
+      background: linear-gradient(150deg, rgba(244, 63, 94, 0.26), rgba(245, 158, 11, 0.1));
+      border-color: var(--rose);
     }
-    .ctrl-tile strong { font-size: 15px; font-weight: 800; }
-    .ctrl-tile span { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .ctrl-card.on-priv {
+      background: linear-gradient(150deg, rgba(168, 85, 247, 0.24), rgba(236, 72, 153, 0.1));
+      border-color: var(--violet);
+    }
+    .ctrl-left { display: flex; align-items: flex-start; gap: 11px; flex: 1; }
+    .ctrl-ico {
+      width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
+      background: rgba(148, 163, 184, 0.14); display: grid; place-items: center;
+    }
+    .ctrl-card.on-spk .ctrl-ico { background: rgba(16, 185, 129, 0.25); color: #34d399; }
+    .ctrl-card.on-mic .ctrl-ico { background: rgba(244, 63, 94, 0.28); color: #fb7185; }
+    .ctrl-card.on-priv .ctrl-ico { background: rgba(168, 85, 247, 0.28); color: #d8b4fe; }
+    .ctrl-text strong { display: block; font-size: 14px; font-weight: 800; }
+    .ctrl-text small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.4; font-weight: 500; }
+    .badge-state {
+      padding: 6px 10px; border-radius: 10px; font-size: 11px; font-weight: 800;
+      background: rgba(148, 163, 184, 0.16); color: var(--muted); white-space: nowrap;
+    }
+    .ctrl-card.on-spk .badge-state { background: var(--emerald); color: #042f2e; }
+    .ctrl-card.on-mic .badge-state { background: var(--rose); color: #fff; }
+    .ctrl-card.on-priv .badge-state { background: var(--violet); color: #fff; }
 
-    .mode-bar {
-      margin-top: 12px; padding: 13px 14px; border-radius: 18px;
-      background: var(--card-2); border: 1.5px solid rgba(168, 85, 247, 0.34);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      transition: .2s;
-    }
-    .mode-bar button {
-      border: none; border-radius: 12px; padding: 10px 14px;
-      font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit;
-      background: linear-gradient(135deg, #a855f7, #ec4899); color: #fff;
-      white-space: nowrap; transition: transform .12s;
-    }
-    .mode-bar button:active { transform: scale(0.95); }
-    .mode-bar.priv-active { background: rgba(168, 85, 247, 0.16); border-color: var(--violet); }
-    .mode-bar.priv-active button { background: linear-gradient(135deg, var(--teal), var(--emerald)); color: #042f2e; }
-
-    .roster-title { font-size: 12px; font-weight: 800; color: var(--muted); margin: 16px 0 8px; display: flex; justify-content: space-between; align-items: center; }
+    .roster-title { font-size: 12px; font-weight: 800; color: var(--text); margin: 16px 0 8px; display: flex; justify-content: space-between; align-items: center; }
     .roster { display: flex; flex-direction: column; gap: 8px; }
     .member {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 11px 13px; border-radius: 15px;
+      padding: 11px 12px; border-radius: 15px;
       background: var(--card-2); border: 1px solid var(--border);
     }
     .member-info strong { display: block; font-size: 13px; font-weight: 800; }
@@ -236,6 +273,23 @@
     }
     .m-btn.muted { background: rgba(244, 63, 94, 0.18); border-color: var(--rose); color: #fb7185; }
 
+    .activity-box {
+      margin-top: 14px; padding: 11px 12px; border-radius: 15px;
+      background: var(--card-2); border: 1px solid var(--border);
+      max-height: 112px; overflow-y: auto;
+    }
+    .act-line { font-size: 11px; color: var(--muted); padding: 3px 0; border-bottom: 1px solid rgba(148,163,184,0.08); }
+    .act-line:last-child { border-bottom: none; }
+    .act-line b { color: var(--teal2); }
+
+    .util-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .util-btn {
+      padding: 10px 10px; border-radius: 13px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--text); font-size: 11.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit; text-align: center;
+    }
+    .util-btn:active { transform: scale(0.97); }
+
     .lock-overlay {
       position: fixed; inset: 0; z-index: 999;
       background: rgba(4, 11, 14, 0.97); color: #f0fdfa;
@@ -243,14 +297,14 @@
       padding: 24px; text-align: center;
     }
     .lock-circle {
-      width: 114px; height: 114px; border-radius: 50%;
+      width: 112px; height: 112px; border-radius: 50%;
       background: rgba(16, 185, 129, 0.15); border: 2px solid var(--emerald);
       display: grid; place-items: center; margin-bottom: 18px;
       box-shadow: 0 0 46px rgba(16, 185, 129, 0.28);
     }
     .hold-btn {
-      margin-top: 26px; padding: 14px 26px; border-radius: 999px;
-      border: 1.5px solid rgba(148, 163, 184, 0.4);
+      margin-top: 24px; padding: 14px 26px; border-radius: 999px;
+      border: 1.5px solid rgba(148, 163, 184, 0.42);
       background: rgba(148, 163, 184, 0.14); color: #f0fdfa;
       font-size: 13px; font-weight: 800; font-family: inherit; user-select: none;
     }
@@ -259,20 +313,10 @@
       background: #0d2630; border: 1px solid var(--teal2); color: #f0fdfa;
       padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 800;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); transition: .25s; z-index: 1200;
-      white-space: nowrap;
+      max-width: 92vw; text-align: center;
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
     .hidden-audio { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-    .features-mini {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      margin-top: 4px;
-    }
-    .fmini {
-      padding: 11px 8px; border-radius: 16px; text-align: center;
-      background: var(--card); border: 1px solid var(--border);
-    }
-    .fmini strong { display: block; font-size: 12px; font-weight: 800; color: var(--teal2); }
-    .fmini span { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -282,7 +326,7 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-icon">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#042f2e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#042f2e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
         </div>
         <div>
           <h1>ZHH CareMic</h1>
@@ -290,41 +334,59 @@
         </div>
       </div>
       <div class="top-actions">
-        <button type="button" id="themeBtn" class="icon-btn" aria-label="Toggle Theme">
+        <button type="button" id="themeBtn" class="icon-btn" aria-label="Switch Light or Dark Theme" title="Switch Theme">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
         </button>
         <div id="statusPill" class="pill"><span class="dot"></span><span id="statusTxt">Offline</span></div>
       </div>
     </header>
 
+    <!-- CLEAR HOW-IT-WORKS GUIDE -->
+    <section id="guideCard" class="guide-card">
+      <div id="guideToggle" class="guide-head">
+        <strong>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          How CareMic Works (Quick Guide)
+        </strong>
+        <span id="guideArrow" style="font-size:12px;font-weight:800;color:var(--teal2);">Hide ▲</span>
+      </div>
+      <div id="guideBody" class="guide-body">
+        <div class="guide-item"><b>1. Room Hub (Base Phone):</b> Keep this on the phone inside the room. Its Mic &amp; Speaker stay live 24/7 so connected family/caregivers can hear the room and talk back anytime.</div>
+        <div class="guide-item"><b>2. Remote Listener (Your Phone):</b> Unlimited people can join the same Room Code + Secret PIN over Wi-Fi or Mobile Data. Your mic stays <b>100% OFF &amp; released</b> until you tap Talk — so WhatsApp voice notes &amp; calls work normally!</div>
+        <div class="guide-item"><b>3. Conference or Private 1-on-1:</b> By default, all connected devices hear the room together. Tap <b>Private 1-on-1</b> anytime to mute all other listeners while you speak privately with the Room Hub.</div>
+      </div>
+    </section>
+
     <!-- SETUP VIEW -->
     <section id="setupCard" class="card">
+      <p class="sec-label">Step 1 — Choose This Phone's Role</p>
       <div class="role-grid">
         <button type="button" class="role-btn active" id="roleMemberBtn">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <strong>Remote Listener</strong>
-          <span>Join &amp; Talk Anytime</span>
+          <small>Listen to the room &amp; tap Talk when needed. Mic stays fully OFF for WhatsApp.</small>
         </button>
         <button type="button" class="role-btn" id="roleHubBtn">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           <strong>Room Hub (Host)</strong>
-          <span>24/7 Mic + Speaker</span>
+          <small>Base phone kept in the room. Streams live 24/7 Mic + Speaker to listeners.</small>
         </button>
       </div>
 
       <div id="savedRoomsWrap" class="saved-rooms hidden">
-        <div class="saved-head"><span>Quick-Switch Saved Rooms</span><span>Tap to load</span></div>
+        <p class="sec-label">Quick-Switch Saved Rooms (Tap to Load)</p>
         <div id="savedRoomsList" class="room-chips"></div>
       </div>
 
+      <p class="sec-label">Step 2 — Enter Private Room Details</p>
       <div class="field" id="nameWrap">
-        <label for="inpName"><span>Your Device Name</span></label>
-        <input id="inpName" type="text" placeholder="e.g., Living Room, Caregiver 1" maxlength="24" />
+        <label for="inpName"><span>Your Name (shown to everyone in the room)</span></label>
+        <input id="inpName" type="text" placeholder="e.g., Caregiver 1, Living Room" maxlength="24" />
       </div>
 
       <div class="row2">
         <div class="field">
-          <label for="inpRoom"><span>Room Code</span><button type="button" id="genCodeBtn" class="gen-link">Random</button></label>
+          <label for="inpRoom"><span>Room Code</span><button type="button" id="genCodeBtn" class="gen-link">Generate</button></label>
           <input id="inpRoom" type="text" placeholder="HOME01" maxlength="16" style="text-transform:uppercase" />
         </div>
         <div class="field">
@@ -332,76 +394,127 @@
           <input id="inpPin" type="password" inputmode="numeric" placeholder="4+ digits" maxlength="8" />
         </div>
       </div>
+      <div class="field" style="margin-top:-6px;">
+        <div class="hint">Enter the <b>exact same Room Code &amp; Secret PIN</b> on the Room Hub phone first, then on every Remote Listener phone. Strangers without the PIN are blocked automatically.</div>
+      </div>
 
       <button type="button" class="btn btn-primary" id="startBtn">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        <span id="startBtnTxt">Join Live Room</span>
+        <span id="startBtnTxt">Join Live Room as Remote Listener</span>
       </button>
-      <p style="font-size:11px;color:var(--muted);margin:10px 2px 0;line-height:1.5;">
-        Create unlimited separate rooms. Anyone with the same <strong>Room Code</strong> and <strong>Secret PIN</strong> can connect over Wi-Fi or Mobile Data. Unauthorized users are blocked automatically.
-      </p>
-    </section>
-
-    <section id="featuresBar" class="features-mini">
-      <div class="fmini"><strong>Multi-Room</strong><span>Unlimited Rooms</span></div>
-      <div class="fmini"><strong>PIN Locked</strong><span>Zero Strangers</span></div>
-      <div class="fmini"><strong>1-on-1 / Group</strong><span>Instant Switch</span></div>
     </section>
 
     <!-- LIVE VIEW -->
     <section id="liveCard" class="card hidden">
+      <div id="liveBanner" class="live-banner warn">
+        <strong id="bannerTitle">Connecting...</strong>
+        <span id="bannerSub">Preparing secure audio link.</span>
+      </div>
+
       <div class="live-head">
         <div>
           <strong id="liveRoleTitle" style="font-size:16px;font-weight:800;">Connected</strong>
           <div class="code-row">
             <button type="button" id="roomBadge" class="code-chip" title="Tap to copy Room Code">ROOM: —</button>
-            <button type="button" id="shareInviteBtn" class="code-chip">Copy Invite</button>
+            <button type="button" id="shareInviteBtn" class="code-chip">Share Room Invite</button>
           </div>
         </div>
         <button type="button" id="lockScreenBtn" class="m-btn hidden" style="padding:9px 12px;">Lock Screen</button>
       </div>
 
-      <!-- Audio Level Meter -->
+      <!-- Audio Level Meter + Speaker Volume -->
       <div class="meter-box">
         <div class="meter-head">
-          <span id="meterLbl">Room Audio Level</span>
+          <span id="meterLbl">Live Room Audio Level</span>
           <span id="meterVal">Quiet</span>
         </div>
         <div class="meter-track"><div id="meterFill" class="meter-fill"></div></div>
+        <div class="vol-row">
+          <span>Speaker Volume</span>
+          <input id="volSlider" type="range" min="0" max="100" value="100" />
+          <span id="volPct">100%</span>
+        </div>
       </div>
 
-      <!-- Remote Listener Controls -->
-      <div id="memberControls">
-        <div class="big-controls">
-          <button type="button" class="ctrl-tile on-spk" id="btnSpeaker">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-            <strong id="spkTxt">Speaker ON</strong>
-            <span>Listening Live</span>
-          </button>
-          <button type="button" class="ctrl-tile" id="btnMic">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
-            <strong id="micTxt">Mic OFF</strong>
-            <span>Tap to Talk</span>
-          </button>
-        </div>
-
-        <div id="modeBar" class="mode-bar">
-          <div>
-            <strong id="modeTitle" style="font-size:13px;display:block;">Group Conference Mode</strong>
-            <small id="modeSub" style="font-size:11px;color:var(--muted);">All connected room devices can hear &amp; speak</small>
+      <!-- HUB CONTROLS (only shown on Room Hub phone) -->
+      <div id="hubControls" class="ctrl-stack hidden">
+        <button type="button" class="ctrl-card on-mic" id="btnHubMic">
+          <div class="ctrl-left">
+            <div class="ctrl-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+            </div>
+            <div class="ctrl-text">
+              <strong id="hubMicTitle">Room Hub Mic is LIVE (24/7)</strong>
+              <small id="hubMicDesc">Remote listeners can hear this room right now. Tap to turn Hub Mic OFF &amp; release hardware mic.</small>
+            </div>
           </div>
-          <button type="button" id="btnPrivate">Private 1-on-1</button>
-        </div>
+          <span id="hubMicBadge" class="badge-state">ON</span>
+        </button>
+      </div>
+
+      <!-- REMOTE LISTENER CONTROLS (only shown on Remote Listener phone) -->
+      <div id="memberControls" class="ctrl-stack">
+        <button type="button" class="ctrl-card on-spk" id="btnSpeaker">
+          <div class="ctrl-left">
+            <div class="ctrl-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </div>
+            <div class="ctrl-text">
+              <strong id="spkTitle">Room Speaker is ON</strong>
+              <small id="spkDesc">You are hearing the Room Hub live. Tap to mute speaker locally without disconnecting.</small>
+            </div>
+          </div>
+          <span id="spkBadge" class="badge-state">ON</span>
+        </button>
+
+        <button type="button" class="ctrl-card" id="btnMic">
+          <div class="ctrl-left">
+            <div class="ctrl-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+            </div>
+            <div class="ctrl-text">
+              <strong id="micTitle">Your Mic is OFF (Released)</strong>
+              <small id="micDesc">Tap to talk to the room. While OFF, your mic is 100% free for WhatsApp &amp; phone calls.</small>
+            </div>
+          </div>
+          <span id="micBadge" class="badge-state">OFF</span>
+        </button>
+
+        <button type="button" class="ctrl-card" id="btnPrivate">
+          <div class="ctrl-left">
+            <div class="ctrl-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div class="ctrl-text">
+              <strong id="privTitle">Group Conference Mode</strong>
+              <small id="privDesc">Everyone connected hears the room. Tap to switch to Private 1-on-1 (mutes all other listeners).</small>
+            </div>
+          </div>
+          <span id="privBadge" class="badge-state">GROUP</span>
+        </button>
+      </div>
+
+      <!-- Quick Audio & Reconnect Utilities -->
+      <div class="util-row">
+        <button type="button" id="testSpkBtn" class="util-btn">Test Speaker Sound</button>
+        <button type="button" id="reconnectNowBtn" class="util-btn">Refresh Audio Link</button>
       </div>
 
       <!-- Connected Devices Roster -->
       <div class="roster-title">
-        <span>Connected Room Devices</span>
+        <span>Online Devices in This Room</span>
         <span id="rosterCount" style="color:var(--teal2);">0 online</span>
       </div>
       <div id="rosterList" class="roster"></div>
 
-      <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <!-- Live Room Activity Log -->
+      <div class="roster-title" style="margin-top:14px;">
+        <span>Live Room Activity</span>
+        <span style="font-size:10.5px;color:var(--muted);">Real-time events</span>
+      </div>
+      <div id="activityLog" class="activity-box"></div>
+
+      <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
         <button type="button" class="btn btn-soft" id="switchRoomBtn">Switch Room</button>
         <button type="button" class="btn btn-danger" id="leaveBtn">Disconnect</button>
       </div>
@@ -413,8 +526,8 @@
     <div class="lock-circle">
       <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
     </div>
-    <h2 style="margin:0;font-size:20px;">Room Hub Active (24/7)</h2>
-    <p id="lockSub" style="color:#94a3b8;font-size:13px;max-width:300px;margin:8px 0 0;">Mic &amp; Speaker are live. Screen is locked to prevent accidental touches.</p>
+    <h2 style="margin:0;font-size:20px;">Room Hub Locked (24/7 Live)</h2>
+    <p id="lockSub" style="color:#94a3b8;font-size:13px;max-width:300px;margin:8px 0 0;">Screen is protected against accidental taps. Mic &amp; Speaker stay live.</p>
     <button type="button" class="hold-btn" id="holdUnlockBtn">Hold 3 Seconds to Unlock</button>
   </div>
 
@@ -423,16 +536,40 @@
 
   <script>
     (() => {
+      // Full STUN + Multi-Port TURN Relay Config (works across Wi-Fi, Mobile Data, CGNAT & Firewalls)
       const ICE_CONFIG = {
         iceServers: [
           { urls: 'stun:stun.l.google.com:19302' },
           { urls: 'stun:stun1.l.google.com:19302' },
-          { urls: 'stun:stun2.l.google.com:19302' },
-          { urls: 'stun:stun.cloudflare.com:3478' }
-        ]
+          { urls: 'stun:stun.cloudflare.com:3478' },
+          {
+            urls: [
+              'turn:openrelay.metered.ca:80',
+              'turn:openrelay.metered.ca:443',
+              'turn:openrelay.metered.ca:443?transport=tcp',
+              'turns:openrelay.metered.ca:443?transport=tcp'
+            ],
+            username: 'openrelayproject',
+            credential: 'openrelayproject'
+          }
+        ],
+        iceCandidatePoolSize: 4
       };
 
       const $ = (id) => document.getElementById(id);
+
+      // Guide toggle
+      let guideOpen = localStorage.getItem('cm_guide_closed') !== '1';
+      function syncGuide() {
+        $('guideBody').classList.toggle('hidden', !guideOpen);
+        $('guideArrow').textContent = guideOpen ? 'Hide ▲' : 'Show ▼';
+      }
+      $('guideToggle').onclick = () => {
+        guideOpen = !guideOpen;
+        localStorage.setItem('cm_guide_closed', guideOpen ? '0' : '1');
+        syncGuide(); chime('tap');
+      };
+      syncGuide();
 
       // Theme toggle
       const savedTheme = localStorage.getItem('cm_theme');
@@ -459,9 +596,9 @@
         ctx2d.clearRect(0, 0, W, H);
         wt += 0.014 + energy * 0.03;
         const lines = [
-          { y: H * 0.25, amp: 14 + energy * 24, freq: 0.008, col: 'rgba(45,212,191,0.22)' },
-          { y: H * 0.55, amp: 18 + energy * 30, freq: 0.006, col: 'rgba(16,185,129,0.18)' },
-          { y: H * 0.80, amp: 12 + energy * 18, freq: 0.010, col: 'rgba(168,85,247,0.16)' }
+          { y: H * 0.24, amp: 13 + energy * 24, freq: 0.008, col: 'rgba(45,212,191,0.22)' },
+          { y: H * 0.54, amp: 17 + energy * 28, freq: 0.006, col: 'rgba(16,185,129,0.18)' },
+          { y: H * 0.80, amp: 11 + energy * 18, freq: 0.010, col: 'rgba(168,85,247,0.15)' }
         ];
         for (const l of lines) {
           ctx2d.beginPath();
@@ -481,7 +618,7 @@
           if (!sfxCtx) sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
           if (sfxCtx.state === 'suspended') sfxCtx.resume();
           const t = sfxCtx.currentTime;
-          const play = (f, d, v = 0.055, del = 0) => {
+          const play = (f, d, v = 0.06, del = 0) => {
             const o = sfxCtx.createOscillator(), g = sfxCtx.createGain();
             o.type = 'triangle'; o.frequency.setValueAtTime(f, t + del);
             g.gain.setValueAtTime(0.0001, t + del);
@@ -490,9 +627,11 @@
             o.connect(g); g.connect(sfxCtx.destination);
             o.start(t + del); o.stop(t + del + d + 0.02);
           };
-          if (type === 'ok') { play(523.25, 0.09, 0.065, 0); play(659.25, 0.09, 0.06, 0.055); play(987.77, 0.14, 0.065, 0.11); }
-          else if (type === 'on') { play(587.33, 0.08, 0.06, 0); play(880, 0.1, 0.055, 0.05); }
+          if (type === 'ok') { play(523.25, 0.09, 0.07, 0); play(659.25, 0.09, 0.065, 0.06); play(987.77, 0.14, 0.07, 0.12); }
+          else if (type === 'on') { play(587.33, 0.08, 0.06, 0); play(880, 0.1, 0.06, 0.05); }
           else if (type === 'off') { play(440, 0.08, 0.05, 0); play(293.66, 0.1, 0.05, 0.05); }
+          else if (type === 'join') { play(659.25, 0.08, 0.06, 0); play(1046.5, 0.12, 0.065, 0.07); }
+          else if (type === 'test') { play(440, 0.14, 0.1, 0); play(659.25, 0.14, 0.1, 0.14); play(880, 0.2, 0.1, 0.28); }
           else { play(620, 0.045, 0.04, 0); }
         } catch {}
       }
@@ -500,7 +639,18 @@
       let toastT = null;
       function toast(msg) {
         const el = $('toast'); el.textContent = msg; el.classList.add('show');
-        clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600);
+        clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2900);
+      }
+
+      function addLog(msg) {
+        const box = $('activityLog');
+        const now = new Date();
+        const ts = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ':' + String(now.getSeconds()).padStart(2, '0');
+        const div = document.createElement('div');
+        div.className = 'act-line';
+        div.innerHTML = `<b>${ts}</b> — ${escapeHtml(msg)}`;
+        box.prepend(div);
+        while (box.children.length > 25) box.lastChild.remove();
       }
 
       function setStatus(txt, cls = '') {
@@ -508,9 +658,30 @@
         $('statusPill').className = 'pill' + (cls ? ' ' + cls : '');
       }
 
+      function setBanner(title, sub, cls = '') {
+        $('liveBanner').className = 'live-banner' + (cls ? ' ' + cls : '');
+        $('bannerTitle').textContent = title;
+        $('bannerSub').textContent = sub;
+      }
+
       async function sha256Hex(str) {
         const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
         return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      // Create a silent Web Audio keep-alive oscillator into a destination so Chromium WebRTC NEVER stalls
+      function attachSilentClock(ctx, destNode) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = 20;
+        gain.gain.value = 0.00001; // inaudible keep-alive pulse so WebRTC always transmits frames
+        osc.connect(gain).connect(destNode);
+        osc.start();
+        return { osc, gain };
       }
 
       // Saved Multi-Room History
@@ -541,33 +712,53 @@
               chime('off'); renderSavedRooms(); return;
             }
             $('inpRoom').value = r.code; $('inpPin').value = r.pin;
-            chime('tap'); toast('Loaded room ' + r.code);
+            chime('tap'); toast('Loaded saved room: ' + r.code);
           };
           box.appendChild(b);
         }
       }
 
+      // Core state
       let role = localStorage.getItem('cm_role') || 'member';
-      let peer = null, localStream = null, audioCtx = null, wakeLock = null;
+      let peer = null, audioCtx = null, wakeLock = null;
       let roomCode = '', roomPin = '', pinHash = '', myName = '', myId = '', hubPeerId = '';
-      let spkOn = true, micOn = false, running = false, reconnectTimer = null;
+      let spkOn = true, micOn = false, hubMicOn = true, running = false, reconnectTimer = null;
+      let speakerVolume = 1.0;
 
+      // Hub audio state
       const hubMembers = new Map();
       let privateOwnerId = null;
-      let hubMicSrc = null;
-      let hubConn = null, hubCall = null, hubRemoteAudio = null, analyser = null, meterRaf = null;
-      let latestRoster = [];
+      let hubMicStream = null, hubMicSrc = null, hubMicBus = null, hubSpeakerGain = null;
+
+      // Remote Listener audio state (HARDWARE MIC RELEASE!)
+      let hubConn = null, hubCall = null, hubRemoteAudio = null;
+      let memberOutboundDest = null, memberClock = null;
+      let memberRealMicStream = null, memberRealMicSrc = null;
+      let analyser = null, meterRaf = null, latestRoster = [], prevMemberNames = new Set();
 
       async function keepAwake() {
         try { if ('wakeLock' in navigator && !wakeLock) wakeLock = await navigator.wakeLock.request('screen'); } catch {}
       }
-      document.addEventListener('visibilitychange', () => { if (running && document.visibilityState === 'visible') keepAwake(); });
+      document.addEventListener('visibilitychange', () => {
+        if (running && document.visibilityState === 'visible') {
+          keepAwake();
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        }
+      });
+
+      // Speaker volume slider
+      $('volSlider').oninput = () => {
+        speakerVolume = Number($('volSlider').value) / 100;
+        $('volPct').textContent = $('volSlider').value + '%';
+        if (hubRemoteAudio) hubRemoteAudio.volume = speakerVolume;
+        if (hubSpeakerGain && audioCtx) hubSpeakerGain.gain.setTargetAtTime(speakerVolume, audioCtx.currentTime, 0.02);
+      };
 
       function applyRoleUI() {
         $('roleMemberBtn').classList.toggle('active', role === 'member');
         $('roleHubBtn').classList.toggle('active', role === 'hub');
         $('nameWrap').classList.toggle('hidden', role === 'hub');
-        $('startBtnTxt').textContent = role === 'hub' ? 'Start 24/7 Room Hub' : 'Join Live Room';
+        $('startBtnTxt').textContent = role === 'hub' ? 'Start 24/7 Room Hub (Host)' : 'Join Live Room as Remote Listener';
       }
       $('roleMemberBtn').onclick = () => { role = 'member'; chime(); applyRoleUI(); };
       $('roleHubBtn').onclick = () => { role = 'hub'; chime(); applyRoleUI(); };
@@ -578,7 +769,6 @@
         $('inpRoom').value = out; chime('on');
       };
 
-      // Pre-fill from URL query (?room=XXXX) or localStorage
       const qp = new URLSearchParams(location.search);
       $('inpName').value = localStorage.getItem('cm_name') || '';
       $('inpRoom').value = (qp.get('room') || localStorage.getItem('cm_room') || '').toUpperCase();
@@ -600,10 +790,10 @@
             analyser.getByteFrequencyData(data);
             let sum = 0; for (let i = 0; i < data.length; i++) sum += data[i];
             const avg = sum / data.length;
-            const pct = Math.min(100, Math.round(avg * 2.2));
+            const pct = Math.min(100, Math.round(avg * 2.4));
             energy = pct / 100;
             $('meterFill').style.width = pct + '%';
-            $('meterVal').textContent = pct > 22 ? 'Speaking' : (pct > 7 ? 'Sound' : 'Quiet');
+            $('meterVal').textContent = pct > 20 ? 'Voice Detected' : (pct > 6 ? 'Ambient Sound' : 'Quiet');
             meterRaf = requestAnimationFrame(loop);
           };
           loop();
@@ -611,6 +801,51 @@
       }
 
       // ================= HUB LOGIC (ROOM HOST) =================
+      async function acquireHubMic() {
+        if (hubMicStream) return;
+        hubMicStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false
+        });
+        hubMicSrc = audioCtx.createMediaStreamSource(hubMicStream);
+        hubMicSrc.connect(hubMicBus); // NEVER connected to audioCtx.destination -> ZERO self-echo!
+        startMeter(hubMicStream, 'Room Hub Mic (Sending to Listeners)');
+      }
+
+      function releaseHubMic() {
+        try { if (hubMicSrc) hubMicSrc.disconnect(); } catch {}
+        try { if (hubMicStream) hubMicStream.getTracks().forEach(t => t.stop()); } catch {}
+        hubMicSrc = null; hubMicStream = null;
+      }
+
+      function updateHubMicUI() {
+        $('btnHubMic').classList.toggle('on-mic', hubMicOn);
+        $('hubMicTitle').textContent = hubMicOn ? 'Room Hub Mic is LIVE (24/7)' : 'Room Hub Mic is OFF (Released)';
+        $('hubMicDesc').textContent = hubMicOn
+          ? 'Remote listeners can hear this room right now. Tap to turn Hub Mic OFF & release hardware mic.'
+          : 'Hardware microphone is 100% released. Tap to turn Room Hub Mic back ON.';
+        $('hubMicBadge').textContent = hubMicOn ? 'ON' : 'OFF';
+      }
+
+      $('btnHubMic').onclick = async () => {
+        if (role !== 'hub' || !running) return;
+        if (hubMicOn) {
+          hubMicOn = false;
+          releaseHubMic();
+          chime('off');
+          addLog('Room Hub Mic turned OFF (hardware mic released)');
+        } else {
+          try {
+            await acquireHubMic();
+            hubMicOn = true;
+            chime('on');
+            addLog('Room Hub Mic turned ON (24/7 live)');
+          } catch {
+            toast('Microphone permission denied!');
+          }
+        }
+        updateHubMicUI();
+      };
+
       function hubRecomputeGains() {
         const list = Array.from(hubMembers.values());
         for (const target of list) {
@@ -638,18 +873,25 @@
           try { if (m.conn && m.conn.open) m.conn.send(payload); } catch {}
         }
         renderRoster(roster, privateOwnerId);
-        $('lockSub').textContent = `Room ${roomCode} Live 24/7 • ${roster.length} device(s) connected`;
+        $('lockSub').textContent = `Room ${roomCode} Live 24/7 • ${roster.length} remote device(s) online`;
         if (privateOwnerId) {
           const owner = roster.find(x => x.id === privateOwnerId);
           setStatus('Private: ' + (owner ? owner.name : '1-on-1'), 'priv');
+          setBanner(`Private 1-on-1 Active with ${owner ? owner.name : 'Listener'}`, 'All other listeners are temporarily muted.', 'priv');
         } else {
           setStatus(`Hub Live (${roster.length})`, 'live');
+          setBanner(
+            `Room Hub Active • ${roster.length} Device(s) Online`,
+            roster.length ? 'Group Conference: All online devices can hear this room and speak back.' : 'Waiting for Remote Listeners to join using Room Code ' + roomCode + ' + Secret PIN.'
+          );
         }
       }
 
       function hubCleanupMember(id) {
         const m = hubMembers.get(id);
         if (!m) return;
+        const leftName = m.name;
+        try { if (m.clock) m.clock.osc.stop(); } catch {}
         try { if (m.call) m.call.close(); } catch {}
         try { if (m.conn) m.conn.close(); } catch {}
         try { if (m.remoteAudioEl) m.remoteAudioEl.remove(); } catch {}
@@ -659,25 +901,32 @@
           if (other.peerGains[id]) { try { other.peerGains[id].disconnect(); } catch {} delete other.peerGains[id]; }
         }
         if (privateOwnerId === id) privateOwnerId = null;
+        addLog(`${leftName} disconnected (${hubMembers.size} online)`);
         hubRecomputeGains();
       }
 
       async function startHub() {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') await audioCtx.resume();
-        localStream = await navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false
-        });
-        hubMicSrc = audioCtx.createMediaStreamSource(localStream);
-        startMeter(localStream, 'Room Hub Mic Input');
+        hubMicBus = audioCtx.createGain();
+        hubMicBus.gain.value = 1;
+        hubSpeakerGain = audioCtx.createGain();
+        hubSpeakerGain.gain.value = speakerVolume;
+        hubSpeakerGain.connect(audioCtx.destination);
+
+        hubMicOn = true;
+        await acquireHubMic();
+        updateHubMicUI();
 
         const bootPeer = () => {
           if (!running) return;
+          setStatus('Starting Hub...', 'warn');
+          setBanner('Starting Room Hub...', 'Connecting to signaling server...');
           peer = new Peer(hubPeerId, { config: ICE_CONFIG });
           peer.on('open', () => {
-            setStatus('Hub Live (0)', 'live');
             chime('ok');
-            toast(`Room ${roomCode} Hub is LIVE!`);
+            addLog(`Room Hub started for Room ${roomCode}`);
+            hubBroadcastState();
           });
           peer.on('connection', (conn) => {
             let memberId = null;
@@ -686,27 +935,35 @@
               if (msg.type === 'auth') {
                 if (msg.pinHash !== pinHash) {
                   try { conn.send({ type: 'rejected', reason: 'Wrong Secret PIN' }); } catch {}
+                  addLog('Blocked unauthorized connection (wrong PIN)');
                   setTimeout(() => conn.close(), 300);
                   return;
                 }
                 memberId = msg.memberId || conn.peer;
                 if (hubMembers.has(memberId)) hubCleanupMember(memberId);
+
                 const destNode = audioCtx.createMediaStreamDestination();
+                const clock = attachSilentClock(audioCtx, destNode);
                 const hubGain = audioCtx.createGain();
                 hubGain.gain.value = 1;
-                hubMicSrc.connect(hubGain).connect(destNode);
+                hubMicBus.connect(hubGain).connect(destNode);
 
                 const rec = {
-                  id: memberId, name: (msg.name || 'Device').slice(0, 24),
+                  id: memberId, name: (msg.name || 'Listener').slice(0, 24),
                   conn, call: null, remoteAudioEl: null, srcNode: null, toHubGain: null,
-                  destNode, hubGain, peerGains: {}, mutedByAdmin: false, micLive: false
+                  destNode, clock, hubGain, peerGains: {}, mutedByAdmin: false, micLive: false
                 };
                 hubMembers.set(memberId, rec);
                 conn.send({ type: 'auth_ok' });
+                chime('join');
+                addLog(`${rec.name} joined Room ${roomCode} (${hubMembers.size} online)`);
+                toast(`${rec.name} joined the room!`);
 
+                // Hub calls listener with personalized mix-minus stream
                 const call = peer.call(conn.peer, destNode.stream);
                 rec.call = call;
                 call.on('stream', (remoteStream) => {
+                  // Hidden muted <audio> keeps Chromium WebRTC audio pipeline flowing
                   const el = document.createElement('audio');
                   el.autoplay = true; el.playsInline = true; el.muted = true;
                   el.srcObject = remoteStream;
@@ -718,9 +975,10 @@
                   rec.srcNode = src;
                   const toHub = audioCtx.createGain();
                   toHub.gain.value = 1;
-                  src.connect(toHub).connect(audioCtx.destination);
+                  src.connect(toHub).connect(hubSpeakerGain);
                   rec.toHubGain = toHub;
 
+                  // Wire conference mix-minus between other members (never back to self!)
                   for (const other of hubMembers.values()) {
                     if (other.id === rec.id) continue;
                     const g1 = audioCtx.createGain();
@@ -738,15 +996,21 @@
                 call.on('error', () => hubCleanupMember(memberId));
                 hubRecomputeGains();
               } else if (memberId && hubMembers.has(memberId)) {
+                const me = hubMembers.get(memberId);
                 if (msg.type === 'setPrivate') {
                   privateOwnerId = msg.enable ? memberId : null;
+                  addLog(msg.enable ? `${me.name} switched to Private 1-on-1 Mode` : 'Switched back to Group Conference Mode');
                   hubRecomputeGains();
                 } else if (msg.type === 'toggleMuteMember') {
                   const target = hubMembers.get(msg.targetId);
-                  if (target) { target.mutedByAdmin = !target.mutedByAdmin; hubRecomputeGains(); }
+                  if (target) {
+                    target.mutedByAdmin = !target.mutedByAdmin;
+                    addLog(`${target.name} was ${target.mutedByAdmin ? 'muted' : 'unmuted'}`);
+                    hubRecomputeGains();
+                  }
                 } else if (msg.type === 'micState') {
-                  const me = hubMembers.get(memberId);
-                  if (me) { me.micLive = !!msg.micLive; hubBroadcastState(); }
+                  me.micLive = !!msg.micLive;
+                  hubBroadcastState();
                 }
               }
             });
@@ -756,26 +1020,53 @@
           peer.on('disconnected', () => {
             if (!running) return;
             setStatus('Reconnecting...', 'warn');
-            setTimeout(() => { try { peer.reconnect(); } catch {} }, 2500);
+            setBanner('Reconnecting Hub...', 'Network changed — automatically restoring Room Hub.', 'warn');
+            setTimeout(() => { try { peer.reconnect(); } catch {} }, 2200);
           });
-          peer.on('error', () => {
+          peer.on('error', (err) => {
             if (!running) return;
+            if (err && err.type === 'unavailable-id') {
+              setStatus('Room Already Active', 'err');
+              setBanner('Room Hub Already Running on Another Phone', 'Another phone is already hosting this exact Room Code + PIN. Use Remote Listener mode, or choose a different Room Code.', 'warn');
+              return;
+            }
             setStatus('Retrying Hub...', 'warn');
-            setTimeout(() => { try { peer.destroy(); } catch {} bootPeer(); }, 4000);
+            setTimeout(() => { try { peer.destroy(); } catch {} bootPeer(); }, 3500);
           });
         };
         bootPeer();
       }
 
-      // ================= REMOTE LISTENER LOGIC =================
+      // ================= REMOTE LISTENER LOGIC (ZERO MIC LOCK WHEN OFF!) =================
+      function releaseMemberHardwareMic() {
+        try { if (memberRealMicSrc) memberRealMicSrc.disconnect(); } catch {}
+        try { if (memberRealMicStream) memberRealMicStream.getTracks().forEach(t => t.stop()); } catch {}
+        memberRealMicSrc = null;
+        memberRealMicStream = null;
+        micOn = false;
+      }
+
+      async function enableMemberHardwareMic() {
+        if (memberRealMicStream) return;
+        if (audioCtx && audioCtx.state === 'suspended') await audioCtx.resume();
+        memberRealMicStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false
+        });
+        memberRealMicSrc = audioCtx.createMediaStreamSource(memberRealMicStream);
+        // Connect ONLY to outboundDest (sent to Hub) — NEVER to local speaker!
+        memberRealMicSrc.connect(memberOutboundDest);
+        micOn = true;
+      }
+
       async function startMember() {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') await audioCtx.resume();
-        localStream = await navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false
-        });
+
+        // Create silent outbound stream WITHOUT opening hardware microphone!
+        memberOutboundDest = audioCtx.createMediaStreamDestination();
+        memberClock = attachSilentClock(audioCtx, memberOutboundDest);
+
         micOn = false;
-        localStream.getAudioTracks().forEach(t => t.enabled = false);
         spkOn = true;
         updateMemberButtons();
 
@@ -785,98 +1076,162 @@
         const connectToHub = () => {
           if (!running || !peer || peer.destroyed) return;
           if (hubConn && hubConn.open) return;
-          setStatus('Connecting...', 'warn');
+          setStatus('Searching Hub...', 'warn');
+          setBanner('Looking for Room Hub...', `Searching for Room ${roomCode}. Make sure the base phone is running as "Room Hub (Host)" with the same Room Code & PIN.`, 'warn');
           try { if (hubConn) hubConn.close(); } catch {}
           hubConn = peer.connect(hubPeerId, { reliable: true });
           hubConn.on('open', () => {
+            setBanner('Verifying Secret PIN...', 'Room Hub found! Checking PIN security...', 'warn');
             hubConn.send({ type: 'auth', pinHash, name: myName, memberId: myId });
           });
           hubConn.on('data', (msg) => {
             if (!msg) return;
             if (msg.type === 'rejected') {
               toast('Access Denied: Wrong Secret PIN!');
+              addLog('Rejected: Wrong Secret PIN');
               leaveAll();
               return;
             }
             if (msg.type === 'auth_ok') {
               chime('ok');
-              setStatus('Live Connected', 'live');
-              toast('Connected to Room ' + roomCode);
+              setStatus('Audio Connecting...', 'warn');
+              setBanner('PIN Verified! Connecting Audio...', 'Starting live audio stream from Room Hub...');
+              addLog(`Connected to Room ${roomCode}`);
             }
             if (msg.type === 'state') {
               latestRoster = msg.roster || [];
               privateOwnerId = msg.privateOwnerId || null;
+              // Detect newly joined devices and notify!
+              const currNames = new Set(latestRoster.map(x => x.name));
+              if (prevMemberNames.size > 0) {
+                for (const n of currNames) {
+                  if (!prevMemberNames.has(n) && n !== myName) {
+                    chime('join');
+                    toast(`${n} joined the room!`);
+                    addLog(`${n} joined (${latestRoster.length} online)`);
+                  }
+                }
+              }
+              prevMemberNames = currNames;
               renderRoster(latestRoster, privateOwnerId);
-              updateModeBar();
+              updateModeUI();
             }
           });
-          hubConn.on('close', () => { if (running) setStatus('Reconnecting...', 'warn'); });
-          hubConn.on('error', () => { if (running) setStatus('Retrying...', 'warn'); });
+          hubConn.on('close', () => {
+            if (!running) return;
+            setStatus('Reconnecting...', 'warn');
+            setBanner('Connection Paused — Reconnecting...', 'Waiting for Room Hub or network to return...', 'warn');
+          });
         };
 
         peer.on('open', () => {
+          addLog('Connected to signaling server');
           connectToHub();
           clearInterval(reconnectTimer);
           reconnectTimer = setInterval(() => {
             if (!running) return;
             if (peer.disconnected) { try { peer.reconnect(); } catch {} }
             if (!hubConn || !hubConn.open) connectToHub();
-          }, 5000);
+          }, 4500);
         });
 
         peer.on('call', (call) => {
           hubCall = call;
-          call.answer(localStream);
+          // Answer with our silent-clocked outboundDest stream (NO hardware mic lock!)
+          call.answer(memberOutboundDest.stream);
           call.on('stream', (remoteStream) => {
             if (hubRemoteAudio) hubRemoteAudio.remove();
             const el = document.createElement('audio');
             el.autoplay = true; el.playsInline = true;
             el.muted = !spkOn;
+            el.volume = speakerVolume;
             el.srcObject = remoteStream;
             $('audioPool').appendChild(el);
-            el.play().catch(() => {});
+            el.play().catch(() => {
+              toast('Tap "Refresh Audio Link" to enable speaker');
+            });
             hubRemoteAudio = el;
-            startMeter(remoteStream, 'Live Room Audio');
+            startMeter(remoteStream, 'Incoming Room Audio');
+            setStatus('Live Connected', 'live');
+            addLog('Live audio stream active');
+            updateModeUI();
           });
+          // Watch ICE connection state for real-time recovery
+          const pc = call.peerConnection;
+          if (pc) {
+            pc.oniceconnectionstatechange = () => {
+              const st = pc.iceConnectionState;
+              if (st === 'connected' || st === 'completed') {
+                setStatus(privateOwnerId ? 'Private 1-on-1' : 'Live Connected', privateOwnerId ? 'priv' : 'live');
+              } else if (st === 'failed' || st === 'disconnected') {
+                setStatus('Reconnecting Audio...', 'warn');
+                addLog('Network hiccup — auto-reconnecting audio');
+              }
+            };
+          }
         });
 
-        peer.on('error', () => { if (running) setStatus('Waiting for Hub...', 'warn'); });
+        peer.on('error', (err) => {
+          if (!running) return;
+          if (err && err.type === 'peer-unavailable') {
+            setStatus('Hub Offline', 'warn');
+            setBanner('Room Hub is Not Online Yet', `Open CareMic on the base phone, select "Room Hub (Host)", enter Room Code "${roomCode}" + the same PIN, and tap Start. This phone will auto-connect immediately!`, 'warn');
+          } else {
+            setStatus('Retrying...', 'warn');
+          }
+        });
       }
 
       function updateMemberButtons() {
         $('btnSpeaker').classList.toggle('on-spk', spkOn);
-        $('spkTxt').textContent = spkOn ? 'Speaker ON' : 'Speaker OFF';
-        $('btnSpeaker').querySelector('span').textContent = spkOn ? 'Listening Live' : 'Muted Locally';
-        if (hubRemoteAudio) hubRemoteAudio.muted = !spkOn;
+        $('spkTitle').textContent = spkOn ? 'Room Speaker is ON' : 'Room Speaker is MUTED';
+        $('spkDesc').textContent = spkOn
+          ? 'You are hearing the Room Hub live. Tap to mute speaker locally without disconnecting.'
+          : 'Speaker is muted on your phone (still connected). Tap to turn sound back ON.';
+        $('spkBadge').textContent = spkOn ? 'ON' : 'MUTED';
+        if (hubRemoteAudio) {
+          hubRemoteAudio.muted = !spkOn;
+          hubRemoteAudio.volume = speakerVolume;
+          if (spkOn) hubRemoteAudio.play().catch(() => {});
+        }
 
         $('btnMic').classList.toggle('on-mic', micOn);
-        $('micTxt').textContent = micOn ? 'Mic LIVE' : 'Mic OFF';
-        $('btnMic').querySelector('span').textContent = micOn ? 'Speaking to Room' : 'Tap to Talk';
-        if (localStream) localStream.getAudioTracks().forEach(t => t.enabled = micOn);
+        $('micTitle').textContent = micOn ? 'Your Mic is LIVE (Talking!)' : 'Your Mic is OFF (Released)';
+        $('micDesc').textContent = micOn
+          ? 'Your voice is going live to the room! Tap to stop talking & release your phone mic.'
+          : 'Tap to talk to the room. While OFF, your mic is 100% free for WhatsApp & phone calls.';
+        $('micBadge').textContent = micOn ? 'LIVE' : 'OFF';
         try { if (hubConn && hubConn.open) hubConn.send({ type: 'micState', micLive: micOn }); } catch {}
       }
 
-      function updateModeBar() {
-        const bar = $('modeBar'), btn = $('btnPrivate');
+      function updateModeUI() {
+        if (role !== 'member') return;
+        const card = $('btnPrivate');
         if (!privateOwnerId) {
-          bar.classList.remove('priv-active');
-          $('modeTitle').textContent = 'Group Conference Mode';
-          $('modeSub').textContent = 'All connected room devices can hear & talk';
-          btn.textContent = 'Private 1-on-1';
+          card.classList.remove('on-priv');
+          $('privTitle').textContent = 'Group Conference Mode';
+          $('privDesc').textContent = 'All connected listeners can hear the room. Tap to switch to Private 1-on-1 (mutes everyone else).';
+          $('privBadge').textContent = 'GROUP';
           setStatus('Conference Live', 'live');
+          setBanner(
+            `Connected to Room ${roomCode} • ${latestRoster.length} Online`,
+            'Group Conference active — you can hear the Room Hub & all unmuted listeners.'
+          );
         } else if (privateOwnerId === myId) {
-          bar.classList.add('priv-active');
-          $('modeTitle').textContent = 'Private 1-on-1 Active';
-          $('modeSub').textContent = 'Other room devices are muted right now';
-          btn.textContent = 'Back to Conference';
+          card.classList.add('on-priv');
+          $('privTitle').textContent = 'Private 1-on-1 Mode ACTIVE';
+          $('privDesc').textContent = 'Only YOU and the Room Hub can hear each other. Tap to return to Group Conference.';
+          $('privBadge').textContent = 'PRIVATE';
           setStatus('Private 1-on-1', 'priv');
+          setBanner('Private 1-on-1 Mode Active (You + Room Hub)', 'All other remote listeners are muted until you switch back to Group Conference.', 'priv');
         } else {
           const owner = latestRoster.find(x => x.id === privateOwnerId);
-          bar.classList.add('priv-active');
-          $('modeTitle').textContent = `Private Session: ${owner ? owner.name : 'Member'}`;
-          $('modeSub').textContent = 'Room audio paused until conference resumes';
-          btn.textContent = 'Take Over Private';
+          card.classList.add('on-priv');
+          $('privTitle').textContent = `Private Call: ${owner ? owner.name : 'Another Member'}`;
+          $('privDesc').textContent = 'Audio is paused while they talk privately with the Room Hub. Tap to take over Private Mode.';
+          $('privBadge').textContent = 'PAUSED';
           setStatus('Paused (Private)', 'warn');
+          setBanner(`Audio Paused — ${owner ? owner.name : 'Member'} is in Private 1-on-1`, 'Your speaker will automatically resume when they switch back to Group Conference.', 'warn');
         }
       }
 
@@ -884,7 +1239,7 @@
         $('rosterCount').textContent = roster.length + ' online';
         const box = $('rosterList');
         if (!roster.length) {
-          box.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:8px 2px;">Waiting for remote devices to join...</div>';
+          box.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:8px 2px;">No remote listeners connected yet. Share the Room Code &amp; PIN to connect more phones.</div>';
           return;
         }
         box.innerHTML = '';
@@ -892,13 +1247,14 @@
           const row = document.createElement('div');
           row.className = 'member';
           const isMe = m.id === myId;
-          const badge = privId === m.id ? ' • Private' : (m.muted ? ' • Muted' : (m.micLive ? ' • Speaking' : ' • Listening'));
-          row.innerHTML = `<div class="member-info"><strong>${escapeHtml(m.name)}${isMe ? ' (You)' : ''}</strong><small>Online${badge}</small></div>`;
+          const badge = privId === m.id ? 'Private 1-on-1' : (m.muted ? 'Muted by room' : (m.micLive ? 'Speaking now' : 'Listening'));
+          row.innerHTML = `<div class="member-info"><strong>${escapeHtml(m.name)}${isMe ? ' (You)' : ''}</strong><small>Online • ${badge}</small></div>`;
           if (!isMe) {
             const b = document.createElement('button');
             b.type = 'button';
             b.className = 'm-btn' + (m.muted ? ' muted' : '');
             b.textContent = m.muted ? 'Unmute' : 'Mute';
+            b.title = m.muted ? 'Tap to allow this device to hear and speak again' : 'Tap to mute this device from the room';
             b.onclick = () => {
               chime(m.muted ? 'on' : 'off');
               if (role === 'hub') {
@@ -914,24 +1270,70 @@
         }
       }
 
-      function escapeHtml(s) {
-        return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      }
+      // Button events
+      $('btnSpeaker').onclick = () => {
+        spkOn = !spkOn;
+        chime(spkOn ? 'on' : 'off');
+        updateMemberButtons();
+        addLog(spkOn ? 'Local speaker turned ON' : 'Local speaker muted');
+      };
 
-      $('btnSpeaker').onclick = () => { spkOn = !spkOn; chime(spkOn ? 'on' : 'off'); updateMemberButtons(); };
-      $('btnMic').onclick = () => { micOn = !micOn; chime(micOn ? 'on' : 'off'); updateMemberButtons(); };
+      $('btnMic').onclick = async () => {
+        if (!running || role !== 'member') return;
+        if (micOn) {
+          releaseMemberHardwareMic();
+          chime('off');
+          updateMemberButtons();
+          addLog('Your Mic turned OFF (hardware mic 100% released)');
+          toast('Mic OFF — WhatsApp & calls can use mic now!');
+        } else {
+          try {
+            await enableMemberHardwareMic();
+            chime('on');
+            updateMemberButtons();
+            addLog('Your Mic is LIVE — speaking to room');
+          } catch {
+            toast('Please allow Microphone permission to talk!');
+          }
+        }
+      };
+
       $('btnPrivate').onclick = () => {
-        if (!hubConn || !hubConn.open) return toast('Not connected to Hub yet');
+        if (!hubConn || !hubConn.open) return toast('Not connected to Room Hub yet');
         const enable = privateOwnerId !== myId;
         chime(enable ? 'on' : 'off');
         hubConn.send({ type: 'setPrivate', enable });
       };
+
+      $('testSpkBtn').onclick = () => {
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        if (hubRemoteAudio && spkOn) hubRemoteAudio.play().catch(() => {});
+        chime('test');
+        toast('Speaker test chime played! If you heard it, speaker works.');
+      };
+
+      $('reconnectNowBtn').onclick = () => {
+        chime('tap');
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        if (hubRemoteAudio && spkOn) hubRemoteAudio.play().catch(() => {});
+        if (role === 'member') {
+          try { if (hubConn) hubConn.close(); } catch {}
+          hubConn = null;
+          toast('Refreshing connection to Room Hub...');
+          addLog('Manual audio link refresh triggered');
+        } else {
+          if (peer && peer.disconnected) { try { peer.reconnect(); } catch {} }
+          hubBroadcastState();
+          toast('Room Hub refreshed!');
+        }
+      };
+
       $('roomBadge').onclick = () => {
         navigator.clipboard?.writeText(roomCode).then(() => { chime('on'); toast('Room Code copied: ' + roomCode); }).catch(() => {});
       };
       $('shareInviteBtn').onclick = () => {
         const url = `${location.origin}${location.pathname}?room=${encodeURIComponent(roomCode)}`;
-        const txt = `Join ZHH CareMic Room ${roomCode}\nLink: ${url}\n(Ask host for the Secret PIN)`;
+        const txt = `Join ZHH CareMic Room ${roomCode}\nLink: ${url}\n(Ask the host for the Secret PIN)`;
         if (navigator.share) { navigator.share({ title: 'ZHH CareMic Room', text: txt }).catch(() => {}); }
         else { navigator.clipboard?.writeText(txt).then(() => { chime('on'); toast('Invite link copied!'); }).catch(() => {}); }
       };
@@ -958,28 +1360,33 @@
         clearInterval(reconnectTimer);
         if (meterRaf) cancelAnimationFrame(meterRaf);
         for (const id of Array.from(hubMembers.keys())) hubCleanupMember(id);
+        releaseHubMic();
+        releaseMemberHardwareMic();
+        try { if (memberClock) memberClock.osc.stop(); } catch {}
         try { if (hubCall) hubCall.close(); } catch {}
         try { if (hubConn) hubConn.close(); } catch {}
         try { if (hubRemoteAudio) hubRemoteAudio.remove(); } catch {}
         try { if (peer) peer.destroy(); } catch {}
-        try { if (localStream) localStream.getTracks().forEach(t => t.stop()); } catch {}
+        try { if (audioCtx) audioCtx.close(); } catch {}
         try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch {}
-        peer = null; localStream = null; hubConn = null; hubCall = null; privateOwnerId = null;
+        peer = null; audioCtx = null; hubConn = null; hubCall = null; hubRemoteAudio = null;
+        memberOutboundDest = null; memberClock = null; privateOwnerId = null;
+        prevMemberNames = new Set();
         $('liveCard').classList.add('hidden');
         $('lockOverlay').classList.add('hidden');
         $('setupCard').classList.remove('hidden');
-        $('featuresBar').classList.remove('hidden');
+        $('guideCard').classList.remove('hidden');
         setStatus('Offline');
       }
-      $('leaveBtn').onclick = () => { chime('off'); leaveAll(); };
-      $('switchRoomBtn').onclick = () => { chime('tap'); leaveAll(); toast('Select or enter another room'); };
+      $('leaveBtn').onclick = () => { chime('off'); leaveAll(); toast('Disconnected — hardware mic released'); };
+      $('switchRoomBtn').onclick = () => { chime('tap'); leaveAll(); toast('Choose or enter another Room Code'); };
 
       $('startBtn').onclick = async () => {
         roomCode = ($('inpRoom').value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
         roomPin = ($('inpPin').value || '').trim();
-        myName = ($('inpName').value || '').trim() || 'Remote Device';
-        if (roomCode.length < 3) return toast('Enter a Room Code (min 3 chars)');
-        if (roomPin.length < 4) return toast('Enter a Secret PIN (min 4 digits)');
+        myName = ($('inpName').value || '').trim() || 'Remote Listener';
+        if (roomCode.length < 3) return toast('Enter a Room Code (at least 3 letters/numbers)');
+        if (roomPin.length < 4) return toast('Enter a Secret PIN (at least 4 digits)');
 
         localStorage.setItem('cm_role', role);
         localStorage.setItem('cm_name', myName);
@@ -992,12 +1399,13 @@
         hubPeerId = 'zhh-cm-' + pinHash.slice(0, 18);
 
         running = true;
+        $('activityLog').innerHTML = '';
         $('setupCard').classList.add('hidden');
-        $('featuresBar').classList.add('hidden');
         $('liveCard').classList.remove('hidden');
         $('roomBadge').textContent = 'ROOM: ' + roomCode;
-        $('liveRoleTitle').textContent = role === 'hub' ? 'Room Hub (24/7 Host)' : myName;
+        $('liveRoleTitle').textContent = role === 'hub' ? 'Room Hub (24/7 Host)' : myName + ' (Listener)';
         $('memberControls').classList.toggle('hidden', role === 'hub');
+        $('hubControls').classList.toggle('hidden', role !== 'hub');
         $('lockScreenBtn').classList.toggle('hidden', role !== 'hub');
         setStatus('Starting...', 'warn');
         keepAwake();
@@ -1005,8 +1413,8 @@
         try {
           if (role === 'hub') await startHub();
           else await startMember();
-        } catch {
-          toast('Microphone permission is required!');
+        } catch (err) {
+          toast('Microphone permission is required for Room Hub!');
           leaveAll();
         }
       };
