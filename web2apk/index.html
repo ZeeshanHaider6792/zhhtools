@@ -550,6 +550,10 @@
             <div class="pcard-l"><div class="pcard-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line></svg></div><div class="pcard-t"><strong>Keep Screen On <span class="apill">Auto</span></strong><span>No sleep for video/games</span></div></div>
             <span class="sw"><input type="checkbox" id="optAwake" /><span class="sw-tr"></span></span>
           </label>
+          <label class="pcard" data-perm="backgroundService">
+            <div class="pcard-l"><div class="pcard-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><circle cx="19" cy="5" r="3" fill="currentColor"></circle></svg></div><div><strong>24/7 Background Service</strong><span>Keep mic &amp; speaker alive with screen off</span></div></div>
+            <span class="sw"><input type="checkbox" id="optBg" /><span class="sw-tr"></span></span>
+          </label>
         </div>
         <div class="fgrid">
           <div class="fld"><label for="optOrientation">Orientation</label><select id="optOrientation" class="inp"><option value="unspecified">Auto Rotate</option><option value="portrait">Portrait Locked</option><option value="landscape">Landscape Locked</option></select></div>
@@ -722,11 +726,11 @@
         fileUploads: document.getElementById('optUploads'), downloads: document.getElementById('optDownloads'),
         externalLinks: document.getElementById('optExternal'), pullToRefresh: document.getElementById('optRefresh'),
         camera: document.getElementById('optCamera'), mic: document.getElementById('optMic'),
-        gps: document.getElementById('optGps'), keepScreenOn: document.getElementById('optAwake')
+        gps: document.getElementById('optGps'), keepScreenOn: document.getElementById('optAwake'), backgroundService: document.getElementById('optBg')
       };
       const normUrl = (s) => { s = (s || '').trim(); return !s ? '' : (/^https?:\/\//i.test(s) ? s : `https://${s}`); };
       const cleanPkg = (s) => { const ps = (s || '').toLowerCase().replace(/[^a-z0-9_.]/g, '').split('.').filter(Boolean).map(x => /^[a-z]/.test(x) ? x : `a${x}`); return ps.length < 2 ? 'com.zhh.webapp' : ps.join('.'); };
-      const getOpts = () => ({ fileUploads: pMap.fileUploads.checked, downloads: pMap.downloads.checked, externalLinks: pMap.externalLinks.checked, pullToRefresh: pMap.pullToRefresh.checked, camera: pMap.camera.checked, mic: pMap.mic.checked, gps: pMap.gps.checked, keepScreenOn: pMap.keepScreenOn.checked, orientation: document.getElementById('optOrientation').value, userAgent: document.getElementById('optUa').value.trim() });
+      const getOpts = () => ({ fileUploads: pMap.fileUploads.checked, downloads: pMap.downloads.checked, externalLinks: pMap.externalLinks.checked, pullToRefresh: pMap.pullToRefresh.checked, camera: pMap.camera.checked, mic: pMap.mic.checked, gps: pMap.gps.checked, keepScreenOn: pMap.keepScreenOn.checked, backgroundService: pMap.backgroundService.checked, orientation: document.getElementById('optOrientation').value, userAgent: document.getElementById('optUa').value.trim() });
 
       function goTab(n) {
         sfx('tab');
@@ -760,7 +764,7 @@
         const acts = [];
         if (o.fileUploads) acts.push('Uploads'); if (o.downloads) acts.push('Downloads'); if (o.externalLinks) acts.push('Links');
         if (o.pullToRefresh) acts.push('Refresh'); if (o.camera) acts.push('Camera'); if (o.mic) acts.push('Mic');
-        if (o.gps) acts.push('GPS'); if (o.keepScreenOn) acts.push('Awake');
+        if (o.gps) acts.push('GPS'); if (o.keepScreenOn) acts.push('Awake'); if (o.backgroundService) acts.push('24/7 BG');
         document.getElementById('mpChips').innerHTML = acts.slice(0, 4).map(x => `<span class="mp-chip">${x}</span>`).join('');
         document.getElementById('sumName').textContent = name; document.getElementById('sumPkg').textContent = pkg;
         document.getElementById('sumUrl').textContent = url; document.getElementById('sumMods').textContent = `${acts.length} Active`;
@@ -806,7 +810,8 @@
         if (/createobjecturl|download=|saveas|export|downloader|\.apk|\.pdf|\.zip|converter|studio|tools/i.test(hay)) found.add('downloads');
         if (/<video|requestanimationframe|game|player|stream|timer|stopwatch|youtube|live/i.test(hay)) found.add('keepScreenOn');
         if (/news|blog|feed|social|forum|shop|store|dashboard/i.test(hay)) found.add('pullToRefresh');
-        const lbls = { fileUploads: 'Uploads', downloads: 'Downloads', externalLinks: 'External Links', pullToRefresh: 'Pull-to-Refresh', camera: 'Camera', mic: 'Mic', gps: 'GPS', keepScreenOn: 'Keep Screen On' };
+        if (/intercom|caremic|walkie|monitor|24\/7|background|webrtc|voicecall/i.test(hay)) { found.add('backgroundService'); found.add('mic'); }
+        const lbls = { fileUploads: 'Uploads', downloads: 'Downloads', externalLinks: 'External Links', pullToRefresh: 'Pull-to-Refresh', camera: 'Camera', mic: 'Mic', gps: 'GPS', keepScreenOn: 'Keep Screen On', backgroundService: '24/7 Background' };
         document.querySelectorAll('.pcard').forEach(c => c.classList.remove('auto'));
         const names = [];
         for (const k of found) { if (pMap[k]) { pMap[k].checked = true; document.querySelector(`.pcard[data-perm="${k}"]`)?.classList.add('auto'); names.push(lbls[k] || k); } }
