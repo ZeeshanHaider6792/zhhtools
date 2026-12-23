@@ -86,7 +86,7 @@
       to   { transform: rotate(360deg); }
     }
 
-    /* APP NAME BELOW ICON — NO NOTE, NO EXTRA TEXT */
+    /* APP NAME BELOW ICON */
     .logo-name {
       font-size: 21px; font-weight: 800; letter-spacing: -0.02em;
       color: #f1f5f9; opacity: .95;
@@ -138,6 +138,25 @@
         return true;
       }
 
+      function detectPhoneName() {
+        const custom = (localStorage.getItem('fp_device_name') || '').trim();
+        if (custom) return custom;
+        const ua = navigator.userAgent || '';
+        const m = ua.match(/Android[^;]*;\s*([^;)]+?)(?:\s+Build\/|\))/i);
+        if (m && m[1]) {
+          const clean = m[1].replace(/\b(wv|K)\b/gi, '').trim();
+          if (clean.length >= 2) return clean.slice(0, 32);
+        }
+        return 'Android Phone';
+      }
+
+      const DEVICE_ID = localStorage.getItem('fp_device_id') || (() => {
+        const id = 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+        localStorage.setItem('fp_device_id', id);
+        return id;
+      })();
+      let DEVICE_NAME = detectPhoneName();
+
       // ---------- BACKGROUND FILE SERVING (same as original) ----------
       async function handleRemoteRequest(reqId, req) {
         if (!req || !fbDb || !fbUid) return;
@@ -162,7 +181,7 @@
         } catch (err) {
           await respRef.set({ ok: false, error: String(err && err.message ? err.message : err) });
         } finally {
-          fbDb.ref(`filepulse/${fbUid}/requests/${reqId}`).remove();
+          fbDb.ref(`filepulse/${fbUid}/requests/${DEVICE_ID}/${reqId}`).remove();
         }
       }
 
@@ -186,14 +205,24 @@
           fbUid = cred.user.uid;
           fbDb = firebase.database();
 
+          const devRef = fbDb.ref(`filepulse/${fbUid}/devices/${DEVICE_ID}`);
+          devRef.set({ name: DEVICE_NAME, online: true, appName: APP_NAME, lastSeen: Date.now() });
+          devRef.onDisconnect().update({ online: false, lastSeen: Date.now() });
+
           const statusRef = fbDb.ref(`filepulse/${fbUid}/phoneStatus`);
-          statusRef.set({ online: true, appName: APP_NAME, lastSeen: Date.now() });
+          statusRef.set({ online: true, appName: APP_NAME, deviceName: DEVICE_NAME, lastSeen: Date.now() });
           statusRef.onDisconnect().set({ online: false, lastSeen: Date.now() });
           clearInterval(hbTimer);
-          hbTimer = setInterval(() => statusRef.update({ online: true, lastSeen: Date.now() }), 20000);
+          hbTimer = setInterval(() => {
+            const now = Date.now();
+            devRef.update({ name: DEVICE_NAME, online: true, lastSeen: now });
+            statusRef.update({ online: true, lastSeen: now });
+          }, 20000);
 
-          reqRef = fbDb.ref(`filepulse/${fbUid}/requests`);
+          reqRef = fbDb.ref(`filepulse/${fbUid}/requests/${DEVICE_ID}`);
           reqRef.on('child_added', (snap) => handleRemoteRequest(snap.key, snap.val()));
+
+          // Note: sessions listener + disconnect UI removed — no device visibility.
         } catch (err) {
           sharing = false;
         }

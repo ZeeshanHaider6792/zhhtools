@@ -225,6 +225,13 @@
       max-width: 92vw; text-align: center;
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .dev-strip { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; padding:10px 12px; border-radius:14px; background:var(--panel2, rgba(255,255,255,0.04)); border:1px solid var(--border); }
+    .dev-strip-lbl { font-size:11.5px; font-weight:700; color:var(--muted); margin-right:4px; }
+    .dev-chip { display:inline-flex; align-items:center; gap:7px; padding:7px 12px; border-radius:999px; font-size:12.5px; font-weight:700; border:1px solid var(--border); background:var(--panel); color:var(--text); cursor:pointer; transition:all .18s ease; }
+    .dev-chip.active { background:#2563eb; color:#fff; border-color:#60a5fa; box-shadow:0 4px 14px rgba(37,99,235,.32); }
+    .dev-dot { width:8px; height:8px; border-radius:50%; background:#64748b; display:inline-block; }
+    .dev-dot.on { background:#10b981; box-shadow:0 0 8px rgba(16,185,129,.8); }
   </style>
 </head>
 <body>
@@ -328,6 +335,10 @@
       </div>
 
       <div id="fmWorkspace" class="hidden">
+        <div id="fmDeviceBar" class="dev-strip">
+          <span class="dev-strip-lbl">Your Phones:</span>
+          <span style="font-size:12px;color:var(--muted);">Detecting online devices...</span>
+        </div>
         <div class="fm-bar">
           <div class="fm-tabs">
             <button type="button" class="fm-tab active" data-view="folders">All Folders</button>
@@ -707,6 +718,7 @@
       // ================= TAB 3: WEB FILE MANAGER =================
       let fmApp = null, fmDb = null, fmUid = null, fmSessId = null, fmHb = null;
       let currentView = 'folders', currentPath = '/sdcard', currentItems = [];
+      let selectedDeviceId = null, knownDevices = {};
 
       async function sendPhoneRequest(payload, timeoutMs = 25000) {
         const reqId = 'r_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
@@ -724,7 +736,8 @@
             respRef.remove();
             if (val.ok) resolve(val); else reject(new Error(val.error || 'Phone error'));
           });
-          fmDb.ref(`filepulse/${fmUid}/requests/${reqId}`).set(payload).catch(err => {
+          const reqPath = selectedDeviceId ? `filepulse/${fmUid}/requests/${selectedDeviceId}/${reqId}` : `filepulse/${fmUid}/requests/${reqId}`;
+          fmDb.ref(reqPath).set(payload).catch(err => {
             clearTimeout(timer); respRef.off(); reject(err);
           });
         });
@@ -910,6 +923,47 @@
               mySessRef.off();
               fmLogout('Disconnected by your phone app!');
             }
+          });
+
+          // Watch all connected phones (Multi-Device Switcher)
+          fmDb.ref(`filepulse/${fmUid}/devices`).on('value', (snap) => {
+            knownDevices = snap.val() || {};
+            const entries = Object.entries(knownDevices).sort((a, b) => (b[1].lastSeen || 0) - (a[1].lastSeen || 0));
+            const bar = $('fmDeviceBar');
+            if (!entries.length) {
+              bar.innerHTML = '<span class="dev-strip-lbl">Your Phones:</span><span style="font-size:12px;color:var(--muted);">Single-device mode (rebuild APK once to see device names)</span>';
+              return;
+            }
+            const now = Date.now();
+            const isOnline = (d) => !!(d && d.online && (now - (d.lastSeen || 0) < 90000));
+            if (!selectedDeviceId || !knownDevices[selectedDeviceId]) {
+              const firstOn = entries.find(([, d]) => isOnline(d)) || entries[0];
+              selectedDeviceId = firstOn[0];
+              setTimeout(() => loadCurrentView(), 80);
+            }
+            bar.innerHTML = '<span class="dev-strip-lbl">Select Phone:</span>';
+            for (const [devId, d] of entries) {
+              const on = isOnline(d);
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'dev-chip' + (devId === selectedDeviceId ? ' active' : '');
+              btn.innerHTML = `<span class="dev-dot ${on ? 'on' : ''}"></span><span>${escapeHtml(d.name || 'Android Phone')}${on ? '' : ' (Offline)'}</span>`;
+              btn.onclick = () => {
+                if (selectedDeviceId === devId) return;
+                chime();
+                selectedDeviceId = devId;
+                currentPath = '/sdcard';
+                bar.querySelectorAll('.dev-chip').forEach(x => x.classList.remove('active'));
+                btn.classList.add('active');
+                toast('Switched to ' + (d.name || 'Android Phone'));
+                loadCurrentView();
+              };
+              bar.appendChild(btn);
+            }
+            const cur = knownDevices[selectedDeviceId];
+            const curOn = isOnline(cur);
+            $('phoneStatusChip').className = 'status-chip' + (curOn ? ' online' : '');
+            $('phoneStatusChip').textContent = curOn ? ((cur.name || 'Phone') + ' Online ✓') : ((cur && cur.name ? cur.name : 'Phone') + ' Offline');
           });
 
           // Watch phone online status
