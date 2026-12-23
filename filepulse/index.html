@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>File Pulse — Personal Remote File Manager &amp; Cloud APK Studio</title>
+  <meta name="description" content="Access your Android phone's Photos, Videos, and Folders from your laptop or another phone using your own private Firebase. Preview and download single files on demand without uploading gigabytes." />
+  <meta name="keywords" content="remote file manager, android to laptop file transfer, personal firebase file manager, access phone files on pc, wireless file browser, file pulse, zhh tools" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#060b16" />
+  <link rel="icon" type="image/png" href="icon.apk.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <style>
+    :root {
+      --bg: #060b16;
+      --bg-grad: radial-gradient(circle at 14% 0%, #102a54 0%, #060b16 54%, #03060c 100%);
+      --card: rgba(13, 23, 42, 0.86);
+      --card-2: rgba(7, 14, 28, 0.82);
+      --border: rgba(56, 189, 248, 0.22);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --sky: #38bdf8;
+      --blue: #3b82f6;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+    }
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-grad: radial-gradient(circle at 14% 0%, #dbeafe 0%, #f1f5f9 55%, #e2e8f0 100%);
+      --card: rgba(255, 255, 255, 0.94);
+      --card-2: rgba(248, 250, 252, 0.95);
+      --border: rgba(37, 99, 235, 0.2);
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.09);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-grad); color: var(--text);
+      overflow-x: hidden; transition: background .3s, color .25s;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 16px 14px 56px; display: flex; flex-direction: column; gap: 15px; }
+
+    /* Header */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 12px 15px; border-radius: 20px;
+      background: var(--card); border: 1px solid var(--border);
+      backdrop-filter: blur(18px); box-shadow: var(--shadow);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand img { width: 42px; height: 42px; border-radius: 12px; object-fit: contain; background: #070d19; border: 1px solid var(--border); }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .top-btns { display: flex; align-items: center; gap: 8px; }
+    .pill-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 13px; border-radius: 12px; font-size: 12px; font-weight: 800;
+      border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+      cursor: pointer; font-family: inherit; transition: transform .12s;
+    }
+    .pill-btn:active { transform: scale(0.95); }
+    .pill-btn.hl { background: rgba(56, 189, 248, 0.16); color: var(--sky); border-color: rgba(56, 189, 248, 0.45); }
+
+    /* Main Tabs */
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      padding: 6px; border-radius: 18px;
+      background: var(--card); border: 1px solid var(--border);
+    }
+    .tab {
+      border: none; border-radius: 13px; padding: 12px 8px;
+      background: transparent; color: var(--muted);
+      font-size: 13px; font-weight: 800; font-family: inherit; cursor: pointer;
+      transition: all .18s;
+    }
+    .tab.active {
+      background: linear-gradient(135deg, var(--sky), var(--blue));
+      color: #03152e; box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+    }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 18px;
+      backdrop-filter: blur(18px); box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 4px; font-size: 17px; font-weight: 800; }
+    .sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+
+    .field { margin-bottom: 11px; }
+    .field label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+    .field input, .field textarea {
+      width: 100%; padding: 12px 13px; border-radius: 13px;
+      border: 1.5px solid var(--border); background: var(--card-2); color: var(--text);
+      font-size: 13.5px; font-weight: 600; outline: none; font-family: inherit;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--sky); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16); }
+    .hint { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+    .btn {
+      width: 100%; border: none; border-radius: 15px; padding: 14px 16px;
+      font-size: 14.5px; font-weight: 800; font-family: inherit; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform .12s, opacity .15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--sky), var(--blue)); color: #03152e; box-shadow: 0 10px 24px rgba(56, 189, 248, 0.3); }
+    .btn-emerald { background: linear-gradient(135deg, var(--emerald), #059669); color: #022c22; box-shadow: 0 10px 24px rgba(16, 185, 129, 0.3); }
+    .btn-soft { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+
+    .dropzone {
+      border: 2px dashed rgba(56, 189, 248, 0.42); border-radius: 18px;
+      padding: 26px 16px; text-align: center; cursor: pointer;
+      background: var(--card-2); transition: .2s; margin-bottom: 14px;
+    }
+    .dropzone:hover { border-color: var(--sky); background: rgba(56, 189, 248, 0.08); }
+    .zip-summary {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
+    }
+    .zitem {
+      padding: 10px; border-radius: 13px; background: var(--card-2); border: 1px solid var(--border);
+      font-size: 11.5px; font-weight: 700; text-align: center;
+    }
+    .zitem.ok { border-color: rgba(16, 185, 129, 0.5); color: var(--emerald); }
+
+    .prog-box {
+      margin-top: 14px; padding: 14px; border-radius: 16px;
+      background: var(--card-2); border: 1px solid var(--border);
+    }
+    .prog-track { height: 10px; border-radius: 99px; background: rgba(148, 163, 184, 0.18); overflow: hidden; margin: 10px 0; }
+    .prog-bar { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--sky), var(--emerald)); transition: width .35s ease; }
+
+    /* File Manager */
+    .fm-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 12px;
+    }
+    .fm-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .fm-tab {
+      padding: 8px 13px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--muted); font-size: 12px; font-weight: 800;
+      cursor: pointer; font-family: inherit;
+    }
+    .fm-tab.active { background: rgba(56, 189, 248, 0.18); color: var(--sky); border-color: var(--sky); }
+    .status-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      background: rgba(148, 163, 184, 0.15); color: var(--muted);
+    }
+    .status-chip.online { background: rgba(16, 185, 129, 0.18); color: var(--emerald); }
+    .crumbs {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      padding: 8px 11px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 700; margin-bottom: 10px;
+    }
+    .crumb { cursor: pointer; color: var(--sky); }
+    .file-list { display: flex; flex-direction: column; gap: 7px; max-height: 460px; overflow-y: auto; }
+    .frow {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 12px; border-radius: 14px;
+      background: var(--card-2); border: 1px solid var(--border);
+      transition: border-color .15s;
+    }
+    .frow:hover { border-color: var(--sky); }
+    .fleft { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; cursor: pointer; }
+    .fico {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 15px; font-weight: 800;
+      background: rgba(56, 189, 248, 0.14); color: var(--sky);
+    }
+    .fico.dir { background: rgba(245, 158, 11, 0.16); color: var(--amber); }
+    .fname { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fmeta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .factions { display: flex; gap: 6px; flex-shrink: 0; }
+    .sbtn {
+      padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.12); color: var(--sky);
+      font-size: 11px; font-weight: 800; cursor: pointer; font-family: inherit;
+    }
+    .sbtn.dl { background: rgba(16, 185, 129, 0.16); color: var(--emerald); border-color: rgba(16, 185, 129, 0.4); }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(3, 6, 14, 0.82); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal {
+      width: 100%; max-width: 620px; max-height: 88dvh; overflow-y: auto;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 18px; box-shadow: var(--shadow);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+    .close-x {
+      width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--text); font-size: 16px; cursor: pointer;
+    }
+    pre.code-box {
+      background: #030712; color: #7dd3fc; padding: 12px; border-radius: 12px;
+      font-size: 11.5px; overflow-x: auto; border: 1px solid var(--border);
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .preview-media { width: 100%; max-height: 55dvh; border-radius: 14px; object-fit: contain; background: #000; }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: #0f172a; border: 1px solid var(--sky); color: #f1f5f9;
+      padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); transition: .25s; z-index: 1200;
+      max-width: 92vw; text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img id="siteIcon" src="icon.apk.png" alt="App Icon" onerror="this.style.display='none'" />
+        <div>
+          <h1 id="siteName">File Pulse</h1>
+          <small>Private Mobile-to-Laptop Remote File Manager</small>
+        </div>
+      </div>
+      <div class="top-btns">
+        <button type="button" id="tutorialBtn" class="pill-btn hl">How to Use / Tutorial</button>
+        <button type="button" id="themeBtn" class="pill-btn" aria-label="Switch Theme">Theme</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Main Sections">
+      <button type="button" class="tab active" data-tab="setup">1. Setup &amp; ZIP</button>
+      <button type="button" class="tab" data-tab="build">2. Build APK</button>
+      <button type="button" class="tab" data-tab="manager">3. File Manager</button>
+    </nav>
+
+    <!-- TAB 1: SETUP & BACKUP ZIP -->
+    <section id="panel-setup" class="card">
+      <h2>Step 1 — Connect Your Own Private Firebase &amp; Download Backup ZIP</h2>
+      <p class="sub">Enter your own Firebase project details so your data stays 100% private. Download the Backup ZIP containing <b>name.txt</b>, <b>icon.apk.png</b>, and your personal <b>apk.html</b>.</p>
+
+      <div class="field">
+        <label for="pasteSnippet"><span>Quick Paste Firebase Config Snippet (Optional)</span><button type="button" id="parseSnippetBtn" class="sbtn">Auto-Fill Fields</button></label>
+        <textarea id="pasteSnippet" rows="2" placeholder="Paste firebaseConfig = { apiKey: ..., authDomain: ..., databaseURL: ..., projectId: ... } here and tap Auto-Fill"></textarea>
+      </div>
+
+      <div class="grid2">
+        <div class="field"><label for="fbApiKey">Firebase API Key</label><input id="fbApiKey" type="text" placeholder="AIzaSy..." /></div>
+        <div class="field"><label for="fbAuthDomain">Auth Domain</label><input id="fbAuthDomain" type="text" placeholder="your-app.firebaseapp.com" /></div>
+        <div class="field"><label for="fbDbUrl">Realtime Database URL</label><input id="fbDbUrl" type="text" placeholder="https://your-app-default-rtdb.firebaseio.com" /></div>
+        <div class="field"><label for="fbProjectId">Project ID</label><input id="fbProjectId" type="text" placeholder="your-app-id" /></div>
+      </div>
+
+      <div class="grid2">
+        <div class="field"><label for="fbEmail">Your Login Email (Firebase Auth)</label><input id="fbEmail" type="email" placeholder="you@example.com" /></div>
+        <div class="field"><label for="fbPass">Your Login Password (6+ chars)</label><input id="fbPass" type="password" placeholder="••••••••" /></div>
+      </div>
+
+      <div class="grid2" style="margin-top:6px;">
+        <button type="button" id="verifyFbBtn" class="btn btn-soft">Verify / Create Firebase Account</button>
+        <button type="button" id="downloadZipBtn" class="btn btn-primary">Download Backup ZIP (3 Files)</button>
+      </div>
+      <div class="hint" id="verifyMsg" style="margin-top:8px;">Tip: Click <b>How to Use / Tutorial</b> above to see exactly where to copy your Firebase keys &amp; security rules.</div>
+    </section>
+
+    <!-- TAB 2: UPLOAD ZIP & BUILD APK -->
+    <section id="panel-build" class="card hidden">
+      <h2>Step 2 — Upload Your Backup ZIP &amp; Build Signed APK</h2>
+      <p class="sub">Upload the <b>Backup ZIP</b> you downloaded in Step 1. We verify all 3 files (<b>name.txt</b>, <b>icon.apk.png</b>, <b>apk.html</b>) and compile your personal release-signed Android APK with full HD icon quality.</p>
+
+      <input id="zipInput" type="file" accept=".zip" class="hidden" />
+      <div id="zipDrop" class="dropzone">
+        <strong style="display:block;font-size:15px;">Tap to Select Your Backup ZIP File</strong>
+        <span style="display:block;font-size:12px;color:var(--muted);margin-top:4px;">Must contain name.txt, icon.apk.png, and apk.html</span>
+      </div>
+
+      <div id="zipSummary" class="zip-summary hidden">
+        <div id="zName" class="zitem">name.txt</div>
+        <div id="zIcon" class="zitem">icon.apk.png</div>
+        <div id="zHtml" class="zitem">apk.html</div>
+      </div>
+
+      <button type="button" id="buildApkBtn" class="btn btn-emerald" disabled>Build My Signed Android APK</button>
+
+      <div id="buildProgBox" class="prog-box hidden">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;">
+          <span id="buildStatusTxt">Preparing build...</span>
+          <span id="buildPctTxt">0%</span>
+        </div>
+        <div class="prog-track"><div id="buildProgBar" class="prog-bar"></div></div>
+        <small id="buildSubTxt" style="color:var(--muted);font-size:11.5px;">Cloud compilation usually takes 45–90 seconds.</small>
+        <a id="apkDlLink" class="btn btn-primary hidden" href="#" download style="margin-top:12px;">Download Signed APK</a>
+      </div>
+    </section>
+
+    <!-- TAB 3: WEB FILE MANAGER -->
+    <section id="panel-manager" class="card hidden">
+      <div class="fm-bar">
+        <div>
+          <h2 style="margin:0;">Remote File Manager</h2>
+          <small style="color:var(--muted);font-size:11.5px;">Browse folders, preview media/code, and download only the single file you click.</small>
+        </div>
+        <div id="phoneStatusChip" class="status-chip">Disconnected</div>
+      </div>
+
+      <div id="fmLoginBox">
+        <p class="sub">Uses the Firebase config saved in Step 1 (saved locally in this browser). Enter your Email &amp; Password to connect to your phone:</p>
+        <div class="grid2">
+          <div class="field"><label for="fmEmail">Login Email</label><input id="fmEmail" type="email" placeholder="you@example.com" /></div>
+          <div class="field"><label for="fmPass">Login Password</label><input id="fmPass" type="password" placeholder="••••••••" /></div>
+        </div>
+        <button type="button" id="fmConnectBtn" class="btn btn-primary">Connect to My Phone</button>
+      </div>
+
+      <div id="fmWorkspace" class="hidden">
+        <div class="fm-bar">
+          <div class="fm-tabs">
+            <button type="button" class="fm-tab active" data-view="folders">All Folders</button>
+            <button type="button" class="fm-tab" data-view="photos">Photos</button>
+            <button type="button" class="fm-tab" data-view="videos">Videos</button>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="fmRefreshBtn" class="sbtn">Refresh</button>
+            <button type="button" id="fmLogoutBtn" class="sbtn" style="color:#fb7185;border-color:rgba(244,63,94,0.4);">Logout</button>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:10px;">
+          <input id="fmSearch" type="search" placeholder="Search files or folders in current view..." />
+        </div>
+
+        <div id="crumbsBar" class="crumbs">/sdcard</div>
+        <div id="fmList" class="file-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TUTORIAL & FIREBASE GUIDE MODAL -->
+  <div id="tutModal" class="modal-bg hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>How to Use &amp; Firebase Setup Guide</h3>
+        <button type="button" id="closeTutBtn" class="close-x">&times;</button>
+      </div>
+      <video id="tutVideo" src="tutorial.mp4" controls playsinline style="width:100%;border-radius:14px;background:#000;margin-bottom:12px;" onerror="this.style.display='none';document.getElementById('noVidNote').classList.remove('hidden');"></video>
+      <div id="noVidNote" class="hidden" style="padding:12px;border-radius:13px;background:var(--card-2);border:1px dashed var(--border);font-size:12px;color:var(--muted);margin-bottom:12px;">
+        Video guide placeholder: Place <b>tutorial.mp4</b> in your website root folder to show your video walkthrough right here.
+      </div>
+      <div style="font-size:12.5px;line-height:1.58;color:var(--text);display:flex;flex-direction:column;gap:9px;">
+        <div><b>1. Create a Free Firebase Project:</b> Go to <b>console.firebase.google.com</b> → Create Project → Add a <b>Web App (&lt;/&gt;)</b> → copy the <code>firebaseConfig</code> values (API Key, Auth Domain, Project ID).</div>
+        <div><b>2. Enable Email/Password Login:</b> In Firebase Console → <b>Authentication → Sign-in method → Email/Password → Enable</b>.</div>
+        <div><b>3. Create Realtime Database:</b> Go to <b>Realtime Database → Create Database</b> → copy the <b>Database URL</b> (starts with <code>https://...firebaseio.com</code>).</div>
+        <div><b>4. Set Private Security Rules (Important!):</b> Paste these exact rules in <b>Realtime Database → Rules → Publish</b> so ONLY your own logged-in account can access your phone:</div>
+        <pre class="code-box">{
+  "rules": {
+    "filepulse": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    }
+  }
+}</pre>
+        <div><b>5. Setup, Build &amp; Access:</b> Enter your keys in Tab 1 → Download Backup ZIP → Upload ZIP in Tab 2 to build &amp; install your APK → Open the APK once to allow Storage permissions → Open Tab 3 on your laptop or another phone to browse &amp; download files!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILE PREVIEW MODAL -->
+  <div id="prevModal" class="modal-bg hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="prevTitle">File Preview</h3>
+        <button type="button" id="closePrevBtn" class="close-x">&times;</button>
+      </div>
+      <div id="prevBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const ENGINE_API = 'https://zhh-apk-worker.zhhtools.workers.dev';
+      const $ = (id) => document.getElementById(id);
+
+      let appName = 'File Pulse';
+      let uploadedZipState = null;
+
+      // Always-on crisp SFX
+      let ac = null;
+      function chime(kind = 'tap') {
+        try {
+          if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+          if (ac.state === 'suspended') ac.resume();
+          const t = ac.currentTime;
+          const p = (f, d, v = 0.05, del = 0) => {
+            const o = ac.createOscillator(), g = ac.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(f, t + del);
+            g.gain.setValueAtTime(0.0001, t + del);
+            g.gain.linearRampToValueAtTime(v, t + del + 0.008);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + del + d);
+            o.connect(g); g.connect(ac.destination);
+            o.start(t + del); o.stop(t + del + d + 0.02);
+          };
+          if (kind === 'ok') { p(523.25, 0.09, 0.06, 0); p(783.99, 0.14, 0.06, 0.06); }
+          else if (kind === 'err') { p(240, 0.14, 0.05, 0); p(180, 0.16, 0.05, 0.1); }
+          else { p(600, 0.04, 0.04, 0); }
+        } catch {}
+      }
+
+      let toastT = null;
+      function toast(msg) {
+        const el = $('toast'); el.textContent = msg; el.classList.add('show');
+        clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+      function fmtBytes(n) {
+        n = Number(n || 0);
+        if (n < 1024) return n + ' B';
+        if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+        if (n < 1073741824) return (n / 1048576).toFixed(2) + ' MB';
+        return (n / 1073741824).toFixed(2) + ' GB';
+      }
+
+      // Load name.txt dynamically from root folder
+      fetch('name.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(txt => {
+        const clean = (txt || '').trim();
+        if (clean) { appName = clean.slice(0, 32); $('siteName').textContent = appName; document.title = appName + ' — Remote File Manager'; }
+      }).catch(() => {});
+
+      // Theme toggle
+      const stTheme = localStorage.getItem('fp_site_theme');
+      if (stTheme === 'light' || stTheme === 'dark') document.documentElement.setAttribute('data-theme', stTheme);
+      $('themeBtn').onclick = () => {
+        const nx = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', nx);
+        localStorage.setItem('fp_site_theme', nx);
+        chime();
+      };
+
+      // Tutorial Modal
+      $('tutorialBtn').onclick = () => { chime(); $('tutModal').classList.remove('hidden'); };
+      $('closeTutBtn').onclick = () => { chime(); $('tutModal').classList.add('hidden'); try { $('tutVideo').pause(); } catch {} };
+      $('closePrevBtn').onclick = () => { chime(); $('prevModal').classList.add('hidden'); $('prevBody').innerHTML = ''; };
+
+      // Main Tabs
+      document.querySelectorAll('.tab').forEach(btn => {
+        btn.onclick = () => {
+          chime();
+          document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const t = btn.dataset.tab;
+          ['setup', 'build', 'manager'].forEach(k => $('panel-' + k).classList.toggle('hidden', k !== t));
+        };
+      });
+
+      // Restore saved Firebase config in browser
+      const savedCfg = (() => { try { return JSON.parse(localStorage.getItem('fp_fb_cfg') || '{}'); } catch { return {}; } })();
+      if (savedCfg.apiKey) $('fbApiKey').value = savedCfg.apiKey;
+      if (savedCfg.authDomain) $('fbAuthDomain').value = savedCfg.authDomain;
+      if (savedCfg.databaseURL) $('fbDbUrl').value = savedCfg.databaseURL;
+      if (savedCfg.projectId) $('fbProjectId').value = savedCfg.projectId;
+      if (savedCfg.email) { $('fbEmail').value = savedCfg.email; $('fmEmail').value = savedCfg.email; }
+
+      function readFormConfig() {
+        const cfg = {
+          apiKey: $('fbApiKey').value.trim(),
+          authDomain: $('fbAuthDomain').value.trim(),
+          databaseURL: $('fbDbUrl').value.trim(),
+          projectId: $('fbProjectId').value.trim()
+        };
+        const email = $('fbEmail').value.trim();
+        const password = $('fbPass').value;
+        localStorage.setItem('fp_fb_cfg', JSON.stringify({ ...cfg, email }));
+        if (email) $('fmEmail').value = email;
+        return { firebase: cfg, email, password };
+      }
+
+      // Auto-parse Firebase snippet
+      $('parseSnippetBtn').onclick = () => {
+        chime();
+        const raw = $('pasteSnippet').value || '';
+        const pick = (k) => {
+          const m = raw.match(new RegExp(k + '\\s*:\\s*["\']([^"\']+)["\']'));
+          return m ? m[1].trim() : '';
+        };
+        if (pick('apiKey')) $('fbApiKey').value = pick('apiKey');
+        if (pick('authDomain')) $('fbAuthDomain').value = pick('authDomain');
+        if (pick('databaseURL')) $('fbDbUrl').value = pick('databaseURL');
+        if (pick('projectId')) $('fbProjectId').value = pick('projectId');
+        toast('Parsed Firebase fields!');
+      };
+
+      // Verify or Create Firebase Email/Password Account
+      $('verifyFbBtn').onclick = async () => {
+        chime();
+        const { firebase: fb, email, password } = readFormConfig();
+        if (!fb.apiKey || !fb.databaseURL || !fb.projectId) return toast('Fill API Key, Database URL & Project ID first');
+        if (!email || password.length < 6) return toast('Enter Email & Password (6+ chars)');
+        $('verifyMsg').textContent = 'Testing your Firebase Auth connection...';
+        try {
+          const app = firebase.apps.find(a => a.name === 'verify') || firebase.initializeApp(fb, 'verify');
+          try {
+            await app.auth().signInWithEmailAndPassword(email, password);
+            $('verifyMsg').textContent = 'Verified ✓ Signed in to your Firebase account!';
+          } catch (e) {
+            if (e.code === 'auth/user-not-found' || e.code === 'auth/invalid-credential') {
+              await app.auth().createUserWithEmailAndPassword(email, password);
+              $('verifyMsg').textContent = 'Account created & verified ✓ Ready to download Backup ZIP!';
+            } else { throw e; }
+          }
+          chime('ok'); toast('Firebase verified!');
+        } catch (err) {
+          chime('err');
+          $('verifyMsg').textContent = 'Error: ' + (err.message || 'Check your Firebase config & enable Email/Password Auth');
+          toast('Verification failed — check Tutorial rules');
+        }
+      };
+
+      // Download 3-file Backup ZIP (name.txt + icon.apk.png + personalized apk.html)
+      $('downloadZipBtn').onclick = async () => {
+        chime();
+        const cfgObj = readFormConfig();
+        if (!cfgObj.firebase.apiKey || !cfgObj.firebase.databaseURL || !cfgObj.firebase.projectId) {
+          return toast('Please fill your Firebase details first!');
+        }
+        if (!cfgObj.email || cfgObj.password.length < 6) {
+          return toast('Please enter your Email & Password (6+ chars)!');
+        }
+        try {
+          const [tplRes, iconRes] = await Promise.all([
+            fetch('apk.html', { cache: 'no-store' }),
+            fetch('icon.apk.png', { cache: 'no-store' })
+          ]);
+          if (!tplRes.ok) throw new Error('apk.html missing from root folder');
+          let apkHtml = await tplRes.text();
+          apkHtml = apkHtml.replace(/__FP_APP_NAME__/g, appName.replace(/"/g, ''));
+          apkHtml = apkHtml.replace(
+            /\/\*__FP_CONFIG_START__\*\/[\s\S]*?\/\*__FP_CONFIG_END__\*\//,
+            JSON.stringify(cfgObj)
+          );
+
+          const zip = new JSZip();
+          zip.file('name.txt', appName + '\n');
+          zip.file('apk.html', apkHtml);
+          if (iconRes.ok) zip.file('icon.apk.png', await iconRes.blob());
+
+          const blob = await zip.generateAsync({ type: 'blob' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = appName.replace(/[^A-Za-z0-9_-]+/g, '') + '-Backup.zip';
+          a.click();
+          chime('ok');
+          toast('Backup ZIP downloaded! Now open Tab 2 to Build APK.');
+        } catch (err) {
+          chime('err');
+          toast('Error: ' + (err.message || 'Could not create ZIP'));
+        }
+      };
+
+      // ================= TAB 2: UPLOAD ZIP & BUILD APK =================
+      $('zipDrop').onclick = () => $('zipInput').click();
+      $('zipInput').onchange = async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        chime();
+        try {
+          const zip = await JSZip.loadAsync(file);
+          const nameFile = zip.file('name.txt');
+          const htmlFile = zip.file('apk.html');
+          const iconFile = zip.file('icon.apk.png');
+
+          $('zipSummary').classList.remove('hidden');
+          $('zName').className = 'zitem' + (nameFile ? ' ok' : '');
+          $('zIcon').className = 'zitem' + (iconFile ? ' ok' : '');
+          $('zHtml').className = 'zitem' + (htmlFile ? ' ok' : '');
+
+          if (!htmlFile) {
+            $('buildApkBtn').disabled = true;
+            return toast('Invalid ZIP: apk.html is missing!');
+          }
+          const zAppName = nameFile ? (await nameFile.async('string')).trim() || appName : appName;
+          const zApkHtml = await htmlFile.async('string');
+          $('zName').textContent = 'name.txt: ' + zAppName;
+          $('zHtml').textContent = 'apk.html ✓';
+          $('zIcon').textContent = iconFile ? 'icon.apk.png (HD ✓)' : 'Default HD Icon';
+
+          uploadedZipState = { appName: zAppName, apkHtml: zApkHtml };
+          $('buildApkBtn').disabled = false;
+          chime('ok');
+          toast('Backup ZIP verified! Tap Build My Signed Android APK.');
+        } catch {
+          chime('err');
+          toast('Could not read ZIP file.');
+        }
+      };
+
+      async function gzipToBase64(text) {
+        if (typeof CompressionStream !== 'undefined') {
+          const cs = new CompressionStream('gzip');
+          const writer = cs.writable.getWriter();
+          writer.write(new TextEncoder().encode(text));
+          writer.close();
+          const buf = await new Response(cs.readable).arrayBuffer();
+          let bin = '';
+          const bytes = new Uint8Array(buf);
+          for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          return btoa(bin);
+        }
+        return btoa(unescape(encodeURIComponent(text)));
+      }
+
+      $('buildApkBtn').onclick = async () => {
+        if (!uploadedZipState) return;
+        chime();
+        $('buildApkBtn').disabled = true;
+        $('buildProgBox').classList.remove('hidden');
+        $('apkDlLink').classList.add('hidden');
+        $('buildStatusTxt').textContent = 'Packaging app & starting cloud build...';
+        $('buildPctTxt').textContent = '10%';
+        $('buildProgBar').style.width = '10%';
+
+        try {
+          const gzB64 = await gzipToBase64(uploadedZipState.apkHtml);
+          const slug = uploadedZipState.appName.toLowerCase().replace(/[^a-z0-9]/g, '') || 'filepulse';
+          const iconUrl = new URL('icon.apk.png', location.href).href;
+
+          const res = await fetch(ENGINE_API + '/build', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              url: 'file:///android_asset/filepulse.html',
+              appName: uploadedZipState.appName.slice(0, 32),
+              packageId: 'com.zhh.' + slug.slice(0, 18),
+              versionName: '1.0.0',
+              themeColor: '#060b16',
+              splashBg: '#060b16',
+              iconBase64: '',
+              options: {
+                fileUploads: true, downloads: true, externalLinks: true,
+                pullToRefresh: false, camera: false, mic: false, gps: false,
+                keepScreenOn: false, backgroundService: true,
+                filePulseBridge: true,
+                iconUrl: iconUrl,
+                apkHtmlGzipB64: gzB64
+              }
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.buildId) throw new Error(data.error || 'Could not start build');
+
+          let pct = 18;
+          const poll = setInterval(async () => {
+            try {
+              const stRes = await fetch(ENGINE_API + '/status?buildId=' + encodeURIComponent(data.buildId));
+              const st = await stRes.json();
+              if (st.state === 'ready' && st.downloadUrl) {
+                clearInterval(poll);
+                $('buildPctTxt').textContent = '100%';
+                $('buildProgBar').style.width = '100%';
+                $('buildStatusTxt').textContent = 'Signed APK Ready!';
+                $('buildSubTxt').textContent = 'Install on your phone — it will automatically ask for permissions and start sharing.';
+                $('apkDlLink').href = st.downloadUrl;
+                $('apkDlLink').classList.remove('hidden');
+                $('buildApkBtn').disabled = false;
+                chime('ok');
+                toast('Your Signed APK is ready to download!');
+              } else if (st.state === 'failed') {
+                clearInterval(poll);
+                $('buildStatusTxt').textContent = 'Build Failed';
+                $('buildSubTxt').textContent = 'Please verify your builder is upgraded and retry.';
+                $('buildApkBtn').disabled = false;
+                chime('err');
+              } else {
+                pct = Math.min(92, pct + 5);
+                $('buildPctTxt').textContent = pct + '%';
+                $('buildProgBar').style.width = pct + '%';
+                $('buildStatusTxt').textContent = st.state === 'building' ? 'Compiling signed Android APK...' : 'Queued on cloud engine...';
+              }
+            } catch {}
+          }, 5000);
+        } catch (err) {
+          $('buildStatusTxt').textContent = 'Build Error: ' + (err.message || 'Retry');
+          $('buildApkBtn').disabled = false;
+          chime('err');
+        }
+      };
+
+      // ================= TAB 3: WEB FILE MANAGER =================
+      let fmApp = null, fmDb = null, fmUid = null, fmSessId = null, fmHb = null;
+      let currentView = 'folders', currentPath = '/sdcard', currentItems = [];
+
+      async function sendPhoneRequest(payload, timeoutMs = 25000) {
+        const reqId = 'r_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+        const respRef = fmDb.ref(`filepulse/${fmUid}/responses/${reqId}`);
+        return new Promise((resolve, reject) => {
+          const timer = setTimeout(() => {
+            respRef.off(); respRef.remove();
+            reject(new Error('Phone did not respond. Make sure your phone is online & Sharing is Active.'));
+          }, timeoutMs);
+          respRef.on('value', (snap) => {
+            const val = snap.val();
+            if (!val) return;
+            clearTimeout(timer);
+            respRef.off();
+            respRef.remove();
+            if (val.ok) resolve(val); else reject(new Error(val.error || 'Phone error'));
+          });
+          fmDb.ref(`filepulse/${fmUid}/requests/${reqId}`).set(payload).catch(err => {
+            clearTimeout(timer); respRef.off(); reject(err);
+          });
+        });
+      }
+
+      async function fetchFullFileBlob(path, totalSize, onProg) {
+        const CHUNK = 180000;
+        const parts = [];
+        let offset = 0;
+        while (offset < totalSize || totalSize === 0) {
+          const res = await sendPhoneRequest({ type: 'readChunk', path, offset, length: CHUNK }, 30000);
+          const b64 = res.chunk || '';
+          if (!b64) break;
+          const bin = atob(b64);
+          const arr = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          parts.push(arr);
+          offset += arr.length;
+          if (onProg && totalSize > 0) onProg(Math.min(100, Math.round((offset / totalSize) * 100)));
+          if (arr.length < CHUNK) break;
+        }
+        return new Blob(parts);
+      }
+
+      function renderFileList() {
+        const q = ($('fmSearch').value || '').trim().toLowerCase();
+        const items = currentItems.filter(it => !q || (it.name || '').toLowerCase().includes(q));
+        const box = $('fmList');
+        if (!items.length) {
+          box.innerHTML = '<div style="font-size:12.5px;color:var(--muted);padding:18px;text-align:center;">No files found in this view.</div>';
+          return;
+        }
+        box.innerHTML = '';
+        for (const it of items) {
+          const row = document.createElement('div');
+          row.className = 'frow';
+          const ext = (it.name || '').split('.').pop().toLowerCase();
+          const isImg = ['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(ext);
+          const isVid = ['mp4', 'webm', 'mkv', 'mov'].includes(ext);
+          const isTxt = ['txt', 'html', 'css', 'js', 'json', 'py', 'md', 'java', 'xml', 'gradle'].includes(ext);
+
+          const left = document.createElement('div');
+          left.className = 'fleft';
+          left.innerHTML = `<div class="fico ${it.isDir ? 'dir' : ''}">${it.isDir ? '📁' : (isImg ? '🖼' : (isVid ? '🎬' : '📄'))}</div>
+            <div style="min-width:0;"><div class="fname">${escapeHtml(it.name)}</div><div class="fmeta">${it.isDir ? 'Folder' : fmtBytes(it.size)}</div></div>`;
+          if (it.isDir) {
+            left.onclick = () => { chime(); currentPath = it.path; loadCurrentView(); };
+          }
+          row.appendChild(left);
+
+          if (!it.isDir) {
+            const acts = document.createElement('div');
+            acts.className = 'factions';
+            if (isImg || isVid || isTxt) {
+              const pBtn = document.createElement('button');
+              pBtn.type = 'button'; pBtn.className = 'sbtn'; pBtn.textContent = 'Preview';
+              pBtn.onclick = async () => {
+                chime();
+                pBtn.textContent = '...'; pBtn.disabled = true;
+                try {
+                  const blob = await fetchFullFileBlob(it.path, it.size || 0);
+                  $('prevTitle').textContent = it.name;
+                  if (isImg) {
+                    const url = URL.createObjectURL(blob);
+                    $('prevBody').innerHTML = `<img class="preview-media" src="${url}" alt="${escapeHtml(it.name)}" />`;
+                  } else if (isVid) {
+                    const url = URL.createObjectURL(blob);
+                    $('prevBody').innerHTML = `<video class="preview-media" src="${url}" controls autoplay playsinline></video>`;
+                  } else {
+                    const txt = await blob.text();
+                    $('prevBody').innerHTML = `<pre class="code-box">${escapeHtml(txt.slice(0, 60000))}</pre>`;
+                  }
+                  $('prevModal').classList.remove('hidden');
+                } catch (err) { toast(err.message); }
+                finally { pBtn.textContent = 'Preview'; pBtn.disabled = false; }
+              };
+              acts.appendChild(pBtn);
+            }
+            const dBtn = document.createElement('button');
+            dBtn.type = 'button'; dBtn.className = 'sbtn dl'; dBtn.textContent = 'Download';
+            dBtn.onclick = async () => {
+              chime();
+              dBtn.disabled = true;
+              try {
+                const blob = await fetchFullFileBlob(it.path, it.size || 0, (p) => { dBtn.textContent = p + '%'; });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = it.name;
+                a.click();
+                chime('ok');
+                toast('Downloaded: ' + it.name);
+              } catch (err) { chime('err'); toast(err.message); }
+              finally { dBtn.textContent = 'Download'; dBtn.disabled = false; }
+            };
+            acts.appendChild(dBtn);
+            row.appendChild(acts);
+          }
+          box.appendChild(row);
+        }
+      }
+
+      function renderCrumbs() {
+        $('crumbsBar').classList.toggle('hidden', currentView !== 'folders');
+        if (currentView !== 'folders') return;
+        const parts = currentPath.split('/').filter(Boolean);
+        let acc = '';
+        $('crumbsBar').innerHTML = '';
+        parts.forEach((p, idx) => {
+          acc += '/' + p;
+          const target = acc;
+          const sp = document.createElement('span');
+          sp.className = 'crumb';
+          sp.textContent = (idx > 0 ? ' / ' : '/') + p;
+          sp.onclick = () => { chime(); currentPath = target; loadCurrentView(); };
+          $('crumbsBar').appendChild(sp);
+        });
+      }
+
+      async function loadCurrentView() {
+        renderCrumbs();
+        $('fmList').innerHTML = '<div style="font-size:12.5px;color:var(--muted);padding:18px;text-align:center;">Fetching list from your phone...</div>';
+        try {
+          const res = currentView === 'folders'
+            ? await sendPhoneRequest({ type: 'listDir', path: currentPath })
+            : await sendPhoneRequest({ type: 'listMedia', kind: currentView });
+          currentItems = Array.isArray(res.data) ? res.data : [];
+          renderFileList();
+        } catch (err) {
+          $('fmList').innerHTML = `<div style="font-size:12.5px;color:#fb7185;padding:18px;text-align:center;">${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      document.querySelectorAll('.fm-tab').forEach(b => {
+        b.onclick = () => {
+          chime();
+          document.querySelectorAll('.fm-tab').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          currentView = b.dataset.view;
+          loadCurrentView();
+        };
+      });
+      $('fmSearch').oninput = renderFileList;
+      $('fmRefreshBtn').onclick = () => { chime(); loadCurrentView(); };
+
+      function fmLogout(reason) {
+        clearInterval(fmHb);
+        if (fmDb && fmUid && fmSessId) {
+          try { fmDb.ref(`filepulse/${fmUid}/sessions/${fmSessId}`).remove(); } catch {}
+        }
+        fmDb = null; fmUid = null; fmSessId = null;
+        $('fmWorkspace').classList.add('hidden');
+        $('fmLoginBox').classList.remove('hidden');
+        $('phoneStatusChip').className = 'status-chip';
+        $('phoneStatusChip').textContent = 'Disconnected';
+        if (reason) toast(reason);
+      }
+      $('fmLogoutBtn').onclick = () => { chime(); fmLogout('Logged out cleanly'); };
+
+      $('fmConnectBtn').onclick = async () => {
+        chime();
+        const saved = (() => { try { return JSON.parse(localStorage.getItem('fp_fb_cfg') || '{}'); } catch { return {}; } })();
+        const email = $('fmEmail').value.trim();
+        const pass = $('fmPass').value;
+        if (!saved.apiKey || !saved.databaseURL) return toast('Enter your Firebase config in Tab 1 first!');
+        if (!email || !pass) return toast('Enter your Email & Password!');
+
+        try {
+          fmApp = firebase.apps.find(a => a.name === 'fm') || firebase.initializeApp(saved, 'fm');
+          const cred = await fmApp.auth().signInWithEmailAndPassword(email, pass);
+          fmUid = cred.user.uid;
+          fmDb = fmApp.database();
+          fmSessId = 'web_' + Math.random().toString(36).slice(2, 9);
+          const label = (/Mobi|Android/i.test(navigator.userAgent) ? 'Mobile Browser' : 'Laptop Browser');
+          const mySessRef = fmDb.ref(`filepulse/${fmUid}/sessions/${fmSessId}`);
+          await mySessRef.set({ label, lastSeen: Date.now(), revoked: false });
+          mySessRef.onDisconnect().remove();
+          fmHb = setInterval(() => mySessRef.update({ lastSeen: Date.now() }), 25000);
+
+          // Listen for Disconnect kick from mobile app
+          mySessRef.on('value', (snap) => {
+            const v = snap.val();
+            if (v && v.revoked) {
+              mySessRef.off();
+              fmLogout('Disconnected by your phone app!');
+            }
+          });
+
+          // Watch phone online status
+          fmDb.ref(`filepulse/${fmUid}/phoneStatus`).on('value', (snap) => {
+            const v = snap.val();
+            const isOn = !!(v && v.online && (Date.now() - (v.lastSeen || 0) < 90000));
+            $('phoneStatusChip').className = 'status-chip' + (isOn ? ' online' : '');
+            $('phoneStatusChip').textContent = isOn ? 'Phone Online ✓' : 'Phone Offline';
+          });
+
+          $('fmLoginBox').classList.add('hidden');
+          $('fmWorkspace').classList.remove('hidden');
+          chime('ok');
+          loadCurrentView();
+        } catch (err) {
+          chime('err');
+          toast('Login failed: ' + (err.message || 'Check Email & Password'));
+        }
+      };
+    })();
+  </script>
+</body>
+</html>

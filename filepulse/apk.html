@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>File Pulse — Mobile File Hub</title>
+  <meta name="theme-color" content="#060b16" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <style>
+    :root {
+      --bg: #060b16;
+      --bg-grad: radial-gradient(circle at 15% -5%, #123163 0%, #060b16 52%, #03060c 100%);
+      --card: rgba(13, 23, 42, 0.84);
+      --card-2: rgba(7, 14, 28, 0.78);
+      --border: rgba(56, 189, 248, 0.22);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --sky: #38bdf8;
+      --blue: #3b82f6;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
+    }
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-grad: radial-gradient(circle at 15% -5%, #dbeafe 0%, #f1f5f9 55%, #e2e8f0 100%);
+      --card: rgba(255, 255, 255, 0.92);
+      --card-2: rgba(248, 250, 252, 0.94);
+      --border: rgba(37, 99, 235, 0.2);
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.09);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-grad); color: var(--text);
+      overflow-x: hidden; transition: background .3s, color .25s;
+    }
+    .orb {
+      position: fixed; border-radius: 50%; filter: blur(70px); pointer-events: none; z-index: 0; opacity: .28;
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+    .orb1 { width: 240px; height: 240px; background: #0ea5e9; top: -60px; left: -60px; }
+    .orb2 { width: 220px; height: 220px; background: #10b981; bottom: -50px; right: -50px; animation-delay: 2s; }
+    @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(24px, 18px) scale(1.1); } }
+
+    .wrap {
+      position: relative; z-index: 1;
+      max-width: 480px; margin: 0 auto;
+      padding: 15px 13px 40px;
+      min-height: 100dvh; display: flex; flex-direction: column; gap: 13px;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 12px 14px; border-radius: 20px;
+      background: var(--card); border: 1px solid var(--border);
+      backdrop-filter: blur(20px); box-shadow: var(--shadow);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-ico {
+      width: 40px; height: 40px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--sky), var(--blue));
+      display: grid; place-items: center;
+      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.36);
+    }
+    .brand h1 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .top-right { display: flex; align-items: center; gap: 7px; }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      background: rgba(148, 163, 184, 0.15); color: var(--muted);
+      border: 1px solid rgba(148, 163, 184, 0.25); white-space: nowrap;
+    }
+    .pill.live { background: rgba(16, 185, 129, 0.18); color: #10b981; border-color: rgba(16, 185, 129, 0.5); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .pill.live .dot { animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(1.35); } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 16px;
+      backdrop-filter: blur(20px); box-shadow: var(--shadow);
+    }
+
+    .hero-status {
+      border-radius: 24px; padding: 22px 16px 18px; text-align: center;
+      background: linear-gradient(155deg, rgba(56, 189, 248, 0.14), rgba(16, 185, 129, 0.06));
+      border: 1.5px solid var(--border); box-shadow: var(--shadow);
+      backdrop-filter: blur(20px); transition: all .28s ease;
+    }
+    .hero-status.working {
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.24), rgba(56, 189, 248, 0.12));
+      border-color: rgba(16, 185, 129, 0.58);
+      box-shadow: 0 14px 38px rgba(16, 185, 129, 0.22);
+    }
+    .pulse-ring {
+      width: 78px; height: 78px; border-radius: 50%; margin: 0 auto 12px;
+      display: grid; place-items: center;
+      background: rgba(148, 163, 184, 0.14); border: 2px solid rgba(148, 163, 184, 0.35);
+      color: var(--muted); transition: all .28s ease;
+    }
+    .hero-status.working .pulse-ring {
+      background: rgba(16, 185, 129, 0.2); border-color: var(--emerald); color: #34d399;
+      animation: ringGlow 2s infinite;
+    }
+    @keyframes ringGlow {
+      0%,100% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.15); }
+      50% { box-shadow: 0 0 0 18px rgba(16, 185, 129, 0.03); }
+    }
+    .hero-status h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+    .hero-status p { margin: 6px auto 0; font-size: 12px; color: var(--muted); max-width: 330px; line-height: 1.48; }
+
+    .btn {
+      width: 100%; border: none; border-radius: 16px; padding: 15px 16px;
+      font-size: 15px; font-weight: 800; font-family: inherit; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform .12s, box-shadow .2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-start {
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: #022c22; box-shadow: 0 12px 26px rgba(16, 185, 129, 0.36);
+    }
+    .btn-stop {
+      background: linear-gradient(135deg, var(--rose), #e11d48);
+      color: #fff; box-shadow: 0 12px 26px rgba(244, 63, 94, 0.34);
+    }
+    .btn-soft { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-hint { display: block; text-align: center; font-size: 11px; color: var(--muted); margin-top: 7px; line-height: 1.4; }
+
+    .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .sec-head strong { font-size: 13px; font-weight: 800; }
+    .sec-head span { font-size: 11px; color: var(--sky); font-weight: 700; }
+
+    .perm-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 14px; margin-bottom: 8px;
+      background: var(--card-2); border: 1px solid var(--border);
+    }
+    .perm-row strong { display: block; font-size: 12.5px; font-weight: 800; }
+    .perm-row small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .tag {
+      padding: 5px 9px; border-radius: 9px; font-size: 10.5px; font-weight: 800;
+      background: rgba(245, 158, 11, 0.16); color: var(--amber); white-space: nowrap;
+    }
+    .tag.ok { background: rgba(16, 185, 129, 0.18); color: var(--emerald); }
+
+    .dev-list { display: flex; flex-direction: column; gap: 8px; }
+    .dev-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 12px; border-radius: 14px;
+      background: var(--card-2); border: 1px solid var(--border);
+    }
+    .dev-item strong { display: block; font-size: 13px; font-weight: 800; }
+    .dev-item small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .kick-btn {
+      border: 1px solid rgba(244, 63, 94, 0.45); background: rgba(244, 63, 94, 0.16);
+      color: #fb7185; border-radius: 10px; padding: 7px 11px;
+      font-size: 11px; font-weight: 800; cursor: pointer; font-family: inherit;
+    }
+    .log-box {
+      max-height: 118px; overflow-y: auto; padding: 10px 12px; border-radius: 14px;
+      background: var(--card-2); border: 1px solid var(--border);
+    }
+    .log-line { font-size: 11px; color: var(--muted); padding: 3px 0; border-bottom: 1px solid rgba(148,163,184,0.08); }
+    .log-line:last-child { border-bottom: none; }
+    .log-line b { color: var(--sky); }
+
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: #0f172a; border: 1px solid var(--sky); color: #f1f5f9;
+      padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); transition: .25s; z-index: 1200;
+      max-width: 92vw; text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-ico">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#041226" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><path d="M12 11v6"/><path d="M9 14l3-3 3 3"/></svg>
+        </div>
+        <div>
+          <h1 id="appTitle">File Pulse</h1>
+          <small>Personal Remote File Hub</small>
+        </div>
+      </div>
+      <div class="top-right">
+        <button type="button" id="themeBtn" class="icon-btn" aria-label="Switch Theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+        </button>
+        <div id="statusPill" class="pill"><span class="dot"></span><span id="statusTxt">Starting...</span></div>
+      </div>
+    </header>
+
+    <!-- HERO WORKING STATUS + START / STOP BUTTON -->
+    <section id="heroCard" class="hero-status">
+      <div class="pulse-ring">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+      </div>
+      <h2 id="heroTitle">Starting...</h2>
+      <p id="heroSub">Auto-connecting to your private Firebase so your laptop or other phone can browse &amp; download files.</p>
+
+      <div style="margin-top:16px;">
+        <button type="button" id="toggleShareBtn" class="btn btn-start">
+          <span id="toggleShareTxt">Start Sharing</span>
+        </button>
+        <span id="toggleHint" class="btn-hint">Auto-starts on open unless you manually tap Stop. Tapping Stop clears the notification and keeps sharing paused.</span>
+      </div>
+    </section>
+
+    <!-- PERMISSIONS CARD (Auto-prompted on first open; backup button only if needed) -->
+    <section id="permCard" class="card">
+      <div class="sec-head">
+        <strong>Phone Permissions</strong>
+        <span id="bridgeModeTag">Checking...</span>
+      </div>
+      <div class="perm-row">
+        <div>
+          <strong>Storage &amp; Media Access</strong>
+          <small>Prompted automatically on first open so you can browse folders, Photos &amp; Videos.</small>
+        </div>
+        <span id="permStorageTag" class="tag">Checking</span>
+      </div>
+      <div class="perm-row" style="margin-bottom:0;">
+        <div>
+          <strong>24/7 Background Sharing</strong>
+          <small>Shows a clear "Sharing Active" notification until you tap Stop.</small>
+        </div>
+        <span id="permBgTag" class="tag">Ready</span>
+      </div>
+      <button type="button" id="grantPermBtn" class="btn btn-soft hidden" style="margin-top:10px;padding:11px;font-size:13px;">
+        Grant Missing Permissions
+      </button>
+    </section>
+
+    <!-- CONNECTED DEVICES CARD -->
+    <section class="card">
+      <div class="sec-head">
+        <strong>Connected Devices</strong>
+        <span id="devCount">0 active</span>
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);margin:0 0 10px;line-height:1.45;">
+        All laptops or phones currently logged into your File Manager appear below. Tap <b>Disconnect</b> to revoke any device immediately.
+      </p>
+      <div id="devList" class="dev-list"></div>
+      <button type="button" id="kickAllBtn" class="btn btn-soft hidden" style="margin-top:10px;padding:11px;font-size:12.5px;color:#fb7185;border-color:rgba(244,63,94,0.35);">
+        Disconnect All Devices
+      </button>
+    </section>
+
+    <!-- LIVE TRANSFER LOG -->
+    <section class="card">
+      <div class="sec-head">
+        <strong>Live Sharing Activity</strong>
+        <span id="acctTag">Private Firebase</span>
+      </div>
+      <div id="logBox" class="log-box"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const APP_NAME = "__FP_APP_NAME__".startsWith("__") ? "File Pulse" : "__FP_APP_NAME__";
+      const EMBEDDED_CONFIG = /*__FP_CONFIG_START__*/null/*__FP_CONFIG_END__*/;
+
+      const $ = (id) => document.getElementById(id);
+      $('appTitle').textContent = APP_NAME;
+      document.title = APP_NAME + ' — Mobile File Hub';
+
+      const stTheme = localStorage.getItem('fp_apk_theme');
+      if (stTheme === 'light' || stTheme === 'dark') document.documentElement.setAttribute('data-theme', stTheme);
+      $('themeBtn').onclick = () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('fp_apk_theme', next);
+        chime('tap');
+      };
+
+      let ac = null;
+      function chime(kind = 'tap') {
+        try {
+          if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+          if (ac.state === 'suspended') ac.resume();
+          const t = ac.currentTime;
+          const p = (f, d, v = 0.055, del = 0) => {
+            const o = ac.createOscillator(), g = ac.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(f, t + del);
+            g.gain.setValueAtTime(0.0001, t + del);
+            g.gain.linearRampToValueAtTime(v, t + del + 0.008);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + del + d);
+            o.connect(g); g.connect(ac.destination);
+            o.start(t + del); o.stop(t + del + d + 0.02);
+          };
+          if (kind === 'on') { p(523.25, 0.09, 0.065, 0); p(783.99, 0.13, 0.065, 0.06); }
+          else if (kind === 'off') { p(440, 0.09, 0.055, 0); p(293.66, 0.11, 0.055, 0.06); }
+          else { p(600, 0.045, 0.04, 0); }
+        } catch {}
+      }
+
+      let toastT = null;
+      function toast(msg) {
+        const el = $('toast'); el.textContent = msg; el.classList.add('show');
+        clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2700);
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      function addLog(msg) {
+        const now = new Date();
+        const ts = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ':' + String(now.getSeconds()).padStart(2, '0');
+        const row = document.createElement('div');
+        row.className = 'log-line';
+        row.innerHTML = `<b>${ts}</b> — ${escapeHtml(msg)}`;
+        $('logBox').prepend(row);
+        while ($('logBox').children.length > 30) $('logBox').lastChild.remove();
+      }
+
+      const hasBridge = typeof window.FilePulseBridge !== 'undefined';
+      $('bridgeModeTag').textContent = hasBridge ? 'Android Native Ready' : 'Web Preview Mode';
+
+      let sharing = false;
+      let fbDb = null, fbUid = null, reqRef = null, sessRef = null, hbTimer = null;
+      let autoStartTried = false;
+      let demoSessions = [{ id: 'demo1', label: 'Laptop Chrome (Preview Sample)', seen: 'Active now' }];
+
+      function hasStorageOk() {
+        if (!hasBridge) return true;
+        if (typeof window.FilePulseBridge.hasStoragePermission === 'function') {
+          return !!window.FilePulseBridge.hasStoragePermission();
+        }
+        return true;
+      }
+
+      function refreshPermUI() {
+        const ok = hasStorageOk();
+        $('permStorageTag').textContent = ok ? (hasBridge ? 'Allowed ✓' : 'Preview OK') : 'Needed';
+        $('permStorageTag').className = 'tag' + (ok ? ' ok' : '');
+        $('grantPermBtn').classList.toggle('hidden', ok);
+        // Auto-start as soon as permission becomes granted (unless user manually stopped!)
+        if (ok && !sharing && !autoStartTried && localStorage.getItem('fp_user_stopped') !== '1') {
+          autoStartTried = true;
+          startSharing(true);
+        }
+      }
+
+      $('grantPermBtn').onclick = () => {
+        chime('tap');
+        if (hasBridge && typeof window.FilePulseBridge.requestPermissions === 'function') {
+          window.FilePulseBridge.requestPermissions();
+          addLog('Opened Android permissions');
+        }
+      };
+
+      function renderDevices(list) {
+        $('devCount').textContent = list.length + ' active';
+        $('kickAllBtn').classList.toggle('hidden', list.length === 0);
+        const box = $('devList');
+        if (!list.length) {
+          box.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:6px 2px;">No laptop or other phone connected yet.</div>';
+          return;
+        }
+        box.innerHTML = '';
+        for (const d of list) {
+          const row = document.createElement('div');
+          row.className = 'dev-item';
+          row.innerHTML = `<div><strong>${escapeHtml(d.label || 'Web Device')}</strong><small>Connected • ${escapeHtml(d.seen || 'Online')}</small></div>`;
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'kick-btn'; b.textContent = 'Disconnect';
+          b.onclick = () => disconnectDevice(d.id, d.label);
+          row.appendChild(b);
+          box.appendChild(row);
+        }
+      }
+
+      function disconnectDevice(id, label) {
+        chime('off');
+        if (fbDb && fbUid) {
+          fbDb.ref(`filepulse/${fbUid}/sessions/${id}`).set({ revoked: true, revokedAt: Date.now() });
+          addLog(`Disconnected: ${label || id}`);
+          toast('Device disconnected!');
+        } else {
+          demoSessions = demoSessions.filter(x => x.id !== id);
+          renderDevices(demoSessions);
+          addLog(`Disconnected: ${label}`);
+          toast('Device disconnected!');
+        }
+      }
+
+      $('kickAllBtn').onclick = () => {
+        chime('off');
+        if (fbDb && fbUid) {
+          fbDb.ref(`filepulse/${fbUid}/sessions`).once('value').then(snap => {
+            const val = snap.val() || {};
+            Object.keys(val).forEach(k => fbDb.ref(`filepulse/${fbUid}/sessions/${k}`).set({ revoked: true, revokedAt: Date.now() }));
+          });
+          addLog('Disconnected all remote devices');
+          toast('All devices disconnected!');
+        } else {
+          demoSessions = [];
+          renderDevices(demoSessions);
+          toast('All devices disconnected!');
+        }
+      };
+
+      function updateSharingUI() {
+        $('heroCard').classList.toggle('working', sharing);
+        $('statusPill').className = 'pill' + (sharing ? ' live' : '');
+        $('statusTxt').textContent = sharing ? 'Working' : 'Stopped';
+        $('heroTitle').textContent = sharing ? 'Working — Sharing Active' : 'Sharing Stopped';
+        $('heroSub').textContent = sharing
+          ? 'Your phone is online. Open the File Pulse website on your laptop or another phone to browse & download files.'
+          : 'Sharing is paused. Tap Start Sharing whenever you want to access your files from another device.';
+        $('toggleShareBtn').className = 'btn ' + (sharing ? 'btn-stop' : 'btn-start');
+        $('toggleShareTxt').textContent = sharing ? 'Stop Sharing' : 'Start Sharing';
+        $('toggleHint').textContent = sharing
+          ? 'Tap Stop anytime to pause remote access and clear the notification. It will stay stopped until you tap Start again.'
+          : 'Tap Start to turn sharing back on and show the visible Sharing Active notification.';
+        $('permBgTag').textContent = sharing ? 'Active ✓' : 'Paused';
+        $('permBgTag').className = 'tag' + (sharing ? ' ok' : '');
+      }
+
+      async function handleRemoteRequest(reqId, req) {
+        if (!req || !fbDb || !fbUid) return;
+        const respRef = fbDb.ref(`filepulse/${fbUid}/responses/${reqId}`);
+        try {
+          if (!hasBridge) {
+            await respRef.set({ ok: false, error: 'Android FilePulseBridge not active' });
+            return;
+          }
+          if (req.type === 'listDir') {
+            const path = req.path || '/sdcard';
+            const raw = window.FilePulseBridge.listDir(path);
+            await respRef.set({ ok: true, data: JSON.parse(raw), ts: Date.now() });
+            addLog(`Browsed: ${path}`);
+          } else if (req.type === 'listMedia') {
+            const kind = req.kind === 'videos' ? 'videos' : 'photos';
+            const raw = window.FilePulseBridge.listMedia(kind);
+            await respRef.set({ ok: true, data: JSON.parse(raw), ts: Date.now() });
+            addLog(`Loaded ${kind} list`);
+          } else if (req.type === 'readChunk') {
+            const b64 = window.FilePulseBridge.readFileChunk(req.path, Number(req.offset || 0), Number(req.length || 180000));
+            await respRef.set({ ok: true, chunk: b64, ts: Date.now() });
+            if (Number(req.offset || 0) === 0) addLog(`Sending: ${(req.path || '').split('/').pop()}`);
+          }
+        } catch (err) {
+          await respRef.set({ ok: false, error: String(err && err.message ? err.message : err) });
+        } finally {
+          fbDb.ref(`filepulse/${fbUid}/requests/${reqId}`).remove();
+        }
+      }
+
+      async function startSharing(isAuto = false) {
+        if (!hasStorageOk()) {
+          if (!isAuto && hasBridge && typeof window.FilePulseBridge.requestPermissions === 'function') {
+            toast('Please allow Storage Permission first!');
+            window.FilePulseBridge.requestPermissions();
+          }
+          return;
+        }
+        localStorage.setItem('fp_user_stopped', '0');
+        sharing = true;
+        if (!isAuto) chime('on');
+        updateSharingUI();
+        if (hasBridge && typeof window.FilePulseBridge.startSharingService === 'function') {
+          window.FilePulseBridge.startSharingService();
+        }
+
+        if (!EMBEDDED_CONFIG || !EMBEDDED_CONFIG.firebase || !EMBEDDED_CONFIG.email) {
+          addLog('Working (Preview Mode — Firebase gets embedded via Backup ZIP)');
+          renderDevices(demoSessions);
+          if (!isAuto) toast('Working — Sharing Active!');
+          return;
+        }
+
+        try {
+          if (!firebase.apps.length) firebase.initializeApp(EMBEDDED_CONFIG.firebase);
+          const cred = await firebase.auth().signInWithEmailAndPassword(EMBEDDED_CONFIG.email, EMBEDDED_CONFIG.password);
+          fbUid = cred.user.uid;
+          fbDb = firebase.database();
+          $('acctTag').textContent = EMBEDDED_CONFIG.email;
+
+          const statusRef = fbDb.ref(`filepulse/${fbUid}/phoneStatus`);
+          statusRef.set({ online: true, appName: APP_NAME, lastSeen: Date.now() });
+          statusRef.onDisconnect().set({ online: false, lastSeen: Date.now() });
+          clearInterval(hbTimer);
+          hbTimer = setInterval(() => statusRef.update({ online: true, lastSeen: Date.now() }), 20000);
+
+          reqRef = fbDb.ref(`filepulse/${fbUid}/requests`);
+          reqRef.on('child_added', (snap) => handleRemoteRequest(snap.key, snap.val()));
+
+          sessRef = fbDb.ref(`filepulse/${fbUid}/sessions`);
+          sessRef.on('value', (snap) => {
+            const val = snap.val() || {};
+            const active = Object.entries(val)
+              .filter(([, v]) => v && !v.revoked && (Date.now() - (v.lastSeen || 0) < 120000))
+              .map(([id, v]) => ({ id, label: v.label || 'Web Browser', seen: 'Active now' }));
+            renderDevices(active);
+          });
+
+          addLog('Connected to your private Firebase — Working!');
+          if (!isAuto) toast('Working — Sharing Active!');
+        } catch (err) {
+          addLog('Firebase login error: ' + (err && err.message ? err.message : 'Check config'));
+          toast('Firebase login failed — verify Email, Password & Database URL');
+          stopSharing(false);
+        }
+      }
+
+      function stopSharing(manual = true) {
+        if (manual) localStorage.setItem('fp_user_stopped', '1');
+        sharing = false;
+        if (manual) chime('off');
+        clearInterval(hbTimer);
+        if (reqRef) { reqRef.off(); reqRef = null; }
+        if (sessRef) { sessRef.off(); sessRef = null; }
+        if (fbDb && fbUid) {
+          fbDb.ref(`filepulse/${fbUid}/phoneStatus`).set({ online: false, lastSeen: Date.now() });
+        }
+        if (hasBridge && typeof window.FilePulseBridge.stopSharingService === 'function') {
+          window.FilePulseBridge.stopSharingService();
+        }
+        updateSharingUI();
+        renderDevices([]);
+        addLog('Sharing stopped & notification cleared');
+        if (manual) toast('Sharing Stopped');
+      }
+
+      $('toggleShareBtn').onclick = () => {
+        if (sharing) stopSharing(true); else startSharing(false);
+      };
+
+      // Boot sequence: auto-check permissions & auto-start unless user manually stopped
+      updateSharingUI();
+      renderDevices([]);
+      addLog(APP_NAME + ' opened');
+      refreshPermUI();
+      setInterval(refreshPermUI, 2500);
+    })();
+  </script>
+</body>
+</html>
