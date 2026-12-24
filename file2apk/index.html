@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>File to APK Builder — ZHH Tools</title>
+<meta name="description" content="Convert your HTML, CSS, JS files or ZIP archive into a signed Android APK with automatic name, icon, and permission detection.">
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>
+  :root {
+    --bg-deep: #070d19;
+    --bg-mid: #0c172a;
+    --glass-fill: linear-gradient(155deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.05) 48%, rgba(255,255,255,0.09) 100%);
+    --glass-fill-subtle: linear-gradient(155deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.03) 100%);
+    --rim-top: rgba(255, 255, 255, 0.48);
+    --rim-side: rgba(255, 255, 255, 0.16);
+    --rim-bottom: rgba(56, 189, 248, 0.22);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-strong: #0284c7;
+    --mint: #34d399;
+    --danger: #fb7185;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    color: var(--text);
+    background:
+      radial-gradient(680px 420px at 14% 6%, rgba(56, 189, 248, 0.22), transparent 64%),
+      radial-gradient(540px 420px at 88% 18%, rgba(99, 102, 241, 0.20), transparent 64%),
+      radial-gradient(640px 460px at 50% 96%, rgba(14, 165, 233, 0.16), transparent 66%),
+      linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 100%);
+    padding: 18px 14px 42px;
+    line-height: 1.45;
+  }
+
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Real 3D Liquid Glass Surface (specular top rim + inner caustic + depth bevel) */
+  .liquid-glass {
+    position: relative;
+    border-radius: 26px;
+    background: var(--glass-fill);
+    backdrop-filter: blur(24px) saturate(185%);
+    -webkit-backdrop-filter: blur(24px) saturate(185%);
+    border-top: 1.5px solid var(--rim-top);
+    border-left: 1px solid var(--rim-side);
+    border-right: 1px solid var(--rim-side);
+    border-bottom: 1.5px solid var(--rim-bottom);
+    box-shadow:
+      0 24px 48px -14px rgba(0, 0, 0, 0.62),
+      0 8px 18px -6px rgba(2, 132, 199, 0.16),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.36),
+      inset 0 -10px 24px rgba(56, 189, 248, 0.08),
+      inset 0 18px 34px -18px rgba(255, 255, 255, 0.22);
+    overflow: hidden;
+  }
+
+  .liquid-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(125deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.02) 34%, transparent 60%, rgba(56,189,248,0.08) 100%);
+    pointer-events: none;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .header {
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-orb {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, rgba(56,189,248,0.42), rgba(37,99,235,0.28));
+    border-top: 1.5px solid rgba(255,255,255,0.65);
+    border-bottom: 1px solid rgba(56,189,248,0.45);
+    box-shadow:
+      0 10px 20px rgba(2, 132, 199, 0.32),
+      inset 0 2px 4px rgba(255,255,255,0.45);
+    color: #fff;
+  }
+
+  .header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .header p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .sec-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Dropzone */
+  .dropzone {
+    position: relative;
+    border-radius: 20px;
+    padding: 26px 16px;
+    text-align: center;
+    cursor: pointer;
+    background: var(--glass-fill-subtle);
+    border: 1.5px dashed rgba(125, 211, 252, 0.45);
+    box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.28);
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .dropzone.dragover {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.14);
+  }
+
+  .dropzone svg {
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .dropzone .dz-main {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .dropzone .dz-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .file-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(255, 255, 255, 0.26);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    color: var(--text);
+  }
+
+  .chip.ok {
+    background: rgba(52, 211, 153, 0.14);
+    border-color: rgba(52, 211, 153, 0.42);
+    color: #a7f3d0;
+  }
+
+  /* Detected summary strip */
+  .detected-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: rgba(15, 23, 42, 0.46);
+    border-top: 1px solid rgba(255,255,255,0.22);
+    border-bottom: 1px solid rgba(56,189,248,0.18);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.25);
+    margin-bottom: 12px;
+  }
+
+  .detected-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .detected-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.08);
+    flex-shrink: 0;
+  }
+
+  .detected-meta {
+    min-width: 0;
+  }
+
+  .detected-meta .lbl {
+    font-size: 11px;
+    color: var(--mint);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .detected-meta .val {
+    font-size: 14.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mini-btn {
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 12px;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Inputs (only shown when missing or user taps Edit) */
+  .field {
+    margin-bottom: 12px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+  }
+
+  .glass-input {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 16px;
+    font-size: 15px;
+    color: var(--text);
+    background: rgba(15, 23, 42, 0.56);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.35);
+    outline: none;
+  }
+
+  .glass-input:focus {
+    border-color: var(--accent);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.35), 0 0 0 3px rgba(56, 189, 248, 0.18);
+  }
+
+  /* Permissions List */
+  .perm-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .perm-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: rgba(15, 23, 42, 0.42);
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+  }
+
+  .perm-info {
+    min-width: 0;
+  }
+
+  .perm-name {
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .auto-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(52, 211, 153, 0.18);
+    color: #6ee7b7;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+
+  .perm-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* 3D Liquid Toggle Switch */
+  .switch {
+    position: relative;
+    width: 50px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    left: 3px;
+    top: 3px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffffff, #cbd5e1);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45), inset 0 1px 1px #fff;
+    transition: transform 0.2s ease;
+  }
+
+  .switch input:checked + .slider {
+    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    border-color: rgba(186, 230, 253, 0.75);
+  }
+
+  .switch input:checked + .slider::before {
+    transform: translateX(20px);
+  }
+
+  /* Primary 3D Liquid Glass CTA */
+  .btn-primary {
+    width: 100%;
+    border: none;
+    border-radius: 20px;
+    padding: 16px 20px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+    border-top: 1.5px solid rgba(255, 255, 255, 0.65);
+    border-bottom: 1.5px solid rgba(15, 23, 42, 0.45);
+    box-shadow:
+      0 14px 28px -6px rgba(37, 99, 235, 0.52),
+      inset 0 2px 3px rgba(255, 255, 255, 0.45);
+    transition: transform 0.14s ease, opacity 0.14s ease;
+  }
+
+  .btn-primary:active {
+    transform: scale(0.985);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+
+  .btn-download {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 12px;
+    border-radius: 18px;
+    padding: 15px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #052e16;
+    background: linear-gradient(135deg, #6ee7b7, #10b981);
+    border-top: 1.5px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 12px 24px -6px rgba(16, 185, 129, 0.48);
+  }
+
+  /* Progress Box */
+  .prog-box {
+    margin-top: 14px;
+    padding: 15px;
+    border-radius: 18px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(125, 211, 252, 0.24);
+  }
+
+  .prog-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 9px;
+  }
+
+  .prog-track {
+    height: 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+  }
+
+  .prog-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #38bdf8, #34d399);
+    transition: width 0.35s ease;
+  }
+
+  .prog-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .hidden { display: none !important; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translate(-50%, 90px);
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
+    transition: transform 0.25s ease;
+    z-index: 99;
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  .toast.show { transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Header -->
+    <header class="liquid-glass header">
+      <div class="brand-orb" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
+      </div>
+      <div>
+        <h1>File to APK Builder</h1>
+        <p>Upload ZIP or HTML files — auto-detects name, icon &amp; permissions</p>
+      </div>
+    </header>
+
+    <!-- 1. File Upload -->
+    <section class="liquid-glass card">
+      <div class="sec-title">
+        <span>1. Upload Project Files</span>
+        <button type="button" id="clearFilesBtn" class="mini-btn hidden">Reset</button>
+      </div>
+
+      <div id="dropzone" class="dropzone" role="button" tabindex="0">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        <div class="dz-main">Tap to select ZIP or individual files</div>
+        <div class="dz-sub">Supports .zip, apk.html / index.html, .css, .js, name.txt, icon.apk.png</div>
+        <input id="fileInput" type="file" multiple accept=".zip,.html,.htm,.css,.js,.txt,.png,.jpg,.jpeg,.webp" class="hidden">
+      </div>
+
+      <div id="fileChips" class="file-chips hidden"></div>
+    </section>
+
+    <!-- 2. App Identity (Smart Auto-Hide when already found in uploaded files) -->
+    <section id="identitySection" class="liquid-glass card hidden">
+      <div class="sec-title">
+        <span>2. App Name &amp; Icon</span>
+        <span id="idStatusBadge" style="font-size:11px;color:var(--mint);text-transform:none;"></span>
+      </div>
+
+      <!-- Shown when Name is auto-detected -->
+      <div id="detectedNameRow" class="detected-row hidden">
+        <div class="detected-left">
+          <div class="detected-meta">
+            <div class="lbl" id="nameSourceLbl">Auto-detected</div>
+            <div class="val" id="detectedNameVal">—</div>
+          </div>
+        </div>
+        <button type="button" id="editNameBtn" class="mini-btn">Edit</button>
+      </div>
+
+      <!-- Only shown if Name NOT found in files OR user tapped Edit -->
+      <div id="manualNameField" class="field hidden">
+        <label for="appNameInput">App Name</label>
+        <input id="appNameInput" class="glass-input" type="text" maxlength="32" placeholder="Enter your App Name">
+      </div>
+
+      <!-- Shown when Icon is auto-detected -->
+      <div id="detectedIconRow" class="detected-row hidden">
+        <div class="detected-left">
+          <img id="detectedIconImg" class="detected-icon" alt="App Icon">
+          <div class="detected-meta">
+            <div class="lbl" id="iconSourceLbl">Icon Auto-detected</div>
+            <div class="val" id="detectedIconName">icon.apk.png</div>
+          </div>
+        </div>
+        <button type="button" id="editIconBtn" class="mini-btn">Change</button>
+      </div>
+
+      <!-- Only shown if Icon NOT found in files OR user tapped Change -->
+      <div id="manualIconField" class="field hidden">
+        <label for="manualIconInput">App Icon (PNG / JPG — Optional)</label>
+        <input id="manualIconInput" class="glass-input" type="file" accept="image/png,image/jpeg,image/webp">
+      </div>
+    </section>
+
+    <!-- 3. Permissions & Builder Features (Auto-detected + Manual Toggles) -->
+    <section class="liquid-glass card">
+      <div class="sec-title">
+        <span>3. Permissions &amp; Features</span>
+        <span id="autoCountLbl" style="font-size:11.5px;color:var(--muted);text-transform:none;">Auto + Manual</span>
+      </div>
+      <div id="permGrid" class="perm-grid"></div>
+    </section>
+
+    <!-- 4. Build Action -->
+    <section class="liquid-glass card">
+      <button type="button" id="buildBtn" class="btn-primary" disabled>Build Signed Android APK</button>
+
+      <div id="progBox" class="prog-box hidden">
+        <div class="prog-head">
+          <span id="progStatus">Preparing build...</span>
+          <span id="progPct">0%</span>
+        </div>
+        <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+        <div id="progSub" class="prog-sub">Your files are compiled directly into a signed release APK.</div>
+        <a id="dlBtn" class="btn-download hidden" href="#" download>Download Signed APK</a>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const ENGINE_API = 'https://zhh-apk-worker.zhhtools.workers.dev';
+      const $ = (id) => document.getElementById(id);
+
+      const PERMS = [
+        { key: 'downloads',            name: 'In-App File Downloads',     desc: 'Save PDFs, images & ZIPs to Downloads folder', def: true },
+        { key: 'fileUploads',          name: 'File Picker / Uploads',     desc: 'Allow <input type="file"> inside the APK',     def: true },
+        { key: 'externalLinks',        name: 'External Apps & Links',     desc: 'Open WhatsApp, Tel, Mailto & external URLs',   def: true },
+        { key: 'pullToRefresh',        name: 'Pull-to-Refresh',           desc: 'Swipe down to reload the page',                def: false },
+        { key: 'camera',               name: 'Camera Access',             desc: 'Allow camera capture / WebRTC video',          def: false },
+        { key: 'mic',                  name: 'Microphone Access',         desc: 'Allow voice recording / WebRTC audio',         def: false },
+        { key: 'gps',                  name: 'Geolocation (GPS)',         desc: 'Allow location access for maps & weather',     def: false },
+        { key: 'keepScreenOn',         name: 'Keep Screen Awake',         desc: 'Prevent display sleep while app is open',      def: false },
+        { key: 'backgroundService',    name: 'Background Service',        desc: 'Keep WebView active with sync notification',   def: false },
+        { key: 'filePulseBridge',      name: 'Storage & Native Bridge',   desc: 'Enable local storage access & native bridge',  def: false },
+        { key: 'notificationListener', name: 'Notification Listener',     desc: 'Read system notifications (user must enable in Settings)', def: false }
+      ];
+
+      const state = {
+        htmlText: '',
+        htmlFileName: '',
+        appName: '',
+        nameAuto: false,
+        nameSource: '',
+        iconDataUrl: '',
+        iconAuto: false,
+        iconSource: '',
+        autoDetectedKeys: new Set(),
+        toggles: {}
+      };
+
+      PERMS.forEach(p => { state.toggles[p.key] = p.def; });
+
+      let toastTimer = null;
+      function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      function renderPerms() {
+        const grid = $('permGrid');
+        grid.innerHTML = '';
+        PERMS.forEach(p => {
+          const isAuto = state.autoDetectedKeys.has(p.key);
+          const row = document.createElement('div');
+          row.className = 'perm-item';
+          row.innerHTML = `
+            <div class="perm-info">
+              <div class="perm-name">
+                <span>${p.name}</span>
+                ${isAuto ? '<span class="auto-tag">Auto</span>' : ''}
+              </div>
+              <div class="perm-desc">${p.desc}</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" data-key="${p.key}" ${state.toggles[p.key] ? 'checked' : ''}>
+              <span class="slider"></span>
+            </label>
+          `;
+          row.querySelector('input').addEventListener('change', (e) => {
+            state.toggles[p.key] = e.target.checked;
+          });
+          grid.appendChild(row);
+        });
+        $('autoCountLbl').textContent = state.autoDetectedKeys.size > 0
+          ? `${state.autoDetectedKeys.size} auto-detected`
+          : 'Auto + Manual';
+      }
+
+      function resizeImageToPngBase64(dataUrl, size = 256) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            c.width = size; c.height = size;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, size, size);
+            resolve(c.toDataURL('image/png'));
+          };
+          img.onerror = () => resolve('');
+          img.src = dataUrl;
+        });
+      }
+
+      function readFileAsText(file) {
+        return new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res(String(r.result || ''));
+          r.onerror = rej;
+          r.readAsText(file);
+        });
+      }
+
+      function readFileAsDataUrl(file) {
+        return new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res(String(r.result || ''));
+          r.onerror = rej;
+          r.readAsDataURL(file);
+        });
+      }
+
+      function inlineAssetsIntoHtml(html, cssMap, jsMap) {
+        let out = html;
+        for (const [fname, content] of Object.entries(cssMap)) {
+          const esc = fname.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const rx = new RegExp(`<link[^>]+href=["'](?:\\.\\/)?${esc}["'][^>]*>`, 'gi');
+          if (rx.test(out)) {
+            out = out.replace(rx, `<style>\n${content}\n</style>`);
+          }
+        }
+        for (const [fname, content] of Object.entries(jsMap)) {
+          const esc = fname.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const rx = new RegExp(`<script[^>]+src=["'](?:\\.\\/)?${esc}["'][^>]*><\\/script>`, 'gi');
+          if (rx.test(out)) {
+            out = out.replace(rx, `<script>\n${content}\n<\/script>`);
+          }
+        }
+        return out;
+      }
+
+      function autoDetectPermissions(code) {
+        state.autoDetectedKeys.clear();
+        const rules = [
+          ['fileUploads',          /<input[^>]+type=["']?file/i],
+          ['downloads',            /\bdownload\s*=|URL\.createObjectURL|FileSaver/i],
+          ['externalLinks',        /whatsapp:|mailto:|tel:|target=["']_blank/i],
+          ['camera',               /getUserMedia[\s\S]{0,120}video|capture=["']?(?:user|environment|camera)/i],
+          ['mic',                  /getUserMedia[\s\S]{0,120}audio|SpeechRecognition|MediaRecorder/i],
+          ['gps',                  /navigator\.geolocation/i],
+          ['keepScreenOn',         /navigator\.wakeLock/i],
+          ['backgroundService',    /FilePulseBridge|KeepAlive|RTCPeerConnection/i],
+          ['filePulseBridge',      /FilePulseBridge/i],
+          ['notificationListener', /NotificationListenerService|notificationListener|NotificationListener/i]
+        ];
+        rules.forEach(([key, regex]) => {
+          if (regex.test(code)) {
+            state.toggles[key] = true;
+            state.autoDetectedKeys.add(key);
+          }
+        });
+      }
+
+      function updateIdentityUI(forceEditName = false, forceEditIcon = false) {
+        if (!state.htmlText) {
+          $('identitySection').classList.add('hidden');
+          $('buildBtn').disabled = true;
+          return;
+        }
+        $('identitySection').classList.remove('hidden');
+
+        // App Name: hide input if auto-detected and not editing
+        if (state.appName && state.nameAuto && !forceEditName) {
+          $('detectedNameRow').classList.remove('hidden');
+          $('manualNameField').classList.add('hidden');
+          $('detectedNameVal').textContent = state.appName;
+          $('nameSourceLbl').textContent = `Detected from ${state.nameSource}`;
+        } else {
+          $('detectedNameRow').classList.add('hidden');
+          $('manualNameField').classList.remove('hidden');
+          $('appNameInput').value = state.appName || '';
+        }
+
+        // App Icon: hide upload if auto-detected and not editing
+        if (state.iconDataUrl && state.iconAuto && !forceEditIcon) {
+          $('detectedIconRow').classList.remove('hidden');
+          $('manualIconField').classList.add('hidden');
+          $('detectedIconImg').src = state.iconDataUrl;
+          $('detectedIconName').textContent = state.iconSource || 'App Icon';
+          $('iconSourceLbl').textContent = 'Icon Auto-detected';
+        } else {
+          $('detectedIconRow').classList.add('hidden');
+          $('manualIconField').classList.remove('hidden');
+        }
+
+        const bothAuto = state.nameAuto && state.iconAuto && !forceEditName && !forceEditIcon;
+        $('idStatusBadge').textContent = bothAuto ? 'All auto-detected' : '';
+        $('buildBtn').disabled = !state.htmlText;
+      }
+
+      async function processUploadedFiles(fileList) {
+        const files = Array.from(fileList || []);
+        if (!files.length) return;
+
+        // Reset state
+        state.htmlText = '';
+        state.htmlFileName = '';
+        state.appName = '';
+        state.nameAuto = false;
+        state.nameSource = '';
+        state.iconDataUrl = '';
+        state.iconAuto = false;
+        state.iconSource = '';
+        PERMS.forEach(p => { state.toggles[p.key] = p.def; });
+
+        const cssMap = {};
+        const jsMap = {};
+        const chips = [];
+        let nameTxtVal = '';
+        let iconRaw = '';
+        let iconSrcName = '';
+
+        const zipFile = files.find(f => f.name.toLowerCase().endsWith('.zip'));
+        if (zipFile) {
+          try {
+            const zip = await JSZip.loadAsync(zipFile);
+            const entries = Object.values(zip.files).filter(e => !e.dir);
+            chips.push({ label: zipFile.name, ok: true });
+
+            // Prefer apk.html, then index.html, then any .html
+            const htmlEntry =
+              entries.find(e => /(^|\/)apk\.html$/i.test(e.name)) ||
+              entries.find(e => /(^|\/)index\.html$/i.test(e.name)) ||
+              entries.find(e => /\.html?$/i.test(e.name));
+
+            if (htmlEntry) {
+              state.htmlText = await htmlEntry.async('string');
+              state.htmlFileName = htmlEntry.name.split('/').pop();
+              chips.push({ label: state.htmlFileName, ok: true });
+            }
+
+            const nameEntry = entries.find(e => /(^|\/)name\.txt$/i.test(e.name));
+            if (nameEntry) {
+              nameTxtVal = (await nameEntry.async('string')).trim();
+              if (nameTxtVal) chips.push({ label: `name.txt: ${nameTxtVal}`, ok: true });
+            }
+
+            const iconEntry =
+              entries.find(e => /(^|\/)icon\.apk\.png$/i.test(e.name)) ||
+              entries.find(e => /(^|\/)(icon|logo)\.(png|jpg|jpeg|webp)$/i.test(e.name));
+            if (iconEntry) {
+              const b64 = await iconEntry.async('base64');
+              const ext = iconEntry.name.split('.').pop().toLowerCase();
+              const mime = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : (ext === 'webp' ? 'image/webp' : 'image/png');
+              iconRaw = `data:${mime};base64,${b64}`;
+              iconSrcName = iconEntry.name.split('/').pop();
+              chips.push({ label: iconSrcName, ok: true });
+            }
+
+            for (const e of entries) {
+              const base = e.name.split('/').pop();
+              if (/\.css$/i.test(base)) cssMap[base] = await e.async('string');
+              else if (/\.js$/i.test(base)) jsMap[base] = await e.async('string');
+            }
+          } catch (err) {
+            toast('Could not read ZIP archive.');
+            return;
+          }
+        } else {
+          // Separate individual files
+          for (const f of files) {
+            const lower = f.name.toLowerCase();
+            if (lower.endsWith('.html') || lower.endsWith('.htm')) {
+              if (!state.htmlText || lower === 'apk.html' || lower === 'index.html') {
+                state.htmlText = await readFileAsText(f);
+                state.htmlFileName = f.name;
+              }
+              chips.push({ label: f.name, ok: true });
+            } else if (lower === 'name.txt') {
+              nameTxtVal = (await readFileAsText(f)).trim();
+              if (nameTxtVal) chips.push({ label: `name.txt: ${nameTxtVal}`, ok: true });
+            } else if (/\.(png|jpg|jpeg|webp)$/i.test(lower)) {
+              if (!iconRaw || lower === 'icon.apk.png') {
+                iconRaw = await readFileAsDataUrl(f);
+                iconSrcName = f.name;
+              }
+              chips.push({ label: f.name, ok: true });
+            } else if (lower.endsWith('.css')) {
+              cssMap[f.name] = await readFileAsText(f);
+              chips.push({ label: f.name, ok: false });
+            } else if (lower.endsWith('.js')) {
+              jsMap[f.name] = await readFileAsText(f);
+              chips.push({ label: f.name, ok: false });
+            }
+          }
+        }
+
+        if (!state.htmlText) {
+          toast('Please include an index.html or apk.html file.');
+          return;
+        }
+
+        // Inline local CSS & JS into HTML so single-file APK compiles cleanly
+        state.htmlText = inlineAssetsIntoHtml(state.htmlText, cssMap, jsMap);
+
+        // Auto-detect App Name (name.txt -> HTML <title>)
+        if (nameTxtVal) {
+          state.appName = nameTxtVal.slice(0, 32);
+          state.nameAuto = true;
+          state.nameSource = 'name.txt';
+        } else {
+          const m = state.htmlText.match(/<title[^>]*>([^<]{1,40})<\/title>/i);
+          if (m && m[1].trim() && !/^document$|^untitled$/i.test(m[1].trim())) {
+            state.appName = m[1].trim().slice(0, 32);
+            state.nameAuto = true;
+            state.nameSource = state.htmlFileName;
+          }
+        }
+
+        // Auto-detect App Icon (uploaded image -> inline data:image icon in HTML)
+        if (!iconRaw) {
+          const im = state.htmlText.match(/<link[^>]+rel=["'][^"']*icon[^"']*["'][^>]+href=["'](data:image\/[^"']+)["']/i);
+          if (im && im[1]) {
+            iconRaw = im[1];
+            iconSrcName = `embedded icon (${state.htmlFileName})`;
+          }
+        }
+        if (iconRaw) {
+          state.iconDataUrl = await resizeImageToPngBase64(iconRaw, 256);
+          if (state.iconDataUrl) {
+            state.iconAuto = true;
+            state.iconSource = iconSrcName;
+          }
+        }
+
+        // Auto-detect Permissions from bundled HTML/JS
+        autoDetectPermissions(state.htmlText);
+
+        // Render UI
+        const chipEl = $('fileChips');
+        chipEl.innerHTML = chips.map(c => `<span class="chip ${c.ok ? 'ok' : ''}">${c.label}</span>`).join('');
+        chipEl.classList.remove('hidden');
+        $('clearFilesBtn').classList.remove('hidden');
+
+        renderPerms();
+        updateIdentityUI(false, false);
+        toast('Files analyzed! Ready to build.');
+      }
+
+      async function gzipToBase64(text) {
+        if (typeof CompressionStream !== 'undefined') {
+          const cs = new CompressionStream('gzip');
+          const writer = cs.writable.getWriter();
+          writer.write(new TextEncoder().encode(text));
+          writer.close();
+          const buf = await new Response(cs.readable).arrayBuffer();
+          let bin = '';
+          const bytes = new Uint8Array(buf);
+          for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          return btoa(bin);
+        }
+        return btoa(unescape(encodeURIComponent(text)));
+      }
+
+      // Dropzone events
+      const dz = $('dropzone');
+      const fi = $('fileInput');
+      dz.addEventListener('click', () => fi.click());
+      dz.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') fi.click(); });
+      dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+      dz.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dz.classList.remove('dragover');
+        processUploadedFiles(e.dataTransfer.files);
+      });
+      fi.addEventListener('change', (e) => processUploadedFiles(e.target.files));
+
+      $('clearFilesBtn').addEventListener('click', () => {
+        fi.value = '';
+        state.htmlText = '';
+        state.autoDetectedKeys.clear();
+        PERMS.forEach(p => { state.toggles[p.key] = p.def; });
+        $('fileChips').classList.add('hidden');
+        $('clearFilesBtn').classList.add('hidden');
+        $('progBox').classList.add('hidden');
+        renderPerms();
+        updateIdentityUI();
+      });
+
+      $('editNameBtn').addEventListener('click', () => updateIdentityUI(true, false));
+      $('editIconBtn').addEventListener('click', () => updateIdentityUI(false, true));
+
+      $('appNameInput').addEventListener('input', (e) => {
+        state.appName = e.target.value.trim().slice(0, 32);
+      });
+
+      $('manualIconInput').addEventListener('change', async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const raw = await readFileAsDataUrl(f);
+        state.iconDataUrl = await resizeImageToPngBase64(raw, 256);
+        state.iconAuto = true;
+        state.iconSource = f.name;
+        updateIdentityUI(false, false);
+        toast('App icon updated.');
+      });
+
+      // Build Signed APK
+      $('buildBtn').addEventListener('click', async () => {
+        if (!state.htmlText) return;
+        const finalName = (state.appName || $('appNameInput').value || '').trim().slice(0, 32);
+        if (!finalName) {
+          updateIdentityUI(true, false);
+          $('appNameInput').focus();
+          toast('Please enter an App Name.');
+          return;
+        }
+
+        $('buildBtn').disabled = true;
+        $('progBox').classList.remove('hidden');
+        $('dlBtn').classList.add('hidden');
+        $('progStatus').textContent = 'Packaging files & starting cloud build...';
+        $('progPct').textContent = '12%';
+        $('progFill').style.width = '12%';
+        $('progSub').textContent = 'Compiling your signed Android APK...';
+
+        try {
+          const gzB64 = await gzipToBase64(state.htmlText);
+          const slug = finalName.toLowerCase().replace(/[^a-z0-9]/g, '') || 'zhhapp';
+          const iconB64 = state.iconDataUrl ? state.iconDataUrl.replace(/^data:image\/\w+;base64,/, '') : '';
+
+          const res = await fetch(ENGINE_API + '/build', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              url: 'file:///android_asset/filepulse.html',
+              appName: finalName,
+              packageId: 'com.zhh.' + slug.slice(0, 18),
+              versionName: '1.0.0',
+              themeColor: '#070d19',
+              splashBg: '#070d19',
+              iconBase64: iconB64,
+              options: {
+                fileUploads: !!state.toggles.fileUploads,
+                downloads: !!state.toggles.downloads,
+                externalLinks: !!state.toggles.externalLinks,
+                pullToRefresh: !!state.toggles.pullToRefresh,
+                camera: !!state.toggles.camera,
+                mic: !!state.toggles.mic,
+                gps: !!state.toggles.gps,
+                keepScreenOn: !!state.toggles.keepScreenOn,
+                backgroundService: !!state.toggles.backgroundService,
+                filePulseBridge: !!state.toggles.filePulseBridge,
+                notificationListener: !!state.toggles.notificationListener,
+                apkHtmlGzipB64: gzB64
+              }
+            })
+          });
+
+          const data = await res.json();
+          if (!res.ok || !data.buildId) throw new Error(data.error || 'Could not start cloud build');
+
+          let pct = 20;
+          const poll = setInterval(async () => {
+            try {
+              const stRes = await fetch(ENGINE_API + '/status?buildId=' + encodeURIComponent(data.buildId));
+              const st = await stRes.json();
+              if (st.state === 'ready' && st.downloadUrl) {
+                clearInterval(poll);
+                $('progPct').textContent = '100%';
+                $('progFill').style.width = '100%';
+                $('progStatus').textContent = 'Signed APK Ready!';
+                $('progSub').textContent = 'Tap Download below and install on your Android phone.';
+                $('dlBtn').href = st.downloadUrl;
+                $('dlBtn').classList.remove('hidden');
+                $('buildBtn').disabled = false;
+                toast('Signed APK is ready!');
+              } else if (st.state === 'failed') {
+                clearInterval(poll);
+                $('progStatus').textContent = 'Build Failed';
+                $('progSub').textContent = st.error || 'Please check your uploaded files and try again.';
+                $('buildBtn').disabled = false;
+              } else {
+                pct = Math.min(92, pct + 5);
+                $('progPct').textContent = pct + '%';
+                $('progFill').style.width = pct + '%';
+                $('progStatus').textContent = st.state === 'building' ? 'Compiling signed Android APK...' : 'Queued on build engine...';
+              }
+            } catch {}
+          }, 5000);
+        } catch (err) {
+          $('progStatus').textContent = 'Build Error';
+          $('progSub').textContent = err.message || 'Please try again.';
+          $('buildBtn').disabled = false;
+        }
+      });
+
+      renderPerms();
+    })();
+  </script>
+</body>
+</html>
